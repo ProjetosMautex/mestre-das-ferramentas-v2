@@ -8,7 +8,7 @@ export interface Product {
 export const products: Record<string, Product> = {
   "furadeira Mondial FFI-09": {
     name: "furadeira Mondial FFI-09",
-    link: "https://meli.la/2yLj9gU"
+    link: "https://meli.la/1LoNFJY"
   },
   "Parafusadeira Furadeira Bosch GSR 120-LI": {
     name: "Parafusadeira Furadeira Bosch GSR 120-LI",
@@ -53,16 +53,16 @@ export const products: Record<string, Product> = {
   },
   "parafusadeira-bosch-gsb-185-li": {
     name: "Bosch GSB 185-LI e Kit 300 Pecas",
-    link: "https://meli.la/1WGZj3s"
+    link: "https://meli.la/13dMLHr"
   },
   "parafusadeira-wap-bpf-12k3": {
     name: "Parafusadeira WAP BPF 12K3",
-    link: "https://meli.la/29cbayp",
+    link: "https://meli.la/1nZs5jZ",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3.webp"
   },
   "parafusadeira-dewalt-dcd7781d2": {
     name: "Parafusadeira DeWalt DCD7781D2",
-    link: "https://meli.la/1a7tj1T",
+    link: "https://meli.la/33NJbJp",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp"
   },
   "DeWalt DCD700LC1": {
@@ -76,7 +76,7 @@ export const products: Record<string, Product> = {
   },
   "parafusadeira-vonder-pfv-012i": {
     name: "Parafusadeira Furadeira Vonder Pfv 012i 12 V",
-    link: "https://meli.la/1pzPYBo",
+    link: "https://meli.la/1EsEiAN",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Vonder Pfv 012i 12 V.webp"
   },
   "Parafusadeira Vonder PFV 120": {
@@ -85,25 +85,25 @@ export const products: Record<string, Product> = {
   },
   "parafusadeira-bosch-gsr-1000": {
     name: "Parafusadeira Furadeira Bosch GSR 1000",
-    link: "https://meli.la/2iZZqkP",
+    link: "https://meli.la/1qQ9ead",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Bosch GSR 1000.webp"
   },
   "parafusadeira-black-decker-ld12": {
     name: "Parafusadeira Furadeira Black & Decker LD12",
-    link: "https://meli.la/2oZD853",
+    link: "https://meli.la/1VHA9jL",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Black & Decker LD12.webp"
   },
   "bosch-gsr-7-14-e-400w": {
     name: "Bosch GSR 7-14 E 400W",
-    link: "https://meli.la/2tevJFX"
+    link: "https://meli.la/1ek9Bnj"
   },
   "black-decker-kc4815b": {
     name: "Black Decker KC4815B",
-    link: "https://link.amazon/B00aqJ60x"
+    link: "https://meli.la/2thFNrw"
   },
   "bosch-go-bivolt": {
     name: "Bosch Go Bivolt",
-    link: "https://meli.la/1FqUMMP"
+    link: "https://meli.la/11M4FNW"
   },
   "parafusadeira-wap-bpfi-12k4": {
     name: "Parafusadeira e Furadeira WAP BPFI 12K4",
@@ -150,15 +150,15 @@ export const products: Record<string, Product> = {
   },
   "furadeira-impacto-mondial-650w": {
     name: "Furadeira de Impacto com Maleta 650W – Mondial",
-    link: "https://amzn.to/4syr5uV"
+    link: "https://meli.la/2c54tHc"
   },
   "furadeira-impacto-makita-760w": {
     name: "Furadeira Impacto 760W – Makita",
-    link: "https://meli.la/1YMq1ru"
+    link: "https://meli.la/2uNcs5a"
   },
   "furadeira-dewalt-dwd502": {
     name: "DeWalt DWD502",
-    link: "https://meli.la/1BMQxmU"
+    link: "https://meli.la/1AEj2ES"
   },
   "furadeira-bancada-schulz-pratika": {
     name: "Furadeira de Bancada Pratika – Schulz",
@@ -166,7 +166,7 @@ export const products: Record<string, Product> = {
   },
   "furadeira-bosch-gsb-550-re": {
     name: "Bosch GSB 550 RE",
-    link: "https://meli.la/2zNWbaK"
+    link: "https://meli.la/15uvkuX"
   },
   "furadeira-impacto-skil-570w": {
     name: "Furadeira de Impacto 570W – Skil",
@@ -732,7 +732,7 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira E Furadeira De Impacto 18v Gsb185 Li Com Trena Azul teste": {
     name: "Bosch GSB 185-LI e Kit 300 Pecas",
-    link: "https://meli.la/1WGZj3s",
+    link: "https://meli.la/13dMLHr",
     image: "/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas-small.webp"
   },
   "Parafusadeira E Furadeira De Impacto 12 Dcd7781b Sbateria Cor Amarelo 20V teste": {

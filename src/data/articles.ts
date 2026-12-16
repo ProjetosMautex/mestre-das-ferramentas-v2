@@ -10,13 +10,13 @@ export const articles: Article[] = [
     title: "9 Melhores Parafusadeiras 2026: Bosch, DeWalt ou Outra?",
     url: "/melhor-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira/melhor-parafusadeira.webp",
-    excerpt: "Compare as 9 melhores parafusadeiras de 2026 com testes reais, potência, bateria e custo-benefício. Veja qual vale mais a pena antes de comprar."
+    excerpt: "Está em dúvida sobre qual parafusadeira comprar? Descubra como escolher a ferramenta ideal para seus projetos e evite prejuízos. Confira agora!"
   },
   {
     title: "9 Melhores Furadeiras de 2026: Bosch, Makita, DeWalt ou Outra?",
     url: "/melhor-furadeira/",
     image: "/images/blog/melhor-furadeira/melhor-furadeira.webp",
-    excerpt: "Cansado de furos malfeitos e ferramentas que te deixam na mão? Descubra a furadeira ideal para seus projetos e diga adeus à frustração!"
+    excerpt: "Está em dúvida sobre qual furadeira comprar? Conheça os critérios técnicos que separam o equipamento profissional da opção ideal para pequenos reparos."
   },
   {
     title: "8 Melhores Parafusadeira Custo-Benefício 2026: Bosch, WAP ou Outra?",
