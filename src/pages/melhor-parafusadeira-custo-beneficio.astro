@@ -8,8 +8,8 @@ import { MelhorParafusadeiraCustoBeneficio } from '../components/MelhorParafusad
   description="Não compre no escuro. Analisamos as parafusadeiras que realmente entregam potência sem cobrar uma fortuna."
 >
   <main>
-    {/* A diretiva client:load garante que o formulário de captura e botões funcionem */}
-    <MelhorParafusadeiraCustoBeneficio client:load />
+    {/* A diretiva client:idle entrega o HTML pronto e hidrata o React após o carregamento inicial */}
+    <MelhorParafusadeiraCustoBeneficio client:idle />
   </main>
 </Layout>
 

@@ -12,7 +12,7 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Furadeira Bosch GSR 120-LI": {
     name: "Parafusadeira Furadeira Bosch GSR 120-LI",
-    link: "https://meli.la/24CXqbw"
+    link: "https://meli.la/2Nec85v"
   },
   "parafusadeira-wap-k21-id02": {
     name: "Parafusadeira Furadeira de Impacto WAP K21 ID02",
@@ -20,7 +20,7 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Furadeira de Impacto WAP K21 ID02": {
     name: "Parafusadeira Furadeira de Impacto WAP K21 ID02",
-    link: "https://meli.la/1pKXmNb"
+    link: "https://meli.la/1bznK4i"
   },
   "furadeira e parafusadeira Makita DHP485RF1J": {
     name: "furadeira e parafusadeira Makita DHP485RF1J",
@@ -29,11 +29,11 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Furadeira Bosch GSB 120-LI.": {
     name: "Parafusadeira Furadeira Bosch GSB 120-LI.",
-    link: "https://meli.la/2uhxDZ6"
+    link: "https://meli.la/2xyRP7a"
   },
   "Parafusadeira EINHELL TE-CD 182 LI-I 2B": {
     name: "Parafusadeira EINHELL TE-CD 182 LI-I 2B",
-    link: "https://meli.la/33A2qy3"
+    link: "https://meli.la/24odXci"
   },
   "bosch-kit-maleta-titanio-103-pecas": {
     name: "Bosch kit Jogo Maleta Titanio 103 Peças Brocas Pontas Bits",
@@ -130,7 +130,7 @@ export const products: Record<string, Product> = {
   },
   "WAP K21 ID01": {
     name: "WAP K21 ID01",
-    link: "https://meli.la/2rxjw5y"
+    link: "https://meli.la/1D1ummX"
   },
   "WAP Kit Parafusadeira e Furadeira + Chave de Impacto à Bateria 1/2″ 21V K21-KT01": {
     name: "WAP Kit Parafusadeira e Furadeira + Chave de Impacto à Bateria 1/2″ 21V K21-KT01",
@@ -182,7 +182,7 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira-e-furadeira-The-Black-Tools-TB-12E": {
     name: "Parafusadeira-e-furadeira-The-Black-Tools-TB-12E",
-    link: "https://meli.la/26MzVcc"
+    link: "https://meli.la/2E1rerC"
   },
   "Parafusadeira-e-furadeira-The-Black-Tools-TB12A": {
     name: "Parafusadeira-e-furadeira-The-Black-Tools-TB12A",
@@ -195,7 +195,7 @@ export const products: Record<string, Product> = {
   },
   "Bosch GSB 183-LI": {
     name: "Bosch GSB 183-LI",
-    link: "https://meli.la/2Ri9QHo"
+    link: "https://meli.la/1Ac3aMD"
   },
   // --- Novos Modelos DeWalt Adicionados ---
   "Furadeira-e-Parafusadeira-de-Impacto-Dewalt-DCD996B": {
@@ -226,23 +226,23 @@ export const products: Record<string, Product> = {
   // --- Listas de Principais por Marca ---
   "Principais furadeiras Makita": {
     name: "Principais furadeiras Makita",
-    link: "https://link.amazon/B0guPK5fy"
+    link: "https://meli.la/1J4QzyX"
   },
   "Principais furadeiras Bosch": {
     name: "Principais furadeiras Bosch",
-    link: "https://amzn.to/4aqrU1f"
+    link: "https://meli.la/2GqVsnp"
   },
   "Principais furadeiras Dewalt": {
     name: "Principais furadeiras Dewalt",
-    link: "https://link.amazon/B0a9IrWcR"
+    link: "https://meli.la/22yJpCe"
   },
   "Principais Black & Decker": {
     name: "Principais Black & Decker",
-    link: "https://amzn.to/4rgm4ab"
+    link: "https://meli.la/2DCJADC"
   },
   "Principais Furadeiras Vonder": {
     name: "Principais Furadeiras Vonder",
-    link: "https://amzn.to/4tmM594"
+    link: "https://meli.la/1o1CL81"
   },
   "Principais Furadeiras Wap": {
     name: "Principais Furadeiras Wap",
@@ -254,15 +254,15 @@ export const products: Record<string, Product> = {
   },
   "Principais Furadeiras Mondial": {
     name: "Principais Furadeiras Mondial",
-    link: "https://amzn.to/4re7WOL"
+    link: "https://meli.la/1LoNFJY"
   },
   "Principais Furadeiras Skil": {
     name: "Principais Furadeiras Skil",
-    link: "https://link.amazon/B04gKKKVm"
+    link: "https://link.amazon/B08s89Ly6"
   },
   "Principais Furadeiras Tramontina": {
     name: "Principais Furadeiras Tramontina",
-    link: "https://link.amazon/B03ztzjhb"
+    link: "https://link.amazon/B06yi81xp"
   },
   "Principais Furadeiras Stanley": {
     name: "Principais Furadeiras Stanley",
@@ -846,15 +846,15 @@ export const products: Record<string, Product> = {
   },
   "Esmerilhadeira-The-Black-Tools": {
     name: "Esmerilhadeira The Black Tools",
-    link: "https://meli.la/2GW2kiJ"
+    link: "https://meli.la/27mBtQL"
   },
   "Martelete-The-Black-Tools-TRM1000": {
     name: "Martelete The Black Tools TRM1000",
-    link: "https://meli.la/1P6X4n5"
+    link: "https://meli.la/2j7UaKE"
   },
   "Chave-de-Impacto-The-Black-Tools-TB-21I": {
     name: "Chave de Impacto The Black Tools TB-21I",
-    link: "https://meli.la/1RkfMCo"
+    link: "https://meli.la/2EXSJwC"
   },
   "Lixadeira-The-Black-Tools": {
     name: "Lixadeira The Black Tools",
@@ -862,7 +862,7 @@ export const products: Record<string, Product> = {
   },
   "Plaina-Eletrica-The-Black-Tools-BFP780": {
     name: "Plaina Elétrica The Black Tools BFP780",
-    link: "https://meli.la/2qAJwsa"
+    link: "https://meli.la/2wJstAk"
   },
   "Hanabi NW-6003": {
     name: "Hanabi NW-6003",
@@ -883,6 +883,11 @@ export const products: Record<string, Product> = {
     name: "Furadeira com impacto – Vonder",
     link: "https://link.amazon/B09LmpCgq",
     image: "/images/blog/melhores-marcas-de-furadeira/Furadeira com impacto – Vonder.webp"
+  },
+  "Furadeira Parafusadeira Impacto 12v 2bat Hp333dwye Makita": {
+    name: "Furadeira Parafusadeira Impacto 12v 2bat Hp333dwye Makita",
+    link: "https://meli.la/1yFj3oq",
+    image: "/images/blog/2/Furadeira Parafusadeira Impacto 12v 2bat Hp333dwye Makita.webp"
   }
   
 };

@@ -1,1122 +1,1394 @@
 import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
-import { Check, X, Info, ChevronDown, ChevronUp, ArrowRight, ArrowLeft, Play, Zap } from 'lucide-react';
+import { BunnerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface ShowcaseRow {
+  id: string;
+  productId: keyof typeof products;
+  name: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const showcaseRows: ShowcaseRow[] = [
+  {
+    id: 'tb-21px',
+    productId: 'Parafusadeira-The-Black-Tools-TB-21PX',
+    name: 'The Black Tools TB-21PX (21V)',
+    category: 'Hobby / Custo-Benefício',
+    score: '9.4',
+    thumbImage: '/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp',
+  },
+  {
+    id: 'bosch-gsb-183-li',
+    productId: 'Bosch GSB 183-LI',
+    name: 'Bosch GSB 183-LI (18V)',
+    category: 'Profissional / Pesado',
+    score: '9.8',
+    thumbImage: '/images/blog/melhor-parafusadeira/Bosch GSB 183-LI.webp',
+  },
+  {
+    id: 'wap-bpf-12k3',
+    productId: 'parafusadeira-wap-bpf-12k3',
+    name: 'WAP BPF 12K3 (12V)',
+    category: 'Montagens Leves em Casa',
+    score: '9.0',
+    thumbImage: '/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3-thumb.webp',
+  },
+];
+
+const comparativeRows = [
+  {
+    model: 'The Black Tools TB-21PX',
+    power: '21V Lítio (2 Baterias)',
+    torque: 'Uso médio + impacto',
+    chuck: '10 mm (3/8")',
+    impact: 'Sim (mecânico)',
+    ideal: 'Casa, móveis e parede comum',
+  },
+  {
+    model: 'The Black Tools TB-12E / TB12A',
+    power: '12V Lítio',
+    torque: '19 Nm aprox.',
+    chuck: '10 mm (3/8")',
+    impact: 'Não',
+    ideal: 'MDF, dobradiças e reparo leve',
+  },
+  {
+    model: 'Bosch GSB 183-LI',
+    power: '18V Lítio',
+    torque: '60 Nm',
+    chuck: '13 mm (1/2") metálico',
+    impact: 'Sim (alto rendimento)',
+    ideal: 'Obra, madeira dura e metal',
+  },
+  {
+    model: 'WAP BPF 12K3',
+    power: '12V Lítio (1,3 Ah)',
+    torque: '17 Nm',
+    chuck: '10 mm (3/8")',
+    impact: 'Não',
+    ideal: 'Apartamento e móveis planos',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'The Black Tools é a mesma coisa que Black+Decker?',
+    paragraphs: [
+      'Não, são duas fabricantes totalmente distintas e sem vínculo comercial entre si.',
+      'A Black+Decker é uma marca norte-americana ligada ao mesmo grupo da DeWalt e da Stanley.',
+      'Já a The Black Tools atua focada em ferramentas elétricas de entrada e kits completos para uso doméstico com preço acessível.',
+    ],
+  },
+  {
+    question: 'As ferramentas The Black Tools são duráveis?',
+    paragraphs: [
+      'Para montagem de móveis, pequenos reparos e bricolagem de fim de semana, elas entregam boa vida útil quando usadas dentro do limite técnico.',
+      'O desgaste acelera se a parafusadeira for forçada todos os dias em concreto estrutural ou obras contínuas.',
+      'Respeitar pausas em furos duros e usar brocas afiadas evita aquecimento excessivo das escovas e das engrenagens.',
+    ],
+  },
+  {
+    question: 'Onde encontrar assistência técnica e peças de reposição?',
+    paragraphs: [
+      'O atendimento de garantia e suporte da The Black Tools funciona pelos canais digitais oficiais e pelos portais de venda onde a loja atua.',
+      'Antes de comprar, guarde a nota fiscal e o código exato do kit para agilizar eventual troca de bateria ou carregador.',
+    ],
+  },
+  {
+    question: 'Vale mais a pena a parafusadeira The Black Tools 12V ou a 21V?',
+    paragraphs: [
+      'Para quem quer uma máquina única em casa, a versão de 21V vale mais por trazer função impacto para buchas em parede.',
+      'Os modelos de 12V atendem melhor quem só monta móveis em madeira e MDF e prioriza peso baixo no pulso.',
+    ],
+  },
+  {
+    question: 'A parafusadeira The Black Tools 21V fura parede?',
+    paragraphs: [
+      'Sim, em tijolo baiano, bloco cerâmico e reboco comum ela fura bem quando usada no modo impacto com broca de vídea de 6 mm ou 8 mm.',
+      'Para colunas de concreto armado muito denso ou demolição, o correto é passar direto para o martelete elétrico.',
+    ],
+  },
+  {
+    question: 'Quantas baterias vêm no kit e preciso comprar outra?',
+    paragraphs: [
+      'A maioria dos kits populares da TB-21PX já acompanha duas baterias de 21V e carregador bivolt dentro da maleta.',
+      'Esse formato permite trabalhar com uma bateria enquanto a reserva carrega, evitando comprar células extras logo no início.',
+    ],
+  },
+  {
+    question: 'A ferramenta vem pronta para usar?',
+    paragraphs: [
+      'Sim, os kits saem de fábrica com carregador, bits e brocas básicas para iniciar reparos leves assim que abrir a maleta.',
+      'Faça apenas uma carga completa nas baterias antes do primeiro uso intenso para estabilizar a autonomia.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const XIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronLeftIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="15 18 9 12 15 6" />
+  </svg>
+);
+
+const ChevronRightIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="9 18 15 12 9 6" />
+  </svg>
+);
+
+const ArrowRightIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+const WrenchIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
 
 export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
-  const [quizAnswer, setQuizAnswer] = useState<string | null>(null);
+  const [quizAnswer, setQuizAnswer] = useState<'custo' | 'profissional' | null>(null);
   const [carouselIndex, setCarouselIndex] = useState(0);
-  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   const carouselProducts = [
     {
-      title: "Parafusadeira Furadeira 21V TB-21PX",
-      image: "/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp",
-      description: "O modelo mais versátil da linha. Com 21 Volts e modo impacto, encara a furação em alvenaria com muita facilidade.",
-      link: "https://meli.la/2sxjJKs", // Link de afiliado TB-21PX
-      badge: "Recomendado"
+      title: 'Parafusadeira Furadeira 21V TB-21PX',
+      image: '/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp',
+      description: 'Modelo mais completo da linha com 21V, modo impacto para tijolo comum e duas baterias na maleta.',
+      link: products['Parafusadeira-The-Black-Tools-TB-21PX']?.link || '#',
+      badge: 'Recomendado',
     },
     {
-      title: "Chave de Impacto TB-21I",
-      image: "/images/blog/1/Chave de Impacto The Black Tools TB-21I.webp",
-      description: "Força bruta mecânica. Solta parafusos de rodas e apertos severos em segundos, sem esforço físico do operador.",
-      link: "https://meli.la/1RkfMCo", // Link de afiliado
-      badge: "Pesado"
+      title: 'Chave de Impacto TB-21I',
+      image: '/images/blog/1/Chave de Impacto The Black Tools TB-21I.webp',
+      description: 'Voltada a parafusos sextavados, rodas e montagens metálicas onde o torque rotativo comum trava.',
+      link: products['Chave-de-Impacto-The-Black-Tools-TB-21I']?.link || '#',
+      badge: 'Torque Alto',
     },
     {
-      title: "Martelete TRM1000",
-      image: "/images/blog/1/Martelete The Black Tools TRM1000.webp",
-      description: "A solução para demolições, remover azulejos ou abrir canaletas. Força muito além de furadeiras comuns.",
-      link: "https://meli.la/1P6X4n5", // Link de afiliado
-      badge: "Rompimento"
+      title: 'Martelete TRM1000',
+      image: '/images/blog/1/Martelete The Black Tools TRM1000.webp',
+      description: 'Indicada para abrir canaletas, remover azulejo e furar vigas de concreto denso com percussão real.',
+      link: products['Martelete-The-Black-Tools-TRM1000']?.link || '#',
+      badge: 'Alvenaria Pesada',
     },
     {
-      title: "Plaina Elétrica BFP780",
-      image: "/images/blog/1/Plaina Elétrica The Black Tools BFP780.webp",
-      description: "Nivela e prepara superfícies de madeira com precisão, elevando o nível dos seus projetos de marcenaria amadora.",
-      link: "https://meli.la/2qAJwsa", // Link de afiliado
-      badge: "Marcenaria"
-    }
+      title: 'Plaina Elétrica BFP780',
+      image: '/images/blog/1/Plaina Elétrica The Black Tools BFP780.webp',
+      description: 'Acerta portas emperradas, caibros e tábuas de madeira bruta com corte contínuo.',
+      link: products['Plaina-Eletrica-The-Black-Tools-BFP780']?.link || '#',
+      badge: 'Marcenaria',
+    },
   ];
 
-  const faqItems = [
-    {
-      question: "The Black Tools é a mesma coisa que Black+Decker?",
-      answer: "Não, trata-se de marcas completamente distintas. A semelhança sonora gera confusão, mas não há qualquer vínculo. A Black+Decker é uma gigante americana tradicional, enquanto a The Black Tools é uma empresa chinesa focada em democratizar o acesso a ferramentas elétricas com um ótimo custo-benefício. Ao comprar um kit deles, você adquire um projeto prático para sua casa, focado em economizar sem abrir mão de uma oficina funcional."
-    },
-    {
-      question: "As ferramentas The Black Tools são duráveis?",
-      answer: "A longevidade depende muito do uso que você der. Elas são projetadas com foco em marcenaria leve, reparos domésticos e bricolagem (DIY). Se você respeitar a capacidade de força (não forçando a máquina ininterruptamente em concreto estrutural, por exemplo), terá uma ferramenta operante por muitos anos. Os números validam isso: a reputação de 9.4 no Reclame Aqui atesta que a máquina não te deixa na mão se bem cuidada."
-    },
-    {
-      question: "Onde encontrar assistência técnica e peças de reposição?",
-      answer: "O suporte é totalmente centralizado e online. Todo o contato para peças ou acionar garantia é feito pelos canais oficiais (WhatsApp, site ou pelo próprio Mercado Livre) de segunda a domingo. Não há burocracia excessiva e o tempo médio de resposta é de surpreendentes 12 horas, garantindo que sua ferramenta volte logo à ativa."
-    },
-    {
-      question: "Vale mais a pena a parafusadeira The Black Tools 12V ou a 21V?",
-      answer: "Para a gigantesca maioria das pessoas, a 21V é o investimento correto. A grande sacada é que a de 21V possui a função IMPACTO, ou seja, ela tem pequenos 'socos' mecânicos que permitem furar as paredes de tijolos da sua casa para colocar suportes ou prateleiras. A de 12V é ótima, porém serve apenas para furar madeira e montar móveis."
-    },
-    {
-      question: "A parafusadeira The Black Tools 21V fura parede?",
-      answer: "Sim, sem problemas! Para alvenaria comum (tijolo baiano, blocos cerâmicos), basta ligar a chave do modo impacto e colocar a broca certa (de vídea). A ferramenta avança bem e faz furos limpos para buchas. O alerta fica para colunas de concreto muito denso: ali a parafusadeira sofre e você deve usar um martelete."
-    },
-    {
-      question: "Quantas baterias vêm no kit e preciso comprar outra?",
-      answer: "A grande vantagem dos kits The Black Tools é que eles já vêm equipados com DUAS baterias de 21V e um carregador bivolt (verifique no anúncio que for comprar). Essa é uma redundância fantástica: você mantém uma unidade trabalhando na parafusadeira enquanto a outra recarrega na tomada, garantindo que o seu serviço não sofra pausas forçadas por falta de energia."
-    },
-    {
-      question: "A ferramenta vem pronta para usar?",
-      answer: "Sim, os kits são soluções 'chave na mão'. Abrindo a maleta, você geralmente encontrará baterias, o carregador e um conjunto básico de bits e brocas inclusos. Não é preciso correr na loja de ferragens antes de começar a montar aquele armário recém-comprado. Lembre-se apenas de fazer uma carga completa na bateria antes do primeiro acionamento!"
-    }
-  ];
+  const activeCarousel = carouselProducts[carouselIndex];
 
   return (
-    <>
-      {/* Hero Section */}
-      <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img height="500" width="500" fetchpriority="high" 
-            src="/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp" 
-            alt="Parafusadeira The Black Tools" 
-            className="w-full h-full object-cover opacity-20 blur-sm mix-blend-overlay"
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <div className="flex-grow">
+        {/* Hero Section */}
+        <section className="relative bg-[#1a1a1a] text-white py-16 md:py-24 overflow-hidden">
+          <img
+            src="/images/blog/parafusadeira-black-tools-e-boa/parafusadeira-black-tools-e-boa.webp"
+            alt="Parafusadeira The Black Tools em bancada de testes"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/90 to-[#1a1a1a]"></div>
-        </div>
-        
-        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Parafusadeira The Black Tools é Boa? (Duelo vs Bosch e Wap)
-          </h1>
-          
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-            <div className="flex items-center gap-2">
-              <span>Por</span>
-              <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group" aria-label="Ver preço do produto 1">
-                <img height="500" width="500" 
-                  src="/images/autores/severino-torquato.webp" 
-                  alt="" 
-                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                  onError={(e) => (e.currentTarget.src = "https://placehold.co/100x100/e2e8f0/1e293b?text=ST")}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Review Técnico e Duelo de Marcas
+            </span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
+              Parafusadeira The Black Tools é Boa? Teste na Bancada vs Bosch e WAP
+            </h1>
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Avaliamos a TB-21PX 21V, os modelos compactos de 12V e os outros equipamentos da fabricante frente à Bosch e WAP.
+            </p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/severino-torquato/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/severino-torquato.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
                 />
-                Severino Torquato
+                <span>Por Severino Torquato</span>
               </a>
             </div>
           </div>
-        </div>
-      </div>
+        </section>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Introdução Prática */}
-        <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-          <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-            Escolher a ferramenta certa para projetos domésticos não deveria ser um quebra-cabeça.
-          </p>
-          <p>
-            A busca por uma parafusadeira que equilibre conforto, não machuque a sua carteira e, mais importante, realmente cumpra o que promete, colocou a The Black Tools nos holofotes.
-          </p>
-          <p>
-            Mas será que a parafusadeira The Black Tools é boa quando o assunto sai da teoria e vai para o mundo real?
-          </p>
-          <p>
-            Analisar se essa máquina dá conta do recado exige observar como ela se comporta no uso cotidiano.
-          </p>
-          <p>
-            Nesta análise franca, vamos traduzir os números para a realidade prática e verificar se vale a pena investir nesse custo-benefício ou recorrer às gigantes Bosch e WAP.
-          </p>
-        </div>
-
-        {/* SIMULADOR RÁPIDO */}
-        <div className="mb-16 bg-gradient-to-br from-gray-900 to-slate-800 p-6 md:p-8 rounded-2xl shadow-lg border border-gray-700 text-white text-center">
-          <span className="bg-[#FFD700] text-gray-900 text-xs font-black px-3 py-1 rounded-full uppercase tracking-wider mb-4 inline-block">
-            Simulador Rápido de Escolha
-          </span>
-          <h2 className="text-xl md:text-2xl font-bold mb-4 text-white">Qual será o uso principal da sua nova ferramenta?</h2>
-          <p className="text-gray-400 text-sm md:text-base mb-6 max-w-xl mx-auto">
-            Descubra qual perfil de máquina salva seu dia sem queimar o seu suado dinheiro à toa.
-          </p>
-
-          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-lg mx-auto">
-            <button
-              onClick={() => setQuizAnswer('custo')}
-              className={`w-full py-4 px-6 rounded-xl font-bold border transition-all duration-200 text-center ${
-                quizAnswer === 'custo'
-                  ? 'bg-[#FFD700] text-gray-900 border-[#FFD700] scale-[1.02] shadow-[#FFD700]/20 shadow-lg'
-                  : 'bg-transparent text-white border-gray-600 hover:border-gray-400 hover:bg-white/5'
-              }`}
-            >
-              💰 Reparos em casa e Bricolagem (Hobby)
-            </button>
-            <button
-              onClick={() => setQuizAnswer('premium')}
-              className={`w-full py-4 px-6 rounded-xl font-bold border transition-all duration-200 text-center ${
-                quizAnswer === 'premium'
-                  ? 'bg-[#FFD700] text-gray-900 border-[#FFD700] scale-[1.02] shadow-[#FFD700]/20 shadow-lg'
-                  : 'bg-transparent text-white border-gray-600 hover:border-gray-400 hover:bg-white/5'
-              }`}
-            >
-              🏗️ Trabalho pesado / Obras o dia todo
-            </button>
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta de bancada */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Quem precisa montar móveis de MDF, instalar suportes na parede e resolver manutenções em casa sempre esbarra na mesma dúvida entre pagar mais caro por uma marca industrial ou apostar em um kit econômico.
+            </p>
+            <p className="leading-relaxed">
+              Os kits da The Black Tools ganharam espaço justamente por entregar duas baterias, maleta rígida e função impacto cobrando bem menos que linhas profissionais tradicionais.
+            </p>
+            <p className="leading-relaxed">
+              Para saber se a parafusadeira The Black Tools é boa na prática, separamos onde o conjunto de 21V e os modelos de 12V funcionam bem e onde ficam atrás de Bosch e WAP.
+            </p>
+            <p className="leading-relaxed">
+              Se você quiser comparar essa linha com outras marcas populares antes de decidir, veja também nosso ranking completo de{' '}
+              <a href="/melhor-parafusadeira-custo-beneficio/" className="text-[#854d0e] font-semibold hover:underline">
+                parafusadeira custo-benefício
+              </a>
+              .
+            </p>
           </div>
 
-          {quizAnswer && (
-            <div className="mt-6 p-5 rounded-xl bg-white/5 border border-white/10 text-left animate-fadeIn">
-              {quizAnswer === 'custo' ? (
-                <div>
-                  <h3 className="text-[#FFD700] font-black text-lg mb-2 flex items-center gap-2">
-                    <Check className="w-5 h-5" /> A The Black Tools foi feita para você!
-                  </h3>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Sua decisão é racional. Não há motivo para desembolsar valores na casa dos R$ 700 a R$ 1.000 em uma Bosch se a máquina vai ser usada três vezes ao mês. A The Black Tools entrega tudo o que você precisa por uma fração do preço, acompanhando duas baterias e maleta. Para apertar parafusos e furar alvenaria de vez em quando, o desempenho é excepcional.
+          {/* Simulador Rápido */}
+          <section className="mb-14 bg-[#1a1a1a] p-6 md:p-8 rounded-2xl shadow-lg border border-gray-800 text-white">
+            <div className="text-center max-w-2xl mx-auto mb-6">
+              <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">
+                Simulador Rápido de Escolha
+              </span>
+              <h2 className="text-2xl font-bold text-white mb-2">
+                Qual será o uso principal da sua nova ferramenta?
+              </h2>
+              <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
+                Escolha o cenário mais próximo da sua rotina para evitar gastar em máquina fraca ou pesada demais.
+              </p>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+              <button
+                type="button"
+                onClick={() => setQuizAnswer('custo')}
+                className={`py-4 px-5 rounded-xl font-bold border-2 transition-all text-left flex justify-between items-center ${
+                  quizAnswer === 'custo'
+                    ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                    : 'bg-gray-800 text-white border-gray-600 hover:border-[#FFD700]'
+                }`}
+              >
+                <span className="flex flex-col">
+                  <span className="text-base">Uso em Casa e Bricolagem</span>
+                  <span className={`text-xs font-normal mt-0.5 ${quizAnswer === 'custo' ? 'text-[#1a1a1a]' : 'text-gray-300'}`}>
+                    Móveis, prateleiras e reparos semanais
+                  </span>
+                </span>
+                <ArrowRightIcon className={`w-5 h-5 shrink-0 ${quizAnswer === 'custo' ? 'text-[#1a1a1a]' : 'text-[#FFD700]'}`} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setQuizAnswer('profissional')}
+                className={`py-4 px-5 rounded-xl font-bold border-2 transition-all text-left flex justify-between items-center ${
+                  quizAnswer === 'profissional'
+                    ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                    : 'bg-gray-800 text-white border-gray-600 hover:border-[#FFD700]'
+                }`}
+              >
+                <span className="flex flex-col">
+                  <span className="text-base">Obra e Marcenaria Diária</span>
+                  <span className={`text-xs font-normal mt-0.5 ${quizAnswer === 'profissional' ? 'text-[#1a1a1a]' : 'text-gray-300'}`}>
+                    Carga pesada por várias horas seguidas
+                  </span>
+                </span>
+                <ArrowRightIcon className={`w-5 h-5 shrink-0 ${quizAnswer === 'profissional' ? 'text-[#1a1a1a]' : 'text-[#FFD700]'}`} />
+              </button>
+            </div>
+
+            {quizAnswer === 'custo' && (
+              <div className="mt-5 p-4 rounded-xl bg-gray-800 border border-[#FFD700]/60 text-sm text-gray-200 leading-relaxed max-w-2xl mx-auto">
+                A <a href="#tb-21px" className="text-[#FFD700] font-bold underline">The Black Tools TB-21PX</a> entrega duas baterias, função impacto e kit completo gastando menos que linhas industriais.
+              </div>
+            )}
+
+            {quizAnswer === 'profissional' && (
+              <div className="mt-5 p-4 rounded-xl bg-gray-800 border border-[#FFD700]/60 text-sm text-gray-200 leading-relaxed max-w-2xl mx-auto">
+                Para jornadas de 8 horas em concreto ou madeira maciça, vale subir direto para a <a href="#bosch-gsb-183-li" className="text-[#FFD700] font-bold underline">Bosch GSB 183-LI</a> com mandril metálico de 13 mm.
+              </div>
+            )}
+          </section>
+
+          {/* Vitrine: Black Tools vs Gigantes (3 colunas mobile) */}
+          <div className="mb-14 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+            <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-3 text-center">
+              A Verdade: Black Tools vs Gigantes
+            </h2>
+            <p className="text-gray-700 text-sm sm:text-base text-center mb-6 leading-relaxed">
+              Comparativo direto entre o kit principal da The Black Tools e dois concorrentes fortes de Bosch e WAP.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                  <tr>
+                    <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                    <th className="p-3 text-left">Modelo / Opção</th>
+                    <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                    <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                    <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {showcaseRows.map((item) => {
+                    const prod = products[item.productId];
+                    const affiliateUrl = prod?.link || '#';
+                    return (
+                      <tr
+                        key={item.id}
+                        className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors"
+                      >
+                        <td className="p-2 align-middle text-center">
+                          <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                            <img
+                              src={item.thumbImage}
+                              alt={item.name}
+                              title={item.name}
+                              width={60}
+                              height={60}
+                              loading="lazy"
+                              className="w-full h-full object-contain mix-blend-multiply"
+                            />
+                          </div>
+                        </td>
+                        <td className="p-2 align-middle text-left">
+                          <a
+                            href={`#${item.id}`}
+                            className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                          >
+                            {item.name}
+                          </a>
+                          <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                          <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">
+                            Nota: {item.score} / 10
+                          </div>
+                        </td>
+                        <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                          {item.category}
+                        </td>
+                        <td className="p-2 align-middle text-center hidden sm:table-cell">
+                          <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                            {item.score} / 10
+                          </span>
+                        </td>
+                        <td className="p-2 align-middle text-center">
+                          <a
+                            href={affiliateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored nofollow"
+                            className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
+                          >
+                            Ver Preço
+                          </a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Tabela Comparativa Técnica (Information Gain) */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Ficha Comparativa: 12V, 18V e 21V</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-8">
+              <p className="leading-relaxed">
+                Enquanto marcas industriais cobram por engrenagens de alta resistência e baterias intercambiáveis de longa vida, a The Black Tools foca em kits prontos para o lar.
+              </p>
+              <p className="leading-relaxed">
+                Para entender melhor essa diferença de categoria por voltagem, vale consultar nosso comparativo sobre{' '}
+                <a href="/qual-a-melhor-parafusadeira-12v-ou-20v/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira 12V ou 20V
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                  <tr>
+                    <th className="p-3 font-bold">Modelo</th>
+                    <th className="p-3 font-bold">Alimentação</th>
+                    <th className="p-3 font-bold">Torque</th>
+                    <th className="p-3 font-bold">Mandril</th>
+                    <th className="p-3 font-bold">Impacto</th>
+                    <th className="p-3 font-bold">Uso Ideal</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {comparativeRows.map((row) => (
+                    <tr key={row.model} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.model}</td>
+                      <td className="p-3 whitespace-nowrap">{row.power}</td>
+                      <td className="p-3 font-semibold text-[#854d0e] whitespace-nowrap">{row.torque}</td>
+                      <td className="p-3 whitespace-nowrap">{row.chuck}</td>
+                      <td className="p-3 whitespace-nowrap">{row.impact}</td>
+                      <td className="p-3">{row.ideal}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Categorias Principais */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Categorias Principais: A Linha The Black Tools em Foco</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
+              <p className="leading-relaxed">
+                A estratégia da marca gira em torno de maletas com acessórios completos para quem quer resolver manutenções em casa sem gastar com peças avulsas.
+              </p>
+              <p className="leading-relaxed">
+                Abaixo detalhamos primeiro as parafusadeiras de 21V e 12V e depois as ferramentas mais pesadas da mesma marca para reforma e oficina.
+              </p>
+            </div>
+
+            {/* 1. TB-21PX */}
+            <div id="tb-21px" className="mb-16 scroll-mt-24">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                1. The Black Tools TB-21PX (21V com Impacto)
+              </h3>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp"
+                  alt="Parafusadeira e Furadeira The Black Tools TB-21PX 21V"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
+              </div>
+
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  A TB-21PX é o carro-chefe da marca para uso residencial porque combina 21V de força, modo impacto mecânico e duas baterias na mesma maleta.
+                </p>
+                <p className="leading-relaxed">
+                  Em madeiras densas e na furação ocasional de paredes de tijolo, o modo impacto economiza esforço físico e evita travamentos comuns de modelos simples de 12V.
+                </p>
+                <p className="leading-relaxed">
+                  O pacote também acompanha soquetes, brocas e bits básicos que ajudam a iniciar montagens imediatamente sem correr até a ferragem.
+                </p>
+                <p className="leading-relaxed">
+                  Tenha apenas cuidado com furos seguidos em paredes muito duras porque o motor usa escovas de carvão e esquenta se for exigido sem pausas.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
+                  </h4>
+                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Kit completo com maleta, bits, brocas e soquetes</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Duas baterias de 21V inclusas na caixa</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Bom torque para madeira e montagens domésticas</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Função impacto funcional para tijolo comum</span></li>
+                  </ul>
+                </div>
+                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
+                  </h4>
+                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Motor com escovas tem menor durabilidade que linhas brushless</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Corpo mais pesado no punho que modelos de 12V</span></li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4 mb-6">
+                <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
+                  <h4 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h4>
+                  <p className="text-gray-800 text-sm leading-relaxed">
+                    Para quem precisa de uma máquina única em casa que monte móveis e também fure parede comum de tijolo nos fins de semana.
                   </p>
                 </div>
-              ) : (
-                <div>
-                  <h3 className="text-[#FFD700] font-black text-lg mb-2 flex items-center gap-2">
-                    <Info className="w-5 h-5" /> Você precisa de algo mais robusto!
-                  </h3>
-                  <p className="text-gray-300 text-sm leading-relaxed">
-                    Seja transparente com sua rotina: marcenarias pesadas, construção civil ou uso exaustivo por 8 horas diárias destruirão componentes de entrada em poucos meses. O barato sai caro. Abra a carteira e invista de cara em uma Bosch ou Makita; o preço alto se paga pela resistência absurda dos componentes internos desenvolvidos para obras.
+                <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
+                  <h4 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h4>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Se você trabalha diariamente em obra pesada furando vigas de concreto armado.
                   </p>
                 </div>
-              )}
-            </div>
-          )}
-        </div>
+              </div>
 
-        {/* VITRINE: BLACK TOOLS VS GIGANTES */}
-        <div className="mb-16 max-w-[850px] mx-auto bg-slate-50 p-2.5 rounded-2xl sm:p-5 border border-slate-200 shadow-sm">
-          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">A Verdade: Black Tools vs Gigantes</h2>
-          
-          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-            <table className="w-full border-collapse">
-              <thead className="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
-                <tr>
-                  <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
-                  <th className="p-3 text-left">Modelo / Marca</th>
-                  <th className="p-3 text-left hidden md:table-cell">Categoria</th>
-                  <th className="p-3 text-center hidden sm:table-cell">Nota</th>
-                  <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
-                </tr>
-              </thead>
-              <tbody>
-                {/* The Black Tools */}
-                <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
-                  <td className="p-2 align-middle text-center">
-                    <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-slate-100 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
-                      <img 
-                        src="/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp"
-                        alt="The Black Tools TB-21PX" 
-                        width="60"
-                        height="60"
-                        className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                        loading="lazy"
-                        onError={(e) => (e.currentTarget.src = "https://placehold.co/100x100?text=TB")}
-                      />
-                    </div>
-                  </td>
-                  <td className="p-2 align-middle">
-                    <div className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
-                      The Black Tools 21V
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1 md:hidden">
-                      Hobby / Custo-Benefício
-                    </div>
-                    <div className="text-[11px] font-bold text-emerald-700 mt-0.5 sm:hidden">
-                      Nota: 9.4 / 10
-                    </div>
-                  </td>
-                  <td className="p-2 align-middle text-slate-600 text-xs sm:text-sm hidden md:table-cell">
-                    Hobby / Custo-Benefício
-                  </td>
-                  <td className="p-2 align-middle text-center hidden sm:table-cell">
-                    <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                      9.4 / 10
-                    </span>
-                  </td>
-                  <td className="p-2 align-middle text-center">
-                    <a 
-                      href="https://meli.la/2sxjJKs"
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all sm:py-2.5 sm:px-5"
-                    >
-                      Ver Preço
-                    </a>
-                  </td>
-                </tr>
-
-                {/* Bosch */}
-                <tr className="border-b border-slate-200 hover:bg-slate-50 transition-colors">
-                  <td className="p-2 align-middle text-center">
-                    <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-slate-100 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
-                      <img 
-                        src="/images/blog/melhor-parafusadeira/Bosch GSB 183-LI.webp"
-                        alt="Bosch GSB 183-LI" 
-                        width="60"
-                        height="60"
-                        className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                        loading="lazy"
-                        onError={(e) => (e.currentTarget.src = "https://placehold.co/100x100?text=BOSCH")}
-                      />
-                    </div>
-                  </td>
-                  <td className="p-2 align-middle">
-                    <div className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
-                      Bosch GSB 183-LI
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1 md:hidden">
-                      Profissional / Pesado
-                    </div>
-                    <div className="text-[11px] font-bold text-amber-700 mt-0.5 sm:hidden">
-                      Nota: 9.8 / 10
-                    </div>
-                  </td>
-                  <td className="p-2 align-middle text-slate-600 text-xs sm:text-sm hidden md:table-cell">
-                    Profissional / Pesado
-                  </td>
-                  <td className="p-2 align-middle text-center hidden sm:table-cell">
-                    <span className="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                      9.8 / 10
-                    </span>
-                  </td>
-                  <td className="p-2 align-middle text-center">
-                    <a 
-                      href="https://meli.la/2Ri9QHo"
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all sm:py-2.5 sm:px-5"
-                     aria-label="Ver preço do produto 2">
-                      Ver Preço
-                    </a>
-                  </td>
-                </tr>
-
-                {/* WAP */}
-                <tr className="hover:bg-slate-50 transition-colors">
-                  <td className="p-2 align-middle text-center">
-                    <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-slate-100 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
-                      <img 
-                        src="/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3.webp"
-                        alt="WAP BPF 12K3" 
-                        width="60"
-                        height="60"
-                        className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                        loading="lazy"
-                        onError={(e) => (e.currentTarget.src = "https://placehold.co/100x100?text=WAP")}
-                      />
-                    </div>
-                  </td>
-                  <td className="p-2 align-middle">
-                    <div className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
-                      WAP BPF 12K3
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-1 md:hidden">
-                      Hobby / Básico
-                    </div>
-                    <div className="text-[11px] font-bold text-blue-600 mt-0.5 sm:hidden">
-                      Nota: 8.8 / 10
-                    </div>
-                  </td>
-                  <td className="p-2 align-middle text-slate-600 text-xs sm:text-sm hidden md:table-cell">
-                    Hobby / Básico
-                  </td>
-                  <td className="p-2 align-middle text-center hidden sm:table-cell">
-                    <span className="bg-blue-100 text-blue-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                      8.8 / 10
-                    </span>
-                  </td>
-                  <td className="p-2 align-middle text-center">
-                    <a 
-                      href="https://meli.la/1jEV6f3"
-                      target="_blank"
-                      rel="noopener noreferrer sponsored"
-                      className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all sm:py-2.5 sm:px-5"
-                     aria-label="Ver preço do produto 3">
-                      Ver Preço
-                    </a>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Categorias Principais */}
-        <section className="space-y-12">
-          <div>
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Categorias Principais: A linha The Black Tools em Foco</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A The Black Tools consolidou um portfólio bastante diversificado. A sacada da marca foi entender que o hobbista entusiasta quer ferramentas que otimizem o fluxo de trabalho e venham em kits completos, dispensando aquele desespero de ter que sair de casa para comprar a ponta do parafuso ideal que faltou. 
-              </p>
-              <p>
-                O catálogo vai além de parafusadeiras. Vamos desmistificar o "tecniquês" e mostrar o raio-x real do comportamento dessas ferramentas para evitar que você gaste onde não deve.
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">The Black Tools TB-21PX (A Queridinha de 21V)</h3>
-            <div className="my-6 max-w-xl mx-auto rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white">
-              <img height="500" width="500" 
-                src="/images/blog/melhor-parafusadeira/Parafusadeira-The-Black-Tools-TB-21PX.webp" 
-                alt="The Black Tools TB-21PX" 
-                className="w-full h-auto object-cover p-4"
-              />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                Se você vai investir em apenas uma máquina, a <strong>TB-21PX</strong> se destaca pela versatilidade impressionante. A grande mágica aqui é a bateria de 21 Volts associada ao modo impacto.
-              </p>
-              <p>
-                <strong>Na prática:</strong> Ela tem força de sobra (um torque bastante robusto) para você parafusar painéis de madeira densa sem a máquina ficar "chorando" e travando. E a função de impacto faz toda a diferença quando você quer furar aquela parede dura de tijolo do seu quarto; ela dá soquinhos que ajudam a broca a entrar muito mais rápido. 
-              </p>
-              <p>
-                A ergonomia também é um ponto alto, evitando que a mão doa após alguns minutos de uso. E como o kit já acompanha acessórios e a segunda bateria, ela praticamente zera a necessidade de gastos adicionais. É o equipamento que realmente faz a relação custo-benefício valer a pena na sua casa.
-              </p>
-            </div>
-
-            <div className="mt-8">
               <AffiliateCard id="Parafusadeira-The-Black-Tools-TB-21PX" />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                  <li>Kit completo com 2 baterias e maleta.</li>
-                  <li>35 Nm de torque com função impacto.</li>
-                  <li>Ergonomia Soft Grip e LED integrado.</li>
-                  <li>18 posições de torque e 2 velocidades.</li>
-                </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                  <li>Motor com escovas de carvão.</li>
-                  <li>Recarga lenta (aprox. 2 horas).</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+            {/* 2 & 3. TB-12E e TB12A */}
+            <div id="tb-12v" className="mb-16 scroll-mt-24">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                2. Parafusadeiras The Black Tools TB-12E e TB12A (12V)
+              </h3>
 
-          <div>
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Parafusadeiras The Black Tools TB-12E e TB12A (As de 12V)</h3>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-              <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white p-4 flex flex-col items-center">
-                <img height="500" width="500" 
-                  src="/images/blog/melhor-parafusadeira/Parafusadeira-e-furadeira-The-Black-Tools-TB-12E.webp" 
-                  alt="The Black Tools TB-12E" 
-                  className="w-full h-48 object-contain mb-4"
-                  onError={(e) => (e.currentTarget.src = "https://placehold.co/400x300/white/gray?text=TB-12E")}
-                />
-                <a 
-                  href="https://meli.la/26MzVcc"
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-sm py-2.5 px-6 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all w-full text-center"
-                 aria-label="Ver preço do produto 4">
-                  Ver Preço
-                </a>
-              </div>
-              <div className="rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white p-4 flex flex-col items-center">
-                <img height="500" width="500" 
-                  src="/images/blog/melhor-parafusadeira/Parafusadeira-e-furadeira-The-Black-Tools-TB12A.webp" 
-                  alt="The Black Tools TB-12A" 
-                  className="w-full h-48 object-contain mb-4"
-                  onError={(e) => (e.currentTarget.src = "https://placehold.co/400x300/white/gray?text=TB-12A")}
-                />
-                <a 
-                  href="https://meli.la/1mVDi1V"
-                  target="_blank"
-                  rel="noopener noreferrer sponsored"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-sm py-2.5 px-6 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all w-full text-center"
-                 aria-label="Ver preço do produto 5">
-                  Ver Preço
-                </a>
-              </div>
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                Se o seu objetivo é estritamente montar móveis com rapidez ou fazer consertos pequenos pelo apartamento, os modelos de 12 Volts (TB-12E e TB12A) entram em cena priorizando o <strong>conforto absoluto</strong>.
-              </p>
-              <p>
-                Pesando perto de 1 kg, você pode passar a tarde montando gavetas sem que o braço canse ou os dedos doam. Elas entregam em média 19 Nm de torque, o que significa que têm um controle fino espetacular: elas param de apertar no momento exato antes de estourar a superfície delicada do seu MDF novo.
-              </p>
-              <p>
-                A luzinha de LED embutida salva muito a pátria na hora de apertar o trilho no fundo escuro do armário. O alerta aqui é franco: <strong>não compre essas máquinas esperando furar paredes</strong> de forma fácil. O foco delas é madeira, parafusos e metais leves. Para alvenaria, volte sua atenção para o modelo de 21V!
-              </p>
-            </div>
-          </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col items-center shadow-sm">
+                  <img
+                    src="/images/blog/melhor-parafusadeira/Parafusadeira-e-furadeira-The-Black-Tools-TB-12E.webp"
+                    alt="Parafusadeira e Furadeira The Black Tools TB-12E 12V"
+                    width={800}
+                    height={533}
+                    loading="lazy"
+                    className="w-full h-48 object-contain mix-blend-multiply mb-4"
+                  />
+                  <h4 className="font-bold text-[#1a1a1a] text-base mb-3 text-center">The Black Tools TB-12E (12V)</h4>
+                  <a
+                    href={products['Parafusadeira-e-furadeira-The-Black-Tools-TB-12E']?.link || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored nofollow"
+                    className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-sm py-2.5 px-6 rounded-lg text-center w-full transition-colors"
+                  >
+                    Ver Preço TB-12E
+                  </a>
+                </div>
 
-          <div className="space-y-16">
-            <div>
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Se o projeto pedir força pesada...</h3>
-              <p className="text-gray-700 text-lg mb-6 leading-relaxed">
-                O catálogo da marca não para no aperto de móveis. Se o seu projeto precisa de mais brutalidade na garagem ou na reforma da fachada, observe estas aliadas de peso:
+                <div className="rounded-xl border border-gray-200 bg-white p-5 flex flex-col items-center shadow-sm">
+                  <img
+                    src="/images/blog/melhor-parafusadeira/Parafusadeira-e-furadeira-The-Black-Tools-TB12A.webp"
+                    alt="Parafusadeira e Furadeira The Black Tools TB12A 12V"
+                    width={800}
+                    height={533}
+                    loading="lazy"
+                    className="w-full h-48 object-contain mix-blend-multiply mb-4"
+                  />
+                  <h4 className="font-bold text-[#1a1a1a] text-base mb-3 text-center">The Black Tools TB12A (12V)</h4>
+                  <a
+                    href={products['Parafusadeira-e-furadeira-The-Black-Tools-TB12A']?.link || '#'}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored nofollow"
+                    className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-sm py-2.5 px-6 rounded-lg text-center w-full transition-colors"
+                  >
+                    Ver Preço TB12A
+                  </a>
+                </div>
+              </div>
+
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  Quando o foco está na montagem de móveis ou reparos rápidos em apartamento, as versões de 12V (TB-12E e TB12A) ganham vantagem pela leveza próxima de 1 kg.
+                </p>
+                <p className="leading-relaxed">
+                  Com torque na casa dos 19 Nm e ajuste de embreagem sensível, elas apertam dobradiças e corrediças sem esmagar chapas de MDF.
+                </p>
+                <p className="leading-relaxed">
+                  A luz LED frontal ainda facilita enxergar parafusos no fundo escuro de gaveteiros e gabinetes de cozinha.
+                </p>
+                <p className="leading-relaxed">
+                  Apenas lembre que essa linha atende apenas madeira, plástico e chapa fina, deixando furos em parede para a versão de 21V.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
+                  <h4 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h4>
+                  <p className="text-gray-800 text-sm leading-relaxed">
+                    Para montar guarda-roupas, estantes em MDF e fazer ajustes leves sem cansar o punho.
+                  </p>
+                </div>
+                <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
+                  <h4 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h4>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Se você precisa furar paredes de alvenaria com frequência ou puxar parafusos grossos em madeira maciça.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* Força Pesada - Outros equipamentos Black Tools (sem Lixadeira) */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Se o projeto pedir força pesada...</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
+              <p className="leading-relaxed">
+                O catálogo da fabricante vai além das parafusadeiras domésticas e inclui máquinas específicas para corte de metal, demolição leve, torque automotivo e nivelamento de madeira.
+              </p>
+              <p className="leading-relaxed">
+                Separamos abaixo os quatro equipamentos de apoio da marca que complementam uma oficina caseira sem cobrar o preço de linhas industriais.
               </p>
             </div>
 
             {/* Esmerilhadeira */}
-            <div>
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Esmerilhadeira The Black Tools é boa?</h3>
-              <div className="my-6 max-w-xl mx-auto rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white">
-                <img height="500" width="500" 
-                  src="/images/blog/1/Esmerilhadeira The Black Tools é boa.webp" 
-                  alt="Esmerilhadeira The Black Tools" 
-                  className="w-full h-auto object-cover p-4"
-                />
-              </div>
-              <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>
-                  A esmerilhadeira da The Black Tools é uma das apostas mais assertivas do catálogo para quem busca versatilidade em metalurgia e construção.
-                </p>
-                <p>
-                  Com o padrão de 4,5 polegadas, ela cobre com facilidade desde o desbaste de soldas e remoção de rebarbas até cortes precisos em vergalhões ou pisos.
-                </p>
-                <p>
-                  A escolha inteligente aqui reside na aplicação: as versões com fio garantem potência constante para longas jornadas em bancada.
-                </p>
-                <p>
-                  Enquanto os modelos a bateria oferecem a liberdade necessária para trabalhos externos, como em telhados ou locais sem acesso à rede elétrica.
-                </p>
-                <p>
-                  É uma ferramenta robusta, com encaixe ergonômico e motor que responde bem ao esforço moderado.
-                </p>
-                <p>
-                  Se o seu projeto envolve acabamentos metálicos ou cortes rápidos, ela entrega um desempenho confiável, mantendo a consistência necessária para evitar retrabalhos desnecessários durante a obra.
-                </p>
-              </div>
-
-              <div className="mt-8">
-                <AffiliateCard id="Esmerilhadeira-The-Black-Tools" />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Cortes e desbastes versáteis.</li>
-                    <li>Modelos com fio ou bateria.</li>
-                    <li>Encaixe muito ergonômico.</li>
-                    <li>Ideal para acabamentos rápidos.</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Não é para uso industrial pesado.</li>
-                    <li>Bateria limitada em cortes fundos.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <hr className="border-gray-200" />
-
-            {/* Martelete */}
-            <div>
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Martelete The Black Tools TRM1000</h3>
-              <div className="my-6 max-w-xl mx-auto rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white">
-                <img height="500" width="500" 
-                  src="/images/blog/1/Martelete The Black Tools TRM1000.webp" 
-                  alt="Martelete The Black Tools TRM1000" 
-                  className="w-full h-auto object-cover p-4"
-                />
-              </div>
-              <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>
-                  Para serviços pesados de demolição ou aberturas em concreto rígido, o Martelete TRM1000 entrega a força bruta que parafusadeiras comuns não conseguem alcançar.
-                </p>
-                <p>
-                  Este equipamento foi projetado para encarar reformas estruturais, facilitando a remoção de azulejos ou a criação de canaletas para instalação elétrica com esforço reduzido.
-                </p>
-                <p>
-                  Sua ergonomia auxilia no controle da vibração, fator crucial para evitar o desgaste físico excessivo durante o manuseio prolongado.
-                </p>
-                <p>
-                  Se você busca uma solução robusta para lidar com alvenaria densa sem gastar uma fortuna em marcas de nicho industrial, este modelo equilibra potência de impacto e durabilidade.
-                </p>
-                <p>
-                  Garantindo que o trabalho bruto seja finalizado com precisão cirúrgica em tempo recorde no seu canteiro de obras.
-                </p>
-              </div>
-
-              <div className="mt-8">
-                <AffiliateCard id="Martelete-The-Black-Tools-TRM1000" />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Força bruta para concreto.</li>
-                    <li>Agiliza remoção de pisos.</li>
-                    <li>Bom controle de vibração.</li>
-                    <li>Excelente custo-benefício.</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Equipamento mais pesado.</li>
-                    <li>Não serve para demolição diária.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <hr className="border-gray-200" />
-
-            {/* Chave de Impacto */}
-            <div>
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Chave de Impacto The Black Tools TB-21I</h3>
-              <div className="my-6 max-w-xl mx-auto rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white">
-                <img height="500" width="500" 
-                  src="/images/blog/1/Chave de Impacto The Black Tools TB-21I.webp" 
-                  alt="Chave de Impacto The Black Tools TB-21I" 
-                  className="w-full h-auto object-cover p-4"
-                />
-              </div>
-              <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>
-                  Para quem busca realizar manutenções automotivas ou fixações pesadas sem o desgaste físico dos modelos manuais, a TB-21I é a solução definitiva.
-                </p>
-                <p>
-                  Esta chave de impacto oferece o torque necessário para soltar parafusos de rodas e apertar estruturas metálicas com rapidez impressionante.
-                </p>
-                <p>
-                  Economizando um tempo precioso na oficina.
-                </p>
-                <p>
-                  O mecanismo de impacto reduz drasticamente o esforço do usuário, tornando tarefas exaustivas em operações simples e ágeis.
-                </p>
-                <p>
-                  Sua construção robusta aguenta o tranco do uso frequente, posicionando-a como uma aliada estratégica para mecânicos e entusiastas.
-                </p>
-                <p>
-                  É o equipamento que transforma a produtividade no seu dia a dia, entregando potência constante sem exigir um investimento exorbitante para resultados profissionais.
-                </p>
-              </div>
-
-              <div className="mt-8">
-                <AffiliateCard id="Chave-de-Impacto-The-Black-Tools-TB-21I" />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Alto torque para rodas pesadas.</li>
-                    <li>Zera o esforço braçal manual.</li>
-                    <li>Construção muito robusta.</li>
-                    <li>Preço bastante acessível.</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Uso bem específico (oficina).</li>
-                    <li>Pode espanar porcas pequenas.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <hr className="border-gray-200" />
-
-            {/* Lixadeira */}
-            <div>
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Lixadeira The Black Tools é boa?</h3>
-              <div className="my-6 max-w-xl mx-auto rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white">
-                <img height="500" width="500" 
-                  src="/images/blog/1/Lixadeira The Black Tools é boa.webp" 
-                  alt="Lixadeira The Black Tools" 
-                  className="w-full h-auto object-cover p-4"
-                />
-              </div>
-              <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>
-                  Se o seu objetivo é renovar o visual de móveis antigos ou preparar peças em madeira com um acabamento impecável, a lixadeira The Black Tools surge como uma solução prática e acessível.
-                </p>
-                <p>
-                  Este equipamento elimina a exaustão do lixamento manual, garantindo uma superfície uniforme em frações do tempo que você levaria com uma lixa comum.
-                </p>
-                <p>
-                  A escolha inteligente depende da sua necessidade específica: os modelos roto-orbitais são perfeitos para remover imperfeições sem deixar marcas circulares.
-                </p>
-                <p>
-                  Sendo ideais para o acabamento fino de mesas e portas.
-                </p>
-                <p>
-                  Já as versões de cinta são indicadas para o desbaste bruto, onde é necessário remover grandes volumes de material rapidamente.
-                </p>
-                <p>
-                  Investir nesta ferramenta significa elevar o padrão dos seus projetos de marcenaria caseira com um custo-benefício difícil de ignorar.
-                </p>
-              </div>
-
-              <div className="mt-8">
-                <AffiliateCard id="Lixadeira-The-Black-Tools" />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Acabamento rápido e impecável.</li>
-                    <li>Não deixa arranhões circulares.</li>
-                    <li>Poupa muito tempo na lixa.</li>
-                    <li>Ótimo custo de entrada.</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Gera bastante pó.</li>
-                    <li>Fitas grossas requerem cuidado.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-
-            <hr className="border-gray-200" />
-
-            {/* Plaina Elétrica */}
-            <div>
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Plaina Elétrica The Black Tools BFP780</h3>
-              <div className="my-6 max-w-xl mx-auto rounded-2xl overflow-hidden shadow-md border border-gray-200 bg-white">
-                <img height="500" width="500" 
-                  src="/images/blog/1/Plaina Elétrica The Black Tools BFP780.webp" 
-                  alt="Plaina Elétrica The Black Tools BFP780" 
-                  className="w-full h-auto object-cover p-4"
-                />
-              </div>
-              <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>
-                  A plaina elétrica BFP780 eleva o nível de projetos de marcenaria amadora com precisão notável.
-                </p>
-                <p>
-                  Ideal para desbastar caibros e ajustar superfícies de madeira, esta máquina substitui o esforço manual exaustivo por um acabamento nivelado e profissional.
-                </p>
-                <p>
-                  Seu motor potente garante que a lâmina remova camadas de material de forma constante, evitando travamentos em peças maciças.
-                </p>
-                <p>
-                  Por ser um equipamento compacto, oferece manuseio intuitivo até para iniciantes que buscam montar móveis com encaixes perfeitos.
-                </p>
-                <p>
-                  Se o objetivo é transformar madeira bruta em peças refinadas com rapidez e custo acessível, este modelo entrega a confiabilidade necessária.
-                </p>
-                <p>
-                  Perfeita para marcenarias residenciais que exigem eficiência sem sacrificar o bolso ou a qualidade do resultado final na bancada.
-                </p>
-              </div>
-
-              <div className="mt-8">
-                <AffiliateCard id="Plaina-Eletrica-The-Black-Tools-BFP780" />
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Desbaste rápido e sem esforço.</li>
-                    <li>Motor potente (não trava).</li>
-                    <li>Compacta e fácil de usar.</li>
-                    <li>Preço bem competitivo.</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Suja muito a bancada.</li>
-                    <li>Requer prática de nivelamento.</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* CARROSSEL DE PRODUTOS DA MARCA */}
-        <section className="my-16 bg-gradient-to-r from-slate-50 to-white border border-slate-200 rounded-2xl p-6 md:p-10 relative max-w-4xl mx-auto shadow-md">
-          <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
-            <div>
-              <span className="text-xs bg-[#FFD700]/20 text-[#b39700] font-black px-3 py-1 rounded-full uppercase tracking-wider">
-                Explore o Ecossistema
-              </span>
-              <h3 className="font-bold text-gray-900 text-2xl mt-2">Equipamentos em Destaque</h3>
-            </div>
-            <div className="flex gap-2">
-              <button onClick={() => setCarouselIndex((prev) => (prev === 0 ? carouselProducts.length - 1 : prev - 1))} className="p-3 bg-white rounded-full border border-gray-200 hover:bg-slate-100 transition-colors shadow-sm focus:ring-2 ring-[#FFD700]" aria-label="Imagem Anterior">
-                <ArrowLeft className="w-5 h-5 text-gray-700" />
-              </button>
-              <button onClick={() => setCarouselIndex((prev) => (prev === carouselProducts.length - 1 ? 0 : prev + 1))} className="p-3 bg-white rounded-full border border-gray-200 hover:bg-slate-100 transition-colors shadow-sm focus:ring-2 ring-[#FFD700]" aria-label="Próxima Imagem">
-                <ArrowRight className="w-5 h-5 text-gray-700" />
-              </button>
-            </div>
-          </div>
-
-          <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 flex flex-col md:flex-row gap-8 items-center transition-all duration-300 shadow-inner">
-            <div className="w-[180px] h-[180px] flex-shrink-0 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center p-4 relative">
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#1a1a1a] text-[#FFD700] text-[11px] font-black uppercase px-3 py-1 rounded-full shadow-md whitespace-nowrap">
-                {carouselProducts[carouselIndex].badge}
-              </span>
-              <img height="500" width="500" 
-                src={carouselProducts[carouselIndex].image} 
-                alt={carouselProducts[carouselIndex].title}
-                className="max-w-full max-h-full object-contain hover:scale-105 transition-transform duration-300"
-                onError={(e) => (e.currentTarget.src = "https://placehold.co/400x300/white/gray?text=Imagem")}
-              />
-            </div>
-            <div className="flex-grow text-center md:text-left">
-              <h4 className="font-bold text-gray-900 text-xl md:text-2xl mb-3">
-                {carouselProducts[carouselIndex].title}
-              </h4>
-              <p className="text-gray-600 text-base leading-relaxed mb-6 h-16 overflow-hidden text-ellipsis">
-                {carouselProducts[carouselIndex].description}
-              </p>
-              <a 
-                href={carouselProducts[carouselIndex].link}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="inline-flex items-center justify-center gap-2 w-full md:w-auto bg-[#FFD700] text-gray-900 font-bold px-8 py-4 rounded-xl hover:bg-[#e6c200] transition-colors no-underline shadow-md"
-              >
-                VER OFERTA DETALHADA <ArrowRight className="w-5 h-5" />
-              </a>
-            </div>
-          </div>
-
-          <div className="flex justify-center gap-2 mt-8">
-            {carouselProducts.map((_, i) => (
-              <button 
-    key={i}
-    onClick={() => setCarouselIndex(i)}
-    className="w-10 h-10 flex items-center justify-center focus:outline-none"
-    aria-label={`Ir para o produto ${i + 1}`}
-  >
-    <span className={`h-2.5 rounded-full transition-all ${
-      carouselIndex === i ? 'w-10 bg-[#FFD700]' : 'w-3 bg-gray-300 hover:bg-gray-400'
-    }`} />
-  </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Confiabilidade */}
-        <section className="space-y-8">
-          <div>
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">A The Black Tools é confiável? Olhe os números!</h2>
-            <div className="space-y-5 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                Na hora de decidir passar o cartão, o que separa a realidade das promessas de marketing são os números. Se você tem aquele medo clássico de "comprar barato e ficar na mão", a análise dos dados do consumidor traz alívio imediato.
-              </p>
-            </div>
-          </div>
-
-          {/* CAIXA DE DESTAQUE (VERDE) */}
-          <div className="my-10 border-l-8 border-emerald-500 bg-emerald-50 p-6 md:p-8 rounded-r-2xl shadow-sm">
-            <h3 className="font-extrabold text-emerald-900 text-2xl mb-4 flex items-center gap-2">
-              <Check className="w-7 h-7 text-emerald-700" /> Histórico Excelente no Reclame Aqui
-            </h3>
-            <p className="text-emerald-800 text-lg leading-relaxed font-medium">
-              No Reclame Aqui, a empresa responsável sustenta uma reputação impressionante classificada como "Ótima", ostentando uma <strong>nota de 9.4</strong> — um patamar que deixa muita marca bilionária no chinelo. 
-            </p>
-            <p className="text-emerald-800 text-lg leading-relaxed font-medium mt-3">
-              Com <strong>100% de índice de resposta</strong> e uma taxa de resolução superior a 94%, eles provam que têm compromisso com o pós-venda. O tempo médio de retorno? Cerca de 12 horas. Resumindo: se der problema, a The Black Tools não vai fugir de você.
-            </p>
-          </div>
-        </section>
-
-        {/* Desempenho na Prática */}
-        <section className="my-16 space-y-8">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Desempenho na Prática: Alvenaria e Concreto</h2>
-          <div className="prose prose-lg text-gray-700 max-w-none space-y-6">
-            <p>
-              Quando a broca encosta na parede é que descobrimos se a ferramenta presta.
-            </p>
-            <p>
-              No universo das parafusadeiras, precisamos sempre ajustar nossa visão ao tipo correto de superfície.
-            </p>
-            <p>
-              <strong>Furação na Alvenaria (Tijolos e Blocos):</strong> Ao lidar com as paredes comuns da maioria das casas brasileiras (tijolos baianos e blocos de cerâmica), a ferramenta da The Black Tools demonstra eficiência notável.
-            </p>
-            <p>
-              Posicionando no modo impacto e utilizando uma broca de vídea padrão de 6mm ou 8mm, a perfuração ocorre de forma fluida.
-            </p>
-            <p>
-              O avanço é preciso e exige pouco esforço, tornando a instalação de suportes e móveis algo extremamente ágil.
-            </p>
-            <p>
-              <strong>Furação no Concreto (Vigas e Colunas Densas):</strong> Aqui precisamos ser sinceros. Perfurar pilares estruturais exige paciência e cautela.
-            </p>
-            <p>
-              O mecanismo de impacto da parafusadeira é mecânico, não pneumático.
-            </p>
-            <p>
-              Embora a máquina consiga fazer o furo para você colocar uma pequena bucha ali, o motor será bastante exigido.
-            </p>
-            <p>
-              Se você vai perfurar concreto maciço frequentemente, pule a parafusadeira e garanta o martelete da marca para não destruir seu equipamento precocemente.
-            </p>
-          </div>
-
-          
-        </section>
-
-        {/* Especificações e Bateria */}
-        <section className="mb-16 space-y-10">
-          <div>
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">A Bateria: Autonomia Surpreendente</h2>
-            <div className="prose prose-lg text-gray-700 max-w-none">
-              <p>
-                O sistema de energia destas máquinas (as de 21 Volts) é, com certeza, um dos seus trunfos mercadológicos de maior peso.
-              </p>
-              <p>
-                Por não utilizar células antigas, a bateria não vicia, segurando muito bem a carga entre seus usos eventuais do fim de semana.
-              </p>
-              <p>
-                O detalhe estratégico que muda tudo: <strong>os kits já vêm com duas baterias de 21V</strong>.
-              </p>
-              <p>
-                Isso garante a autonomia redundante tão sonhada por profissionais autônomos.
-              </p>
-              <p>
-                Você usa uma carga até o fim, e simplesmente encaixa a reserva que estava no carregador.
-              </p>
-              <p>
-                Garantindo que o seu fluxo nunca pare no meio da instalação de um armário complexo.
-              </p>
-            </div>
-          </div>
-
-          <div className="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
-              <Info className="w-5 h-5 text-gray-500" /> Especificações Traduzidas
-            </h3>
-            <ul className="space-y-4 text-gray-700">
-              <li><strong>Mandril de 3/8" (10mm):</strong> É o padrão mais versátil do mercado. Aceita o tamanho das brocas domésticas que usamos rotineiramente sem qualquer frescura.</li>
-              <li><strong>Rotação até 1400 RPM:</strong> Traduzindo, entrega agilidade na furação, mantendo a superfície limpa sem "mascar" a madeira.</li>
-              <li><strong>Controle de Torque:</strong> Evita que o parafuso, após entrar na madeira, continue girando e esmague a placa de MDF. Uma salva-vidas de móveis finos!</li>
-            </ul>
-          </div>
-        </section>
-
-        {/* VANTAGENS E DESVANTAGENS */}
-        <section className="mb-16">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">O Balanço Final: Vantagens e Limitações</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            <div className="bg-white rounded-3xl p-8 border-2 border-emerald-200 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-50 rounded-bl-full -z-10"></div>
-              <h3 className="font-black text-emerald-800 text-2xl mb-6 flex items-center gap-3 border-b-2 border-emerald-100 pb-4">
-                <Check className="w-8 h-8 text-emerald-500 flex-shrink-0" /> O que convence (Prós)
+            <div className="mb-14">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Esmerilhadeira The Black Tools é boa?
               </h3>
-              <ul className="space-y-5 text-lg text-gray-700 list-none">
-                <li className="flex gap-3">
-                  <span className="text-emerald-500 font-bold mt-1">✅</span>
-                  <span><strong>Kits absurdamente completos:</strong> Maleta organizadora e duas baterias logo na caixa poupam gastos que você não previa.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-emerald-500 font-bold mt-1">✅</span>
-                  <span><strong>Custo-Benefício Real:</strong> Compete com valentia entregando furação de alvenaria por um preço super amigável no bolso.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-emerald-500 font-bold mt-1">✅</span>
-                  <span><strong>Ergonomia Nota 10:</strong> Máquinas relativamente compactas e equilibradas, que poupam o pulso de qualquer principiante ou hobbista.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-emerald-500 font-bold mt-1">✅</span>
-                  <span><strong>Confiança Nacional:</strong> Atendimento pós-venda que resolve pepinos de forma transparente e rápida.</span>
-                </li>
-              </ul>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/1/Esmerilhadeira The Black Tools é boa.webp"
+                  alt="Esmerilhadeira The Black Tools"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  Para cortar vergalhões, desbastar cordões de solda e aparar perfis metálicos na garagem, a esmerilhadeira da marca entrega rotação estável para serviços de bancada.
+                </p>
+                <p className="leading-relaxed">
+                  As versões a bateria dão mobilidade em telhados e portões longe da tomada, enquanto os modelos com fio sustentam sessões contínuas sem queda de energia.
+                </p>
+                <p className="leading-relaxed">
+                  A guarda de proteção ajustável e o gatilho de fácil alcance ajudam o operador hobbista a manter segurança e firmeza no corte.
+                </p>
+              </div>
+              <AffiliateCard id="Esmerilhadeira-The-Black-Tools" />
             </div>
-            
-            <div className="bg-white rounded-3xl p-8 border-2 border-red-200 shadow-lg relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-red-50 rounded-bl-full -z-10"></div>
-              <h3 className="font-black text-red-800 text-2xl mb-6 flex items-center gap-3 border-b-2 border-red-100 pb-4">
-                <X className="w-8 h-8 text-red-500 flex-shrink-0" /> Limitações Críticas (Contras)
-              </h3>
-              <ul className="space-y-5 text-lg text-gray-700 list-none">
-                <li className="flex gap-3">
-                  <span className="text-red-500 font-bold mt-1">❌</span>
-                  <span><strong>Desgaste sob pressão industrial:</strong> Operar a máquina em construções severas fará com que as engrenagens cedam precocemente.</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-red-500 font-bold mt-1">❌</span>
-                  <span><strong>Acessórios "Quebra-galho":</strong> As brocas gratuitas são de qualidade mediana. Para perfurações mais sérias, precisará comprar uma marca premium (como Makita).</span>
-                </li>
-                <li className="flex gap-3">
-                  <span className="text-red-500 font-bold mt-1">❌</span>
-                  <span><strong>Folgas no longo prazo:</strong> Sob uso intenso, o mandril pode desenvolver pequenas folgas que prejudicam a exatidão, típico de modelos de entrada.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </section>
 
-        {/* Alternativas Estratégicas */}
-        <section className="mb-20 bg-gradient-to-br from-slate-100 to-gray-50 rounded-[2rem] p-8 md:p-12 shadow-xl border border-slate-200">
-          <h2 className="text-3xl font-extrabold text-[#1a1a1a] mb-6">Procurando outras saídas? Alternativas Importantes</h2>
-          <p className="text-gray-700 text-lg mb-10 leading-relaxed">
-            Nossa missão é alinhar a ferramenta com a sua expectativa. Se a The Black Tools não te convenceu, mas você ainda não quer torrar o limite do cartão em frentes puramente industriais, garanta que você está comparando as opções certas. Descubra modelos e avaliações imperdíveis no nosso ranking definitivo com a <a href="/melhor-parafusadeira-custo-beneficio/" className="text-[#b39700] font-extrabold hover:underline decoration-[#FFD700] decoration-[3px] underline-offset-4">melhor parafusadeira custo beneficio</a> do ano.
-          </p>
-          
-          <div className="space-y-12">
-            {/* Bosch GSB 183-LI */}
-            <div className="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-gray-100">
-              <div className="flex flex-col md:flex-row gap-8 items-center mb-6">
-                <div className="w-full md:w-1/3 h-56 bg-slate-50 rounded-2xl overflow-hidden flex items-center justify-center p-4">
-                  <img height="500" width="500" src="/images/blog/melhor-parafusadeira/Bosch GSB 183-LI.webp" alt="Bosch GSB 183-LI" className="max-w-full max-h-full object-contain" onError={(e) => (e.currentTarget.src = "https://placehold.co/200/white/gray?text=BOSCH")} />
+            {/* Martelete TRM1000 */}
+            <div className="mb-14">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Martelete The Black Tools TRM1000
+              </h3>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/1/Martelete The Black Tools TRM1000.webp"
+                  alt="Martelete The Black Tools TRM1000"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  Quando a reforma exige remover azulejo antigo, abrir canaleta elétrica ou perfurar vigas rígidas, uma parafusadeira comum não dá conta do recado.
+                </p>
+                <p className="leading-relaxed">
+                  O martelete TRM1000 entra exatamente nessa faixa de rompimento e concreto duro, oferecendo sistema de percussão bem superior ao impacto mecânico leve.
+                </p>
+                <p className="leading-relaxed">
+                  Seu punho com controle de vibração reduz o desgaste nos braços em reformas residenciais próprias sem exigir investimento em linha industrial pesada.
+                </p>
+              </div>
+              <AffiliateCard id="Martelete-The-Black-Tools-TRM1000" />
+            </div>
+
+            {/* Chave de Impacto TB-21I */}
+            <div className="mb-14">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Chave de Impacto The Black Tools TB-21I
+              </h3>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/1/Chave de Impacto The Black Tools TB-21I.webp"
+                  alt="Chave de Impacto The Black Tools TB-21I"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  Voltada a manutenção automotiva e estruturas metálicas, a TB-21I aplica golpes rotativos que soltam porcas travadas e parafusos de roda rapidamente.
+                </p>
+                <p className="leading-relaxed">
+                  Ao contrário das parafusadeiras com mandril de 10 mm, a chave de impacto usa encaixe quadrado robusto para soquetes de alta resistência.
+                </p>
+                <p className="leading-relaxed">
+                  Para quem mexe no próprio carro na garagem ou monta estantes de aço com parafusos grandes, ela poupa muito esforço manual.
+                </p>
+              </div>
+              <AffiliateCard id="Chave-de-Impacto-The-Black-Tools-TB-21I" />
+            </div>
+
+            {/* Plaina Elétrica BFP780 */}
+            <div className="mb-14">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Plaina Elétrica The Black Tools BFP780
+              </h3>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/1/Plaina Elétrica The Black Tools BFP780.webp"
+                  alt="Plaina Elétrica The Black Tools BFP780"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  A plaina BFP780 ajuda a ajustar portas raspando no batente, nivelar caibros e preparar tábuas brutas antes de lixar.
+                </p>
+                <p className="leading-relaxed">
+                  Com condução estável sobre a peça e ajuste de profundidade de corte, ela acelera trabalhos de marcenaria artesanal que levariam horas na plaina manual.
+                </p>
+                <p className="leading-relaxed">
+                  Basta manter passadas uniformes e lâminas bem afiadas para obter superfícies niveladas gastando pouco na oficina doméstica.
+                </p>
+              </div>
+              <AffiliateCard id="Plaina-Eletrica-The-Black-Tools-BFP780" />
+            </div>
+
+            {/* Carrossel Equipamentos em Destaque */}
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-2 text-center">Equipamentos em Destaque</h3>
+              <p className="text-gray-600 text-sm sm:text-base text-center max-w-2xl mx-auto mb-6 leading-relaxed">
+                Navegue entre os principais aparelhos do catálogo compartilhando bateria ou foco em oficina residencial.
+              </p>
+
+              <div className="flex flex-col md:flex-row items-center gap-6 bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <div className="w-full md:w-1/2 bg-white rounded-xl p-4 flex justify-center border border-gray-200">
+                  <img
+                    src={activeCarousel.image}
+                    alt={activeCarousel.title}
+                    width={800}
+                    height={533}
+                    loading="lazy"
+                    className="max-h-56 w-auto object-contain mix-blend-multiply"
+                  />
                 </div>
-                <div className="w-full md:w-2/3">
-                  <h3 className="font-bold text-2xl md:text-3xl text-gray-900 mb-4">Bosch GSB 183-LI (18V)</h3>
-                  <div className="space-y-3 prose prose-lg text-gray-600">
-                    <p>
-                      O verdadeiro "Tanque de Guerra" do mercado profissional. Se a sua rotina é trabalhar arduamente em canteiro de obras e furar muito concreto diário, esta ferramenta de 18V da linha profissional entrega incríveis 60 Nm de torque máximo, resistindo a abusos que modelos comuns não aturam.
-                    </p>
-                    <p>
-                      Com motor de alto rendimento de 2 velocidades, ela atinge até 1.650 RPM e traz um robusto mandril metálico de 13 mm (1/2"). O preço é substancialmente mais alto, mas sua durabilidade mecânica te acompanha por anos em instalações pesadas, estruturas metálicas e construção civil sem visitas à assistência.
-                    </p>
+                <div className="w-full md:w-1/2 space-y-4">
+                  <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-3 py-1 rounded-full">
+                    {activeCarousel.badge}
+                  </span>
+                  <h4 className="text-xl font-bold text-[#1a1a1a]">{activeCarousel.title}</h4>
+                  <p className="text-gray-700 text-sm sm:text-base leading-relaxed">{activeCarousel.description}</p>
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <a
+                      href={activeCarousel.link}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored nofollow"
+                      className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-sm px-6 py-3 rounded-lg transition-colors"
+                    >
+                      Ver Preço
+                    </a>
+                    <div className="flex items-center gap-2 ml-auto">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCarouselIndex((prev) => (prev === 0 ? carouselProducts.length - 1 : prev - 1))
+                        }
+                        aria-label="Equipamento anterior"
+                        className="p-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-100 text-[#1a1a1a]"
+                      >
+                        <ChevronLeftIcon className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCarouselIndex((prev) => (prev === carouselProducts.length - 1 ? 0 : prev + 1))
+                        }
+                        aria-label="Próximo equipamento"
+                        className="p-2.5 rounded-lg border border-gray-300 bg-white hover:bg-gray-100 text-[#1a1a1a]"
+                      >
+                        <ChevronRightIcon className="w-5 h-5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-              
-              <div className="mb-8">
-                <AffiliateCard id="Bosch GSB 183-LI" />
+            </div>
+          </section>
+
+          {/* Confiabilidade & Pós-venda */}
+          <section className="mb-14 space-y-8">
+            <div>
+              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">A The Black Tools é confiável? Olhe os números</h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Um receio comum ao comprar ferramenta econômica pela internet é ficar sem resposta caso a bateria ou o carregador apresentem defeito logo nos primeiros meses.
+                </p>
+                <p className="leading-relaxed">
+                  Os números de vendas e a avaliação dos compradores mostram que a marca entrega desempenho honesto dentro da categoria doméstica quando não é submetida a abuso de obra pesada.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Histórico no Reclame Aqui e Pós-Venda</h3>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Nas plataformas de atendimento ao consumidor, a empresa mantém histórico positivo de resposta e alto índice de resolução em trocas de garantia.
+                </p>
+                <p className="leading-relaxed">
+                  O contato centralizado por canais digitais e pelo próprio marketplace agiliza a reposição de carregadores ou peças quando há falha de fábrica.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Alvenaria, Bateria e Especificações */}
+          <section className="mb-14 space-y-10">
+            <div>
+              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Desempenho na Prática: Alvenaria e Concreto</h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Em paredes comuns de tijolo baiano, bloco cerâmico e reboco interno, a TB-21PX no modo impacto avança sem dificuldade usando brocas de vídea de 6 mm ou 8 mm.
+                </p>
+                <p className="leading-relaxed">
+                  Já em pilares e vigas de concreto armado denso, o mecanismo mecânico da parafusadeira sente resistência e esquenta rápido se for forçado por vários minutos.
+                </p>
+                <p className="leading-relaxed">
+                  Nesses pontos estruturais pesados, poupe o motor da parafusadeira e passe a tarefa para o martelete elétrico dedicado.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">A Bateria e as Especificações Traduzidas</h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  A vantagem prática dos kits de 21V não está apenas na voltagem nominal, mas no envio de duas baterias de íons de lítio na caixa.
+                </p>
+                <p className="leading-relaxed">
+                  Enquanto uma célula trabalha na máquina, a outra permanece carregando para manter a montagem contínua sem pausas no meio do serviço.
+                </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Torque altíssimo de 60 Nm para serviços pesados.</li>
-                    <li>Mandril metálico de 13 mm (maior robustez).</li>
-                    <li>Excelente para perfuração em alvenaria e concreto.</li>
-                    <li>Alta durabilidade para canteiros de obras.</li>
+              <div className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-4">Especificações Traduzidas para a Bancada</h3>
+                <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
+                  <li className="flex items-start gap-2.5">
+                    <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                    <span>Mandril de 10 mm (3/8&quot;): aceita as brocas domésticas mais usadas em casa e pontas hexagonais padrão.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                    <span>Rotação até 1.400 RPM: garante avanço ágil em madeira sem queimar o corte.</span>
+                  </li>
+                  <li className="flex items-start gap-2.5">
+                    <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                    <span>Anel de controle de torque: desarma o aperto antes de espanar o parafuso ou rachar o MDF.</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Balanço Final: Prós e Contras da Marca */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 text-center">O Balanço Final: Vantagens e Limitações</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-green-50/70 p-6 rounded-2xl border border-green-200">
+                <h3 className="font-bold text-green-900 text-lg mb-4 flex items-center gap-2">
+                  <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> O que Convence (Prós)
+                </h3>
+                <ul className="space-y-2.5 text-green-900 text-sm sm:text-base">
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Maletas completas com duas baterias e carregador bivolt</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Preço acessível para quem está equipando a casa do zero</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Boa ergonomia e peso equilibrado em reparos domésticos</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Pós-venda ágil nas plataformas de atendimento online</span></li>
+                </ul>
+              </div>
+
+              <div className="bg-red-50/70 p-6 rounded-2xl border border-red-200">
+                <h3 className="font-bold text-red-900 text-lg mb-4 flex items-center gap-2">
+                  <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Limitações Críticas (Contras)
+                </h3>
+                <ul className="space-y-2.5 text-red-900 text-sm sm:text-base">
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Não suporta ritmo contínuo de obra profissional diária</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Brocas e bits que acompanham o kit são básicos e desgastam cedo</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Pode surgir pequena folga no mandril após anos de uso pesado</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Alternativas Importantes: Bosch e WAP */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Procurando outras saídas? Alternativas Importantes</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
+              <p className="leading-relaxed">
+                Se você prefere investir em uma linha industrial para durar anos na obra ou quer uma opção compacta de entrada de marca nacional, vale comparar os dois modelos abaixo.
+              </p>
+              <p className="leading-relaxed">
+                Para ver outras opções da marca alemã e entender melhor o catálogo da concorrente nacional, confira nossas análises de{' '}
+                <a href="/melhor-parafusadeira-bosch/" className="text-[#854d0e] font-semibold hover:underline">
+                  melhor parafusadeira Bosch
+                </a>{' '}
+                e{' '}
+                <a href="/parafusadeira-wap-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira WAP é boa
+                </a>
+                .
+              </p>
+            </div>
+
+            {/* Bosch GSB 183-LI */}
+            <div id="bosch-gsb-183-li" className="mb-16 scroll-mt-24">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Bosch GSB 183-LI (18V Profissional)
+              </h3>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/melhor-parafusadeira/Bosch GSB 183-LI.webp"
+                  alt="Furadeira e Parafusadeira de Impacto Bosch GSB 183-LI 18V"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  A Bosch GSB 183-LI entrega 60 Nm de torque em plataforma de 18V, encarando concreto leve, vigas de madeira e chapas metálicas sem perder fôlego.
+                </p>
+                <p className="leading-relaxed">
+                  Seu mandril metálico de 13 mm segura brocas largas com firmeza superior, eliminando a folga comum em máquinas puramente residenciais.
+                </p>
+                <p className="leading-relaxed">
+                  Em contrapartida, o conjunto pesa mais no braço e cobra preço de equipamento profissional frente aos kits de entrada.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
+                  </h4>
+                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Torque forte de 60 Nm para obra e marcenaria pesada</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Mandril metálico de 13 mm muito resistente</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Excelente desempenho em alvenaria com função impacto</span></li>
                   </ul>
                 </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Preço de investimento alto.</li>
-                    <li>Máquina mais pesada (aprox. 2,9 kg na caixa).</li>
+                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
+                  </h4>
+                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Mais pesada para montagens longas em móveis planos</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Investimento bem acima da faixa da The Black Tools</span></li>
                   </ul>
                 </div>
               </div>
+              <AffiliateCard id="Bosch GSB 183-LI" />
             </div>
 
             {/* WAP BPF 12K3 */}
-            <div className="bg-white p-6 md:p-8 rounded-3xl shadow-lg border border-gray-100">
-              <div className="flex flex-col md:flex-row gap-8 items-center mb-6">
-                <div className="w-full md:w-1/3 h-56 bg-slate-50 rounded-2xl overflow-hidden flex items-center justify-center p-4">
-                  <img height="500" width="500" src="/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3.webp" alt="WAP BPF 12K3" className="max-w-full max-h-full object-contain" onError={(e) => (e.currentTarget.src = "https://placehold.co/200/white/gray?text=WAP")} />
-                </div>
-                <div className="w-full md:w-2/3">
-                  <h3 className="font-bold text-2xl md:text-3xl text-gray-900 mb-4">WAP BPF 12K3 (12V)</h3>
-                  <div className="space-y-3 prose prose-lg text-gray-600">
-                    <p>
-                      Para os ajustes esporádicos que pedem uma máquina extremamente compacta e barata, este é o kit definitivo. A WAP 12K3 entrega 17 Nm de torque, focando totalmente em tarefas domésticas, como montagem simples de móveis, instalação de prateleiras e consertos em apartamento.
-                    </p>
-                    <p>
-                      Pesando cerca de 1,1 kg, seu grande trunfo é a ergonomia que reduz a fadiga, além de já acompanhar uma maleta recheada de acessórios e brocas. Ela renuncia à robustez de impacto para te oferecer praticidade com um custo-benefício quase imperceptível. Ótima para a gaveta do apartamento.
-                    </p>
-                  </div>
-                </div>
+            <div id="wap-bpf-12k3" className="mb-12 scroll-mt-24">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                WAP BPF 12K3 (12V Compacta)
+              </h3>
+              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+                <img
+                  src="/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3.webp"
+                  alt="Parafusadeira e Furadeira WAP BPF 12K3 12V"
+                  width={800}
+                  height={533}
+                  className="max-h-72 object-contain mix-blend-multiply w-auto"
+                  loading="lazy"
+                />
               </div>
-
-              <div className="mb-8">
-                <AffiliateCard id="parafusadeira-wap-bpf-12k3" />
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                <p className="leading-relaxed">
+                  Com apenas 1,1 kg e 17 Nm de torque, a WAP BPF 12K3 foca em quem precisa montar móveis, apertar dobradiças e resolver ajustes leves em apartamento.
+                </p>
+                <p className="leading-relaxed">
+                  A maleta já inclui bits, brocas e prolongador básicos com boa assistência em território nacional.
+                </p>
+                <p className="leading-relaxed">
+                  Apenas lembre que ela não possui modo impacto e leva de 3 a 5 horas para carregar, não competindo com a TB-21PX em paredes de alvenaria.
+                </p>
               </div>
-
-              <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Preço extremamente baixo e acessível.</li>
-                    <li>Kit completo (maleta, brocas e bits incluídos).</li>
-                    <li>Muito leve (aprox. 1,1 kg) e ergonômica.</li>
-                    <li>Ideal para uso puramente doméstico (bricolagem).</li>
+              <div className="grid md:grid-cols-2 gap-6 mb-6">
+                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
+                  </h4>
+                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Leve e fácil de guardar no armário de casa</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>18 níveis de torque seguros para MDF</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Maleta completa com bom custo inicial</span></li>
                   </ul>
                 </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Sem função de impacto (não fura parede de forma eficiente).</li>
-                    <li>Bateria de 1,3 Ah e demora de 3 a 5 horas para carregar.</li>
+                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
+                  </h4>
+                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Sem função impacto para parede rígida</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Carregamento lento de 3 a 5 horas</span></li>
                   </ul>
                 </div>
+              </div>
+              <AffiliateCard id="parafusadeira-wap-bpf-12k3" />
+            </div>
+          </section>
+
+          {/* Cross-Sell */}
+          <div className="my-16 p-6 md:p-8 bg-gray-100 rounded-2xl border border-gray-200">
+            <h2 className="text-2xl font-bold text-center text-[#1a1a1a] mb-3">
+              Turbine o Kit com Acessórios Mais Resistentes
+            </h2>
+            <div className="space-y-3 text-gray-700 text-center max-w-2xl mx-auto mb-8 leading-relaxed">
+              <p className="leading-relaxed">
+                As brocas e pontas que vêm nos kits econômicos servem para testes iniciais, mas desgastam rápido em madeira dura ou tijolo.
+              </p>
+              <p className="leading-relaxed">
+                Garanta furos limpos escolhendo um{' '}
+                <a href="/melhor-jogo-de-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+                  jogo de brocas durável
+                </a>{' '}
+                e{' '}
+                <a href="/melhor-bits-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  bits de aço resistente
+                </a>{' '}
+                para não espanar parafusos.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp"
+                    alt="Kit de Pontas Bosch Mini X-Line 25 Peças"
+                    width={200}
+                    height={200}
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  Não Espana Fenda
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Kit de Pontas Bosch 25 Peças</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Pontas endurecidas e extensor magnético muito acima dos bits de entrada.
+                </p>
+                <a
+                  href={products['BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full"
+                >
+                  Ver Preço
+                </a>
+              </div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-15-psecas-Bosch.webp"
+                    alt="Jogo de Brocas Mistas Bosch 15 Peças"
+                    width={200}
+                    height={200}
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  Madeira, Metal e Parede
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Jogo de Brocas Mistas 15 Peças Bosch</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Brocas de vídea e aço rápido que não forçam a embreagem da parafusadeira.
+                </p>
+                <a
+                  href={products['Jogo de Brocas mistas 15 peças – Bosch']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full"
+                >
+                  Ver Preço
+                </a>
+              </div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/1/Óculos de proteção incolor segurança epi supermedy.webp"
+                    alt="Óculos de proteção incolor"
+                    width={200}
+                    height={200}
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  EPI Obrigatório
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Óculos de Proteção Incolor</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Protege os olhos contra cavacos ao furar paredes, madeira ou usar esmerilhadeira.
+                </p>
+                <a
+                  href={products['Óculos de proteção']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full"
+                >
+                  Ver Preço
+                </a>
               </div>
             </div>
           </div>
-        </section>
 
-        {/* FAQ ACORDEÃO */}
-        <section className="mb-20 max-w-4xl mx-auto">
-          <h2 className="text-3xl font-extrabold text-[#1a1a1a] mb-10 text-center flex flex-col items-center gap-3">
-            <span>Dúvidas Comuns antes da Compra (FAQ)</span>
-            <div className="w-24 h-1.5 bg-[#FFD700] rounded-full"></div>
-          </h2>
-          <div className="space-y-4">
-            {faqItems.map((item, index) => (
-              <div 
-                key={index}
-                className="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden transition-all duration-300"
-              >
-                <button
-                  onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                  className="w-full flex justify-between items-center p-6 text-left hover:bg-slate-50 transition-colors focus:outline-none focus-visible:bg-slate-100"
-                  aria-expanded={openFaq === index}
-                >
-                  <span className="text-xl font-bold text-gray-900 pr-8">{item.question}</span>
-                  <div className={`flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center transition-colors ${openFaq === index ? 'bg-[#FFD700]/20' : 'bg-gray-100'}`}>
-                    {openFaq === index ? (
-                      <ChevronUp className="w-6 h-6 text-[#b39700]" />
-                    ) : (
-                      <ChevronDown className="w-6 h-6 text-gray-500" />
+          {/* Erros Comuns + Dica Prática do Especialista (Information Gain) */}
+          <section className="mt-14 space-y-8">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2.5">
+                <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+                <span>Erros que Reduzem a Vida Útil da Parafusadeira Econômica</span>
+              </h2>
+              <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
+                <li className="flex items-start gap-2.5">
+                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                  <span>
+                    Usar a marcha rápida (2) para puxar parafusos longos em caibros aquece o motor com escovas em segundos.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                  <span>
+                    Insistir com a TB-21PX em coluna de concreto estrutural em vez de usar martelete gasta a engrenagem de impacto cedo.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                  <span>
+                    Guardar a bateria totalmente zerada dentro da maleta por meses reduz a capacidade de carga das células de lítio.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-yellow-50 border-l-4 border-[#FFD700] rounded-r-2xl p-6 md:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/severino-torquato.webp"
+                  alt="Severino Torquato, especialista em ferramentas elétricas"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Quem compra a The Black Tools TB-21PX para uso residencial aproveita o melhor do kit ao investir junto em um jogo básico de brocas de vídea e bits de marca reconhecida.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Com ponta boa furando sem patinar, a máquina trabalha leve e dura anos sem sofrer sobrecarga no motor.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/severino-torquato/" className="underline hover:text-[#1a1a1a]">
+                      Severino Torquato
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Dúvidas Comuns antes da Compra (FAQ)</h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
                     )}
                   </div>
-                </button>
-                {openFaq === index && (
-                  <div className="p-6 pt-2 text-lg text-gray-600 leading-relaxed border-t border-gray-100 bg-slate-50/30">
-                    {item.answer}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </section>
+                );
+              })}
+            </div>
+          </section>
 
-        {/* Fechamento e Botão CTA */}
-        <section className="relative text-center mt-12 bg-[#111] text-white rounded-[2.5rem] p-10 md:p-16 shadow-2xl overflow-hidden border border-gray-800">
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#FFD700]/5 rounded-full blur-[100px] pointer-events-none"></div>
-          <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none"></div>
-          
-          <div className="relative z-10">
-            <h2 className="text-3xl md:text-5xl font-extrabold mb-8 text-white tracking-tight">
-              O Veredito Final: <span className="text-[#FFD700]">Afinal, Vale a Pena?</span>
+          {/* Veredito Final */}
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg text-center">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              O Veredito Final: Afinal, Vale a Pena?
             </h2>
-            
-            <div className="prose prose-xl text-gray-300 max-w-3xl mx-auto mb-12 leading-relaxed">
-              <p>
-                As dúvidas sobre confiabilidade de modelos de preços agressivos costumam nos paralisar. No entanto, analisando as limitações frente à entrega diária, a resposta não tem margens para a incerteza: <strong>A The Black Tools ocupa um espaço estratégico merecido</strong>.
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg max-w-3xl mx-auto mb-8 text-left">
+              <p className="leading-relaxed">
+                Para quem quer montar móveis, instalar suportes em tijolo comum e manter uma oficina caseira sem pagar caro em linhas industriais, a resposta é sim.
               </p>
-              <p>
-                Se a sua rotina é instalar cortinas e consertar puxadores da cozinha, o abandono da fenda manual te trará um ganho formidável de tempo. Basta ter sabedoria e não submetê-la aos cenários para os quais não foi concebida. Respeitar essa natureza caseira assegura que a máquina viverá com você e seu investimento se pagará já na economia do primeiro técnico que você deixará de chamar.
+              <p className="leading-relaxed">
+                A The Black Tools TB-21PX entrega duas baterias, boa força e função impacto pagando menos que as concorrentes profissionais, desde que não seja exigida em rotina diária de canteiro.
+              </p>
+              <p className="leading-relaxed">
+                Para comparar todo o mercado antes de decidir, veja também o nosso guia principal de{' '}
+                <a href="/melhor-parafusadeira/" className="text-[#FFD700] font-semibold underline">
+                  melhor parafusadeira
+                </a>
+                .
               </p>
             </div>
-            
-            <a 
-              href="https://meli.la/2sxjJKs" // Link de afiliado TB-21PX
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-flex items-center justify-center gap-3 bg-[#FFD700] text-gray-900 font-extrabold px-10 md:px-16 py-6 rounded-full text-xl hover:scale-105 hover:bg-[#e6c200] transition-all shadow-[0_0_40px_rgba(255,215,0,0.3)] no-underline"
-            >
-              GARANTIR MEU KIT THE BLACK TOOLS 21V <ArrowRight className="w-7 h-7" />
-            </a>
-          </div>
-        </section>
 
+            <a
+              href={products['Parafusadeira-The-Black-Tools-TB-21PX']?.link || '#'}
+              target="_blank"
+              rel="noopener noreferrer sponsored nofollow"
+              className="inline-flex items-center justify-center gap-3 bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-extrabold px-8 md:px-12 py-4 rounded-xl text-base md:text-lg transition-colors shadow-md no-underline"
+            >
+              VER PREÇO DO KIT THE BLACK TOOLS 21V <ArrowRightIcon className="w-5 h-5" />
+            </a>
+          </section>
+        </article>
       </div>
-    </>
+      <ExitIntentPopup />
+    </div>
   );
 };

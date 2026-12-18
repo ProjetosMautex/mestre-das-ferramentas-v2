@@ -25,22 +25,22 @@ export const articles: Article[] = [
     excerpt: "Não compre no escuro. Analisamos as parafusadeiras que realmente entregam potência sem cobrar uma fortuna."
   },
   {
-    title: "9 Melhores Furadeira e Parafusadeira 2026: Bosch, DeWalt ou Outra?",
+    title: "Qual a Melhor Furadeira e Parafusadeira de 2026? Top 10 da Bancada",
     url: "/melhor-furadeira-e-parafusadeira/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-furadeira-e-parafusadeira.webp",
-    excerpt: "Cansado de furadeiras fracas? Descubra AGORA a furadeira e parafusadeira ideal para e turbine seus projetos! Clique e acerte na escolha!"
+    excerpt: "Comparamos 10 modelos de Bosch, DeWalt, Makita, WAP e Vonder por torque, mandril e impacto para você escolher sem erro para casa ou obra."
   },
   {
-    title: "8 Melhores Marcas de Furadeira em 2026: Bosch, Makita, DeWalt ou Outra?",
+    title: "As 8 Melhores Marcas de Furadeira em 2026: Da Obra Pesada ao Uso em Casa",
     url: "/melhores-marcas-de-furadeira/",
     image: "/images/blog/melhores-marcas-de-furadeira/melhores-marcas-de-furadeira.webp",
-    excerpt: "Qual a melhor furadeira para você? Descubra as marcas que unem força, precisão e durabilidade. Guia essencial para não errar na escolha!"
+    excerpt: "Comparamos Makita, Bosch, DeWalt, Black & Decker, Vonder, Mondial, Skil e Tramontina por potência, peças e durabilidade para acertar na escolha."
   },
   {
-    title: "Parafusadeira Black Tools é boa? Testei e conto se vale a pena",
+    title: "Parafusadeira The Black Tools é Boa? Teste na Bancada vs Bosch e WAP",
     url: "/parafusadeira-black-tools-e-boa/",
     image: "/images/blog/parafusadeira-black-tools-e-boa/parafusadeira-black-tools-e-boa.webp",
-    excerpt: "Descubra se a Parafusadeira Black Tools é boa — desempenho e custo-benefício podem surpreender!"
+    excerpt: "Avaliamos a TB-21PX 21V, modelos 12V e ferramentas de apoio da The Black Tools frente à Bosch e WAP para mostrar se aguenta sua rotina."
   },
   {
     title: "Parafusadeira WAP é Boa? Testamos a Famosa BPF-12K3 e Mais",

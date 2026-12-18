@@ -356,8 +356,6 @@
  * 8. COMPARATIVOS DIRETOS, GUIA DE COMPRA E DICAS PRÁTICAS:
  *    - Comparativos (ex.: Bosch vs DeWalt, 12V vs 18V, Brushless vs Escovas de Carvão).
  *    - **Box de Destaque "Dica do Especialista"** (`bg-yellow-50 border-l-4 border-[#FFD700] text-gray-800`).
- *    - **Seção "Melhores Marcas" (`<h2>` de Autoridade Tópica)**:
- *      Todo artigo comparativo comercial deve conter uma seção `<h2>Melhores Marcas de [Categoria]</h2>` antes das recomendações finais, analisando os diferenciais de cada montadora avaliada (ex.: Bosch, DeWalt, Makita, Vonder, WAP, Black+Decker, Einhell). Cada marca deve ser apresentada em um card `bg-white p-6 rounded-2xl border border-gray-200 shadow-sm` com `<h3>` em `text-[#854d0e]` e texto em parágrafos de 1 frase limpos (sem negrito).
  *
  * 9. PERGUNTAS FREQUENTES (FAQ EM ACORDEÃO EXPANSÍVEL):
  *    - Perguntas reais buscadas no Google com respostas diretas e escaneáveis.
