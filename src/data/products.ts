@@ -112,12 +112,12 @@ export const products: Record<string, Product> = {
   },
   "furadeira-wap-efpi-1000": {
     name: "Furadeira de Impacto e Parafusadeira WAP EFPI 1000",
-    link: "https://meli.la/1kf5BnU",
+    link: "https://meli.la/2kyKFzf",
     image: "/images/blog/melhor-furadeira/Furadeira de Impacto e Parafusadeira WAP EFPI 1000.webp"
   },
   "furadeira-wap-wf-700k13": {
     name: "Parafusadeira e Furadeira de Impacto WAP WF 700K13",
-    link: "https://meli.la/1UXZ6w2",
+    link: "https://meli.la/2sG8mxM",
     image: "/images/blog/melhores-marcas-de-furadeira/Parafusadeira E Furadeira De Impacto Wap Wf 700k13 Kit Maleta 220V.webp"
   },
   "furadeira-wap-efi600k": {
@@ -132,9 +132,13 @@ export const products: Record<string, Product> = {
     name: "WAP K21 ID01",
     link: "https://meli.la/1D1ummX"
   },
+  "WAP Parafusadeira e Furadeira de Impacto 1/2″ 21V K21-ID01": {
+    name: "WAP Parafusadeira e Furadeira de Impacto 1/2″ 21V K21-ID01",
+    link: "https://meli.la/1CzhQ2H"
+  },
   "WAP Kit Parafusadeira e Furadeira + Chave de Impacto à Bateria 1/2″ 21V K21-KT01": {
     name: "WAP Kit Parafusadeira e Furadeira + Chave de Impacto à Bateria 1/2″ 21V K21-KT01",
-    link: "https://amzn.to/4ba2syQ"
+    link: "https://link.amazon/B05fGiior"
   },
   "makita-impacto": {
     name: "Makita Impacto",
@@ -275,40 +279,40 @@ export const products: Record<string, Product> = {
   // --- Bits para Parafusadeira ---
   "Bits Cromo Vanádio 31 Peças ｜ 8ZP": {
     name: "Bits Cromo Vanádio 31 Peças ｜ 8ZP",
-    link: "https://meli.la/2VZ8C49"
+    link: "https://meli.la/2pm6pQL"
   },
   "BOSCH Kit de Pontas e Soquetes para Parafusar com 46 Peças ｜ 2 607 017 399": {
     name: "BOSCH Kit de Pontas e Soquetes para Parafusar com 46 Peças ｜ 2 607 017 399",
-    link: "https://meli.la/2rfCn1r"
+    link: "https://meli.la/1LJd638"
   },
   "Jogo de 20 Pontas Para Parafusar Com Estojo DEWALT-DWMTCIR20": {
     name: "Jogo de 20 Pontas Para Parafusar Com Estojo DEWALT-DWMTCIR20",
-    link: "https://meli.la/1v6BYhh"
+    link: "https://meli.la/1DGV2vf"
   },
   "NOVE54 Jogo de Bits/Ponteiras de Precisão 31 Peças ｜ BP 384": {
     name: "NOVE54 Jogo de Bits/Ponteiras de Precisão 31 Peças ｜ BP 384",
-    link: "https://meli.la/2BL1qTt"
+    link: "https://meli.la/143tskP"
   },
   "DEWALT Jogo 37 Peças para Parafusar com Estojo ｜ DW2163": {
     name: "DEWALT Jogo 37 Peças para Parafusar com Estojo ｜ DW2163",
-    link: "https://meli.la/2cjzT6p"
+    link: "https://meli.la/17HWcGS"
   },
   "BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400": {
     name: "BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400",
-    link: "https://meli.la/2e54yAd"
+    link: "https://meli.la/12a1c1R"
   },
   "BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323": {
     name: "BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323",
-    link: "https://meli.la/21aBozJ"
+    link: "https://meli.la/2CCgAHq"
   },
   "GAMMA Jogo de Ponteiras e Soquetes com 45 Peças ｜ G19530AC": {
     name: "GAMMA Jogo de Ponteiras e Soquetes com 45 Peças ｜ G19530AC",
-    link: "https://meli.la/2KDPPbp"
+    link: "https://meli.la/1YZhhuH"
   },
   // --- Novas Parafusadeiras 20V ---
   "STANLEY Parafusadeira Furadeira de Impacto 1/2″ 13 mm 20 V ｜ SCD711C2K": {
     name: "STANLEY Parafusadeira Furadeira de Impacto 1/2″ 13 mm 20 V ｜ SCD711C2K",
-    link: "https://meli.la/1daedw4"
+    link: "https://meli.la/2wAcX8R"
   },
   "Kit Parafusadeira e Furadeira 20V STANLEY SCD711C1H-BR": {
     name: "Kit Parafusadeira e Furadeira 20V STANLEY SCD711C1H-BR",
@@ -316,7 +320,7 @@ export const products: Record<string, Product> = {
   },
   "DEWALT Parafusadeira Furadeira 1/2″ 13 mm 20 V ｜ DCD7771D2-BR": {
     name: "DEWALT Parafusadeira Furadeira 1/2″ 13 mm 20 V ｜ DCD7771D2-BR",
-    link: "https://meli.la/2Konmgk"
+    link: "https://meli.la/1qVpMaP"
   },
   "DEKO Parafusadeira Furadeira de Impacto 3/8″ ｜ DKCD20ID01-5S3": {
     name: "DEKO Parafusadeira Furadeira de Impacto 3/8″ ｜ DKCD20ID01-5S3",
@@ -328,7 +332,7 @@ export const products: Record<string, Product> = {
   },
   "VONDER Parafusadeira Furadeira a Bateria 20 V PFV 238 ｜ 60.01.238.000": {
     name: "VONDER Parafusadeira Furadeira a Bateria 20 V PFV 238 ｜ 60.01.238.000",
-    link: "https://amzn.to/4uxEg12"
+    link: "https://meli.la/2JWk5DH"
   },
   "DCA Furadeira e Parafusadeira a Bateria 1/2″ 20 V ｜ ADJZ2050EM": {
     name: "DCA Furadeira e Parafusadeira a Bateria 1/2″ 20 V ｜ ADJZ2050EM",
@@ -336,11 +340,11 @@ export const products: Record<string, Product> = {
   },
   "BLACK+DECKER Parafusadeira Furadeira Impacto 3/8″ 20 V ｜ BCD704C1-BR": {
     name: "BLACK+DECKER Parafusadeira Furadeira Impacto 3/8″ 20 V ｜ BCD704C1-BR",
-    link: "https://meli.la/1TnaYBL"
+    link: "https://meli.la/2cr2ziN"
   },
   "BLACK+DECKER Parafusadeira Angular 1/4″ 6,35 mm ｜ 9036-BR": {
     name: "BLACK+DECKER Parafusadeira Angular 1/4″ 6,35 mm ｜ 9036-BR",
-    link: "https://amzn.to/40rTmY6"
+    link: "https://meli.la/2MzhJCP"
   },
   // --- Mandris ---
   "MTX Mandril P/ Furadeira Com Rosca 13mm 1/2 Pol e Chave de Aperto": {
@@ -365,15 +369,15 @@ export const products: Record<string, Product> = {
   },
   "Vonder Parafusadeira/Furadeira PFV 012": {
     name: "Vonder Parafusadeira/Furadeira PFV 012",
-    link: "https://amzn.to/4shBsDE"
+    link: "https://meli.la/1RmXY1b"
   },
   "Vonder Furadeira Parafusadeira pfv 074": {
     name: "Vonder Furadeira Parafusadeira pfv 074",
-    link: "https://amzn.to/4sFiuq8"
+    link: "https://meli.la/1THC7hb"
   },
   "Vonder Furadeira/Parafusadeira 3/8″ FPV 300": {
     name: "Vonder Furadeira/Parafusadeira 3/8″ FPV 300",
-    link: "https://amzn.to/3PGl5Ss"
+    link: "https://meli.la/1n4qC1r"
   },
   "Parafusadeira e Furadeira Mondial FPF06M": {
     name: "Parafusadeira e Furadeira Mondial FPF06M",
@@ -568,7 +572,7 @@ export const products: Record<string, Product> = {
   },
   "Jogo de Brocas para Concreto – Tramontina": {
     name: "Jogo de Brocas para Concreto – Tramontina",
-    link: "https://amzn.to/47jrh97"
+    link: "https://meli.la/1yNNXME"
   },
   "Jogo de Broca para Concreto – Bosch": {
     name: "Jogo de Broca para Concreto – Bosch",
@@ -604,11 +608,11 @@ export const products: Record<string, Product> = {
   },
   "Conjunto de Brocas e Bits Makita – 34 Peças": {
     name: "Conjunto de Brocas e Bits Makita – 34 Peças",
-    link: "https://meli.la/2Pu3PJU"
+    link: "https://meli.la/1U1EHdb"
   },
   "Jogo de Brocas mistas 15 peças – Bosch": {
     name: "Jogo de Brocas mistas 15 peças – Bosch",
-    link: "https://meli.la/1E3Yzex"
+    link: "https://meli.la/1PVHQ68"
   },
   "Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças": {
     name: "Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças",
@@ -620,19 +624,19 @@ export const products: Record<string, Product> = {
   },
   "Jogo de Brocas mistas 16 peças – Eda": {
     name: "Jogo de Brocas mistas 16 peças – Eda",
-    link: "https://amzn.to/4uG2B4V"
+    link: "https://meli.la/12oxNmK"
   },
   "Jogo de Brocas mistas 33 peças – Bosch": {
     name: "Jogo de Brocas mistas 33 peças – Bosch",
-    link: "https://amzn.to/4sTDFFg"
+    link: "https://meli.la/16dMYWk"
   },
   "Jogo de Brocas para madeira 7 peças – Vonder": {
     name: "Jogo de Brocas para madeira 7 peças – Vonder",
-    link: "https://amzn.to/4bEH0kB"
+    link: "https://meli.la/133bjYY"
   },
   "Jogo de Brocas para Ferro 13 peças – MTX": {
     name: "Jogo de Brocas para Ferro 13 peças – MTX",
-    link: "https://amzn.to/3NmDljk"
+    link: "https://link.amazon/B0fmPB3xn"
   },
   "Jogo de Brocas Madeira Mini X-Line 3-10 mm 7 Peças Bosch": {
     name: "Jogo de Brocas Madeira Mini X-Line 3-10 mm 7 Peças Bosch",
@@ -871,8 +875,8 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Furadeira Dcd996 20v": {
     name: "Parafusadeira Furadeira Dcd996 20v",
-    link: "https://meli.la/1DaD2DS",
-    image: "/images/blog/Parafusadeira Furadeira Dcd996 20v.webp"
+    link: "https://meli.la/17JoNcK",
+    image: "/images/blog/2/Kit Furadeira Dcd996 20v Brushless Com Carregador Dewalt.webp"
   },
   "Com Impacto 12″, Fid 852, 220 V – Dwt": {
     name: "Com Impacto 12″, Fid 852, 220 V – Dwt",

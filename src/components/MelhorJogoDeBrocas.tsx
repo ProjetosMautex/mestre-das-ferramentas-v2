@@ -1,625 +1,1136 @@
-import React from 'react';
-
+import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
 import { BunnerDoMeio } from './BunnerDoMeio';
-import { products, type ProductId } from '../data/products';
-import { Check, X, Info } from 'lucide-react';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface DrillShowcaseItem {
+  id: string;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const drillShowcaseItems: DrillShowcaseItem[] = [
+  {
+    id: 'makita-34-pecas',
+    productId: 'Conjunto de Brocas e Bits Makita – 34 Peças',
+    shortName: 'Makita 34 Peças (Misto + Escareador)',
+    category: 'Uso Geral / Melhor Equilíbrio',
+    score: '9.7',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Conjunto de Brocas e Bits Makita – 34 Peças.webp',
+  },
+  {
+    id: 'bosch-15-pecas',
+    productId: 'Jogo de Brocas mistas 15 peças – Bosch',
+    shortName: 'Bosch Mini X-Line 15 Peças',
+    category: 'Reparos Residenciais Compacto',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-15-psecas-Bosch.webp',
+  },
+  {
+    id: 'tramontina-110-pecas',
+    productId: 'Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças',
+    shortName: 'Tramontina 110 Peças (Com Maleta)',
+    category: 'Mais Completo com Catraca e Trena',
+    score: '9.4',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças.webp',
+  },
+  {
+    id: 'bosch-titanio-100',
+    productId: 'Kit de Pontas e Brocas em Titânio Bosch X-Line',
+    shortName: 'Bosch X-Line Titânio (100 Peças)',
+    category: 'Oficina Completa + Serra Copo',
+    score: '9.8',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Kit-de-Pontas-e-Brocas-em-Titanio-Bosch-X-Line.webp',
+  },
+  {
+    id: 'eda-16-pecas',
+    productId: 'Jogo de Brocas mistas 16 peças – Eda',
+    shortName: 'Eda Misto 16 Peças',
+    category: 'Econômico / Emergências em Casa',
+    score: '8.8',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-16-pecas-–-Eda.webp',
+  },
+  {
+    id: 'tramontina-concreto-4',
+    productId: 'Jogo de Brocas para Concreto – Tramontina',
+    shortName: 'Tramontina Concreto 4 Peças (Vídea)',
+    category: 'Dedicado para Parede (4 a 8 mm)',
+    score: '9.2',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-Concreto-Tramontina.webp',
+  },
+  {
+    id: 'bosch-33-pecas',
+    productId: 'Jogo de Brocas mistas 33 peças – Bosch',
+    shortName: 'Bosch X-Line 33 Peças',
+    category: 'Misto + Bits + Soquetes',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-33-pecas-–-Bosch.webp',
+  },
+  {
+    id: 'vonder-madeira-7',
+    productId: 'Jogo de Brocas para madeira 7 peças – Vonder',
+    shortName: 'Vonder Brocas Chatas 7 Peças',
+    category: 'Marcenaria e Furos Largos',
+    score: '9.1',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-madeira-7-pecas-Vonder.webp',
+  },
+  {
+    id: 'mtx-ferro-13',
+    productId: 'Jogo de Brocas para Ferro 13 peças – MTX',
+    shortName: 'MTX Ferro HSS Titânio 13 Peças',
+    category: 'Metais Finos (1,5 a 6,5 mm)',
+    score: '9.0',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-Ferro-13-pecas-MTX.webp',
+  },
+];
+
+const comparativeDrillRows = [
+  {
+    kit: 'Makita 34 Peças',
+    pieces: '34',
+    materials: 'Madeira, Metal e Alvenaria',
+    highlights: '7 HSS + 5 concreto + 5 madeira + escareador + 3 soquetes',
+    warranty: '3 meses',
+  },
+  {
+    kit: 'Bosch Mini X-Line 15',
+    pieces: '15',
+    materials: 'Madeira, Metal e Alvenaria',
+    highlights: 'Diâmetros até 8 mm em estojo rígido compacto',
+    warranty: '12 meses',
+  },
+  {
+    kit: 'Tramontina 110 Peças',
+    pieces: '110',
+    materials: 'Madeira, Metal e Alvenaria',
+    highlights: 'Chave catraca, trena e bits variados na maleta',
+    warranty: '12 meses',
+  },
+  {
+    kit: 'Bosch X-Line Titânio 100',
+    pieces: '100',
+    materials: 'Madeira, Metal (TiN) e Alvenaria',
+    highlights: 'Brocas revestidas em titânio + serras copo e soquetes',
+    warranty: '6 a 12 meses',
+  },
+  {
+    kit: 'Eda Misto 16',
+    pieces: '16',
+    materials: 'Madeira, Metal e Alvenaria',
+    highlights: 'Conjunto básico de entrada bem barato para casa',
+    warranty: '3 meses',
+  },
+  {
+    kit: 'Tramontina Concreto 4',
+    pieces: '4',
+    materials: 'Alvenaria e Concreto',
+    highlights: 'Ponta de carboneto de tungstênio de 4 a 8 mm (DIN 8039)',
+    warranty: '12 meses',
+  },
+  {
+    kit: 'Bosch X-Line 33',
+    pieces: '33',
+    materials: 'Madeira, Metal e Alvenaria',
+    highlights: 'Inclui bits, 3 soquetes, escareador e guia magnética',
+    warranty: '6 meses',
+  },
+  {
+    kit: 'Vonder Chata 7 Peças',
+    pieces: '7',
+    materials: 'Madeira e Compensados',
+    highlights: 'Medidas em polegadas de 1/4" a 1" com ponta guia',
+    warranty: 'Legal / 3 meses',
+  },
+  {
+    kit: 'MTX Ferro 13 Peças',
+    pieces: '13',
+    materials: 'Metais Ferrosos e Não Ferrosos',
+    highlights: 'Aço rápido HSS com nitreto de titânio (1,5 a 6,5 mm)',
+    warranty: '3 meses',
+  },
+];
+
+const coatingRows = [
+  {
+    type: 'Aço Carbono / Três Pontas',
+    surface: 'Madeira macia, MDF, compensado e plásticos',
+    advantage: 'Ponta centralizadora que evita caminhar na marcação',
+  },
+  {
+    type: 'Aço Rápido (HSS)',
+    surface: 'Ferro, aço comum, alumínio e perfis metálicos',
+    advantage: 'Boa tenacidade sem quebrar fácil no giro da oficina',
+  },
+  {
+    type: 'Revestimento Titânio (TiN)',
+    surface: 'Metais em furação frequente',
+    advantage: 'Menor atrito e aquecimento, mantendo o corte afiado por mais tempo',
+  },
+  {
+    type: 'Cobalto (HSS-Co)',
+    surface: 'Aço inox e ligas metálicas duras',
+    advantage: 'Suporta calor extremo onde aço comum perde têmpera rápido',
+  },
+  {
+    type: 'Vídea / Carboneto de Tungstênio',
+    surface: 'Tijolo, reboco, bloco e concreto',
+    advantage: 'Pastilha dura na ponta feita para trabalhar sob percussão',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Qual a melhor marca de jogo de brocas custo-benefício?',
+    paragraphs: [
+      'Para kits mistos de uso geral, Bosch (linhas X-Line 15 e 33 peças) e Makita (34 peças) entregam o melhor equilíbrio entre precisão de corte e preço acessível.',
+      'Quando o foco é um kit econômico só para emergências leves ou madeira, Eda e Vonder atendem gastando menos.',
+    ],
+  },
+  {
+    question: 'Posso usar broca de ferro para furar parede de alvenaria?',
+    paragraphs: [
+      'Não, tentar furar tijolo ou reboco com broca de aço rápido comum cega o fio na primeira tentativa por atrito e falta de pastilha de vídea.',
+      'Para parede e concreto, use sempre brocas específicas de metal duro (vídea) com o modo impacto da furadeira ligado.',
+    ],
+  },
+  {
+    question: 'O revestimento de titânio faz diferença real nas brocas?',
+    paragraphs: [
+      'Sim, em perfurações repetidas em chapas e perfis metálicos o nitreto de titânio reduz o atrito e retarda o superaquecimento da ponta.',
+      'Se você fura madeira ou parede eventualmente em casa, brocas comuns bem afiadas já resolvem; em metal frequente, o titânio se paga pela durabilidade.',
+    ],
+  },
+  {
+    question: 'Todo jogo de brocas serve em qualquer furadeira ou parafusadeira?',
+    paragraphs: [
+      'Quase todas as hastes cilíndricas até 10 mm servem em mandris padrão de 3/8" e 1/2", mas brocas de 12 mm ou 13 mm exigem mandril de 1/2 polegada.',
+      'Fique atento também ao encaixe SDS-Plus usado exclusivamente em marteletes, que não entra em mandris comuns de aperto rápido.',
+    ],
+  },
+  {
+    question: 'Como evitar que as brocas quebrem ou percam o corte cedo?',
+    paragraphs: [
+      'Use rotação moderada em aço e concreto para não superaquecer a ponta, aplicando fluido de corte em chapas metálicas mais grossas.',
+      'Guarde cada broca na própria divisória da maleta após limpar poeira e umidade, evitando choques entre os gumes.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const XIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const WrenchIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
+
+interface DrillBlockProps {
+  id: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  paragraphs: string[];
+  pros: string[];
+  cons: string[];
+  idealFor: string;
+  avoidIf: string;
+  productId: keyof typeof products;
+}
+
+const DrillReviewBlock: React.FC<DrillBlockProps> = ({
+  id,
+  title,
+  image,
+  imageAlt,
+  paragraphs,
+  pros,
+  cons,
+  idealFor,
+  avoidIf,
+  productId,
+}) => (
+  <div id={id} className="mb-16 scroll-mt-24">
+    <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">{title}</h3>
+    <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
+      <img
+        src={image}
+        alt={imageAlt}
+        width={800}
+        height={533}
+        className="max-h-72 object-contain mix-blend-multiply w-auto"
+        loading="lazy"
+      />
+    </div>
+
+    <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+      {paragraphs.map((p, idx) => (
+        <p key={idx} className="leading-relaxed">
+          {p}
+        </p>
+      ))}
+    </div>
+
+    <div className="grid md:grid-cols-2 gap-6 mb-6">
+      <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
+        <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+          <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
+        </h4>
+        <ul className="space-y-2 text-green-900 text-sm sm:text-base">
+          {pros.map((pro, idx) => (
+            <li key={idx} className="flex items-start gap-2">
+              <span className="text-green-700 font-bold" aria-hidden="true">•</span>
+              <span>{pro}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
+        <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+          <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
+        </h4>
+        <ul className="space-y-2 text-red-900 text-sm sm:text-base">
+          {cons.map((con, idx) => (
+            <li key={idx} className="flex items-start gap-2">
+              <span className="text-red-700 font-bold" aria-hidden="true">•</span>
+              <span>{con}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div className="grid md:grid-cols-2 gap-4 mb-6">
+      <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
+        <h4 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h4>
+        <p className="text-gray-800 text-sm leading-relaxed">{idealFor}</p>
+      </div>
+      <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
+        <h4 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h4>
+        <p className="text-gray-700 text-sm leading-relaxed">{avoidIf}</p>
+      </div>
+    </div>
+
+    <AffiliateCard id={productId} />
+  </div>
+);
 
 export const MelhorJogoDeBrocas: React.FC = () => {
-  const featuredIds: ProductId[] = [
-    "Conjunto de Brocas e Bits Makita – 34 Peças",
-    "Jogo de Brocas mistas 15 peças – Bosch",
-    "Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças",
-    "Kit de Pontas e Brocas em Titânio Bosch X-Line",
-    "Jogo de Brocas mistas 16 peças – Eda",
-    "Jogo de Brocas para Concreto – Tramontina",
-    "Jogo de Brocas mistas 33 peças – Bosch",
-    "Jogo de Brocas para madeira 7 peças – Vonder",
-    "Jogo de Brocas para Ferro 13 peças – MTX"
-  ];
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <>
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-furadeira-e-parafusadeira/melhor-jogo-de-brocas.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
+    <div className="min-h-screen flex flex-col bg-gray-50">
+      <div className="flex-grow">
+        {/* Hero */}
+        <section className="relative bg-[#1a1a1a] text-white py-16 md:py-24 overflow-hidden">
+          <img
+            src="/images/blog/melhor-furadeira-e-parafusadeira/melhor-jogo-de-brocas.webp"
+            alt="Jogos de brocas mistas e dedicadas organizados em bancada"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              9 Melhores Jogos de Brocas em 2026<br/>
-              <span className="text-[#FFD700]">quais realmente valem a pena</span> <br/>
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Guia Técnico de Perfuração
+            </span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
+              Os 9 Melhores Jogos de Brocas de 2026: Madeira, Ferro e Concreto
             </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/severino-torquato.webp" 
-                    alt="Severino Torquato" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                  />
-                  Severino Torquato
-                </a>
-              </div>
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Comparamos nove conjuntos de Makita, Bosch, Tramontina, Vonder, Eda e MTX por tipo de aço, diâmetro e resistência ao corte.
+            </p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/severino-torquato/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/severino-torquato.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
+                />
+                <span>Por Severino Torquato</span>
+              </a>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Os jogos de brocas estão conquistando cada vez mais espaço entre os fãs de ação, estratégia e desafios envolventes.
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Mesmo com uma furadeira forte na mão, usar broca cega ou com o aço errado esquenta o motor, lasca o MDF e cega a ponta no primeiro furo em parede ou chapa.
             </p>
-            <p>
-              Com tantas opções lançadas recentemente, pode ser difícil saber quais títulos realmente entregam uma experiência divertida e de qualidade.
+            <p className="leading-relaxed">
+              Escolher o melhor jogo de brocas significa casar o material da haste com a superfície certa — aço rápido para ferro, três pontas para madeira e pastilha de{' '}
+              <a href="/o-que-e-broca-de-videa/" className="text-[#854d0e] font-semibold hover:underline">
+                broca de vídea
+              </a>{' '}
+              para alvenaria.
             </p>
-            <p>
-              Pensando nisso, reunimos os melhores jogos de brocas, aqueles que se destacam por jogabilidade, gráficos e inovação.
-            </p>
-            <p>
-              Confira nossa seleção e descubra quais valem seu tempo e atenção antes de embarcar nessa jornada subterrânea cheia de emoção!
+            <p className="leading-relaxed">
+              Se você ainda fica em dúvida sobre qual medida casa com cada bucha ou parafuso, consulte também nosso guia de{' '}
+              <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                qual broca usar na furadeira
+              </a>
+              .
             </p>
           </div>
 
-          {/* Vitrine / Showcase Table */}
-          <div className="mb-16 max-w-[800px] mx-auto bg-slate-50 p-2.5 rounded-lg sm:p-5">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Melhores jogos de brocas para comprar online</h2>
-            
-            <table className="w-full border-collapse bg-white rounded-lg shadow-sm overflow-hidden">
-              <tbody>
-                {featuredIds.map((id) => {
-                  const product = products[id];
-                  let nameImage = "";
-                  if (id === "Conjunto de Brocas e Bits Makita – 34 Peças") nameImage = "Conjunto de Brocas e Bits Makita – 34 Peças";
-                  else if (id === "Jogo de Brocas mistas 15 peças – Bosch") nameImage = "Jogo-de-Brocas-mistas-15-psecas-Bosch";
-                  else if (id === "Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças") nameImage = "Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças";
-                  else if (id === "Kit de Pontas e Brocas em Titânio Bosch X-Line") nameImage = "Kit-de-Pontas-e-Brocas-em-Titanio-Bosch-X-Line";
-                  else if (id === "Jogo de Brocas mistas 16 peças – Eda") nameImage = "Jogo-de-Brocas-mistas-16-pecas-–-Eda";
-                  else if (id === "Jogo de Brocas para Concreto – Tramontina") nameImage = "Jogo-de-Brocas-para-Concreto-Tramontina";
-                  else if (id === "Jogo de Brocas mistas 33 peças – Bosch") nameImage = "Jogo-de-Brocas-mistas-33-pecas-–-Bosch";
-                  else if (id === "Jogo de Brocas para madeira 7 peças – Vonder") nameImage = "Jogo-de-Brocas-para-madeira-7-pecas-Vonder";
-                  else if (id === "Jogo de Brocas para Ferro 13 peças – MTX") nameImage = "Jogo-de-Brocas-para-Ferro-13-pecas-MTX";
+          {/* Vitrine 3 Colunas Mobile */}
+          <div className="mb-14 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+            <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+              Melhores Jogos de Brocas para Comprar Online
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                  <tr>
+                    <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                    <th className="p-3 text-left">Modelo / Kit</th>
+                    <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                    <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                    <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {drillShowcaseItems.map((item) => {
+                    const prod = products[item.productId];
+                    const displayName = prod?.name || item.shortName;
+                    const affiliateUrl = prod?.link || '#';
+                    return (
+                      <tr
+                        key={item.id}
+                        className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors"
+                      >
+                        <td className="p-2 align-middle text-center">
+                          <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                            <img
+                              src={item.thumbImage}
+                              alt={displayName}
+                              title={displayName}
+                              width={60}
+                              height={60}
+                              loading="lazy"
+                              className="w-full h-full object-contain mix-blend-multiply"
+                            />
+                          </div>
+                        </td>
+                        <td className="p-2 align-middle text-left">
+                          <a
+                            href={`#${item.id}`}
+                            className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                          >
+                            {item.shortName}
+                          </a>
+                          <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                          <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">
+                            Nota: {item.score} / 10
+                          </div>
+                        </td>
+                        <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                          {item.category}
+                        </td>
+                        <td className="p-2 align-middle text-center hidden sm:table-cell">
+                          <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                            {item.score} / 10
+                          </span>
+                        </td>
+                        <td className="p-2 align-middle text-center">
+                          <a
+                            href={affiliateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored nofollow"
+                            className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
+                          >
+                            Ver Preço
+                          </a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-                  return (
-                    <tr key={id} className="border-b border-slate-200 last:border-b-0">
-                      <td className="w-[65px] p-2 align-middle text-center sm:w-[80px] sm:p-3">
-                        <div className="w-[40px] h-[40px] border border-slate-100 rounded flex items-center justify-center p-0.5 sm:w-[60px] sm:h-[60px] mx-auto">
-                          <img 
-                            src={`/images/blog/melhor-furadeira-e-parafusadeira/${nameImage}.webp`}
-                            alt={product.name} 
-                            width="60"
-                            height="60"
-                            className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                            loading="lazy"
-                          />
-                        </div>
-                      </td>
-                      <td className="p-2 align-middle sm:p-4">
-                        <div className="text-[14px] font-bold leading-tight line-clamp-3 text-slate-700 m-0 sm:text-[16px]">
-                          {product.name}
-                        </div>
-                      </td>
-                      <td className="w-[90px] p-2 align-middle text-right sm:w-[140px] sm:p-4">
-                        <a 
-                          href={product.link}
-                          target="_blank"
-                          rel="nofollow"
-                          className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-[11px] py-1.5 px-2.5 rounded whitespace-nowrap inline-block hover:opacity-90 sm:py-2.5 sm:px-5 sm:text-[14px]"
-                        >
-                          Ver Preço
-                        </a>
-                      </td>
+          {/* Tabela Comparativa Técnica */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Comparativo Técnico dos 9 Conjuntos</h2>
+            <p className="text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+              Avalie abaixo quantas peças realmente úteis cada maleta entrega e quais superfícies cada kit cobre sem improvisos.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                  <tr>
+                    <th className="p-3 font-bold">Conjunto</th>
+                    <th className="p-3 font-bold">Peças</th>
+                    <th className="p-3 font-bold">Superfícies</th>
+                    <th className="p-3 font-bold">Destaques</th>
+                    <th className="p-3 font-bold">Garantia</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {comparativeDrillRows.map((row) => (
+                    <tr key={row.kit} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.kit}</td>
+                      <td className="p-3 whitespace-nowrap">{row.pieces}</td>
+                      <td className="p-3">{row.materials}</td>
+                      <td className="p-3">{row.highlights}</td>
+                      <td className="p-3 font-semibold text-[#854d0e] whitespace-nowrap">{row.warranty}</td>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Detailed Features & Specs */}
-          <div className="space-y-16 flex flex-col pt-8">
-            <section id="Conjunto-de-Brocas-e-Bits-Makita-34-Pecas" className="scroll-mt-24">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">1. Conjunto de Brocas e Bits Makita – 34 Peças</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Conjunto de Brocas e Bits Makita – 34 Peças.webp" alt="Conjunto de Brocas e Bits Makita – 34 Peças" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Para quem não abre mão de qualidade profissional mesmo em pequenos reparos, o Conjunto de Acessórios Makita de 34 peças é uma das soluções mais completas e confiáveis do mercado.</p>
-                <p>Projetado pela renomada marca japonesa, este kit foi pensado para ser o "coringa" da sua caixa de ferramentas, oferecendo os componentes mais utilizados em furações e parafusamentos do dia a dia em um estojo extremamente compacto e resistente.</p>
-                <p>O grande diferencial deste conjunto é a versatilidade das suas 17 brocas, divididas estrategicamente para encarar diferentes desafios: são 7 brocas HSS-R para metal de alta performance, 5 brocas para alvenaria e 5 para madeira.</p>
-                <p>Este kit vai além do básico ao incluir 3 chaves soquete, que permitem apertar e soltar parafusos sextavados com facilidade.</p>
-                <p>Para garantir um acabamento impecável e agilidade no trabalho, o conjunto ainda conta com um escareador para madeira, 12 bits essenciais de 25mm e um fixador magnético que mantém as pontas firmes durante o uso.</p>
-                <p>É o investimento ideal para quem busca durabilidade e organização em um só lugar.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Conjunto de Brocas e Bits Makita – 34 Peças"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Inclui chaves soquete versáteis.</li>
-                    <li>Brocas HSS-R de alta durabilidade.</li>
-                    <li>Estojo ultra compacto e organizado.</li>
-                    <li>Excelente custo-benefício (marca profissional).</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Garantia de apenas 3 meses.</li>
-                    <li>Bits curtos (apenas 25mm).</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-de-Brocas-mistas-15-pecas-Bosch" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">2. Jogo de Brocas mistas 15 peças – Bosch</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-15-psecas-Bosch.webp" alt="Jogo de Brocas mistas 15 peças – Bosch" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Jogo de Brocas Mistas de 15 peças da Bosch é ideal para quem busca praticidade e versatilidade no dia a dia.</p>
-                <p>O conjunto inclui brocas para madeira, metal e alvenaria, com diâmetros de 3 mm, 4 mm, 5 mm, 6 mm e 8 mm, totalizando 15 peças.</p>
-                <p>Cada tipo de broca é feito com materiais específicos: aço rápido para metal, ponta de metal duro para alvenaria e três pontas para madeira, garantindo bom desempenho e durabilidade.</p>
-                <p>O kit acompanha uma caixa robusta que facilita o armazenamento, o transporte e a organização das peças.</p>
-                <p>É indicado para uso em furadeiras e parafusadeiras, tanto em tarefas domésticas quanto em projetos mais exigentes.</p>
-                <p>A limitação é o diâmetro máximo de 8 mm, que pode não atender demandas que exijam furos maiores.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas mistas 15 peças – Bosch"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Leve e fácil de manusear</li>
-                    <li>Boa variedade de diâmetros</li>
-                    <li>Estojo resistente e organizado</li>
-                    <li>Qualidade Bosch comprovada</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Não inclui broca de 10 mm</li>
-                    <li>Pode ser limitado para uso profissional pesado</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <BunnerDoMeio />
-
-          <div className="space-y-16 flex flex-col pt-12">
-
-            <section id="Jogo-de-Brocas-e-Bits-Tramontina-com-Maleta-110-Pecas" className="scroll-mt-24">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">3. Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças.webp" alt="Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Se você é do tipo que gosta de estar preparado para qualquer imprevisto doméstico, o Jogo de Brocas e Bits Tramontina de 110 peças é o investimento definitivo.</p>
-                <p>A grande vantagem deste kit não é apenas a quantidade, mas a inteligência da sua composição: ele reúne em uma única maleta desde as brocas mais comuns para parede e madeira até acessórios que facilitam a vida, como trena e uma chave de catraca de alta precisão.</p>
-                <p>O conjunto é extremamente versátil: conta com 13 brocas HSS para metal, 6 brocas para concreto e 9 brocas para madeira (sendo 3 delas do tipo chata, ideais para furos maiores).</p>
-                <p>O que realmente impressiona, porém, é a seleção de 63 ponteiras (bits) de diferentes tamanhos e formatos, garantindo que você nunca mais passe sufoco tentando apertar um parafuso com a fenda errada.</p>
-                <p>Tudo isso vem organizado em uma maleta plástica robusta, que evita a perda das peças e facilita o transporte para qualquer canto da casa ou oficina.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Kit ultra completo (110 peças).</li>
-                    <li>Inclui chave com efeito catraca.</li>
-                    <li>Acompanha trena e suporte magnético.</li>
-                    <li>Excelente organização e facilidade de transporte.</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Não indicado para uso industrial pesado.</li>
-                    <li>Ocupa mais espaço que kits compactos.</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Kit-de-Pontas-e-Brocas-em-Titanio-Bosch-X-Line" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">4. Kit de Pontas e Brocas em Titânio Bosch X-Line</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Kit-de-Pontas-e-Brocas-em-Titanio-Bosch-X-Line.webp" alt="Kit de Pontas e Brocas em Titânio Bosch X-Line" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Kit de Pontas e Brocas em Titânio Bosch X-Line 100 Peças é um conjunto completo e versátil, ideal para diferentes tipos de perfuração e parafusamento.</p>
-                <p>Reúne 100 peças no total, incluindo brocas, pontas, soquetes, limitadores de profundidade, chave Allen, escareador, guia para broca, lanterna, nível de bolha e chave de fenda manual.</p>
-                <p>Possui 7 brocas para concreto, 7 para madeira, 18 para metal e 3 brocas planas para madeira, cobrindo diâmetros variados de 1 a 32 mm.</p>
-                <p>As brocas metálicas contam com revestimento em titânio, o que aumenta a resistência ao desgaste e melhora o desempenho em aplicações mais exigentes.</p>
-                <p>O kit vem em uma maleta plástica robusta e organizada, que facilita o transporte, o armazenamento e o acesso rápido às ferramentas.</p>
-                <p>É indicado para profissionais e hobbistas que buscam qualidade e praticidade em reparos, montagens e manutenções domésticas.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Kit de Pontas e Brocas em Titânio Bosch X-Line"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Completo e versátil</li>
-                    <li>Alta durabilidade</li>
-                    <li>Maleta robusta e organizada</li>
-                    <li>Excelente custo-benefício</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Peso relativamente alto</li>
-                    <li>Ocupa mais espaço que kits menores</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-de-Brocas-mistas-16-pecas-Eda" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">5. Jogo de Brocas mistas 16 peças – Eda</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-16-pecas-–-Eda.webp" alt="Jogo de Brocas mistas 16 peças – Eda" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Jogo de Brocas mistas 16 peças da Eda oferece versatilidade e durabilidade para profissionais e hobbyistas.</p>
-                <p>O kit inclui 5 brocas de aço carbono para madeira, 5 brocas com ponta de vídia para concreto e 6 brocas de aço rápido para metal.</p>
-                <p>Medidas: madeira — 4, 5, 6, 8 e 10 mm; concreto — 4, 5, 6, 8 e 10 mm; metal — 2, 3, 4, 5, 6 e 8 mm.</p>
-                <p>Fabricadas em aço carbono, aço rápido e com ponta de vídia, as brocas garantem resistência. O conjunto vem em estojo plástico prático para transporte e armazenamento.</p>
-                <p>É um produto bem avaliado, com nota média de 4,4 de 5 estrelas e bom custo-benefício, embora alguns compradores relatem pequenas deformações ou baixa durabilidade nas brocas para concreto.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas mistas 16 peças – Eda"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Versátil para diferentes materiais</li>
-                    <li>Boa avaliação dos usuários</li>
-                    <li>Estojo prático para armazenar</li>
-                    <li>Preço acessível</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Algumas brocas empenam facilmente</li>
-                    <li>Brocas para concreto podem ter menor resistência</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-de-Brocas-para-concreto-4-pecas-Tramontina" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">6. Jogo de Brocas para concreto 4 peças – Tramontina</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-Concreto-Tramontina.webp" alt="Jogo de Brocas para Concreto – Tramontina" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Jogo de Brocas para Concreto 4 Peças da Tramontina é ideal para perfurações em concreto e alvenaria.</p>
-                <p>O kit, voltado a profissionais e uso doméstico, reúne brocas de aço especial com ponta em carboneto de tungstênio (metal duro), garantindo cortes precisos e maior durabilidade.</p>
-                <p>Inclui os diâmetros mais utilizados: 4 mm, 5 mm, 6 mm e 8 mm, com acabamento cromado e têmpera total no corpo, o que assegura resistência em trabalhos intensos.</p>
-                <p>Com avaliação média de 4,7 estrelas na Amazon, o conjunto é elogiado pela sua eficiência e excelente desempenho em perfurações.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas para Concreto – Tramontina"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Alta durabilidade</li>
-                    <li>Bom custo-benefício</li>
-                    <li>Acabamento cromado</li>
-                    <li>Desempenho eficiente em concreto</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Não acompanha estojo</li>
-                    <li>Uso limitado a concreto e alvenaria</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-de-Brocas-mistas-33-pecas-Bosch" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">7. Jogo de Brocas mistas 33 peças – Bosch</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-33-pecas-–-Bosch.webp" alt="Jogo de Brocas mistas 33 peças – Bosch" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Jogo de Brocas mistas Bosch X-Line de 33 peças oferece versatilidade e qualidade para perfurações em madeira, metal e alvenaria.</p>
-                <p>Fabricadas com materiais resistentes e tecnologia Bosch, as brocas garantem durabilidade e desempenho confiável em diferentes aplicações, atendendo tanto profissionais quanto usuários domésticos.</p>
-                <p>O kit inclui 7 brocas para metal, 5 para concreto, 6 para madeira, 10 pontas de parafusar, 3 soquetes, 1 escareador e 1 suporte magnético universal, tudo armazenado em uma maleta robusta e prática para transporte e organização.</p>
-                <p>Custa em média R$ 59,85, oferecendo excelente custo-benefício considerando sua variedade de peças e qualidade.</p>
-                <p>Usuários atribuem média de 4,8 estrelas em mais de 18 mil avaliações, destacando sua praticidade, durabilidade e compatibilidade com furadeiras e parafusadeiras.</p>
-                <p>Observação: as brocas maiores para madeira e concreto alcançam até 8 mm, e a maior para metal é de 5 mm, limitando aplicações que exigem diâmetros maiores.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas mistas 33 peças – Bosch"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Kit completo e versátil</li>
-                    <li>Maleta robusta e organizada</li>
-                    <li>Excelente custo-benefício</li>
-                    <li>Alta avaliação dos usuários</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Brocas de concreto menos resistentes</li>
-                    <li>Limite de diâmetro reduzido para trabalhos maiores</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-de-Brocas-para-madeira-7-pecas-Vonder" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">8. Jogo de Brocas para madeira 7 peças – Vonder</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-madeira-7-pecas-Vonder.webp" alt="Jogo de Brocas para madeira 7 peças – Vonder" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Jogo de brocas chatas para madeira Vonder com 7 peças, indicado para marcenaria, carpintaria e trabalhos de bricolagem.</p>
-                <p>Fabricadas em aço carbono de alta resistência, proporcionam cortes precisos e boa durabilidade.</p>
-                <p>Possuem ponta com afiação especial, que facilita a centralização do furo e melhora o acabamento.</p>
-                <p>Inclui brocas nos tamanhos de 1/4″, 5/16″, 3/8″, 1/2″, 5/8″, 3/4″ e 1″, oferecendo versatilidade para diferentes tipos de furos.</p>
-                <p>A marca Vonder é reconhecida pela qualidade e pelo bom custo-benefício, com avaliação média de 4,7 estrelas entre os usuários.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas para madeira 7 peças – Vonder"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Boa durabilidade</li>
-                    <li>Corte preciso</li>
-                    <li>Afiação eficiente</li>
-                    <li>Ótimo custo-benefício</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Pode empenar levemente em uso intenso</li>
-                    <li>Limitado a madeira e derivados</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-de-Brocas-para-Ferro-13-pecas-MTX" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">9. Jogo de Brocas para Ferro 13 peças – MTX</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-Ferro-13-pecas-MTX.webp" alt="Jogo de Brocas para Ferro 13 peças – MTX" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Jogo de Brocas para Ferro da MTX é um conjunto de 13 peças, ideal para perfuração em metais ferrosos e não ferrosos.</p>
-                <p>Abrange tamanhos de 1,5 mm a 6,5 mm, atendendo diferentes necessidades com precisão.</p>
-                <p>As brocas são feitas de aço rápido e possuem revestimento em nitreto de titânio, o que garante maior dureza e reduz o atrito durante o uso.</p>
-                <p>Com haste cilíndrica, oferecem encaixe firme e estável em furadeiras, proporcionando resultados consistentes.</p>
-                <p>O conjunto é fabricado na China e tem avaliação média de 4,3 estrelas na Amazon, sendo bem avaliado pelo bom custo-benefício e durabilidade.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas para Ferro 13 peças – MTX"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Boa durabilidade</li>
-                    <li>Bom custo-benefício</li>
-                    <li>Afiadas e precisas</li>
-                    <li>Encaixe firme</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Resistência limitada em uso intenso</li>
-                    <li>Estojo simples</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Como escolher o melhor jogo de broca</h2>
-            <p>Escolher o melhor jogo de broca depende do tipo de trabalho que você realiza e da frequência de uso.</p>
-            <p>Para fazer uma boa escolha, é importante considerar características que influenciam diretamente no desempenho e na durabilidade das brocas.</p>
-            <p>Nos tópicos a seguir, você verá aspectos essenciais como quantidade, tipos, diâmetro e revestimento — fatores que ajudam a encontrar o conjunto ideal para suas necessidades.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quantidade de brocas</h2>
-            <p>A quantidade de brocas em um jogo influencia versatilidade e eficiência.</p>
-            <p>Recomenda-se conjuntos com pelo menos 15 brocas para atender desde pequenos reparos até obras maiores.</p>
-            <p>Mais opções permitem lidar com diversas superfícies e materiais.</p>
-            <p>Calcule o custo por broca (preço total dividido pela quantidade) para avaliar custo-benefício.</p>
-            <p>Escolha um jogo alinhado às suas tarefas mais frequentes para estar pronto para qualquer desafio.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Tipos de brocas disponíveis</h2>
-            <p>Existem vários tipos de brocas para diferentes materiais: madeira, com pontas afiadas e corpos mais largos.</p>
-            <p>Metal, em aço carbono ou rápido, com geometria para cortes precisos.</p>
-            <p>Concreto, com ponta de martelete robusta.</p>
-            <p>E brocas para plástico e vidro.</p>
-            <p>Brocas em espiral facilitam a remoção de detritos.</p>
-            <p>Brocas especiais como serra-copo, Forstner, chata e multiuso acrescentam funcionalidade.</p>
-            <p>Ao escolher um conjunto, priorize variedade de tipos para desempenho eficiente em seus projetos.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Diâmetro das brocas</h2>
-            <p>O diâmetro das brocas determina aplicação e desempenho. Enquanto brocas de 1–3 mm são indicadas para perfurações detalhadas, diâmetros acima de 10 mm servem para furos robustos em madeira densa ou metal.</p>
-            <p>Fique atento: Verifique sempre a compatibilidade com sua ferramenta; furadeiras com mandril de 3/8" (10 mm), por exemplo, não aceitam brocas de haste maior.</p>
-            <p>Se você ainda tem dúvidas se a sua máquina suporta o serviço que pretende fazer, veja nosso guia completo sobre <a href="/como-escolher-furadeira/" className="text-blue-600 hover:underline font-medium">como escolher uma furadeira</a> e garanta que seu equipamento seja compatível com o jogo de brocas escolhido.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Revestimento das brocas</h2>
-            <p>O revestimento aumenta durabilidade e eficiência das brocas.</p>
-            <p>Titânio resiste ao desgaste e ao calor, ideal para metais e cerâmica, com coloração amarelada.</p>
-            <p>Cobalto oferece resistência à corrosão e desempenho preciso.</p>
-            <p>Revestimento de carbono reduz atrito.</p>
-            <p>Escolha conforme o material, equilibrando resistência e capacidade de corte para maior vida útil.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Compensa Comprar Jogos de Brocas e Bits com Mais de 20 Peças</h2>
-            <p>Adquirir jogos de brocas e bits com mais de 20 peças é um bom investimento para profissionais e entusiastas do DIY.</p>
-            <p>Esses kits costumam incluir variedades de tamanhos e tipos de brocas, como também bits para parafusadeiras, preparando o usuário para diversos projetos, de reparos simples a montagens complexas.</p>
-            <p>Comprar um conjunto evita a aquisição isolada de peças, reduz custos e melhora a organização.</p>
-            <p>Muitos conjuntos vêm em maletas, facilitando transporte e armazenamento.</p>
-            <p>Com opções de 20 a 100 peças, são ideais para quem monta seu primeiro kit, pois oferecem ampla versatilidade por um preço inferior ao da compra individual.</p>
-            <p>Assim, ao optar por um jogo completo, você ganha variedade, praticidade e economia de tempo e recursos.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Vale a pena investir em um kit de brocas de titânio?</h2>
-            <p>Investir em um kit de brocas com revestimento de titânio é uma escolha inteligente para quem busca durabilidade e eficiência.</p>
-            <p>Esse acabamento aumenta a resistência ao desgaste, reduz atrito e melhora o desempenho em metais e outros materiais resistentes.</p>
-            <p>Um conjunto oferece variedade e versatilidade, facilitando diferentes tarefas, elevando a qualidade do trabalho e prolongando a vida útil das ferramentas.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Perguntas frequentes</h2>
-            <ul className="list-disc pl-5 space-y-2 text-gray-700">
-              <li>Ao escolher um kit de brocas com revestimento de titânio, surgem dúvidas sobre compatibilidade, manutenção e usos.</li>
-              <li>Normalmente essas brocas se encaixam na maioria das furadeiras padrão, mas verifique as especificações do fabricante.</li>
-              <li>Recomenda-se limpar as brocas após o uso para evitar acúmulo de resíduos que prejudique o desempenho.</li>
-              <li>O revestimento de titânio aumenta a resistência e a durabilidade, sendo especialmente adequado para perfurações em metais e plásticos rígidos.</li>
-              <li>Embora eficazes em superfícies metálicas, brocas de titânio podem não ser ideais para todos os materiais.</li>
-              <li>Existem brocas multiuso que funcionam em variadas superfícies, porém podem se desgastar mais rápido.</li>
-              <li>Kits de brocas de titânio podem ser encontrados em lojas de materiais de construção, casas de ferramentas e em marketplaces como a Amazon, com marcas conhecidas como Bosch e Tramontina oferecendo opções confiáveis.</li>
-            </ul>
-          </div>
-
-          {/* Conclusion */}
-          <section className="mt-16 text-center border-t border-gray-100 pt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão: qual o melhor jogo de broca</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left">
-              <p>Ao escolher um jogo de broca, avalie suas necessidades e os materiais a perfurar.</p>
-              <p>Brocas de titânio são recomendadas pela durabilidade e resistência ao calor, ideais para metais e plásticos resistentes.</p>
-              <p>O jogo de 33 peças da Bosch se destaca por preço, qualidade e variedade, mas pode não atender se precisar de brocas maiores.</p>
-              <p>Se o kit Bosch não for adequado, considere outras marcas ou aplique as dicas de seleção: prefira kits com variedade de tamanhos e tipos, boa qualidade de acabamento e compatibilidade com sua furadeira.</p>
-              <p>Investir em um kit de qualidade garante perfurações mais precisas e maior vida útil das brocas.</p>
-              <p>O melhor jogo é o que combina performance, versatilidade e compatibilidade com suas ferramentas.</p>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-        </div>
-    </>
+          {/* Análises dos 9 Jogos de Brocas */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Análise Individual dos 9 Jogos de Brocas</h2>
+
+            <DrillReviewBlock
+              id="makita-34-pecas"
+              title="1. Conjunto de Brocas e Bits Makita – 34 Peças"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Conjunto de Brocas e Bits Makita – 34 Peças.webp"
+              imageAlt="Conjunto de Brocas e Bits Makita 34 Peças com Maleta"
+              productId="Conjunto de Brocas e Bits Makita – 34 Peças"
+              paragraphs={[
+                'O conjunto Makita de 34 peças é a escolha mais equilibrada para resolver furos em madeira, metal e parede dentro de uma única maleta compacta.',
+                'Ele reúne 7 brocas HSS-R para aço, 5 para alvenaria, 5 para madeira, 12 bits de 25 mm, 3 chaves soquete, escareador e porta-bits magnético.',
+                'O escareador incluso ajuda bastante em marcenaria para embutir cabeças de parafusos sem lascar o compensado ou MDF.',
+                'Apesar da boa durabilidade das pontas na rotina residencial e de montagem, a garantia curta de três meses e o foco não industrial são os principais limites.',
+              ]}
+              pros={[
+                'Cobre metal, madeira e alvenaria leve no mesmo estojo',
+                'Inclui escareador para acabamento limpo e 3 soquetes',
+                'Porta-bits magnético reduz queda de parafusos',
+                'Maleta firme fácil de encaixar na bolsa de ferramentas',
+              ]}
+              cons={[
+                'Garantia informada de apenas 3 meses',
+                'Não voltado a uso pesado contínuo em aço espesso',
+              ]}
+              idealFor="Montadores de móveis, marceneiros e moradores que querem um kit completo e compacto sem comprar peças soltas."
+              avoidIf="Sua rotina exige brocas industriais de cobalto ou diâmetros acima de 10 mm."
+            />
+
+            <DrillReviewBlock
+              id="bosch-15-pecas"
+              title="2. Jogo de Brocas Mistas 15 Peças – Bosch Mini X-Line"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-15-psecas-Bosch.webp"
+              imageAlt="Jogo de Brocas Mistas Bosch Mini X-Line 15 Peças"
+              productId="Jogo de Brocas mistas 15 peças – Bosch"
+              paragraphs={[
+                'O estojo Mini X-Line da Bosch com 15 peças entrega brocas de aço rápido para ferro, metal duro para alvenaria e três pontas para madeira sem ocupar espaço.',
+                'Cada medida fica encaixada com firmeza no berço plástico transparente para achar o diâmetro certo em segundos.',
+                'O conjunto ainda conta com garantia de 12 meses pela fabricante e excelente precisão de afiação para furos domésticos limpos.',
+                'Fique atento apenas ao limite máximo de 8 mm de diâmetro, suficiente para buchas S6 e S8 comuns, mas pequeno para instalações pesadas.',
+              ]}
+              pros={[
+                'Excelente afiação de fábrica com padrão Bosch',
+                'Estojo rígido transparente bem organizado',
+                'Garantia estendida de 12 meses',
+                'Ótima relação entre preço baixo e qualidade do aço',
+              ]}
+              cons={[
+                'Medidas limitadas a até 8 mm de diâmetro',
+                'Não acompanha bits para parafusamento',
+              ]}
+              idealFor="Quem já possui jogo de bits e precisa apenas de brocas confiáveis de 3 mm a 8 mm para casa."
+              avoidIf="Você precisa de brocas de 10 mm, 12 mm ou bits incluídos na mesma caixa."
+            />
+
+            <DrillReviewBlock
+              id="tramontina-110-pecas"
+              title="3. Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças.webp"
+              imageAlt="Jogo de Brocas e Bits Tramontina com Maleta 110 Peças"
+              productId="Jogo de Brocas e Bits Tramontina com Maleta – 110 Peças"
+              paragraphs={[
+                'A maleta de 110 peças da Tramontina funciona como uma caixa de manutenção centralizada para madeira, metal, concreto leve e fixações diversas.',
+                'Além das brocas nos três materiais principais e pontas Phillips, Pozidriv, Torx e fenda, ela soma chave manual com catraca e trena.',
+                'Isso poupa tempo quando você precisa medir prateleiras, furar a parede e apertar os parafusos na mesma tarefa sem buscar outras ferramentas.',
+                'Em contrapartida, a maleta grande ocupa mais espaço no armário e não substitui kits profissionais em ritmo diário de obra.',
+              ]}
+              pros={[
+                'Ampla variedade de brocas e bits no mesmo kit',
+                'Acompanha trena e chave manual com catraca',
+                'Maleta plástica organiza todas as 110 peças',
+                'Bom custo por unidade para quem está equipando o lar',
+              ]}
+              cons={[
+                'Maleta volumosa para levar em bolsas pequenas',
+                'Aço voltado a demandas residenciais e hobbistas',
+              ]}
+              idealFor="Quem está montando a primeira oficina em casa e quer resolver furos, medições e parafusos de uma só vez."
+              avoidIf="Você precisa apenas de brocas profissionais de alta resistência em espaço mínimo."
+            />
+
+            <BunnerDoMeio />
+
+            <DrillReviewBlock
+              id="bosch-titanio-100"
+              title="4. Kit de Pontas e Brocas em Titânio Bosch X-Line (100 Peças)"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Kit-de-Pontas-e-Brocas-em-Titanio-Bosch-X-Line.webp"
+              imageAlt="Kit de Pontas e Brocas em Titânio Bosch X-Line 100 Peças"
+              productId="Kit de Pontas e Brocas em Titânio Bosch X-Line"
+              paragraphs={[
+                'O kit Bosch X-Line de 100 peças eleva o nível para quem fura chapas metálicas com frequência, trazendo brocas HSS com revestimento de titânio.',
+                'Essa camada dourada reduz o atrito e segura o corte afiado por bem mais furos do que aço rápido comum sem tratamento.',
+                'A maleta ainda inclui serras-copo para madeira e gesso, soquetes, escareador, gabarito de diâmetros e grande variedade de bits.',
+                'Seu preço e o peso da caixa são mais altos, fazendo sentido quando o conjunto fica na bancada ou atende serviços completos.',
+              ]}
+              pros={[
+                'Brocas para metal com revestimento em titânio mais durável',
+                'Inclui serras-copo, soquetes e gabarito de medidas',
+                'Acabamento preciso e excelente organização na maleta',
+                'Cobertura completa para madeira, alvenaria e aço',
+              ]}
+              cons={[
+                'Investimento mais elevado que estojos mistos básicos',
+                'Maleta grande e pesada para deslocamentos em escada',
+              ]}
+              idealFor="Entusiastas avançados, marceneiros e instaladores que querem variedade com brocas de metal revestidas em titânio."
+              avoidIf="Seu orçamento é curto ou você só faz furos esporádicos em quadros dentro de casa."
+            />
+
+            <DrillReviewBlock
+              id="eda-16-pecas"
+              title="5. Jogo de Brocas Mistas 16 Peças – Eda"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-16-pecas-–-Eda.webp"
+              imageAlt="Jogo de Brocas Mistas 16 Peças Eda"
+              productId="Jogo de Brocas mistas 16 peças – Eda"
+              paragraphs={[
+                'O estojo Eda de 16 peças atende quem precisa gastar pouco para manter medidas básicas de madeira, metal e parede sempre à mão.',
+                'Com diâmetros usuais para buchas domésticas e pequenos projetos, evita improviso na hora de instalar suportes leves.',
+                'O estojo plástico mantém as peças separadas por tipo de material para não confundir broca de aço rápido com vídea.',
+                'Por ser um jogo de entrada bem acessível, a durabilidade em concreto duro é menor que nas opções da Bosch ou Tramontina.',
+              ]}
+              pros={[
+                'Preço muito baixo para ter os três tipos em casa',
+                'Estojo pequeno fácil de guardar em qualquer gaveta',
+                'Medidas práticas para reparos simples do cotidiano',
+                'Bom para uso eventual sem exigir alto investimento',
+              ]}
+              cons={[
+                'Desgaste mais rápido ao enfrentar alvenaria rígida',
+                'Não indicado para ritmo profissional diário',
+              ]}
+              idealFor="Reparos ocasionais em apartamento, quadros, cortinas e bricolagem leve com orçamento enxuto."
+              avoidIf="Você perfura concreto estrutural ou chapas metálicas grossas com frequência."
+            />
+
+            <DrillReviewBlock
+              id="tramontina-concreto-4"
+              title="6. Jogo de Brocas para Concreto 4 Peças – Tramontina"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-Concreto-Tramontina.webp"
+              imageAlt="Jogo de Brocas para Concreto 4 Peças Tramontina"
+              productId="Jogo de Brocas para Concreto – Tramontina"
+              paragraphs={[
+                'Focado exclusivamente em alvenaria, o jogo Tramontina de 4 peças traz pontas de carboneto de tungstênio fabricadas conforme a norma DIN 8039.',
+                'A têmpera no corpo e a pastilha de vídea evitam que a ponta perca o corte logo no segundo furo em reboco firme ou tijolo duro.',
+                'Acompanha garantia de 12 meses e foca nos diâmetros mais úteis de 4 mm a 8 mm para buchas S5, S6 e S8.',
+                'Como não traz estojo rígido fechado nem medidas acima de 8 mm, funciona melhor como reforço especializado na caixa.',
+              ]}
+              pros={[
+                'Ponta em carboneto de tungstênio bem resistente',
+                'Corpo temperado com boa resistência à torção',
+                'Garantia de 12 meses pela fabricante',
+                'Excelente custo para reforçar a parte de alvenaria',
+              ]}
+              cons={[
+                'Apenas quatro diâmetros (4 a 8 mm)',
+                'Embalagem simples sem estojo organizador rígido',
+              ]}
+              idealFor="Quem já cegou as brocas de parede de kits mistos baratos e quer vídea confiável para buchas até 8 mm."
+              avoidIf="Você precisa furar madeira e metal ou precisa de brocas de 10 mm e 12 mm."
+            />
+
+            <DrillReviewBlock
+              id="bosch-33-pecas"
+              title="7. Jogo de Brocas Mistas 33 Peças – Bosch X-Line"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-33-pecas-–-Bosch.webp"
+              imageAlt="Jogo de Brocas Mistas Bosch X-Line 33 Peças"
+              productId="Jogo de Brocas mistas 33 peças – Bosch"
+              paragraphs={[
+                'O Bosch X-Line de 33 peças fica exatamente no meio-termo entre o estojo de 15 peças e a maleta gigante de 100 itens.',
+                'Ele traz 7 brocas para metal, 5 para concreto, 6 para madeira, 10 bits de parafusar, 3 soquetes, escareador e suporte magnético universal.',
+                'É uma das combinações mais práticas da linha por reunir furação e aperto básico sem cobrar pelo volume excessivo das grandes maletas.',
+                'Observe apenas que as maiores brocas do kit chegam a 8 mm para madeira e parede e 5 mm para metal.',
+              ]}
+              pros={[
+                'Equilíbrio ótimo entre brocas, bits, escareador e soquetes',
+                'Suporte magnético universal incluso na maleta',
+                'Qualidade confiável Bosch com ótimo custo-benefício',
+                'Estojo compacto com identificação clara das peças',
+              ]}
+              cons={[
+                'Brocas de metal limitadas a 5 mm e concreto até 8 mm',
+                'Garantia mais curta que a linha Mini X-Line em alguns lotes',
+              ]}
+              idealFor="Quem comprou a primeira furadeira e parafusadeira e quer um único kit completo com bits e brocas."
+              avoidIf="Você usa brocas acima de 8 mm em concreto ou metal grosso."
+            />
+
+            <DrillReviewBlock
+              id="vonder-madeira-7"
+              title="8. Jogo de Brocas Chatas para Madeira 7 Peças – Vonder"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-madeira-7-pecas-Vonder.webp"
+              imageAlt="Jogo de Brocas Chatas para Madeira 7 Peças Vonder"
+              productId="Jogo de Brocas para madeira 7 peças – Vonder"
+              paragraphs={[
+                'Quando uma broca helicoidal comum de 10 mm não basta para passar eletrodutos, fechaduras ou cabos em madeira, o jogo de brocas chatas Vonder resolve o furo largo.',
+                'O conjunto em aço carbono reúne sete medidas em polegadas de 1/4" até 1 polegada com ponta guia centralizadora que evita desvios no início do corte.',
+                'Ela produz aberturas rápidas e limpas em pinus, compensados e caibros quando operada com firmeza perpendicular.',
+                'Por ser aço carbono, controle a rotação e evite forçar sem pausas em madeiras de lei muito secas para não superaquecer e empenar a lâmina.',
+              ]}
+              pros={[
+                'Cobre medidas largas de 1/4" até 1 polegada em madeira',
+                'Ponta piloto facilita centralizar o furo na marcação',
+                'Bom acabamento com preço acessível na linha Vonder',
+                'Compacto para guardar na caixa de marcenaria',
+              ]}
+              cons={[
+                'Uso exclusivo para madeira e derivados',
+                'Aço carbono aquece se girar em rotação exagerada em madeira dura',
+              ]}
+              idealFor="Marceneiros, carpinteiros e instaladores que precisam abrir passagens largas em portas, tábuas e painéis."
+              avoidIf="Você procura um jogo de uso misto para metal ou parede."
+            />
+
+            <DrillReviewBlock
+              id="mtx-ferro-13"
+              title="9. Jogo de Brocas para Ferro 13 Peças – MTX"
+              image="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-para-Ferro-13-pecas-MTX.webp"
+              imageAlt="Jogo de Brocas para Ferro 13 Peças MTX"
+              productId="Jogo de Brocas para Ferro 13 peças – MTX"
+              paragraphs={[
+                'O conjunto MTX de 13 peças foca em perfuração precisa de metais ferrosos e não ferrosos com incrementos finos entre 1,5 mm e 6,5 mm.',
+                'As brocas usam aço rápido (HSS) revestido com nitreto de titânio, reduzindo o aquecimento e ajudando a escoar cavacos pela canaleta helicoidal.',
+                'Essa escala escalonada facilita bastante fazer pré-furos progressivos em perfis de serralheria leve, alumínio e chapas finas.',
+                'Por parar em 6,5 mm e atender faixa econômica, use rotação moderada e óleo lubrificante ao trabalhar em aço mais espesso.',
+              ]}
+              pros={[
+                'Aço rápido HSS com nitreto de titânio contra desgaste',
+                'Escala detalhada de 1,5 mm a 6,5 mm para pré-furos',
+                'Boa saída de cavaco em chapas metálicas e alumínio',
+                'Haste cilíndrica compatível com mandris comuns',
+              ]}
+              cons={[
+                'Diâmetro máximo limitado a 6,5 mm',
+                'Estojo plástico simples frente às caixas Bosch e Makita',
+              ]}
+              idealFor="Serralheria leve, reparos em chapas metálicas, alumínio e pré-furos de precisão até 6,5 mm."
+              avoidIf="Você precisa furar chapas grossas acima de 8 mm ou trabalhar o dia todo em aço inox."
+            />
+          </section>
+
+          {/* Cross-Sell */}
+          <div className="my-16 p-6 md:p-8 bg-gray-100 rounded-2xl border border-gray-200">
+            <h2 className="text-2xl font-bold text-center text-[#1a1a1a] mb-3">
+              Ferramentas para Tirar Máximo Corte das Brocas
+            </h2>
+            <p className="text-gray-700 text-center max-w-2xl mx-auto mb-8 leading-relaxed">
+              A broca depende da rotação estável e do{' '}
+              <a href="/qual-o-melhor-mandril-1-2-ou-3-8/" className="text-[#854d0e] font-semibold hover:underline">
+                mandril adequado
+              </a>{' '}
+              para não patinar nem entortar; veja opções confiáveis para acompanhar seu kit novo.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas.webp"
+                    alt="Bosch GSB 185-LI Brushless 18V"
+                    width={200}
+                    height={200}
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  Mandril 13 mm Brushless
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Bosch GSB 185-LI (18V)</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Giro firme sem folga no mandril para aproveitar brocas largas e impacto leve.
+                </p>
+                <a
+                  href={products['parafusadeira-bosch-gsb-185-li']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full"
+                >
+                  Ver Preço
+                </a>
+              </div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp"
+                    alt="Parafusadeira DeWalt DCD7781D2 20V"
+                    width={200}
+                    height={200}
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  20V + 2 Baterias
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">DeWalt DCD7781D2 (65 Nm)</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Torque elevado para brocas chatas em madeira dura e alvenaria constante.
+                </p>
+                <a
+                  href={products['parafusadeira-dewalt-dcd7781d2']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full"
+                >
+                  Ver Preço
+                </a>
+              </div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/1/Óculos de proteção incolor segurança epi supermedy.webp"
+                    alt="Óculos de proteção incolor"
+                    width={200}
+                    height={200}
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                    loading="lazy"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  Proteção Ocular
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Óculos de Proteção Incolor</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Protege os olhos contra limalhas quentes de ferro e estilhaços de broca.
+                </p>
+                <a
+                  href={products['Óculos de proteção']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full"
+                >
+                  Ver Preço
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Guia de Compra e Revestimentos */}
+          <section className="mt-16 pt-12 border-t border-gray-200 space-y-10">
+            <div>
+              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Como escolher o melhor jogo de brocas</h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Mais importante do que contar cem peças na capa da maleta é verificar a liga metálica e se os diâmetros batem com as buchas e parafusos que você realmente usa.
+                </p>
+                <p className="leading-relaxed">
+                  Se você também precisa escolher a máquina que vai girar essas brocas, confira nosso guia sobre{' '}
+                  <a href="/como-escolher-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    como escolher uma furadeira
+                  </a>{' '}
+                  e nossa seleção de{' '}
+                  <a href="/melhor-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    melhores furadeiras
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Quantidade e Diâmetro das Brocas</h3>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Para reparos eventuais em casa, estojos entre 15 e 34 peças já cobrem furos de 3 mm a 8 mm para a maioria das buchas S5, S6 e S8.
+                </p>
+                <p className="leading-relaxed">
+                  Kits acima de 30 peças passam a valer a pena quando incluem soquetes, escareador e pontas magnéticas que saem mais caros comprados avulsos.
+                </p>
+                <p className="leading-relaxed">
+                  Confira sempre o limite do mandril da sua furadeira: máquinas de 3/8&quot; aceitam hastes até 10 mm, enquanto brocas maiores pedem mandril de 1/2&quot; (13 mm).
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Tipos de Brocas e Revestimentos</h3>
+              <p className="text-gray-700 leading-relaxed text-base sm:text-lg mb-5">
+                Entender a diferença entre{' '}
+                <a href="/o-que-e-broca-de-aco-rapido/" className="text-[#854d0e] font-semibold hover:underline">
+                  broca de aço rápido HSS
+                </a>
+                , titânio, cobalto e vídea evita queimar o corte nos primeiros segundos de uso.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm mb-6">
+                <table className="w-full text-left border-collapse text-sm">
+                  <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                    <tr>
+                      <th className="p-3 font-bold">Tipo / Revestimento</th>
+                      <th className="p-3 font-bold">Onde Usar</th>
+                      <th className="p-3 font-bold">Vantagem Prática</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 text-gray-700">
+                    {coatingRows.map((row) => (
+                      <tr key={row.type} className="hover:bg-gray-50">
+                        <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.type}</td>
+                        <td className="p-3">{row.surface}</td>
+                        <td className="p-3">{row.advantage}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Um kit revestido em nitreto de titânio custa um pouco mais na compra, mas mantém o fio bem mais íntegro em metais repetidos porque reduz atrito e temperatura.
+                </p>
+                <p className="leading-relaxed">
+                  Caso alguma broca de aço rápido perca o fio após bastante serviço, é possível recuperá-la seguindo os passos de{' '}
+                  <a href="/como-afiar-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+                    como afiar brocas
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Erros Comuns + Dica Prática do Especialista */}
+          <section className="mt-14 space-y-8">
+            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
+              <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2.5">
+                <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+                <span>Erros Comuns que Cegam e Quebram Brocas Novas</span>
+              </h2>
+              <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
+                <li className="flex items-start gap-2.5">
+                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                  <span>
+                    Furar aço e alumínio na rotação máxima sem lubrificação azulando a ponta por superaquecimento em segundos.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                  <span>
+                    Deixar o impacto ligado ao furar azulejo ou ferro quebra a pastilha de vídea e estilhaça a ponta da broca.
+                  </span>
+                </li>
+                <li className="flex items-start gap-2.5">
+                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
+                  <span>
+                    Puxar a furadeira torta durante o furo para alargar o buraco faz brocas finas de 2 mm ou 3 mm partirem na hora.
+                  </span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="bg-yellow-50 border-l-4 border-[#FFD700] rounded-r-2xl p-6 md:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/severino-torquato.webp"
+                  alt="Severino Torquato, especialista em ferramentas elétricas"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Ao abrir furos a partir de 8 mm em chapa metálica ou madeira muito dura, faça sempre um furo piloto de 3 mm primeiro para guiar a ponta principal sem forçar o eixo.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Se o seu objetivo é furar paredes de concreto todo fim de semana, some um jogo dedicado de vídea como o Tramontina 4 peças ao seu kit misto principal.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/severino-torquato/" className="underline hover:text-[#1a1a1a]">
+                      Severino Torquato
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Perguntas Frequentes sobre Jogos de Brocas</h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Conclusão */}
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              Conclusão: Qual o Melhor Jogo de Brocas para Sua Bancada?
+            </h2>
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Para quem quer o conjunto mais equilibrado entre brocas de aço, madeira, alvenaria e bits na mesma caixa, o Makita de 34 peças e o Bosch X-Line de 33 peças lideram em praticidade.
+              </p>
+              <p className="leading-relaxed">
+                Se você quer apenas brocas compactas sem bits extras, o Bosch Mini X-Line 15 peças entrega corte excelente; para oficina cheia com serras-copo e titânio, vá no Bosch X-Line 100 ou Tramontina 110 peças.
+              </p>
+              <p className="leading-relaxed">
+                E se o seu trabalho foca em um material só, escolha o Tramontina Concreto para paredes, o Vonder Chata para madeira larga ou o MTX HSS Titânio para chapas finas de ferro.
+              </p>
+            </div>
+          </section>
+        </article>
+      </div>
+      <ExitIntentPopup />
+    </div>
   );
 };

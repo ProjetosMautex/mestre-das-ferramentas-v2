@@ -43,40 +43,40 @@ export const articles: Article[] = [
     excerpt: "Avaliamos a TB-21PX 21V, modelos 12V e ferramentas de apoio da The Black Tools frente à Bosch e WAP para mostrar se aguenta sua rotina."
   },
   {
-    title: "Parafusadeira WAP é Boa? Testamos a Famosa BPF-12K3 e Mais",
+    title: "Parafusadeira WAP é Boa? Teste da BPF-12K3, BPFI 12K4 e Modelos de Obra",
     url: "/parafusadeira-wap-e-boa/",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3.webp",
-    excerpt: "A parafusadeira WAP é realmente boa para o seu dia a dia? Descubra se ela entrega a potência e a durabilidade que você precisa antes de fechar sua compra."
+    excerpt: "Testamos a WAP BPF-12K3 12V e comparamos com a BPFI 12K4, WF 700K13 e EFPI 1000 para mostrar qual aguenta melhor sua rotina."
   },
   {
-    title: "Top 8 Melhores Bits para Parafusadeira — testei Bosch, DeWalt e mais",
+    title: "Os 8 Melhores Bits para Parafusadeira de 2026: Aço S2, Cr-V e Impacto",
     url: "/melhor-bits-para-parafusadeira/",
     image: "/images/blog/melhor-furadeira/melhor-bits-para-parafusadeira.webp",
-    excerpt: "Escolher os bits certos para sua parafusadeira pode fazer toda a diferença na hora de enfrentar um projeto de bricolagem."
+    excerpt: "Avaliamos 8 kits de bits da Bosch, DeWalt, Nove54, Gamma e EDA por liga de aço, imantação e resistência ao impacto para não espanar fendas."
   },
   {
-    title: "Melhor Parafusadeira 20V: top 10 modelos testados em 2026",
+    title: "As 10 Melhores Parafusadeiras 20V de 2026: Força, Torque e Bateria",
     url: "/melhor-parafusadeira-20v/",
     image: "/images/blog/melhor-furadeira/melhor parafusadeira 20V.webp",
-    excerpt: "Se você está em busca de uma parafusadeira 20V que ofereça potência e praticidade, descubra opções que aliam qualidade e desempenho."
+    excerpt: "Avaliamos 10 modelos de 20V e apoio por torque, motor brushless, mandril de 1/2\" e baterias para você escolher sem erro para casa ou obra."
   },
   {
-    title: "Parafusadeira Vonder é boa? Testei e te conto se vale a pena",
+    title: "Parafusadeira Vonder é Boa? Teste da PFV 012I, PFV 012, PFV 074 e FPV 300",
     url: "/parafusadeira-vonder-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/parafusadeira-vonder-e-boa_.webp",
-    excerpt: "Se você está em busca de uma parafusadeira que entregue eficiência e não deixe seu bolso vazio, talvez já tenha ouvido falar da Vonder."
+    excerpt: "Avaliamos os principais modelos da Vonder com bateria 12V e cabo, comparando torque, acessórios e durabilidade frente a Bosch e Makita."
   },
   {
-    title: "Furadeira e Parafusadeira WAP 21V é boa? Testei e te conto tudo",
+    title: "Furadeira e Parafusadeira WAP 21V é Boa? Teste da K21-ID01 e Kit K21-KT01",
     url: "/furadeira-e-parafusadeira-wap-21v-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/furadeira-e-parafusadeira-wap-21v-e-boa_.webp",
-    excerpt: "Se você está procurando uma ferramenta versátil para suas tarefas de bricolagem, a furadeira e parafusadeira WAP 21V pode ser uma opção interessante."
+    excerpt: "Avaliamos a WAP K21-ID01 (60 Nm) e o Kit K21-KT01 com chave de impacto de 350 Nm em madeira, parede e autonomia da bateria 21V."
   },
   {
-    title: "9 Melhores Jogos de Brocas em 2026, quais realmente valem a pena",
+    title: "Os 9 Melhores Jogos de Brocas de 2026: Madeira, Ferro e Concreto",
     url: "/melhor-jogo-de-brocas/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-jogo-de-brocas.webp",
-    excerpt: "Os jogos de brocas estão conquistando cada vez mais espaço entre os fãs de ação, estratégia e desafios envolventes."
+    excerpt: "Avaliamos 9 kits de brocas mistas e dedicadas por material (aço rápido, vídea, carbono e titânio), diâmetro e durabilidade real."
   },
   {
     title: "As 9 Melhores Brocas para Madeira em 2026 (Furam Rápido e com Precisão)",

@@ -2,11 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { MelhorJogoDeBrocas } from '../components/MelhorJogoDeBrocas';
 
-const title = "9 Melhores Jogos de Brocas em 2026, quais realmente valem a pena";
-const description = "Os jogos de brocas estão conquistando cada vez mais espaço entre os fãs de ação, estratégia e desafios envolventes.";
+const title = "Os 9 Melhores Jogos de Brocas de 2026: Madeira, Ferro e Concreto | Mestre das Ferramentas";
+const description = "Compare os 9 melhores jogos de brocas da Makita, Bosch, Tramontina, Vonder, Eda e MTX por aço HSS, vídea, titânio e encaixe para não cegar a ponta.";
 ---
 
 <Layout title={title} description={description}>
-  {/* O client:load é necessário para que os ícones do Lucide e interações funcionem */}
-  <MelhorJogoDeBrocas client:load />
+  <MelhorJogoDeBrocas client:idle />
 </Layout>
