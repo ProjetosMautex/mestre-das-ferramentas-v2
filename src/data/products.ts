@@ -67,12 +67,12 @@ export const products: Record<string, Product> = {
   },
   "DeWalt DCD700LC1": {
     name: "DeWalt DCD700LC1",
-    link: "https://meli.la/2RoFFoF",
+    link: "https://meli.la/2REGubz",
     image: "/images/blog/1/Furadeira e Parafusadeira Dewalt Modelo DCD700LC1.webp"
   },
   "Furadeira-e-Parafusadeira-Dewalt-DCD791D2B2": {
     name: "Furadeira e Parafusadeira Dewalt DCD791D2B2",
-    link: "https://meli.la/1XEaK89"
+    link: "https://meli.la/2Bpe52h"
   },
   "parafusadeira-vonder-pfv-012i": {
     name: "Parafusadeira Furadeira Vonder Pfv 012i 12 V",
@@ -208,7 +208,7 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira-de-Impacto-a-Bateria-Dewalt-DCF887B": {
     name: "Parafusadeira de Impacto a Bateria Dewalt DCF887B",
-    link: "https://meli.la/26kxUJZ"
+    link: "https://meli.la/2zdGTrB"
   },
   "Parafusadeira-De-Impacto-DEWALT-DCF850B-B3": {
     name: "Parafusadeira De Impacto DEWALT DCF850B-B3",
@@ -216,15 +216,15 @@ export const products: Record<string, Product> = {
   },
   "Furadeira-e-Parafusadeira-Dewalt-DCD708D2": {
     name: "Furadeira e Parafusadeira Dewalt DCD708D2",
-    link: "https://meli.la/1BBbCUL"
+    link: "https://meli.la/2acx3KE"
   },
   "Furadeira-e-Parafusadeira-Dewalt-DCD710D2": {
     name: "Furadeira e Parafusadeira Dewalt DCD710D2",
-    link: "https://meli.la/1hCic7b"
+    link: "https://meli.la/15zeXCA"
   },
   "Parafusadeira-para-Drywall-Dewalt-DCF620B": {
     name: "Parafusadeira para Drywall Dewalt DCF620B",
-    link: "https://meli.la/2BBXuv9"
+    link: "https://meli.la/2xPPjjc"
   },
 
   // --- Listas de Principais por Marca ---
@@ -640,67 +640,67 @@ export const products: Record<string, Product> = {
   },
   "Jogo de Brocas Madeira Mini X-Line 3-10 mm 7 Peças Bosch": {
     name: "Jogo de Brocas Madeira Mini X-Line 3-10 mm 7 Peças Bosch",
-    link: "https://amzn.to/4bXL809"
+    link: "https://meli.la/1ZxnRGu"
   },
   "Jogo de Brocas Chatas para Madeira 6 Peças Sparta": {
     name: "Jogo de Brocas Chatas para Madeira 6 Peças Sparta",
-    link: "https://amzn.to/41qmuza"
+    link: "https://meli.la/2PNceCw"
   },
   "Kit 5 Brocas Forstner 10 a 35 mm Sparta": {
     name: "Kit 5 Brocas Forstner 10 a 35 mm Sparta",
-    link: "https://amzn.to/4sUN67g"
+    link: "https://meli.la/1at4a4r"
   },
   "Brocas Aço Carbono 13 Peças ｜ 6XJ": {
     name: "Brocas Aço Carbono 13 Peças ｜ 6XJ",
-    link: "https://amzn.to/4rOf2J0"
+    link: "https://meli.la/2egzAwr"
   },
   "Conjunto de Brocas Marples Forstner 8 Peças Irwin": {
     name: "Conjunto de Brocas Marples Forstner 8 Peças Irwin",
-    link: "https://amzn.to/4lNEcGq"
+    link: "https://link.amazon/B022ek6zg"
   },
   "Broca Serpentina Pro Wood 13 mm": {
     name: "Broca Serpentina Pro Wood 13 mm",
-    link: "https://amzn.to/3PS6SC4"
+    link: "https://meli.la/24YxYr5"
   },
   "Jogo brocas – Bosch Mini": {
     name: "Jogo brocas – Bosch Mini",
-    link: "https://amzn.to/4ss3L28"
+    link: "https://link.amazon/B0aHeiWuq"
   },
   "Jogo de Brocas – Fertak": {
     name: "Jogo de Brocas – Fertak",
-    link: "https://amzn.to/4lKVuDV"
+    link: "https://link.amazon/B0dWv8Upl"
   },
   "Broca Escalonada 4 a 12 mm MTX": {
     name: "Broca Escalonada 4 a 12 mm MTX",
-    link: "https://amzn.to/3NWRUKx"
+    link: "https://meli.la/1TAwPNd"
   },
   "Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX": {
     name: "Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX",
-    link: "https://amzn.to/4d4DJNS"
+    link: "https://meli.la/252DQUT"
   },
   "LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210": {
     name: "LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210",
-    link: "https://amzn.to/4rOGl63"
+    link: "https://meli.la/2wcbhEN"
   },
   "NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A": {
     name: "NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A",
-    link: "https://amzn.to/4bHz69W"
+    link: "https://link.amazon/B0cDTiZU6"
   },
   "Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch": {
     name: "Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch",
-    link: "https://amzn.to/41lBfDr"
+    link: "https://meli.la/16dMYWk"
   },
   "Brocas Em Jogo Com 13 Peças Polegadas – Eda": {
     name: "Brocas Em Jogo Com 13 Peças Polegadas – Eda",
-    link: "https://amzn.to/3PrnrET"
+    link: "https://meli.la/2otwYgH"
   },
   "Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT": {
     name: "Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT",
-    link: "https://amzn.to/4skZLAy"
+    link: "https://link.amazon/B02NIEFgS"
   },
   "Jogo de brocas Metal Mini X-Line 2-10mm – Bosch": {
     name: "Jogo de brocas Metal Mini X-Line 2-10mm – Bosch",
-    link: "https://amzn.to/4bHzu8E"
+    link: "https://meli.la/1WzA7Vp"
   },
   "VONDER Parafusadeira/Furadeira de Impacto a Bateria 12 V PFV 120I": {
     name: "VONDER Parafusadeira/Furadeira de Impacto a Bateria 12 V PFV 120I",

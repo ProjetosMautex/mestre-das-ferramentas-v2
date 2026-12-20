@@ -1,214 +1,507 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BunnerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface WoodDrillingRow {
+  woodType: string;
+  bitChoice: string;
+  machineSetting: string;
+  finishTip: string;
+}
+
+const woodDrillingRows: WoodDrillingRow[] = [
+  {
+    woodType: 'MDF e aglomerado revestido',
+    bitChoice: '3 pontas afiada (3 a 10 mm)',
+    machineSetting: 'Modo broca / marcha 1 ou 2 controlada',
+    finishTip: 'Cole fita crepe no verso ou apoie retalho para não estourar a fórmica',
+  },
+  {
+    woodType: 'Pinus e madeira macia',
+    bitChoice: '3 pontas ou chata leve',
+    machineSetting: 'Modo broca / marcha 2 (ou média)',
+    finishTip: 'Pressione leve para a espiral cortar sem afundar de golpe',
+  },
+  {
+    woodType: 'Compensado laminado',
+    bitChoice: '3 pontas ou Forstner (para rebaixos)',
+    machineSetting: 'Modo broca / rotação baixa em Forstner',
+    finishTip: 'Pare assim que a ponta guia vazar e conclua o corte pelo outro lado',
+  },
+  {
+    woodType: 'Madeira de lei / maciça dura',
+    bitChoice: '3 pontas de liga tratada ou HSS',
+    machineSetting: 'Modo broca / marcha 1 (maior torque)',
+    finishTip: 'Faça furo-guia fino primeiro e recue a cada 2 s para esfriar a broca',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Posso deixar a função impacto (martelete) ligada ao furar madeira?',
+    paragraphs: [
+      'Não, a função impacto existe exclusivamente para alvenaria e concreto porque aplica batidas axiais na ponta da broca.',
+      'Na madeira, o impacto destrói a ponta guia de três pontas, alarga o furo fora da medida e pode rachar tábuas estreitas ou chapas de MDF.',
+    ],
+  },
+  {
+    question: 'Devo usar o anel na posição de broca ou em números baixos de torque?',
+    paragraphs: [
+      'Para abrir furos com broca, gire o anel seletor até alinhar o símbolo de broca (furadeira), desativando o desacoplamento da embreagem.',
+      'Se deixar em números baixos de aperto (como 3 ou 5), o mecanismo vai estalar e parar de girar no meio da madeira antes de atravessar a peça.',
+    ],
+  },
+  {
+    question: 'Qual marcha usar na parafusadeira ao furar madeira: velocidade 1 ou 2?',
+    paragraphs: [
+      'Brocas finas de 2 a 8 mm em pinus, compensado e MDF rendem melhor na marcha 2 (rápida) porque entregam corte mais limpo com menor rebarba.',
+      'Para brocas chatas largas, serras copo, Forstner de 35 mm ou madeiras maciças duras, mude para a marcha 1 (lenta) para ter mais torque sem forçar o motor nem queimar a madeira.',
+    ],
+  },
+  {
+    question: 'Como controlar a profundidade do furo sem furar a mesa ou atravessar o móvel?',
+    paragraphs: [
+      'Meça o tamanho do parafuso ou cavilha na haste da broca e enrole duas voltas de fita crepe ou isolante no ponto limite.',
+      'Durante a perfuração, basta manter atenção visual na marca da fita e recuar a broca devagar assim que a borda da fita encostar na madeira.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
 
 export const ComoFurarMadeiraComParafusadeira: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
-      <div className="flex-grow">
+    <div className="bg-gray-50 min-h-screen font-sans text-gray-800">
+      <div className="bg-white">
         {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-furadeira/Como-furar-madeira-com-parafusadeira.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-              onError={(e) => {
-                e.currentTarget.src = "https://picsum.photos/seed/furarmadeira/1920/1080?blur=4";
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
+        <section className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+          <img
+            src="/images/blog/melhor-furadeira/Como-furar-madeira-com-parafusadeira.webp"
+            alt="Perfuração limpa de madeira na bancada utilizando parafusadeira a bateria"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-              Como furar madeira com parafusadeira <br/>
-              <span className="text-[#FFD700]">(passo a passo simples e seguro)</span>
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Guia de Marcenaria na Bancada
+            </span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
+              Como Furar Madeira com Parafusadeira Sem Lascar: Guia Prático
             </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/mateus-ribeiro/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/mateus-ribeiro.webp" 
-                    alt="Mateus Ribeiro" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://ui-avatars.com/api/?name=Mateus+Ribeiro&background=FFD700&color=1a1a1a";
-                    }}
-                  />
-                  Mateus Ribeiro
-                </a>
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Veja qual broca escolher, como ajustar marcha e torque, como alinhar o furo a 90° e evitar que a madeira estoure na saída ou aqueça o motor.
+            </p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/mateus-ribeiro/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/mateus-ribeiro.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
+                />
+                <span>Por Mateus Ribeiro</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta de bancada */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Furar madeira com uma parafusadeira a bateria sem lascar o verso do MDF ou entortar o furo depende menos da força da máquina e muito mais de três cuidados: ponta certa, peça presa na bancada e rotação sob controle.
+            </p>
+            <p className="leading-relaxed">
+              Embora equipamentos compactos de 12V e 20V não substituam furadeiras pesadas em vigas grossas em série, eles resolvem furos guia, cavilhas e dobradiças em casa com acabamento limpo quando configurados do jeito certo.
+            </p>
+            <p className="leading-relaxed">
+              Se você ainda pega a ferramenta pela primeira vez para outras tarefas, confira antes também o roteiro completo de{' '}
+              <a href="/como-usar-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                como usar parafusadeira
+              </a>{' '}
+              e entenda o ajuste correto no guia de{' '}
+              <a href="/qual-o-melhor-torque-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                melhor torque para parafusadeira
+              </a>
+              .
+            </p>
+          </div>
+
+          {/* Pode furar madeira + Tabela por tipo de madeira */}
+          <section className="mb-14 space-y-8">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+                Pode Furar Madeira com Parafusadeira? Sim — Veja os Limites
+              </h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Sim, quase todas as parafusadeiras combinadas com mandril de 3/8" ou 1/2" e gatilho de velocidade variável perfuram pinus, MDF, compensado e tábuas médias sem dificuldade.
+                </p>
+                <p className="leading-relaxed">
+                  O limite aparece em madeiras maciças de alta densidade (como ipê ou maçaranduba) com brocas largas acima de 12 mm ou uso contínuo: nesses casos, prefira um modelo 18V/20V de bom fôlego do ranking de{' '}
+                  <a href="/melhor-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    melhor parafusadeira
+                  </a>{' '}
+                  e faça avanços pausados para o motor não esquentar.
+                </p>
               </div>
             </div>
-          </div>
-        </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Furar madeira pode parecer uma tarefa complicada, mas com as ferramentas adequadas e um pouco de orientação, você pode fazê-lo de forma simples e segura.
+            <div>
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4">
+                Ajuste Rápido por Tipo de Madeira
+              </h3>
+              <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead className="bg-[#1a1a1a] text-white">
+                    <tr>
+                      <th className="p-3 font-bold">Tipo de Madeira</th>
+                      <th className="p-3 font-bold">Broca Mais Indicada</th>
+                      <th className="p-3 font-bold">Configuração da Máquina</th>
+                      <th className="p-3 font-bold">Macete para Não Lascar</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 text-gray-700">
+                    {woodDrillingRows.map((row) => (
+                      <tr key={row.woodType} className="hover:bg-gray-50">
+                        <td className="p-3 font-bold text-[#1a1a1a]">{row.woodType}</td>
+                        <td className="p-3">{row.bitChoice}</td>
+                        <td className="p-3">{row.machineSetting}</td>
+                        <td className="p-3">{row.finishTip}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* Passo a Passo em 6 Etapas */}
+          <section className="my-14">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+              Passo a Passo para Furar Madeira com Parafusadeira
+            </h2>
+            <p className="text-gray-700 leading-relaxed text-base sm:text-lg mb-8">
+              Siga esta sequência na bancada para manter o furo no esquadro, evitar que a ponta escorregue no início e garantir saída sem farpas.
             </p>
-            <p>A parafusadeira é uma aliada indispensável para este trabalho, garantindo praticidade e eficiência.</p>
-            <p>Neste guia, vamos explorar um passo a passo que tornará essa atividade acessível, mesmo para quem está começando.</p>
-            <p>Prepare-se para colocar as mãos à obra e criar com segurança!</p>
-          </div>
+
+            <div className="space-y-5">
+              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    1
+                  </span>
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Escolha a broca específica para madeira</h3>
+                </div>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Para furos padrão até 10 mm e cavilhas, escolha uma broca de três pontas; para rebaixos cegos de dobradiças, prefira uma Forstner; e para furos largos rápidos em tábuas, use broca chata se a máquina suportar.
+                </p>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Veja quais kits entregam melhor corte no guia de{' '}
+                  <a href="/melhor-broca-para-madeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    melhores brocas para madeira
+                  </a>{' '}
+                  ou confira equivalências no guia de{' '}
+                  <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    qual broca usar na furadeira
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    2
+                  </span>
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Configure modo broca, velocidade e aperte o mandril</h3>
+                </div>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Prenda a haste cilíndrica lisa da broca bem centralizada no mandril, gire o seletor para o ícone de broca (e impacto desligado), escolha marcha 2 para brocas finas ou marcha 1 para furos largos e teste antes em um retalho.
+                </p>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    3
+                  </span>
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Marque um ponto guia na madeira</h3>
+                </div>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Meça com lápis e faça uma pequena marca afundada com punção, sovela ou ponta de prego no centro exato do X para travar a agulha da broca antes do giro começar.
+                </p>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    4
+                  </span>
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Posicione a ferramenta a 90° em dois eixos</h3>
+                </div>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Segure a máquina com firmeza usando as duas mãos, acione o LED integrado em cantos escuros e confira o alinhamento perpendicular olhando primeiro de frente e depois pela lateral antes de apertar o gatilho.
+                </p>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    5
+                  </span>
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Controle a pressão e o ritmo do avanço</h3>
+                </div>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Deixe as lâminas cortarem sem empurrar a carcaça com o peso do corpo, iniciando devagar e mantendo avanço constante enquanto saem cavacos contínuos — se o som ficar estridente ou o giro cair, recue e limpe os canais.
+                </p>
+              </div>
+
+              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                <div className="flex items-center gap-3">
+                  <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    6
+                  </span>
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Recue com o motor girando e limpe o pó</h3>
+                </div>
+                <p className="text-gray-700 leading-relaxed text-base">
+                  Ao atingir a marca de profundidade, mantenha o gatilho pressionado em baixa rotação enquanto puxa a broca reta para fora, limpando depois a serragem com pincel seco ou soprador manual — sem assoprar umidade na madeira crua antes de colar ou envernizar.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Dicas adicionais e Segurança */}
+          <section className="mb-14 space-y-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              Cuidados Extras e Segurança na Marcenaria
+            </h2>
+
+            <div className="w-full flex justify-center mb-6 bg-gray-50 rounded-xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhor-furadeira/Cuidados-e-seguranca-ao-furar-madeira-com-uma-parafusadeira.webp"
+                alt="Equipamentos de segurança e fixação da peça ao furar madeira com parafusadeira"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain rounded-xl mix-blend-multiply"
+              />
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                <h3 className="text-lg font-bold text-[#1a1a1a] flex items-center gap-2">
+                  <CheckIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                  <span>Truques para Acabamento Limpo</span>
+                </h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Prenda sempre a tábua com sargento ou grampo sobre uma madeira de sacrifício atrás da saída, faça pré-furo fino em madeiras nobres para não rachar e pause entre furos seguidos caso a broca esquente demais.
+                </p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                <h3 className="text-lg font-bold text-[#1a1a1a] flex items-center gap-2">
+                  <CheckIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                  <span>Protocolo Básico de Proteção</span>
+                </h3>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Use óculos de segurança contra farpas, máscara ao furar MDF, mantenha mangas ajustadas sem luvas frouxas perto do mandril e tire sempre a bateria da máquina antes de trocar qualquer broca.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Erros Comuns na Bancada */}
+          <section className="mb-14 bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+              <span>Erros Comuns ao Furar Madeira com Parafusadeira</span>
+            </h2>
+            <ul className="space-y-3 text-gray-800 text-sm sm:text-base list-disc pl-5">
+              <li>Atravessar o verso de compensado ou MDF solto no ar, arrancando lascas largas ao redor da saída.</li>
+              <li>Tentar furar madeira maciça com broca cega apertando com todo o peso do braço, queimando o furo e aquecendo o motor.</li>
+              <li>Segurar a tábua pequena com a outra mão sem grampo na bancada — se a broca morder um nó, a tábua gira rápido como hélice.</li>
+            </ul>
+          </section>
+
+          {/* Dica Prática do Especialista */}
+          <section className="mb-16">
+            <div className="bg-yellow-50 border border-[#FFD700] rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/mateus-ribeiro.webp"
+                  alt="Mateus Ribeiro, autor do Guia Mestre das Ferramentas"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Para furos passantes perfeitos em peças visíveis dos dois lados, pare de empurrar assim que a pontinha central de três pontas furar o verso — vire a tábua e termine o corte de lá para cá usando esse furinho como guia.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    E se notar que a madeira começa a sair esfumaçada e com pó fino em vez de lascas inteiras, recupere o fio das brocas seguindo o guia de{' '}
+                    <a href="/como-afiar-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+                      como afiar brocas
+                    </a>{' '}
+                    antes do próximo serviço.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/mateus-ribeiro/" className="underline hover:text-[#1a1a1a]">
+                      Mateus Ribeiro
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
 
           <BunnerDoMeio />
 
-          {/* Pode furar madeira com parafusadeira? */}
-          <section className="mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Pode furar madeira com parafusadeira?</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Sim. É possível furar madeira com parafusadeira, desde que se use brocas próprias e técnica adequada.</p>
-              <p>Modelos com controle de torque e velocidade variável aumentam a versatilidade.</p>
-              <p>Até modelos baratos podem furar madeira com facilidade trazendo um ótimo <a href="/melhor-parafusadeira-custo-beneficio/" className="text-blue-600 hover:underline font-medium">custo-benefício</a>.</p>
-              <p>Para trabalhos pequenos e médios é prático e eficiente, mas evite pressão excessiva para não danificar a madeira ou a ferramenta.</p>
-              <p>A qualidade da broca afeta diretamente o resultado, portanto escolha brocas e ferramentas apropriadas.</p>
-            </div>
-          </section>
-
-          {/* Passo a passo para furar madeira com parafusadeira */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Passo a passo para furar madeira com parafusadeira</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Furar madeira com parafusadeira exige atenção à preparação e ao controle da ferramenta.</p>
-              <p>A seguir, você encontrará etapas específicas que explicam como marcar o ponto, ajustar a velocidade, posicionar a broca e conduzir a perfuração com precisão.</p>
-            </div>
-          </section>
-
-          {/* Escolhendo a broca certa para furar madeira */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Escolhendo a broca certa para furar madeira</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Ao furar madeira com uma parafusadeira, escolha brocas específicas para madeira, como as helicoidais, cuja ponta espiral facilita a remoção de resíduos.</p>
-              <p>Brocas Forstner são indicadas para furos maiores e profundos por terem área de corte ampla e plana.</p>
-              <p>Selecione o diâmetro conforme o tamanho do furo; use brocas maiores para furos maiores.</p>
-              <p>Brocas chatas e serracopos também podem ser usadas, desde que a parafusadeira suporte acessórios mais robustos.</p>
-              <p>Verifique sempre a compatibilidade e o aperto correto da broca para evitar acidentes, obter furos limpos e preservar a ferramenta e a madeira.</p>
-            </div>
-          </section>
-
-          {/* Configurando a parafusadeira para furar madeira */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Configurando a parafusadeira para furar madeira</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Antes de furar madeira, ajuste o torque conforme o tipo de madeira e o diâmetro da broca: torque menor para madeiras macias e maior para madeiras duras.</p>
-              <p>Verifique a velocidade; use velocidade média ou baixa para furos eficientes, evitando a opção mais rápida.</p>
-              <p>Instale a broca corretamente no mandril: em mandril sem chave, insira e gire no sentido horário até apertar; em mandril com chave, aperte com a chave até ficar firme.</p>
-              <p>Faça um teste em sucata para confirmar configurações e garantir furos limpos.</p>
-            </div>
-          </section>
-
-          {/* Como marcar o ponto exato do furo na madeira */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Como marcar o ponto exato do furo na madeira</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Marcar o ponto exato onde deseja fazer o furo na madeira é um passo crucial para garantir a precisão do trabalho.</p>
-              <p>Utilize um lápis ou uma caneta fina para fazer uma pequena marca no local desejado.</p>
-              <p>Se a furação precisar ser mais exata, especialmente em projetos que exigem um alinhamento rigoroso, pode ser útil usar um esquadro ou um nível para assegurar que a marca esteja na posição correta.</p>
-              <p>Outra técnica prática é usar um prego ou um puntímetro para criar uma pequena demarcação, o que evita que a broca escorregue durante o processo de perfuração.</p>
-              <p>Com a marca bem definida, você estará mais preparado para posicionar a broca corretamente e realizar um furo eficiente e seguro.</p>
-            </div>
-          </section>
-
-          {/* Como posicionar corretamente a broca antes de furar */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Como posicionar corretamente a broca antes de furar</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Antes de iniciar a perfuração, é fundamental posicionar a broca corretamente para garantir a precisão e a eficiência do trabalho.</p>
-              <p>Primeiro, alinhe a broca com a marca previamente feita, certificando-se de que ela esteja perfeitamente perpendicular à superfície da madeira.</p>
-              <p>Isso ajuda a evitar furos inclinados, que podem comprometer a integridade do projeto e dificultar o encaixe de peças.</p>
-              <p>Em seguida, segure a parafusadeira firmemente com ambas as mãos, mantendo uma postura estável.</p>
-              <p>Se a sua parafusadeira possui uma luz integrada, utilize-a para iluminar a área de trabalho e garantir uma visualização clara do ponto de furo.</p>
-              <p>O alinhamento e a estabilidade são cruciais, pois um posicionamento inadequado pode não apenas resultar em brocas desgastadas, mas também causar falhas na madeira, que podem prejudicar o resultado final do seu projeto.</p>
-              <p>Portanto, verifique cuidadosamente cada etapa deste processo antes de prosseguir.</p>
-            </div>
-          </section>
-
-          <BunnerDoMeio />
-
-          {/* Controlando a pressão durante a perfuração */}
-          <section className="mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Controlando a pressão durante a perfuração</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Controlar a pressão aplicada durante a perfuração é crucial para obter um furo limpo e eficiente.</p>
-              <p>Aplicar demasiada força pode resultar em superaquecimento da broca e danos à madeira, levando a furos irregulares ou lascas indesejadas.</p>
-              <p>Para evitar isso, é essencial manter uma pressão constante e moderada, permitindo que a broca execute seu trabalho de forma eficaz.</p>
-              <p>Comece a perfuração com uma velocidade baixa e aumente gradualmente à medida que a broca se aprofunda na madeira.</p>
-              <p>Caso sinta uma resistência excessiva, diminua a pressão e examine a condição da broca, que deve estar sempre afiada.</p>
-              <p>Outra dica importante é prestar atenção ao som da perfuração: um som suave e contínuo é um ótimo indicativo de que a pressão aplicada está correta.</p>
-              <p>Esta abordagem não apenas assegura a integridade do material, mas também contribui para a durabilidade da sua ferramenta.</p>
-            </div>
-          </section>
-
-          {/* Finalizando o furo e limpando o excesso de serragem */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Finalizando o furo e limpando o excesso de serragem</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Após completar a perfuração, é crucial finalizar o furo adequadamente para assegurar a qualidade do trabalho realizado.</p>
-              <p>Comece cuidadosamente retirando a broca da madeira, mantendo a ferramenta em posição vertical para evitar lascas indesejadas.</p>
-              <p>Em seguida, faça uma limpeza minuciosa na área ao redor do furo, removendo qualquer excesso de serragem acumulada.</p>
-              <p>Utilizar uma escova macia ou um pano pode tornar essa tarefa mais eficiente.</p>
-              <p>A remoção da serragem não apenas melhora a estética do projeto, mas também prepara a superfície para os acabamentos ou fixações que você pretende aplicar.</p>
-              <p>Isso evita a sujeira acumulada que pode comprometer a aderência de tintas ou vernizes.</p>
-              <p>Por fim, não se esqueça de inspecionar o furo para garantir que ele esteja livre de irregularidades que possam impactar negativamente o resultado final do seu trabalho, assegurando um acabamento perfeito.</p>
-            </div>
-          </section>
-
-          {/* Dicas adicionais para furar madeira com parafusadeira */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Dicas adicionais para furar madeira com parafusadeira</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Para otimizar a furação com parafusadeira: escolha a broca adequada (brocas de aço rápido servem para a maioria das madeiras); mantenha a parafusadeira a 90°; fixe a peça para evitar movimentos; em madeiras duras (cedro, carvalho) reduza o torque; faça furo-guia com broca menor para prevenir rachaduras e lascas; mantenha boa iluminação; se a broca aquecer, pare e deixe-a esfriar; em madeiras macias use rotações mais baixas para maior controle e precisão.</p>
-            </div>
-          </section>
-
-          {/* Cuidados e segurança ao furar madeira com uma parafusadeira */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Cuidados e segurança ao furar madeira com uma parafusadeira</h2>
-            <div className="w-full flex justify-center mb-8">
-               <img src="/images/blog/melhor-furadeira/Cuidados-e-seguranca-ao-furar-madeira-com-uma-parafusadeira.webp" alt="Cuidados e segurança ao furar madeira com uma parafusadeira" className="max-h-80 object-contain rounded-xl shadow-md" loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Ao furar madeira com parafusadeira, priorize a segurança para evitar acidentes.</p>
-              <p>Use óculos de proteção, luvas adequadas e evite roupas largas.</p>
-              <p>Desligue a parafusadeira antes de trocar brocas ou ajustar a ferramenta, especialmente em modelos com fio.</p>
-              <p>Inspecione a ferramenta e as brocas, descartando peças danificadas.</p>
-              <p>Mantenha a área de trabalho limpa e livre de obstáculos que possam causar quedas.</p>
-              <p>Não force a ferramenta nem a utilize em materiais inadequados.</p>
-              <p>Ao trabalhar em altura, garanta uma posição estável e evite movimentos bruscos.</p>
-              <p>Mantenha a parafusadeira fora do alcance de crianças e animais e siga sempre as instruções do fabricante.</p>
-            </div>
-          </section>
-
-          {/* Erros comuns ao furar madeira com a parafusadeira e como evitá-los */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Erros comuns ao furar madeira com a parafusadeira e como evitá-los</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Furar madeira com uma parafusadeira é simples, mas erros comuns comprometem o resultado.</p>
-              <p>Use brocas específicas para madeira, preferencialmente com ponta adequada ou revestimento (ex.: titânio), para evitar furos imprecisos e danos.</p>
-              <p>Evite pressionar excessivamente: aplique força moderada e mantenha velocidade adequada para não sobrecarregar o motor nem produzir furos irregulares.</p>
-              <p>Verifique sempre o alinhamento; mantenha a broca perpendicular à superfície e prenda-a firmemente no mandril para evitar escorregões.</p>
-              <p>Meça a profundidade do furo com um limitador ou marque a broca com fita adesiva quando a precisão for necessária.</p>
-              <p>Seguindo essas práticas você terá furos mais retos, profundos na medida certa e prolongará a vida útil da ferramenta.</p>
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">
+              Perguntas Frequentes sobre Furar Madeira com Parafusadeira
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </section>
 
           {/* Conclusão */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Furar madeira com parafusadeira se torna mais simples quando você domina as etapas essenciais e prepara corretamente o material e a ferramenta.</p>
-              <p>Seguir um processo organizado reduz erros, aumenta a precisão e ajuda a alcançar resultados profissionais mesmo em tarefas básicas.</p>
-              <p>Com a escolha certa da broca, boa marcação do ponto de furo e controle adequado da pressão, você garante acabamentos limpos e seguros.</p>
-              <p>Ao aplicar essas práticas com atenção e equilíbrio, seus projetos em madeira se tornam mais eficientes, duráveis e fáceis de executar.</p>
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              Conclusão: Precisão Vem da Técnica, Não da Força Bruta
+            </h2>
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Com uma broca afiada própria para madeira, peça bem presa à bancada, seletor no modo broca e avanço leve a 90°, qualquer parafusadeira entrega furos limpos sem estourar o verso nem forçar o motor.
+              </p>
+              <p className="leading-relaxed">
+                Respeitando as pausas para resfriar em madeiras duras, usando bloco de sacrifício atrás da saída e mantendo os óculos de proteção em dia, seus projetos ganham acabamento seguro do primeiro ao último furo.
+              </p>
             </div>
           </section>
-
-        </div>
+        </article>
       </div>
+      <ExitIntentPopup />
     </div>
   );
 };

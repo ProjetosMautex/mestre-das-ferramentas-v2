@@ -1,303 +1,562 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { BunnerDoMeio } from './BunnerDoMeio';
-import { Check, X } from 'lucide-react';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface BrandComparisonRow {
+  criterion: string;
+  bosch: string;
+  dewalt: string;
+}
+
+const brandComparisonRows: BrandComparisonRow[] = [
+  {
+    criterion: 'Foco principal de engenharia',
+    bosch: 'Ergonomia compacta e controle eletrônico inteligente',
+    dewalt: 'Robustez mecânica e alto torque para obra pesada',
+  },
+  {
+    criterion: 'Segmentação de linhas',
+    bosch: 'Linha Azul (profissional) e Linha Verde (doméstica)',
+    dewalt: '12V MAX, 20V Atomic (compacta) e 20V XR / FlexVolt',
+  },
+  {
+    criterion: 'Peso e manobrabilidade',
+    bosch: 'Mais leve em modelos 12V e 18V compactos',
+    dewalt: 'Estrutura mais densa e firme para impactos pesados',
+  },
+  {
+    criterion: 'Garantia no Brasil',
+    bosch: '1 ano padrão + extensão digital via app Bosch',
+    dewalt: '3 anos na linha profissional (90 dias em modelos de entrada)',
+  },
+  {
+    criterion: 'Acessórios e peças em lojas',
+    bosch: 'Ampla presença de brocas, bits e reposição física',
+    dewalt: 'Rede autorizada ampla, mas linhas Powerstack menos comuns',
+  },
+  {
+    criterion: 'Melhor perfil de usuário',
+    bosch: 'Marcenaria fina, montagens internas e precisão',
+    dewalt: 'Construção civil, carpintaria pesada e aço',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Qual é mais forte na bancada: Bosch ou DeWalt?',
+    paragraphs: [
+      'Em testes de esforço mecânico extremo com parafusos longos e perfurações pesadas em madeira maciça ou alvenaria, a DeWalt costuma entregar mais força bruta nas linhas 20V XR.',
+      'A Bosch equilibra potência alta nas séries Brushless e BITURBO com gestão eletrônica mais sensível, evitando travamentos bruscos e protegendo o motor contra sobrecarga térmica.',
+    ],
+  },
+  {
+    question: 'Qual bateria dura mais por carga, Bosch ou DeWalt?',
+    paragraphs: [
+      'A duração depende diretamente da amperagem (Ah) escolhida, sendo que a DeWalt se destaca na descarga contínua para serviços pesados e a Bosch brilha no gerenciamento térmico que prolonga os ciclos das células ProCORE.',
+      'Na prática, comparar duas baterias da mesma capacidade em Ah mostra rendimento muito próximo quando ambas trabalham com motores brushless.',
+    ],
+  },
+  {
+    question: 'As ferramentas DeWalt também têm controle eletrônico de segurança?',
+    paragraphs: [
+      'Sim, os modelos intermediários e avançados da linha 20V MAX XR contam com sensores eletrônicos como o sistema E-Clutch, que detecta travamentos repentinos da broca e interrompe o giro para proteger o punho do operador.',
+      'A Bosch oferece recurso equivalente conhecido como KickBack Control, além de conectividade por aplicativo em modelos selecionados da Linha Azul.',
+    ],
+  },
+  {
+    question: 'Qual das duas tem melhor assistência técnica e garantia no Brasil?',
+    paragraphs: [
+      'A DeWalt oferece três anos de garantia nas linhas profissionais e conta com ampla rede de assistência autorizada espalhada pelo país.',
+      'A Bosch também mantém rede sólida de postos autorizados e compensa o prazo inicial menor permitindo estender a garantia gratuitamente por meio do cadastro online da nota fiscal.',
+    ],
+  },
+  {
+    question: 'Onde é mais fácil encontrar bits, brocas e peças de reposição?',
+    paragraphs: [
+      'A Bosch lidera com folga a presença em lojas físicas de material de construção e ferragens pelo Brasil, facilitando achar brocas, jogos de pontas e baterias com rapidez.',
+      'Por isso, quem prioriza reposição imediata na esquina da obra encontra mais oferta pronta do catálogo azul, enquanto itens de ponta da linha amarela às vezes dependem de pedido online.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const XIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
 
 export const QualAMelhorParafusadeiraBoschOuDewalt: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
-      <div className="flex-grow">
+    <div className="bg-gray-50 min-h-screen font-sans text-gray-800">
+      <div className="bg-white">
         {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-furadeira/Qual-a-melhor-parafusadeira-bosch-ou-dewalt.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-              onError={(e) => {
-                e.currentTarget.src = "https://picsum.photos/seed/boschdewalt/1920/1080?blur=4";
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
+        <section className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+          <img
+            src="/images/blog/melhor-furadeira/Qual-a-melhor-parafusadeira-bosch-ou-dewalt.webp"
+            alt="Comparativo técnico entre parafusadeiras Bosch e DeWalt na bancada"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-              Qual a melhor parafusadeira: <br/>
-              <span className="text-[#FFD700]">Bosch ou DeWalt? Comparativo completo</span>
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Duelo Técnico de Marcas
+            </span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
+              Parafusadeira Bosch ou DeWalt: Qual Vale Mais a Pena?
             </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/andre-carvalho/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/andre-carvalho.webp" 
-                    alt="Andre Carvalho" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://ui-avatars.com/api/?name=Andre+Carvalho&background=FFD700&color=1a1a1a";
-                    }}
-                  />
-                  Andre Carvalho
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Na hora de escolher uma parafusadeira, as marcas Bosch e DeWalt costumam estar entre as preferidas dos consumidores.
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Colocamos Bosch e DeWalt lado a lado em ergonomia, entrega de torque, autonomia de baterias, garantia no Brasil e oferta de peças de reposição.
             </p>
-            <p>Mas afinal, qual delas realmente se destaca?</p>
-            <p>Neste artigo, vamos analisar e comparar as características, desempenho e preço dessas duas gigantes do mercado, ajudando você a fazer uma escolha mais informada e adequada às suas necessidades.</p>
-            <p>Se você busca eficiência e qualidade, continue lendo para descobrir a melhor opção.</p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/andre-carvalho/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/andre-carvalho.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
+                />
+                <span>Por André Carvalho</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Quando o assunto sai das ferramentas de entrada e entra na disputa entre Bosch e DeWalt, a dúvida deixa de ser durabilidade básica e passa a ser filosofia de uso na bancada ou no canteiro de obras.
+            </p>
+            <p className="leading-relaxed">
+              Enquanto a linha amarela aposta em carcaças densas e força contínua para enfrentar quedas e cargas pesadas, a fabricante alemã prioriza compacidade, centro de gravidade equilibrado e controle eletrônico mais fino.
+            </p>
+            <p className="leading-relaxed">
+              Antes de decidir por uma das duas, vale também conferir nosso guia completo de{' '}
+              <a href="/como-escolher-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                como escolher parafusadeira
+              </a>{' '}
+              e checar como os modelos se comparam no ranking geral de{' '}
+              <a href="/melhor-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                melhor parafusadeira
+              </a>
+              .
+            </p>
           </div>
 
-          <BunnerDoMeio />
-
-          {/* Por que comparar Dewalt e Bosch? */}
-          <section className="mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Por que comparar Dewalt e Bosch?</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A comparação entre Dewalt e Bosch é fundamental para quem busca adquirir uma parafusadeira de qualidade e que atenda às suas necessidades de maneira eficiente.</p>
-              <p>Ambas as marcas possuem uma sólida reputação no mercado de ferramentas, sendo reconhecidas pela durabilidade, inovação e desempenho.</p>
-              <p>A Dewalt é frequentemente elogiada por suas ferramentas robustas, ideais para uso intenso em ambientes profissionais, enquanto a Bosch é conhecida por seus modelos avançados de tecnologia e ergonomia, focados no conforto do usuário.</p>
-              <p>Ambas oferecem uma linha completa de ferramentas elétricas e a bateria, abrangendo desde usuários domésticos até profissionais, com produtos que variam em preço, durabilidade e recursos.</p>
-              <p>Analisar as características e vantagens de cada marca pode ajudar os consumidores a tomarem decisões mais informadas, garantindo assim um investimento mais acertado e satisfatório.</p>
+          {/* Tabela Comparativa Direta */}
+          <section className="mb-14">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+              Bosch vs. DeWalt: Comparativo Direto Critério a Critério
+            </h2>
+            <p className="text-gray-700 mb-6 leading-relaxed">
+              Veja onde cada fabricante se sobressai antes de escolher entre baterias azuis e amarelas para a sua oficina.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead className="bg-[#1a1a1a] text-white">
+                  <tr>
+                    <th className="p-3 font-bold">Critério Avaliado</th>
+                    <th className="p-3 font-bold">Bosch (Linha Azul / Verde)</th>
+                    <th className="p-3 font-bold">DeWalt (12V / Atomic / XR)</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {brandComparisonRows.map((row) => (
+                    <tr key={row.criterion} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a]">{row.criterion}</td>
+                      <td className="p-3">{row.bosch}</td>
+                      <td className="p-3">{row.dewalt}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-          {/* História e reputação das marcas no mercado de ferramentas */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">História e reputação das marcas no mercado de ferramentas</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A história e reputação das marcas no mercado de ferramentas ajudam a entender por que Bosch e Dewalt se destacam ao longo do tempo.</p>
-              <p>Cada uma desenvolveu sua identidade própria, refletindo origens, propostas e públicos diferentes.</p>
-              <p>A seguir, os próximos tópicos detalham como cada marca construiu esse legado de forma individual.</p>
-            </div>
-            
-            <div className="mt-8 space-y-8">
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Dewalt: Tradição norte-americana e foco profissional</h3>
-                <p className="text-gray-700">A Dewalt, fundada em 1924 por Raymond E. DeWalt e adquirida pela Black & Decker em 1960, é referência mundial em ferramentas profissionais para uso intenso.</p>
-                <p className="text-gray-700 mt-2">Conhecida pela robustez e desempenho, oferece parafusadeiras e furadeiras com motores potentes, baterias de longa duração e tecnologia avançada para maior eficiência em jornadas de trabalho.</p>
-                <p className="text-gray-700 mt-2">Suas ferramentas combinam precisão e resistência, sendo escolha frequente de empreiteiros e trabalhadores da construção civil.</p>
-                <p className="text-gray-700 mt-2">Atualmente, a linha inclui também serras de bancada e diversas ferramentas a bateria, com design focado na confiabilidade e na durabilidade exigidas por profissionais.</p>
+          {/* História, DNA e Variedade de Modelos */}
+          <section className="space-y-10 mb-14">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                DNA das Marcas e Variedade de Linhas no Brasil
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-3">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">DeWalt: Tradição de Obra desde 1924</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Construída em cima de equipamentos robustos para construção civil, a linha amarela prioriza engrenagens resistentes, alto torque sustentado e carcaças preparadas para ambientes empoeirados.
+                  </p>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    No catálogo 20V, oferece desde modelos versáteis como a DCD7781 até opções compactas Atomic e máquinas pesadas XR — veja todos os modelos em{' '}
+                    <a href="/melhor-parafusadeira-dewalt/" className="text-[#854d0e] font-semibold hover:underline">
+                      melhor parafusadeira DeWalt
+                    </a>
+                    .
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-3">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Bosch: Precisão Alemã desde 1886</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    A Bosch separa claramente o mercado entre a Linha Verde (uso doméstico eventual) e a Linha Azul Heavy Duty (profissional), com foco forte em controle de giro e ergonomia leve.
+                  </p>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Modelos como a GSR 12V-15 e a GSB 185-LI conquistaram montadores de móveis pela distribuição de peso equilibrada e pela facilidade de achar acessórios e peças em lojas físicas no país.
+                  </p>
+                </div>
               </div>
-
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Bosch: Tradição europeia com inovação tecnológica</h3>
-                <p className="text-gray-700">A Bosch é uma renomada empresa alemã, fundada em 1886 por Robert Bosch, que se destacou ao longo de mais de um século no desenvolvimento de tecnologias inovadoras.</p>
-                <p className="text-gray-700 mt-2">Com uma sólida tradição europeia, a Bosch é reconhecida não apenas pela manufatura de ferramentas elétricas, mas também por atuar em setores como automotivo, eletrodomésticos e automação industrial.</p>
-                <p className="text-gray-700 mt-2">Suas parafusadeiras, por exemplo, não oferecem apenas construção robusta, mas também incorporam recursos que priorizam a eficiência e a ergonomia do usuário.</p>
-                <p className="text-gray-700 mt-2">Muitos modelos de parafusadeiras da Bosch são equipados com sistemas de controle de torque, permitindo ajustes precisos, o que as torna versáteis para uma variedade de materiais e situações.</p>
-                <p className="text-gray-700 mt-2">A divisão de produtos da Bosch é interessante, com linhas distintas: a Linha Azul, voltada para profissionais, e a Linha Verde, destinada ao uso doméstico e semiprofissional.</p>
-                <p className="text-gray-700 mt-2">Essa segmentação ajuda a atender diferentes públicos de maneira mais eficaz.</p>
-                <p className="text-gray-700 mt-2">Da mesma forma, a empresa investe fortemente em baterias que promovem maior autonomia, essencial para trabalhos prolongados.</p>
-                <p className="text-gray-700 mt-2">Essa combination de inovação tecnológica e foco no conforto do usuário torna as parafusadeiras Bosch uma escolha atraente tanto para entusiastas quanto para profissionais que buscam maximizar sua produtividade nas tarefas diárias.</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Variedade de modelos */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Variedade de modelos</h2>
-            <BunnerDoMeio />
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-6">
-              <p>Tanto a Dewalt quanto a Bosch oferecem ampla gama de parafusadeiras para diferentes necessidades.</p>
-              <p>A Dewalt destaca-se pelas ferramentas robustas e de alto desempenho, voltadas a profissionais que precisam de durabilidade, como a DCD771C2.</p>
-              <p>A Bosch aposta em tecnologia e ergonomia, com modelos leves e fáceis de usar, como a GSR 12V-15, atraindo amadores e profissionais.</p>
-              <p>Além de opções profissionais, a Bosch tem alternativas mais acessíveis para reformas e montagem de móveis.</p>
-              <p>Essa variedade permite que iniciantes e experientes encontrem a ferramenta ideal.</p>
-              <p>Outro diferencial é a disponibilidade de acessórios e peças de reposição: a Bosch costuma ter vantagens, com componentes mais fáceis de achar em lojas físicas pelo Brasil, inclusive em cidades menores.</p>
-            </div>
-          </section>
-
-          {/* Ergonomia e design */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Ergonomia e design</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A ergonomia e o design das parafusadeiras são decisivos ao escolher entre Dewalt e Bosch.</p>
-              <p>A Dewalt destaca-se pela robustez e durabilidade, pensada para trabalhos pesados, mas isso pode aumentar o peso, o que reduz a mobilidade.</p>
-              <p>A Bosch aposta em inovação e modelos compactos e leves, como a GSR 12V-15, que facilitam o manuseio e reduzem o cansaço em espaços confinados.</p>
-              <p>Ambas combinam funcionalidade e estética; a Dewalt também oferece empunhaduras emborrachadas para maior conforto e pegada firme.</p>
-              <p>Para uso profissional contínuo, o peso extra da Dewalt pode valer o investimento; para tarefas gerais, as opções leves da Bosch costumam ser mais práticas.</p>
-            </div>
-          </section>
-
-          {/* Potência e desempenho */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Potência e desempenho</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Potência e desempenho das parafusadeiras influenciam a escolha entre Dewalt e Bosch.</p>
-              <p>A Dewalt traz motores robustos, indicados para tarefas exigentes e uso profissional contínuo, como construção e marcenaria.</p>
-              <p>A Bosch oferece tecnologia avançada, incluindo motores brushless, que aumentam eficiência, autonomia e durabilidade.</p>
-              <p>Seus modelos variam em potência, atendendo desde aplicações básicas até profissionais.</p>
-              <p>Avalie torque, resistência e frequência de uso para escolher a marca que melhor se adapta às suas necessidades.</p>
-            </div>
-          </section>
-
-          {/* Confiabilidade e garantia */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Confiabilidade e garantia</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A confiabilidade e a garantia são fatores-chave ao comparar Dewalt e Bosch.</p>
-              <p>A Dewalt normalmente oferece garantia de três anos, enquanto a Bosch tem garantia padrão de um ano, ampliável por mais um ano ao registrar a ferramenta no aplicativo.</p>
-              <p>As ferramentas Dewalt são reconhecidas pela durabilidade, sendo preferidas por profissionais.</p>
-              <p>A Bosch foca em inovações, como proteção contra sobrecarga, para aumentar a vida útil.</p>
-              <p>Assim, avalie garantias, reputação e termos e condições antes de decidir.</p>
-            </div>
-          </section>
-
-          {/* Preço e custo-benefício */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Preço e custo-benefício</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A Dewalt, focada em profissionais, costuma ser mais cara, refletindo durabilidade, potência e materiais de maior resistência, pensados para uso intenso e contínuo.</p>
-              <p>A Bosch oferece uma variedade maior de modelos, desde opções acessíveis para uso doméstico até ferramentas robustas voltadas ao público profissional, combinando tecnologia, ergonomia e preços competitivos.</p>
-              <p>Por isso, é importante avaliar não apenas o valor inicial, mas também o desempenho, a frequência de uso e a vida útil esperada da ferramenta.</p>
-              <p>Para uso ocasional, a Bosch pode ser uma escolha mais equilibrada; já para uso profissional e pesado, a DeWalt tende a reduzir custos de manutenção e substituição ao longo do tempo.</p>
-              <p>Independentemente da marca, comparar mais modelos ajuda a tomar uma decisão mais acertada.</p>
-              <p>Para isso, vale conferir um <a href="/melhor-parafusadeira/" className="text-blue-600 hover:underline font-medium">guia completo com as melhores parafusadeiras</a> disponíveis atualmente, onde analisamos desempenho, custo-benefício e indicações de uso para diferentes perfis.</p>
-            </div>
-          </section>
-
-          {/* Opinião dos usuários: o que dizem as avaliações reais? */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Opinião dos usuários: o que dizem as avaliações reais?</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>As avaliações de usuários ajudam a entender como cada marca se comporta no uso real.</p>
-              <p>Elas revelam impressões que variam conforme o tipo de trabalho e a experiência de cada operador.</p>
-              <p>A seguir, você verá como esses relatos se diferenciam e o que usuários destacam no dia a dia.</p>
             </div>
 
-            <div className="mt-8 space-y-8">
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">A visão de quem usa no dia a dia</h3>
-                <p className="text-gray-700">Profissionais relatam que a Dewalt se destaca por durabilidade e desempenho em condições severas, sendo preferida em construção e reformas pela potência e confiabilidade.</p>
-                <p className="text-gray-700 mt-2">A Bosch é elogiada pela eficiência, tecnologia, design leve e facilidade em tarefas repetitivas, exigindo menos esforço.</p>
-                <p className="text-gray-700 mt-2">Ambas atendem perfis distintos conforme necessidade e tipo de trabalho.</p>
-              </div>
+            {/* Ergonomia, Potência, Garantia e Custo-Benefício */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Ergonomia, Desempenho Real, Garantia e Custo-Benefício
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Ergonomia e Design</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    A Bosch concentra o centro de gravidade perto do punho em corpos menores para evitar fadiga dentro de armários, enquanto a DeWalt entrega empunhadura mais larga voltada à estabilidade sob alto torque.
+                  </p>
+                </div>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Percepção geral da Dewalt</h3>
-                <p className="text-gray-700">Percepção geral da Dewalt entre usuários é positiva: destacam robustez, confiabilidade e durabilidade mesmo em ambientes exigentes.</p>
-                <p className="text-gray-700 mt-2">Linhas XR e Flexvolt são elogiadas pela potência, e baterias (5Ah+) têm boa autonomia.</p>
-                <p className="text-gray-700 mt-2">Design ergonômico facilita o uso, embora o peso elevado possa causar fadiga em trabalhos longos.</p>
-                <p className="text-gray-700 mt-2">Críticas comuns: preço alto de kits e dificuldade em encontrar algumas peças e baterias novas no Brasil.</p>
-                <p className="text-gray-700 mt-2">Facilidade de obter reposição e assistência técnica aumenta a confiança.</p>
-                <p className="text-gray-700 mt-2">A marca investe em inovação visando resistência e funcionalidade.</p>
-                <p className="text-gray-700 mt-2 italic">Um usuário afirmou: “Tenho uma parafusadeira Dewalt 20V há 4 anos, já caiu do andaime várias vezes e continua funcionando. A bateria dura o dia inteiro.”</p>
-              </div>
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Potência e Motores Brushless</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Ambas usam motores sem escovas eficientes nas séries intermediárias e avançadas: a DeWalt puxa mais força bruta nas linhas 20V XR, e a Bosch otimiza o consumo com proteção eletrônica refinada.
+                  </p>
+                </div>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Percepção geral da Bosch</h3>
-                <p className="text-gray-700">A percepção da Bosch é majoritariamente positiva: reconhecida por inovação, tecnologia e ergonomia, especialmente nas parafusadeiras GSR, apreciadas pela leveza e facilidade de manuseio em projetos domésticos e locais apertados.</p>
-                <p className="text-gray-700 mt-2">A linha Verde é elogiada pela compatibilidade de baterias e uso doméstico, embora alguns modelos pareçam frágeis para tarefas pesadas.</p>
-                <p className="text-gray-700 mt-2">A linha BITURBO oferece potência, mas costuma ter preço superior ao de marcas como Dewalt.</p>
-                <p className="text-gray-700 mt-2">Muitos usuários consideram que durabilidade e desempenho compensam o investimento; elogiam também a facilidade de assistência técnica e peças.</p>
-                <p className="text-gray-700 mt-2">Observações comuns: registrar online para estender a garantia e relatos de uso prolongado sem problemas.</p>
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Garantia e Rede de Suporte</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    A DeWalt destaca três anos de garantia na linha profissional (e 90 dias em kits simples de entrada), enquanto a Bosch parte de um ano com extensão online via aplicativo oficial.
+                  </p>
+                </div>
+
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Preço e Retorno no Uso</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    A Bosch oferece mais degraus de preço entre 12V e 18V para pagar apenas pelo que você usa; a DeWalt custa um pouco mais na entrada, compensando quando a obra exige ritmo pesado diário.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
           <BunnerDoMeio />
 
-          {/* Opinião de profissionais vs. usuários domésticos */}
-          <section className="mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Opinião de profissionais vs. usuários domésticos</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A preferência varia: profissionais da construção tendem a escolher marcas como Dewalt pela resistência e potência.</p>
-              <p>Marceneiros e instaladores optam por Bosch pela precisão, leveza e menor fadiga.</p>
-              <p>Usuários domésticos valorizam ergonomia e facilidade, preferindo a linha Verde da Bosch para pequenos reparos.</p>
-              <p>Assim, a Bosch atende ambos os segmentos.</p>
+          {/* Opinião Real e Profissionais vs Domésticos */}
+          <section className="my-14 space-y-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              O Que Dizem Profissionais e Usuários Domésticos
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Em canteiros de obra, serralherias e carpintarias estruturais, quem usa ferramentas diariamente aponta a DeWalt XR e FlexVolt como sinônimos de resistência contra poeira, impacto e queda de escada, apesar do peso extra no braço.
+              </p>
+              <p className="leading-relaxed">
+                Já marceneiros de móveis planejados, instaladores de elétrica e técnicos de acabamento costumam preferir a Bosch Linha Azul pelo gatilho mais progressivo, corpo enxuto em espaços apertados e facilidade de reposição local.
+              </p>
+              <p className="leading-relaxed">
+                Para uso doméstico eventual, ambas atendem bem em versões de 12V ou kits de entrada — vale conferir nosso comparativo entre{' '}
+                <a href="/qual-a-melhor-parafusadeira-12v-ou-20v/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira 12V ou 20V
+                </a>{' '}
+                e as opções de{' '}
+                <a href="/melhor-parafusadeira-20v/" className="text-[#854d0e] font-semibold hover:underline">
+                  melhor parafusadeira 20V
+                </a>{' '}
+                antes de escolher a faixa de força.
+              </p>
             </div>
           </section>
 
-          {/* Prós e Contras */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Prós e Contras</h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h3 className="text-xl font-bold text-green-800 mb-4 flex items-center gap-2"><Check className="w-5 h-5"/> Prós da Dewalt</h3>
-                <p className="text-gray-700">Quando se trata de Dewalt, os prós incluem robustez e durabilidade para uso pesado, ergonomia que reduz cansaço, ampla gama de ferramentas, inovações como baterias Flexvolt e Powerstack que aumentam potência e autonomia, garantia de três anos sem burocracia, boa reputação e suporte ao cliente, e a consolidada linha XR.</p>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h3 className="text-xl font-bold text-red-800 mb-4 flex items-center gap-2"><X className="w-5 h-5"/> Contras da Dewalt</h3>
-                <p className="text-gray-700">Apesar da qualidade, ferramentas Dewalt têm contras: preço elevado, peso maior causando fadiga, suporte técnico variável por região, variedade limitada para hobbistas, dificuldade em obter peças de reposição em alguns mercados e disponibilidade restrita de modelos como Powerstack no Brasil.</p>
-              </div>
-            </div>
+          {/* Prós e Contras Bosch vs DeWalt */}
+          <section className="mb-14 space-y-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              Prós e Contras de Cada Marca na Prática
+            </h2>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h3 className="text-xl font-bold text-green-800 mb-4 flex items-center gap-2"><Check className="w-5 h-5"/> Prós da Bosch</h3>
-                <p className="text-gray-700">A Bosch é reconhecida por qualidade e inovação em ferramentas, com durabilidade, materiais superiores, tecnologias como KickBack Control e conectividade por app.</p>
-                <p className="text-gray-700 mt-2">Oferece ergonomia, ampla assistência técnica no Brasil, baterias ProCORE, plataforma compatível com outras marcas e preços competitivos nas linhas profissional e intermediária.</p>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h3 className="text-xl font-bold text-red-800 mb-4 flex items-center gap-2"><X className="w-5 h-5"/> Contras da Bosch</h3>
-                <p className="text-gray-700">Preço elevado; Linha Verde pouco durável para uso pesado; garantia exige cadastro online; suporte ao cliente inconsistente; variedade extensa confunde iniciantes; algumas parafusadeiras têm torque inferior; modelos BITURBO podem custar tanto quanto Dewalt; manutenção e peças dependem de disponibilidade regional.</p>
-              </div>
-            </div>
-          </section>
-
-          {/* Quando escolher Dewalt? */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Quando escolher Dewalt?</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>As parafusadeiras Dewalt são melhores para quem precisa de ferramentas robustas e duráveis, especialmente em ambientes severos como construção civil.</p>
-              <p>Oferece alto desempenho, torque, autonomia e variedade; indicada para uso intensivo, priorizando eficiência e segurança.</p>
-            </div>
-          </section>
-
-          {/* Quando escolher Bosch? */}
-          <section className="mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Quando escolher Bosch?</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>A Bosch é ideal quando você precisa de versatilidade, tecnologia avançada e ergonomia.</p>
-              <p>Oferece ferramentas para bricolagem e uso profissional, com precisão, conectividade, assistência técnica eficiente e ampla disponibilidade de peças, combinando qualidade e facilidade de uso.</p>
-            </div>
-          </section>
-
-          {/* Perguntas e Respostas Frequentes (FAQ) */}
-          <section className="mb-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Perguntas e Respostas Frequentes (FAQ)</h2>
-            
-            <div className="space-y-6">
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Qual é mais forte: Dewalt ou Bosch?</h3>
-                <p className="text-gray-700">Dewalt oferece maior torque e robustez para trabalhos pesados; Bosch equilibra força com controle e precisão.</p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-200 space-y-3">
+                <h3 className="font-bold text-green-900 flex items-center gap-2 text-lg">
+                  <CheckIcon className="w-5 h-5 text-green-700 shrink-0" />
+                  <span>Pontos Fortes da DeWalt</span>
+                </h3>
+                <ul className="space-y-2 text-green-800 text-sm list-disc pl-5">
+                  <li>Torque elevado e estável em madeiras duras, ferro e concreto leve</li>
+                  <li>Carcaça muito resistente para rotina severa em canteiros de obra</li>
+                  <li>Garantia de até 3 anos nas linhas profissionais e ampla rede técnica</li>
+                  <li>Ecossistema consolidado nas plataformas 20V MAX XR e FlexVolt</li>
+                </ul>
               </div>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Qual bateria dura mais, Dewalt ou Bosch?</h3>
-                <p className="text-gray-700">Dewalt geralmente oferece maior duração em trabalhos pesados; Bosch tem baterias eficientes com gerenciamento de energia.</p>
-                <p className="text-gray-700 mt-2">Escolha depende da intensidade.</p>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-200 space-y-3">
+                <h3 className="font-bold text-red-900 flex items-center gap-2 text-lg">
+                  <XIcon className="w-5 h-5 text-red-700 shrink-0" />
+                  <span>Limitações da DeWalt</span>
+                </h3>
+                <ul className="space-y-2 text-red-800 text-sm list-disc pl-5">
+                  <li>Modelos 20V tradicionais pesam mais em montagens longas acima dos ombros</li>
+                  <li>Vários códigos terminados em B chegam sem bateria nem carregador</li>
+                  <li>Linhas premium como baterias Powerstack têm oferta mais restrita no país</li>
+                </ul>
               </div>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Dewalt tem controle eletrônico nas ferramentas?</h3>
-                <p className="text-gray-700">Sim, a Dewalt usa controle eletrônico em várias ferramentas, melhorando precisão e eficiência.</p>
+              <div className="bg-green-50 p-6 rounded-xl border border-green-200 space-y-3">
+                <h3 className="font-bold text-green-900 flex items-center gap-2 text-lg">
+                  <CheckIcon className="w-5 h-5 text-green-700 shrink-0" />
+                  <span>Pontos Fortes da Bosch</span>
+                </h3>
+                <ul className="space-y-2 text-green-800 text-sm list-disc pl-5">
+                  <li>Ergonomia leve e comprimento enxuto ideal para nichos e armários</li>
+                  <li>Controles eletrônicos inteligentes como KickBack Control e embreagem precisa</li>
+                  <li>Baterias ProCORE com ótimo gerenciamento térmico entre recargas</li>
+                  <li>Maior facilidade para achar brocas, bits e peças em lojas físicas no Brasil</li>
+                </ul>
               </div>
 
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Qual das duas tem maior rede de assistência técnica no Brasil?</h3>
-                <p className="text-gray-700">A Dewalt possui maior rede de assistência técnica no Brasil.</p>
-              </div>
-
-              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Qual marca tem mais acessórios disponíveis no Brasil?</h3>
-                <p className="text-gray-700">Bosch oferece maior diversidade de acessórios no Brasil em várias categorias.</p>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-200 space-y-3">
+                <h3 className="font-bold text-red-900 flex items-center gap-2 text-lg">
+                  <XIcon className="w-5 h-5 text-red-700 shrink-0" />
+                  <span>Limitações da Bosch</span>
+                </h3>
+                <ul className="space-y-2 text-red-800 text-sm list-disc pl-5">
+                  <li>Segmentação entre Linha Verde e Linha Azul confunde iniciantes na compra</li>
+                  <li>Extensão da garantia exige cadastro online dentro do prazo da marca</li>
+                  <li>Série avançada BITURBO exige investimento elevado próximo ao topo da DeWalt</li>
+                </ul>
               </div>
             </div>
           </section>
 
-        </div>
+          {/* Quando escolher cada uma */}
+          <section className="mb-14 grid md:grid-cols-2 gap-6">
+            <div className="bg-yellow-50 p-6 rounded-2xl border border-[#FFD700] space-y-3">
+              <h2 className="text-xl font-bold text-[#1a1a1a]">Quando Escolher DeWalt</h2>
+              <p className="text-gray-800 text-sm leading-relaxed">
+                Vá de DeWalt quando sua rotina envolve obra pesada, telhados, carpintaria estrutural, parafusos sextavados longos e quedas eventuais onde carcaça robusta e torque sustentado valem mais do que leveza extrema.
+              </p>
+              <p className="text-gray-800 text-sm leading-relaxed">
+                Se optar pela marca amarela em marketplace, confira sempre o guia para{' '}
+                <a href="/como-saber-se-a-parafusadeira-dewalt-e-original/" className="text-[#854d0e] font-semibold hover:underline">
+                  identificar se a DeWalt é original
+                </a>{' '}
+                antes de concluir o pedido.
+              </p>
+            </div>
+
+            <div className="bg-gray-100 p-6 rounded-2xl border border-gray-300 space-y-3">
+              <h2 className="text-xl font-bold text-[#1a1a1a]">Quando Escolher Bosch</h2>
+              <p className="text-gray-800 text-sm leading-relaxed">
+                Escolha Bosch se você monta móveis planejados, trabalha em espaços estreitos, valoriza ergonomia leve no fim do dia ou quer encontrar brocas, bits e assistência rapidamente em qualquer cidade.
+              </p>
+              <p className="text-gray-800 text-sm leading-relaxed">
+                Para uso profissional constante, dê preferência aos modelos da Linha Azul Heavy Duty em vez das opções verdes de entrada.
+              </p>
+            </div>
+          </section>
+
+          {/* Erros Comuns na Comparação */}
+          <section className="mb-14 bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+              <span>Erros Comuns ao Comparar Bosch e DeWalt</span>
+            </h2>
+            <ul className="space-y-3 text-gray-800 text-sm sm:text-base list-disc pl-5">
+              <li>Comparar uma Bosch 12V de montagem contra uma DeWalt 20V XR pesada — cada marca precisa ser medida dentro da mesma classe de voltagem e torque.</li>
+              <li>Comprar uma Bosch da Linha Verde pensando ter a mesma resistência de canteiro da Linha Azul profissional.</li>
+              <li>Esquecer de verificar a tensão do carregador (bivolt vs. 220V dedicado) e se o kit acompanha baterias ou vem como ferramenta avulsa.</li>
+            </ul>
+          </section>
+
+          {/* Dica Prática do Especialista */}
+          <section className="mb-16">
+            <div className="bg-yellow-50 border border-[#FFD700] rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/andre-carvalho.webp"
+                  alt="André Carvalho, especialista em ferramentas do Guia Mestre"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Não compre a primeira máquina pelo nome da marca isolado: olhe qual ecossistema de ferramentas sem fio você pretende expandir nos próximos dois anos, porque compartilhar as mesmas baterias de 18V ou 20V é onde mora a maior economia real.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Se você faz mais móveis em casa ou oficina limpa, a Bosch GSB 185-LI ou 12V Azul costuma ser mais gostosa de segurar; se o foco é obra bruta e alvenaria pesada, a DeWalt DCD7781 ou DCD996 entrega mais margem de resistência.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/andre-carvalho/" className="underline hover:text-[#1a1a1a]">
+                      André Carvalho
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">
+              Perguntas Frequentes: Bosch ou DeWalt?
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Conclusão */}
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              Conclusão: Afinal, Bosch ou DeWalt?
+            </h2>
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Não existe vencedora absoluta fora do contexto da sua bancada: a Bosch vence em ergonomia compacta, controle eletrônico em montagens precisas e facilidade de encontrar acessórios em lojas físicas pelo Brasil.
+              </p>
+              <p className="leading-relaxed">
+                A DeWalt leva vantagem na resistência estrutural para obras intensas, torque sustentado em madeira maciça ou alvenaria e garantia de fábrica estendida nas linhas profissionais.
+              </p>
+              <p className="leading-relaxed">
+                Compare modelos equivalentes na mesma faixa de voltagem, verifique o kit de baterias incluído e escolha a marca que melhor acompanha o ritmo real do seu trabalho.
+              </p>
+            </div>
+          </section>
+        </article>
       </div>
+      <ExitIntentPopup />
     </div>
   );
 };

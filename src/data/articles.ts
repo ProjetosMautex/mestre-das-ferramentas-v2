@@ -79,112 +79,112 @@ export const articles: Article[] = [
     excerpt: "Avaliamos 9 kits de brocas mistas e dedicadas por material (aço rápido, vídea, carbono e titânio), diâmetro e durabilidade real."
   },
   {
-    title: "As 9 Melhores Brocas para Madeira em 2026 (Furam Rápido e com Precisão)",
+    title: "Melhores Brocas para Madeira em 2026: 9 Opções para Marcenaria",
     url: "/melhor-broca-para-madeira/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-broca-para-madeira_.webp",
-    excerpt: "Escolher a broca certa para trabalhar com madeira pode fazer toda a diferença em seus projetos. Com tantas opções disponíveis no mercado, encontrar a ferramenta ideal que fure rápido e com precisão é essencial."
+    excerpt: "Comparamos 9 conjuntos de Bosch, Irwin, Sparta, Vonder, EDA e Fertak entre brocas de 3 pontas, chatas, Forstner e serpentina."
   },
   {
-    title: "Top 10 Melhores Brocas para Ferro e Aço em 2026 (Aço Rápido, Copo e mais)",
+    title: "Melhores Brocas para Ferro e Aço em 2026: 9 Opções Testadas",
     url: "/melhor-broca-para-ferro/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-broca-para-ferro.webp",
-    excerpt: "Escolher a broca certa para trabalhar com ferro e aço pode ser um desafio, especialmente com tantas opções disponíveis no mercado."
+    excerpt: "Avaliamos 9 opções entre aço rápido HSS, banho de titânio e brocas escalonadas de Bosch, MTX, Lorben, Neiko, TNT e Eda."
   },
   {
-    title: "Como destravar uma parafusadeira (passo a passo simples e rápido)",
+    title: "Como Destravar Parafusadeira com Segurança: Guia Passo a Passo",
     url: "/como-destravar-parafusadeira/",
     image: "/images/blog/melhor-furadeira/como-destravar-parafusadeira.webp",
-    excerpt: "Se você já se deparou com uma parafusadeira travada no meio de um projeto, sabe como isso pode ser frustrante. O bom é que essa situação é mais comum do que parece e, na maioria das vezes, tem solução simples."
+    excerpt: "Veja como identificar a causa do travamento no mandril, aplicar limpeza seca com desengripante e destravar sem empenar o eixo."
   },
   {
-    title: "As 9 Melhores Parafusadeiras DeWalt em 2026: Modelos testados e aprovados",
+    title: "Melhores Parafusadeiras DeWalt em 2026: 9 Modelos Analisados",
     url: "/melhor-parafusadeira-dewalt/",
     image: "/images/blog/melhor-furadeira/Melhor-parafusadeira-dewalt.webp",
-    excerpt: "Descubra qual é a melhor parafusadeira DeWalt e escolha o modelo ideal para o seu tipo de projeto."
+    excerpt: "Comparamos 9 modelos DeWalt das linhas 12V MAX, Atomic e XR 20V por torque em Nm, baterias inclusas, mandril e aplicação na bancada."
   },
   {
-    title: "Parafusadeira 12V ou 20V: qual é melhor? Testei e explico a diferença real",
+    title: "Parafusadeira 12V ou 20V: Diferença Real e Como Escolher",
     url: "/qual-a-melhor-parafusadeira-12v-ou-20v/",
     image: "/images/blog/melhor-furadeira/Qual-a-melhor-parafusadeira-12v-ou-20v.webp",
-    excerpt: "Se você está em busca da parafusadeira ideal para suas necessidades, provavelmente já se deparou com a dúvida entre modelos de 12V e 20V."
+    excerpt: "Compare torque, peso, mandril e autonomia entre plataformas de 12V e 20V (18V nominal) para acertar na escolha para sua bancada."
   },
   {
-    title: "Como usar uma Parafusadeira do jeito certo (guia simples e rápido)",
+    title: "Como Usar Parafusadeira do Jeito Certo: Guia Passo a Passo",
     url: "/como-usar-parafusadeira/",
     image: "/images/blog/melhor-furadeira/como-usar-parafusadeira.webp",
-    excerpt: "Se você já se deparou com a necessidade de montagens ou reparos em casa, provavelmente pensou na praticidade de uma parafusadeira."
+    excerpt: "Veja como regular o torque, prender bits no mandril, dosar o gatilho e evitar parafusos espanados desde o primeiro uso."
   },
   {
-    title: "Como Usar Furadeira: Guia Simples para Quem Está Começando",
+    title: "Como Usar Furadeira Sem Erros: Guia Prático de Segurança",
     url: "/como-usar-furadeira/",
     image: "/images/blog/melhor-furadeira/como-usar-furadeira.webp",
-    excerpt: "Se você está começando a se aventurar em projetos de bricolagem, aprender a usar uma furadeira é essencial."
+    excerpt: "Veja como escolher a broca exata para parede, madeira ou ferro, prender a haste no mandril sem trepidar e usar o impacto sem trincar."
   },
   {
-    title: "Como escolher parafusadeira: veja dicas para acertar",
+    title: "Como Escolher Parafusadeira: 9 Critérios para Não Errar na Compra",
     url: "/como-escolher-parafusadeira/",
     image: "/images/blog/melhor-furadeira/Como-escolher-parafusadeira.webp",
-    excerpt: "Escolher a parafusadeira ideal pode parecer um desafio, especialmente com tantas opções disponíveis no mercado."
+    excerpt: "Saiba avaliar torque em Nm, voltagem, amperagem (Ah), motor brushless, função impacto e acessórios antes de comprar sua parafusadeira."
   },
   {
-    title: "Qual a melhor parafusadeira: Bosch ou DeWalt? Comparativo completo",
+    title: "Parafusadeira Bosch ou DeWalt: Qual Vale Mais a Pena?",
     url: "/qual-a-melhor-parafusadeira-bosch-ou-dewalt/",
     image: "/images/blog/melhor-furadeira/Qual-a-melhor-parafusadeira-bosch-ou-dewalt.webp",
-    excerpt: "Na hora de escolher uma parafusadeira, as marcas Bosch e DeWalt costumam estar entre as preferidas dos consumidores. Mas afinal, qual delas realmente se destaca?"
+    excerpt: "Comparamos Bosch e DeWalt lado a lado em ergonomia, torque, baterias, garantia no Brasil e disponibilidade de acessórios."
   },
   {
-    title: "Como furar madeira com parafusadeira (passo a passo simples e seguro)",
+    title: "Como Furar Madeira com Parafusadeira Sem Lascar: Guia Prático",
     url: "/como-furar-madeira-com-parafusadeira/",
     image: "/images/blog/melhor-furadeira/Como-furar-madeira-com-parafusadeira.webp",
-    excerpt: "Furar madeira pode parecer uma tarefa complicada, mas com as ferramentas adequadas e um pouco de orientação, você pode fazê-lo de forma simples e segura."
+    excerpt: "Veja qual broca escolher, como ajustar marcha e torque, alinhar o furo a 90° e evitar que a madeira estoure na saída."
   },
   {
-    title: "Como tirar parafuso espanado com parafusadeira (guia rápido e fácil)",
+    title: "Como Tirar Parafuso Espanado com Parafusadeira: 7 Técnicas Seguras",
     url: "/como-tirar-parafuso-espanado-com-parafusadeira/",
     image: "/images/blog/melhor-furadeira/como-tirar-parafuso-espanado-com-parafusadeira.webp",
-    excerpt: "Lidar com um parafuso espanado pode ser frustrante. Aprenda técnicas simples para remover parafusos danificados de forma eficiente usando uma parafusadeira."
+    excerpt: "Do elástico largo e arco de serra até o extrator de rosca inversa: escolha o método ideal pelo desgaste sem estragar a peça."
   },
   {
-    title: "Como tirar e trocar a bateria da parafusadeira — guia rápido e seguro",
+    title: "Como Tirar a Bateria da Parafusadeira Sem Quebrar a Trava",
     url: "/como-tirar-a-bateria-da-parafusadeira/",
     image: "/images/blog/melhor-furadeira/como-tirar-a-bateria-da-parafusadeira.webp",
-    excerpt: "Se você possui uma parafusadeira, sabe que a bateria é um componente essencial para o seu funcionamento. Aprenda passo a passo como remover e substituir a bateria da sua parafusadeira."
+    excerpt: "Veja o jeito certo de remover e encaixar baterias de base reta ou alongada no punho, limpar contatos e evitar danos às células."
   },
   {
-    title: "Como usar furadeira com parafusadeira: guia simples para não errar",
+    title: "Como Usar Furadeira com Parafusadeira: Do Mandril ao Torque Ideal",
     url: "/como-usar-furadeira-com-parafusadeira/",
     image: "/images/blog/melhor-furadeira/como-usar-furadeira-com-parafusadeira.webp",
-    excerpt: "Se você já se deparou com a necessidade de montar um móvel ou fazer uma pequena reforma em casa, provavelmente sentiu a dúvida na hora de usar a furadeira ou a parafusadeira."
+    excerpt: "Aprenda na prática a ajustar o mandril, escolher a broca ou bit certo e regular torque e marcha para furar e parafusar sem danos."
   },
   {
-    title: "Qual a Diferenca Entre Parafusadeira e Furadeira? Entenda de Uma Vez por Todas",
+    title: "Qual a Diferença Entre Parafusadeira e Furadeira? Compare Torque, RPM e Uso",
     url: "/qual-a-diferenca-entre-parafusadeira-e-furadeira/",
     image: "/images/blog/melhor-furadeira/qual-a-diferenca-entre-parafusadeira-e-furadeira.webp",
-    excerpt: "Apesar de parecerem semelhantes, cada uma tem suas funções específicas e características que atendem a diferentes necessidades."
+    excerpt: "Compare rotação (RPM), embreagem de torque e função impacto entre furadeira e parafusadeira para acertar na ferramenta e nos acessórios."
   },
   {
-    title: "Como Escolher uma Furadeira: O Que Realmente Importa",
+    title: "Como Escolher uma Furadeira Sem Errar: Potência, Mandril e Impacto",
     url: "/como-escolher-furadeira/",
     image: "/images/blog/melhor-furadeira/como-escolher-furadeira.webp",
-    excerpt: "Escolher uma furadeira pode parecer uma tarefa simples, mas a quantidade de modelos e características disponíveis no mercado pode deixar qualquer um confuso."
+    excerpt: "Compare potência em Watts ou Volts, mandril de 3/8 e 1/2 polegada, função impacto e modelos a bateria ou fio para acertar na escolha."
   },
   {
-    title: "Torque para Parafusadeira: o que é, para que serve e qual o melhor",
+    title: "Qual o Melhor Torque para Parafusadeira: Tabela de Nm e Ajuste Certo",
     url: "/qual-o-melhor-torque-para-parafusadeira/",
     image: "/images/blog/melhor-furadeira/Qual-o-melhor-torque-para-parafusadeira.webp",
-    excerpt: "Descubra para que serve e qual o melhor torque para a parafusadeira"
+    excerpt: "Veja a tabela de torque ideal em Nm para MDF, madeira maciça e metal e aprenda a regular o anel da parafusadeira sem espanar roscas."
   },
   {
-    title: "Como usar a furadeira para colocar cortina: passo a passo simples e seguro",
+    title: "Como Usar a Furadeira para Colocar Cortina: Nivelamento, Buchas e Fixação Segura",
     url: "/como-usar-furadeira-para-colocar-cortina/",
     image: "/images/blog/melhor-furadeira/como-usar-furadeira-para-colocar-cortina_.webp",
-    excerpt: "Instalar cortinas pode parecer uma tarefa complicada, mas com a ferramenta certa e um guia simples, você pode transformar qualquer ambiente rapidamente."
+    excerpt: "Passo a passo completo para marcar com nível de bolha, escolher broca e bucha por parede ou gesso e instalar varão ou persiana sem erros."
   },
   {
-    title: "Como furar parede com furadeira: guia simples para não errar",
+    title: "Como Furar Parede com Furadeira: Broca Certa, Profundidade e Zero Danos",
     url: "/como-furar-parede-com-furadeira/",
     image: "/images/blog/melhor-furadeira/Como-furar-parede-com-furadeira.webp",
-    excerpt: "Furar uma parede pode parecer uma tarefa simples, mas é preciso ter cuidado para evitar danos e frustrações."
+    excerpt: "Veja como identificar o tipo de parede, desviar de canos e conduítes, acertar broca e bucha e furar em 90 graus sem sujeira."
   },
   {
     title: "Como furar parede de concreto com furadeira: passo a passo simples e seguro",

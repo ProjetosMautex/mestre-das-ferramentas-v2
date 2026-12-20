@@ -4,12 +4,11 @@ import { ComoEscolherFuradeira } from '../components/ComoEscolherFuradeira';
 ---
 
 <Layout 
-  title="Como Escolher Furadeira: Guia Completo para Não Errar na Compra"
-  description="Dúvidas de qual furadeira comprar? Aprenda a analisar potência, mandril, funções de impacto e se vale a pena investir em modelos a bateria ou cabo."
+  title="Como Escolher uma Furadeira Sem Errar: Potência, Mandril e Impacto"
+  description="Descubra como escolher uma furadeira ideal para cada material: compare Watts vs. Volts, mandril de 3/8 ou 1/2, impacto e modelos a bateria ou com fio."
 >
   <main>
-    {/* client:load garante a interatividade dos filtros ou comparativos de especificações */}
-    <ComoEscolherFuradeira client:load />
+    <ComoEscolherFuradeira client:idle />
   </main>
 </Layout>
 

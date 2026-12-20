@@ -2,11 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { MelhorBrocaParaMadeira } from '../components/MelhorBrocaParaMadeira';
 
-const title = "As 9 Melhores Brocas para Madeira em 2026 (Furam Rápido e com Precisão)";
-const description = "Escolher a broca certa para trabalhar com madeira pode fazer toda a diferença em seus projetos.";
+const title = "Melhores Brocas para Madeira em 2026: 9 Opções para Marcenaria";
+const description = "Comparamos 9 jogos de broca para madeira entre modelos de 3 pontas, chatas, Forstner e serpentina para furar MDF, pinus e vigas sem lascar.";
 ---
 
 <Layout title={title} description={description}>
-  {/* O client:load é necessário para que os ícones do Lucide e interações funcionem */}
-  <MelhorBrocaParaMadeira client:load />
+  <MelhorBrocaParaMadeira client:idle />
 </Layout>

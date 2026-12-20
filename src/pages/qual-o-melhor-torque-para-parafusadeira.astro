@@ -4,12 +4,11 @@ import { QualOMelhorTorqueParaParafusadeira } from '../components/QualOMelhorTor
 ---
 
 <Layout 
-  title="Qual o Melhor Torque para Parafusadeira? Guia de Newton-metro (Nm)"
-  description="Entenda o que é o torque (Nm) e saiba como escolher a força certa para cada trabalho, desde móveis delicados até furos em alvenaria."
+  title="Qual o Melhor Torque para Parafusadeira: Tabela de Nm e Ajuste Certo"
+  description="Aprenda como ajustar o torque da parafusadeira em Newton-metros (Nm) para cada material, evite parafusos espanados e descubra a força ideal na compra."
 >
   <main>
-    {/* client:load é essencial para tabelas comparativas ou calculadoras de torque que o React possa ter */}
-    <QualOMelhorTorqueParaParafusadeira client:load />
+    <QualOMelhorTorqueParaParafusadeira client:idle />
   </main>
 </Layout>
 

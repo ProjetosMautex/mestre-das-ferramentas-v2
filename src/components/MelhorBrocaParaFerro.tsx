@@ -1,702 +1,1507 @@
-import React from 'react';
-
+import React, { useState } from 'react';
+import { products } from '../data/products';
+import { AffiliateCard } from './AffiliateCard';
 import { BunnerDoMeio } from './BunnerDoMeio';
-import { products, type ProductId } from '../data/products';
-import { Check, X } from 'lucide-react';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface MetalBitShowcaseItem {
+  id: string;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const metalBitShowcaseItems: MetalBitShowcaseItem[] = [
+  {
+    id: 'eda-9tg-misto-16',
+    productId: 'Jogo de Brocas mistas 16 peças – Eda',
+    shortName: 'Brocas em Jogo 16 Peças (9TG)',
+    category: 'Kit Misto para Casa e Serralheria',
+    score: '9.0',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-16-pecas-–-Eda.webp',
+  },
+  {
+    id: 'mtx-escalonada-4-12',
+    productId: 'Broca Escalonada 4 a 12 mm MTX',
+    shortName: 'Broca Escalonada 4 a 12 mm MTX',
+    category: '9 Medidas em Chapas Finas',
+    score: '9.3',
+    thumbImage: '/images/blog/melhor-parafusadeira/Broca-Escalonada-4-a-12-mm-MTX.webp',
+  },
+  {
+    id: 'mtx-hss-titanio-3-8',
+    productId: 'Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX',
+    shortName: 'MTX HSS Titânio 3 a 8 mm (5 Peças)',
+    category: 'Aço Rápido com Banho de Titânio',
+    score: '9.1',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/Jogo-de-Brocas-Aco-Rapido-para-Metal-3-a-8-mm-5-Pecas-MTX.webp',
+  },
+  {
+    id: 'lorben-escalonada-4-32',
+    productId: 'LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210',
+    shortName: 'Lorben Escalonada Espiral 4 a 32 mm',
+    category: '15 Degraus / Haste Hexagonal',
+    score: '9.4',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/LORBEN-Broca-Escalonada-Espiral-Profissional-de-4-a-32-mm-｜-GT6210.webp',
+  },
+  {
+    id: 'neiko-escalonada-5-pecas',
+    productId: 'NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A',
+    shortName: 'Neiko 10197A Escalonadas (5 Peças)',
+    category: '50 Diâmetros / Inox e Chapas',
+    score: '9.7',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/NEIKO-Conjunto-de-Brocas-Escalonadas-5-Pecas-｜-10197A.webp',
+  },
+  {
+    id: 'bosch-xline-33',
+    productId: 'Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch',
+    shortName: 'Bosch X-Line 33 Peças (Com Bits)',
+    category: 'Oficina Organizada / Uso Misto',
+    score: '9.6',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/Bosch-｜-Kit-de-Pontas-e-Brocas-X-Line-33-Pecas-Bosch.webp',
+  },
+  {
+    id: 'eda-polegadas-13',
+    productId: 'Brocas Em Jogo Com 13 Peças Polegadas – Eda',
+    shortName: 'Eda HSS Polegadas (13 Peças)',
+    category: 'Melhor Custo por Unidade (HSS 4241)',
+    score: '8.9',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/Brocas-Em-Jogo-Com-13-Pecas-Polegadas-–-Eda-Melhor-preco-no-valor-unitario.webp',
+  },
+  {
+    id: 'tnt-hss-25-pecas',
+    productId: 'Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT',
+    shortName: 'TNT HSS 1,0 a 13 mm (25 Peças)',
+    category: 'Maior Variedade em Estojo Metálico',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/Kit-Jogo-De-Brocas-para-ferro-com-25-pcs-Hss-Pmetais-de-10mm-a-13mm-–-TNT-Alta-diversidade-de-tamanhos.webp',
+  },
+  {
+    id: 'bosch-metal-mini-7',
+    productId: 'Jogo de brocas Metal Mini X-Line 2-10mm – Bosch',
+    shortName: 'Bosch Metal Mini X-Line (2 a 10 mm)',
+    category: 'Melhor Acabamento HSS Compacto',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-parafusadeira-custo-beneficio/Jogo-de-brocas-Metal-Mini-X-Line-2-10mm-–-Bosch-Otima-avaliacao.webp',
+  },
+];
+
+const comparativeRows = [
+  {
+    model: '9TG / EDA Misto 16 Peças',
+    type: 'Misto (6 Metal + Madeira + Vídea)',
+    pieces: '16 peças',
+    range: '2 a 8 mm (metal)',
+    coating: 'HSS Padrão',
+    bestFor: 'Reparos gerais na garagem',
+  },
+  {
+    model: 'MTX Escalonada 4–12 mm',
+    type: 'Escalonada Espiral',
+    pieces: '1 peça (9 degraus)',
+    range: '4 a 12 mm (passo 1 mm)',
+    coating: 'HSS Nitreto de Titânio',
+    bestFor: 'Chapas finas e caixas elétricas',
+  },
+  {
+    model: 'MTX HSS Titânio 5 Peças',
+    type: 'Helicoidal Metal',
+    pieces: '5 peças',
+    range: '3, 4, 5, 6 e 8 mm',
+    coating: 'HSS Nitreto de Titânio',
+    bestFor: 'Perfis metálicos e alumínio',
+  },
+  {
+    model: 'Lorben GT6210',
+    type: 'Escalonada Espiral',
+    pieces: '1 peça (15 degraus)',
+    range: '4 a 32 mm',
+    coating: 'HSS Titânio / Haste Hex',
+    bestFor: 'Furos largos até 32 mm em chapa',
+  },
+  {
+    model: 'Neiko 10197A',
+    type: 'Escalonada 2 Flautas',
+    pieces: '5 peças (50 medidas)',
+    range: '1/8" a 1-3/8"',
+    coating: 'HSS Titânio / Haste 3 Faces',
+    bestFor: 'Serralheria fina, cobre e inox fino',
+  },
+  {
+    model: 'Bosch X-Line 33 Peças',
+    type: 'Misto + Bits + Escareador',
+    pieces: '33 peças',
+    range: '2 a 5 mm (metal HSS)',
+    coating: 'HSS Bosch',
+    bestFor: 'Montagem e manutenção completa',
+  },
+  {
+    model: 'EDA 13 Peças Polegadas',
+    type: 'Helicoidal 135°',
+    pieces: '13 peças',
+    range: '1/16" a 1/4" (1,6 a 6,3 mm)',
+    coating: 'HSS 4241',
+    bestFor: 'Menor custo por broca',
+  },
+  {
+    model: 'TNT 25 Peças Estojo Metálico',
+    type: 'Helicoidal Metal',
+    pieces: '25 peças',
+    range: '1,0 a 13,0 mm (passo 0,5 mm)',
+    coating: 'HSS Polido',
+    bestFor: 'Bancada que precisa de toda bitola',
+  },
+  {
+    model: 'Bosch Metal Mini X-Line',
+    type: 'Helicoidal Metal',
+    pieces: '7 peças',
+    range: '2, 3, 4, 5, 6, 8 e 10 mm',
+    coating: 'HSS Retificado',
+    bestFor: 'Furos limpos e alta confiabilidade',
+  },
+];
+
+const metalBitTypesRows = [
+  {
+    bitType: 'HSS Padrão (Aço Rápido)',
+    heatResistance: 'Moderada (pede óleo de corte)',
+    thickness: 'Chapas finas a barras maciças',
+    idealFor: 'Ferro doce, alumínio, latão e aço carbono leve',
+  },
+  {
+    bitType: 'HSS com Titânio (TiN)',
+    heatResistance: 'Alta (reduz atrito superficial)',
+    thickness: 'Chapas e perfis médios',
+    idealFor: 'Furos repetitivos com menor desgaste da aresta',
+  },
+  {
+    bitType: 'HSS-Co (Liga de Cobalto)',
+    heatResistance: 'Muito alta',
+    thickness: 'Barras grossas e chapas rígidas',
+    idealFor: 'Aço inoxidável, ferro fundido e ligas endurecidas',
+  },
+  {
+    bitType: 'Escalonada (Cônica)',
+    heatResistance: 'Boa em baixa rotação',
+    thickness: 'Somente chapas até 3–4 mm',
+    idealFor: 'Alargar ou abrir vários diâmetros sem trocar broca',
+  },
+  {
+    bitType: 'Serra Copo Bi-Metal',
+    heatResistance: 'Boa com fluido refrigerante',
+    thickness: 'Chapas e tubos de parede média',
+    idealFor: 'Aberturas grandes acima de 20 mm com menor esforço',
+  },
+  {
+    bitType: 'Escariadora para Metal',
+    heatResistance: 'Moderada em RPM baixa',
+    thickness: 'Entrada do furo',
+    idealFor: 'Remover rebarbas e embutir cabeça chata de parafuso',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Qual a diferença entre broca para ferro e broca de madeira ou concreto?',
+    paragraphs: [
+      'A broca para ferro usa aço rápido (HSS) temperado e ponta chanfrada em 118° ou 135° para cisalhar metal sem derreter ou perder o fio com o atrito.',
+      'Já a broca de madeira tem ponta agulha central que rasga ou quebra ao encostar em aço, enquanto a broca de vídea é feita para concreto sob impacto e esmaga o metal sem cortar limpo.',
+    ],
+  },
+  {
+    question: 'Qual a melhor broca para furar ferro fundido ou furo de 8 mm em aço rígido?',
+    paragraphs: [
+      'Para ferro fundido e aço mais duro, dê preferência a brocas HSS com revestimento de titânio ou liga de cobalto (HSS-Co), porque suportam temperaturas maiores sem destemperar.',
+      'Em furos a partir de 8 mm no aço rígido, faça primeiro um furo piloto de 3 mm ou 4 mm para guiar o corte e reduzir a carga sobre o motor.',
+    ],
+  },
+  {
+    question: 'Como usar óleo de corte e qual rotação escolher para não queimar a broca?',
+    paragraphs: [
+      'Metais exigem rotação baixa a média e avanço contínuo: girar no gatilho máximo sem óleo azulada a ponta e endurece o aço no local do furo (encruamento).',
+      'Pingue óleo de corte ou fluido lubrificante diretamente na marcação feita com punção antes de furar e reponha sempre que o cavaco sair seco.',
+    ],
+  },
+  {
+    question: 'Dá para fazer rosca usando broca de aço rápido comum?',
+    paragraphs: [
+      'A broca HSS abre apenas o furo liso no diâmetro interno correto correspondente à rosca que você quer abrir.',
+      'Depois da furação, a rosca é cortada manualmente com jogo de machos girado em avanços curtos e recuos para quebrar o cavaco sem travar dentro da peça.',
+    ],
+  },
+  {
+    question: 'Quando vale a pena comprar uma broca escalonada em vez de jogo helicoidal?',
+    paragraphs: [
+      'A broca escalonada vence quando você fura chapas finas de até 3 mm — como painéis elétricos, calhas e caixas de chapa — e precisa alternar medidas sem parar para trocar de broca.',
+      'Se a barra de ferro tiver mais de 5 mm de espessura, a broca helicoidal convencional é obrigatória porque o degrau seguinte da escalonada encostaria na chapa antes de atravessar.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const XIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
 
 export const MelhorBrocaParaFerro: React.FC = () => {
-  const featuredIds: ProductId[] = [
-    "Jogo de Brocas mistas 16 peças – Eda",
-    "Broca Escalonada 4 a 12 mm MTX",
-    "Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX",
-    "LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210",
-    "NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A",
-    "Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch",
-    "Brocas Em Jogo Com 13 Peças Polegadas – Eda",
-    "Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT",
-    "Jogo de brocas Metal Mini X-Line 2-10mm – Bosch"
-  ];
-
-  const productImagePaths: Record<string, string> = {
-    "Jogo de Brocas mistas 16 peças – Eda": "/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-16-pecas-–-Eda.webp",
-    "Broca Escalonada 4 a 12 mm MTX": "/images/blog/melhor-parafusadeira/Broca-Escalonada-4-a-12-mm-MTX.webp",
-    "Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX": "/images/blog/melhor-parafusadeira-custo-beneficio/Jogo-de-Brocas-Aco-Rapido-para-Metal-3-a-8-mm-5-Pecas-MTX.webp",
-    "LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210": "/images/blog/melhor-parafusadeira-custo-beneficio/LORBEN-Broca-Escalonada-Espiral-Profissional-de-4-a-32-mm-｜-GT6210.webp",
-    "NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A": "/images/blog/melhor-parafusadeira-custo-beneficio/NEIKO-Conjunto-de-Brocas-Escalonadas-5-Pecas-｜-10197A.webp",
-    "Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch": "/images/blog/melhor-parafusadeira-custo-beneficio/Bosch-｜-Kit-de-Pontas-e-Brocas-X-Line-33-Pecas-Bosch.webp",
-    "Brocas Em Jogo Com 13 Peças Polegadas – Eda": "/images/blog/melhor-parafusadeira-custo-beneficio/Brocas-Em-Jogo-Com-13-Pecas-Polegadas-–-Eda-Melhor-preco-no-valor-unitario.webp",
-    "Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT": "/images/blog/melhor-parafusadeira-custo-beneficio/Kit-Jogo-De-Brocas-para-ferro-com-25-pcs-Hss-Pmetais-de-10mm-a-13mm-–-TNT-Alta-diversidade-de-tamanhos.webp",
-    "Jogo de brocas Metal Mini X-Line 2-10mm – Bosch": "/images/blog/melhor-parafusadeira-custo-beneficio/Jogo-de-brocas-Metal-Mini-X-Line-2-10mm-–-Bosch-Otima-avaliacao.webp"
-  };
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <>
+    <div className="bg-gray-50 min-h-screen font-sans text-gray-800">
+      <div className="bg-white">
         {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-furadeira-e-parafusadeira/melhor-broca-para-ferro.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
+        <section className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+          <img
+            src="/images/blog/melhor-furadeira-e-parafusadeira/melhor-broca-para-ferro.webp"
+            alt="Perfuração de chapas metálicas na bancada com brocas de aço rápido"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+
           <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Top 10 Melhores Brocas para Ferro e Aço em 2026<br/>
-              <span className="text-[#FFD700]">(Aço Rápido, Copo e mais)</span> <br/>
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Guia Técnico para Metais
+            </span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
+              Melhores Brocas para Ferro e Aço em 2026: 9 Opções Testadas
             </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/andre-carvalho/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/andre-carvalho.webp" 
-                    alt="Andre Carvalho" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                  />
-                  Andre carvalho
-                </a>
-              </div>
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Avaliamos nove opções entre aço rápido HSS, kits com banho de nitreto de titânio e brocas escalonadas de Bosch, MTX, Lorben, Neiko, TNT e Eda.
+            </p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/andre-carvalho/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/andre-carvalho.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
+                />
+                <span>Por André Carvalho</span>
+              </a>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Escolher a broca certa para trabalhar com ferro e aço pode ser um desafio, especialmente com tantas opções disponíveis no mercado.
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Quando a ponta da broca fica azulada após três segundos no perfil de aço ou patina riscando a chapa antes de furar, o problema combina liga metálica inadequada com rotação alta demais.
             </p>
-            <p>
-              Neste artigo, vamos apresentar as dez melhores brocas para diferentes necessidades e explicar o que as torna indispensáveis para quem busca eficiência e precisão em seus projetos.
+            <p className="leading-relaxed">
+              Escolher a melhor broca para ferro exige alinhar o aço da haste e o revestimento com a espessura da peça — jogos helicoidais em{' '}
+              <a href="/o-que-e-broca-de-aco-rapido/" className="text-[#854d0e] font-semibold hover:underline">
+                broca de aço rápido (HSS)
+              </a>{' '}
+              para barras maciças e pontas escalonadas para chapas finas.
+            </p>
+            <p className="leading-relaxed">
+              Se você ainda monta seu kit para múltiplos materiais na mesma maleta, vale conferir também nossa seleção de{' '}
+              <a href="/melhor-jogo-de-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+                melhor jogo de brocas completo
+              </a>{' '}
+              antes de fechar o carrinho.
             </p>
           </div>
 
-          {/* Vitrine / Showcase Table */}
-          <div className="mb-16 max-w-[800px] mx-auto bg-slate-50 p-2.5 rounded-lg sm:p-5">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Top 9 Melhores Brocas para Ferro e Aço</h2>
-            
-            <table className="w-full border-collapse bg-white rounded-lg shadow-sm overflow-hidden">
-              <tbody>
-                {featuredIds.map((id) => {
-                  const product = products[id];
-                  const imageSrc = productImagePaths[id];
+          {/* Vitrine 3 Colunas Mobile */}
+          <div className="mb-14 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+            <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+              Top 9 Melhores Brocas para Ferro e Aço
+            </h2>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+              <table className="w-full border-collapse">
+                <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                  <tr>
+                    <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                    <th className="p-3 text-left">Modelo / Kit</th>
+                    <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                    <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                    <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {metalBitShowcaseItems.map((item) => {
+                    const prod = products[item.productId];
+                    const displayName = prod?.name || item.shortName;
+                    const affiliateUrl = prod?.link || '#';
+                    return (
+                      <tr
+                        key={item.id}
+                        className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors"
+                      >
+                        <td className="p-2 align-middle text-center">
+                          <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                            <img
+                              src={item.thumbImage}
+                              alt={displayName}
+                              title={displayName}
+                              width={60}
+                              height={60}
+                              loading="lazy"
+                              className="w-full h-full object-contain mix-blend-multiply"
+                            />
+                          </div>
+                        </td>
+                        <td className="p-2.5 align-middle">
+                          <a
+                            href={`#${item.id}`}
+                            className="font-bold text-[#1a1a1a] hover:text-[#854d0e] text-xs sm:text-sm leading-snug block"
+                          >
+                            {item.shortName}
+                          </a>
+                          <div className="md:hidden text-[11px] text-gray-500 mt-0.5">{item.category}</div>
+                          <div className="sm:hidden text-[11px] font-bold text-[#713f12] mt-0.5">
+                            Nota: {item.score}/10
+                          </div>
+                        </td>
+                        <td className="p-3 align-middle hidden md:table-cell text-xs text-gray-600 font-medium">
+                          {item.category}
+                        </td>
+                        <td className="p-3 align-middle text-center hidden sm:table-cell">
+                          <span className="inline-block bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 font-extrabold text-xs px-2.5 py-1 rounded-full">
+                            {item.score}
+                          </span>
+                        </td>
+                        <td className="p-2 align-middle text-center">
+                          <a
+                            href={affiliateUrl}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored nofollow"
+                            aria-label={`Ver preço de ${displayName}`}
+                            className="inline-block w-full bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-[11px] sm:text-xs py-2.5 px-2 sm:px-4 rounded-lg shadow-sm transition-colors text-center uppercase tracking-wide"
+                          >
+                            Ver Preço
+                          </a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
 
-                  return (
-                    <tr key={id} className="border-b border-slate-200 last:border-b-0">
-                      <td className="w-[65px] p-2 align-middle text-center sm:w-[80px] sm:p-3">
-                        <div className="w-[40px] h-[40px] border border-slate-100 rounded flex items-center justify-center p-0.5 sm:w-[60px] sm:h-[60px] mx-auto">
-                          <img 
-                            src={imageSrc}
-                            alt={product.name} 
-                            width="60"
-                            height="60"
-                            className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                            loading="lazy"
-                          />
-                        </div>
-                      </td>
-                      <td className="p-2 align-middle sm:p-4">
-                        <div className="text-[14px] font-bold leading-tight line-clamp-3 text-slate-700 m-0 sm:text-[16px]">
-                          {product.name}
-                        </div>
-                      </td>
-                      <td className="w-[90px] p-2 align-middle text-right sm:w-[140px] sm:p-4">
-                        <a 
-                          href={product.link}
-                          target="_blank"
-                          rel="nofollow"
-                          className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-[11px] py-1.5 px-2.5 rounded whitespace-nowrap inline-block hover:opacity-90 sm:py-2.5 sm:px-5 sm:text-[14px]"
-                        >
-                          Ver Preço
-                        </a>
-                      </td>
+          {/* Tabela Comparativa Técnica */}
+          <section className="mb-16">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+              Comparativo Técnico de Liga, Medidas e Revestimento
+            </h2>
+            <p className="text-gray-700 mb-6 leading-relaxed">
+              Veja lado a lado o tipo de geometria, a faixa exata de diâmetros e o tratamento superficial de cada conjunto analisado antes de comprar.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead className="bg-[#1a1a1a] text-white">
+                  <tr>
+                    <th className="p-3 font-bold">Modelo / Kit</th>
+                    <th className="p-3 font-bold">Formato</th>
+                    <th className="p-3 font-bold">Peças</th>
+                    <th className="p-3 font-bold">Faixa</th>
+                    <th className="p-3 font-bold">Liga / Banho</th>
+                    <th className="p-3 font-bold">Indicação</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {comparativeRows.map((row) => (
+                    <tr key={row.model} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a]">{row.model}</td>
+                      <td className="p-3">{row.type}</td>
+                      <td className="p-3">{row.pieces}</td>
+                      <td className="p-3">{row.range}</td>
+                      <td className="p-3">{row.coating}</td>
+                      <td className="p-3">{row.bestFor}</td>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Detailed Features & Specs */}
-          <div className="space-y-16 flex flex-col pt-8">
-            <section id="Jogo-de-Brocas-mistas-16-pecas" className="scroll-mt-24">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Brocas em Jogo 16 Peças ｜ 9TG</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Jogo de Brocas mistas 16 peças – Eda"]} alt="Brocas em Jogo 16 Peças ｜ 9TG" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O conjunto de brocas EDA em jogo de 16 peças da 9TG é versátil e durável, indicado para perfurações em ferro, aço, concreto e madeira.</p>
-                <p>Inclui 6 brocas em aço rápido para metais (2, 3, 4, 5, 6 e 8 mm), 5 com ponta de vídia para concreto (4, 5, 6, 8 e 10 mm) e 5 em aço carbono para madeira (4, 5, 6, 8 e 10 mm), oferecendo diâmetros variados.</p>
-                <p>Fabricadas em materiais de alta resistência, reduzem o desgaste e garantem bom desempenho em diferentes tipos de superfície.</p>
-                <p>São adequadas para uso profissional e doméstico, ideais em serralherias, manutenção industrial ou pequenos reparos.</p>
-                <p>Todas as peças vêm organizadas em um estojo plástico resistente, que facilita o armazenamento e o transporte.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas mistas 16 peças – Eda"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Versátil para diversos materiais</li>
-                    <li>Boa durabilidade</li>
-                    <li>Estojo prático e resistente</li>
-                    <li>Excelente custo-benefício</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Estojo pode quebrar facilmente no transporte</li>
-                    <li>Algumas brocas podem empenar levemente</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Broca-Escalonada-MTX" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Broca Escalonada 4 a 12 mm MTX</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Broca Escalonada 4 a 12 mm MTX"]} alt="Broca Escalonada 4 a 12 mm MTX" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A MTX Broca Escalonada 4 a 12 mm é uma ferramenta versátil para perfurações em metal, plástico e madeira.</p>
-                <p>Seu design escalonado permite substituir várias brocas, economizando tempo e aumentando a produtividade.</p>
-                <p>Fabricada em aço rápido (HSS) com acabamento em nitreto, oferece alta durabilidade e resistência ao desgaste, adequada para uso frequente em oficinas e projetos DIY.</p>
-                <p>A haste triangular garante fixação firme e segura no mandril, evitando escorregamentos durante o uso.</p>
-                <p>Cada degrau avança 1 mm, proporcionando furos precisos e acabamento limpo, sem rebarbas.</p>
-                <p>O formato espiral reduz o aquecimento durante a perfuração, contribuindo para uma operação mais suave e eficiente.</p>
-                <p>Ideal para quem busca praticidade e resultados profissionais em uma única ferramenta.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Broca Escalonada 4 a 12 mm MTX"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Leve e fácil de manusear</li>
-                    <li>Alta precisão nos furos</li>
-                    <li>Durável e resistente ao desgaste</li>
-                    <li>Compatível com várias furadeiras</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Não indicada para metais muito espessos</li>
-                    <li>Pode perder o corte com uso excessivo sem lubrificação</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <BunnerDoMeio />
-
-          <div className="space-y-16 flex flex-col pt-12">
-
-            <section id="Jogo-Brocas-Aco-Rapido-MTX" className="scroll-mt-24">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Jogo de Brocas Aço Rápido para Metal 3 a 8 mm 5 Peças MTX</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX"]} alt="Jogo de Brocas Aço Rápido para Metal 3 a 8 mm 5 Peças MTX" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O MTX Jogo de Brocas Aço Rápido para Metal inclui cinco peças (3, 4, 5, 6 e 8 mm), ideal para perfurações precisas em metais ferrosos e não ferrosos.</p>
-                <p>Fabricadas em aço de corte rápido (HSS) com revestimento de nitreto de titânio, oferecem maior dureza, precisão e resistência ao desgaste.</p>
-                <p>A geometria das brocas garante cortes limpos e melhora o desempenho durante o uso.</p>
-                <p>Versátil e prática, a seleção de tamanhos atende diferentes necessidades em projetos domésticos ou profissionais.</p>
-                <p>Acompanha estojo funcional que facilita o armazenamento e transporte, mantendo as brocas organizadas e protegidas.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Boa durabilidade</li>
-                    <li>Corte preciso</li>
-                    <li>Revestimento de titânio</li>
-                    <li>Estojo organizador prático</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Pode quebrar em uso intenso</li>
-                    <li>Desempenho limitado para uso profissional</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="LORBEN-Broca-Escalonada" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210"]} alt="LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Broca Escalonada Espiral Profissional da LORBEN oferece versatilidade para perfurações de 4 a 32 mm em diferentes materiais, como aço carbono, inoxidável, alumínio, cobre e latão.</p>
-                <p>O design escalonado permite furar vários diâmetros sem trocar brocas, com 15 variações para uso profissional ou doméstico, garantindo furos limpos e maior produtividade.</p>
-                <p>Fabricada em aço rápido de alta velocidade com revestimento de titânio, oferece resistência, durabilidade e um desempenho estável ao longo do tempo.</p>
-                <p>Com ângulo de corte de 118°, perfura ainda plásticos como PVC, acrílico e polipropileno, além de madeiras finas como MDF e compensado, mantendo a precisão e o acabamento limpo.</p>
-                <p>A haste hexagonal assegura firmeza no mandril, evitando deslizamentos e proporcionando uma perfuração segura e eficiente.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Alta durabilidade</li>
-                    <li>Perfura diversos materiais</li>
-                    <li>Furos limpos e precisos</li>
-                    <li>Boa fixação na furadeira</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Dificuldade no início da furação</li>
-                    <li>Pouca eficiência em madeiras grossas</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="NEIKO-Conjunto-Brocas-Escalonadas" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A"]} alt="NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Conjunto de Brocas Escalonadas da NEIKO, com cinco peças que cobrem diâmetros de 1/8″ a 1-3/8″, oferece perfurações precisas em metais sem necessidade de trocas constantes.</p>
-                <p>Fabricadas em aço de alta velocidade com revestimento de titânio, garantem durabilidade e resistência ao desgaste.</p>
-                <p>O design de 2 flautas melhora a remoção de cavacos e proporciona acabamento limpo, permitindo desbaste rápido em metais, alumínio, cobre, aço inoxidável e plásticos finos — ideal tanto para uso profissional quanto doméstico.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Leve e fácil de manusear</li>
-                    <li>Durável</li>
-                    <li>Perfuração precisa</li>
-                    <li>Estojo resistente incluso</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Não recomendada para materiais muito espessos</li>
-                    <li>Pode aquecer em uso prolongado</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Bosch-Kit-Pontas-Brocas" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch"]} alt="Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Kit de Pontas e Brocas X-Line da Bosch, com 33 peças, oferece um conjunto completo e versátil para perfuração e parafusamento em metal, madeira e alvenaria.</p>
-                <p>As brocas em aço rápido, com ponta de metal duro e de três pontas, garantem precisão e durabilidade em diferentes tipos de material.</p>
-                <p>Inclui também pontas aparafusadoras, soquetes, escareador, suporte magnético universal e acessórios para fixação com encaixe hexagonal que evita deslizamentos durante o uso.</p>
-                <p>Vem com maleta robusta e compacta para transporte e organização prática de todas as peças.</p>
-                <p>É ideal para profissionais e entusiastas do faça você mesmo, oferecendo eficiência, praticidade e segurança em diversas aplicações.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Completo e versátil</li>
-                    <li>Boa qualidade das brocas</li>
-                    <li>Maleta resistente e organizada</li>
-                    <li>Encaixe firme e seguro</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Trava da maleta pode ser frágil</li>
-                    <li>Brocas de concreto menos resistentes</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Brocas-Jogo-Polegadas-Eda" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Brocas Em Jogo Com 13 Peças Polegadas – Eda (Melhor preço no valor unitário)</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Brocas Em Jogo Com 13 Peças Polegadas – Eda"]} alt="Brocas Em Jogo Com 13 Peças Polegadas – Eda" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Jogo de Brocas Eda com 13 peças em polegadas, ideal para perfurar metais.</p>
-                <p>Fabricadas em aço de alta velocidade (HSS), possuem boa resistência ao desgaste e longa durabilidade.</p>
-                <p>As medidas variam de 1/16″ a 1/4″ (1,6 mm a 6,3 mm), oferecendo versatilidade para diferentes tipos de trabalhos.</p>
-                <p>Acompanha estojo plástico resistente para armazenamento e transporte.</p>
-                <p>Com preço médio de R$34,40 o conjunto, apresenta ótimo custo-benefício para uso doméstico ou profissional.</p>
-                <p>Avaliação média de 4,3 estrelas na Amazon indica boa satisfação entre os compradores.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Brocas Em Jogo Com 13 Peças Polegadas – Eda"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Boa durabilidade</li>
-                    <li>Estojo prático</li>
-                    <li>Bom custo-benefício</li>
-                    <li>Variedade de medidas</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Sistema de abertura do estojo rígido</li>
-                    <li>Pode não suportar uso muito pesado</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Kit-Jogo-Brocas-TNT" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT (Alta diversidade de tamanhos)</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT"]} alt="Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Kit Jogo de Brocas da TNT oferece 25 peças HSS para perfurações em metais como ferro, aço e alumínio, com tamanhos que variam de 1,0 mm a 13 mm em incrementos de 0,5 mm.</p>
-                <p>Fabricadas em aço de alta velocidade, as brocas garantem resistência, durabilidade e precisão nos furos.</p>
-                <p>O conjunto acompanha estojo metálico para armazenamento e transporte, facilitando a organização e o uso em diferentes projetos.</p>
-                <p>Adequado tanto para tarefas pequenas quanto para trabalhos mais exigentes, o kit oferece variedade de diâmetros, desempenho consistente e praticidade para profissionais e entusiastas.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Boa variedade de tamanhos</li>
-                    <li>Material resistente (HSS)</li>
-                    <li>Estojo metálico prático</li>
-                    <li>Bom custo-benefício</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Pode enferrujar com o tempo</li>
-                    <li>Estojo pode ser considerado pesado</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Jogo-brocas-Metal-Mini-Bosch" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Jogo de brocas Metal Mini X-Line 2-10mm – Bosch (Ótima avaliação)</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src={productImagePaths["Jogo de brocas Metal Mini X-Line 2-10mm – Bosch"]} alt="Jogo de brocas Metal Mini X-Line 2-10mm – Bosch" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>O Jogo de Brocas Metal Mini X-Line da Bosch é ideal para perfurações em metais como ferro e aço.</p>
-                <p>O conjunto contém 7 brocas com diâmetros de 2, 3, 4, 5, 6, 8 e 10 mm, acompanhadas de um estojo plástico resistente para armazenamento e transporte.</p>
-                <p>Fabricadas em aço rápido (HSS), oferecem boa durabilidade e desempenho, suportando altas temperaturas e reduzindo o desgaste durante o uso.</p>
-                <p>Com geometria espiral eficiente, proporcionam perfurações precisas e exigem menor esforço.</p>
-                <p>O kit é versátil, indicado tanto para profissionais quanto para uso doméstico, e pode ser utilizado em furadeiras e parafusadeiras.</p>
-                <p>A marca é reconhecida pela qualidade, e a avaliação média de 4,6 estrelas reflete a satisfação dos usuários com o produto.</p>
-              </div>
-
-              <div className="mt-8 flex justify-center">
-                <a 
-                  href={products["Jogo de brocas Metal Mini X-Line 2-10mm – Bosch"].link}
-                  target="_blank"
-                  rel="nofollow"
-                  className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-lg py-3 px-8 rounded-lg whitespace-nowrap inline-block hover:opacity-90 transition-opacity"
-                >
-                  Clique aqui para ver o preço
-                </a>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Boa durabilidade</li>
-                    <li>Estojo resistente e organizado</li>
-                    <li>Versátil para diferentes usos</li>
-                    <li>Precisão nas perfurações</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Pode quebrar se usada com força excessiva</li>
-                    <li>Não indicada para materiais muito duros</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Qual a Diferença de Broca para Ferro da Broca de Madeira?</h2>
-            <p>A principal diferença entre brocas para ferro e para madeira está no material e no desenho.</p>
-            <p>Brocas para ferro são feitas em aço rápido (HSS) ou ligas que suportam calor e desgaste; têm ângulos de corte mais agudos para perfurar metais.</p>
-            <p>Brocas para madeira, geralmente em aço de baixo carbono, têm hastes mais finas, ponta em espiral e formato que corta fibras e evita lascar; acabamento facilita a evacuação do material.</p>
-            <p>Da mesma forma, brocas para metais exigem mais precisão e podem precisar de lubrificação.</p>
-            <p>As brocas de madeira costumam ter uma ponta guia central que garante perfuração estável e precisa.</p>
-            <p>Brocas para ferro, por serem mais robustas, às vezes também furam madeira, mas brocas de madeira não servem para ferro ou aço.</p>
-            <p>Existem vários tipos de brocas para madeira — de três pontas, espiral, chata e Forstner — cada uma adequada a aplicações específicas.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Como Escolher a Melhor Broca para Ferro e Aço</h2>
-            <p>Escolher a melhor broca para ferro e aço exige atenção a fatores que influenciam diretamente o resultado e a durabilidade da ferramenta.</p>
-            <p>Cada tipo de broca apresenta características específicas que impactam o desempenho em diferentes aplicações.</p>
-            <p>A seguir, veja como identificar o modelo ideal, avaliar sua precisão e entender quais materiais e marcas garantem maior eficiência no uso profissional ou doméstico.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Escolha entre Brocas para Furar Ferro de Aço Rápido, Serra Copo e Escalonadas</h2>
-            <p>Ao escolher brocas para ferro e aço, considere HSS para resistência ao calor e desgaste; são eficientes em metais.</p>
-            <p>Serra copo é indicada para furos maiores em chapas grossas, limpos e rápidos.</p>
-            <p>Brocas escalonadas oferecem versatilidade, permitindo diferentes diâmetros e agilizando perfurações em projetos variados.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Avalie a qualidade de corte e a precisão</h2>
-            <p>Ao furar ferro e aço, priorize brocas com boa qualidade de corte e precisão.</p>
-            <p>Afiação e ângulo das lâminas determinam eficiência; mantenha ponta afiada e ponta central bem formada para introdução suave e alinhamento.</p>
-            <p>Precisão do diâmetro garante encaixe correto.</p>
-            <p>Revestimentos antiaderentes reduzem atrito e calor.</p>
-            <p>Verifique compatibilidade com o material e profundidade de perfuração para desempenho e durabilidade.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Pondere a marca e a durabilidade</h2>
-            <p>A marca importa na escolha de brocas para ferro e aço.</p>
-            <p>Fabricantes como Bosch, Makita e Dewalt investem em tecnologia e produção, resultando em melhor desempenho, maior resistência ao desgaste e menos aquecimento.</p>
-            <p>Optar por marcas confiáveis reduz riscos e aumenta a vida útil da ferramenta.</p>
-            <p>Pesquise avaliações e opiniões de usuários antes de comprar.</p>
-            <p>Embora possam custar mais, brocas de qualidade costumam compensar pelo desempenho e durabilidade a longo prazo, sendo um bom investimento para entusiastas e profissionais.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Brocas para Ferro e Aço com Tratamento de Titânio São Mais Resistentes</h2>
-            <p>Brocas para ferro e aço com tratamento de titânio oferecem maior resistência e durabilidade.</p>
-            <p>O revestimento suporta altas temperaturas, evitando queima e perda de fio, e aumenta a dureza para cortar materiais densos.</p>
-            <p>Também reduz o atrito, diminuindo o desgaste e prolongando a vida útil.</p>
-            <p>Modelos escalonados e helicoidais costumam se beneficiar dessa tecnologia.</p>
-            <p>Para quem busca rendimento e economia a longo prazo, investir em brocas com tratamento de titânio é uma escolha acertada.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Confira Se o Diâmetro e a Profundidade da Broca São Adequados para o Trabalho</h2>
-            <p>Ao escolher uma broca, verifique se o diâmetro e a profundidade are adequados ao trabalho.</p>
-            <p>O diâmetro, em milímetros ou frações de polegada (ex.: 5/16″), determina o tamanho do furo: muito pequeno prejudica a rapidez; excessivo pode danificar a peça ou a broca.</p>
-            <p>Brocas de aço rápido costumam variar entre 1,5 e 12 mm; para aplicações maiores, serra-copo e escalonadas ultrapassam 60 mm.</p>
-            <p>Considere também a profundidade: confira comprimento total e comprimento útil, este último indicando a profundidade alcançável.</p>
-            <p>Brocas HSS têm comprimento útil de 80 a 110 mm; serra-copos e escalonadas variam entre 20 e 80 mm.</p>
-            <p>Usar o tamanho correto facilita o trabalho, melhora o acabamento e reduz risco de quebra e desgaste prematuro.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Brocas com Pontas em Ângulos Maiores São Ideais para Furar Materiais Mais Duros</h2>
-            <p>Brocas com pontas em ângulos maiores (como 118º ou mais) são ideais para materiais duros, como metal e cerâmica.</p>
-            <p>Esses ângulos facilitam a penetração, reduzem resistência e risco de quebra, e promovem melhor dissipação de calor, prolongando a vida útil da ferramenta.</p>
-            <p>Ângulos menores funcionam melhor em materiais menos duros.</p>
-            <p>Para melhores resultados, escolha o ângulo adequado e aplique técnica correta: mantenha pressão constante e utilize lubrificantes quando necessário para facilitar a perfuração e evitar danos.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Para Uso Profissional, um Jogo de Brocas para Ferro Pode Ser Interessante</h2>
-            <p>Para profissionais que trabalham frequentemente com metais, um jogo de brocas para ferro é uma ferramenta imprescindível. Essas brocas oferecem resistência e durabilidade, permitindo furos precisos em várias espessuras. Ao escolher um conjunto, considere a variedade de diâmetros, por exemplo de 1,5 mm a 12 mm, para maior versatilidade.</p>
-            <p>Revestimentos especiais aumentam a eficiência e reduzem o desgaste, prolongando a vida útil das brocas. Um kit bem estruturado traz diferentes tamanhos e várias unidades do mesmo modelo, facilitando demandas diversas e garantindo segurança no manuseio.</p>
-            <p>Brocas de qualidade também minimizam a necessidade de manutenção frequente das ferramentas, gerando economia e mais productivity a longo prazo.</p>
-            <p>Além de investir em acessórios de ponta, dominar a técnica correta de <a href="/como-usar-furadeira/" className="text-blue-600 hover:underline font-medium">usar furadeira</a> é o que realmente diferencia um acabamento amador de um trabalho de alto nível.</p>
-            <p>Pesquisar opções no mercado ajuda a encontrar conjuntos completos e específicos para ferro e aço, melhorando o desempenho profissional em projetos variados.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Estojos ou Protetores para Pontas Facilitam o Armazenamento e Conservação das Brocas</h2>
-            <p>Investir em estojos ou protetores para pontas de brocas otimiza o armazenamento e prolonga a vida útil das ferramentas.</p>
-            <p>Eles protegem contra danos e contaminação, facilitam a organização e evitam perdas.</p>
-            <p>Estojos vêm em acrílico, plástico e tecido, em formatos como caixas e maletas, úteis para transporte.</p>
-            <p>Protetores de plástico ou silicone preservam a afiação e as características de corte, mantendo as brocas prontas para uso, o que aumenta eficiência, segurança e produtividade.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Tipos de brocas de ferro</h2>
-            <p>As brocas de ferro são ferramentas essenciais para perfurar metais e materiais mais duros.</p>
-            <p>Elas variam em formato e composição conforme o tipo de aplicação, garantindo desempenho e precisão durante o uso.</p>
-            <p>A seguir, veja os principais tipos e suas características específicas.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Broca de aço rápido:</h2>
-            <p>As brocas de aço rápido (HSS) são helicoidais, resistentes e duráveis, indicadas para perfurar metais duros como ferro temperado, como também alumínio, inox e alguns plásticos.</p>
-            <p>Suportam altas temperaturas; o uso de lubrificantes (por exemplo, WD40) reduz aquecimento e desgaste.</p>
-            <p>Escolher a broca correta garante eficiência, prolonga a vida útil e evita danos e paradas na produção.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Broca serra copo:</h2>
-            <p>A broca serra copo é indicada para furos de grande diâmetro em ferro e aço, sendo útil na instalação de caixas de distribuição elétrica.</p>
-            <p>Possui dentes na circunferência que permitem corte eficiente em chapas espessas.</p>
-            <p>Fabricada em aço rápido ou com revestimentos, resiste a altas temperaturas e esforço mecânico.</p>
-            <p>O uso de lubrificante é recomendado para reduzir calor e aumentar desempenho.</p>
-            <p>Versátil para eletricistas e profissionais da construção.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Broca escariadora:</h2>
-            <p>Broca escariadora é ferramenta para alargar furos existentes, garantindo acabamento suave e preciso.</p>
-            <p>Ideal para assentar parafusos de cabeça chata, remove rebarbas e limpa bordas.</p>
-            <p>Feita em aço rápido, possui lâminas que cortam a circunferência.</p>
-            <p>Pode abranger vários tamanhos sem troca.</p>
-            <p>Use em furadeira com controle de velocidade.</p>
-            <p>Essencial em carpintaria e metalurgia para acabamento profissional.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Cuidados Básicos para Utilizar uma Broca para Ferro e Aço</h2>
-            <p>Para garantir eficácia e longevidade das brocas para ferro e aço, mantenha-as afiadas — brocas cegas aquecem e danificam o metal.</p>
-            <p>Marque o ponto de perfuração com uma punção para evitar deslocamento inicial.</p>
-            <p>Use lubrificante (óleo de corte) para reduzir atrito e prevenir superaquecimento.</p>
-            <p>Aplique pressão uniforme e deixe a broca trabalhar sem forçar a máquina.</p>
-            <p>Em peças grandes ou muito densas, faça pequenas pausas para reduzir calor e desgaste.</p>
-            <p>Trabalhe com rotações baixas; altas velocidades aumentam o risco de danificar a ponta.</p>
-            <p>Após o uso, limpe as brocas e armazene-as em local seco e protegido contra impactos.</p>
-            <p>Esses cuidados simples melhoram o desempenho e prolongam a vida útil das ferramentas.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Como Afiar Brocas para Ferro?</h2>
-            <p>Para afiar brocas para ferro, mantenha a geometria da ponta com ângulo de 118°.</p>
-            <p>Prenda a broca na morsa e estabilize-a.</p>
-            <p>Em um afiador automático, posicione a broca conforme o gabarito e verifique o resultado.</p>
-            <p>Se usar esmeril, prefira rebolo fino: encoste o fio de corte no rebolo e retire, repetindo cuidadosamente para não superaquecer e comprometer a dureza.</p>
-            <p>Observe sempre o ângulo da ponta.</p>
-            <p>Marcar a região de corte com um marcador facilita a visualização e a precisão.</p>
-            <p>Após afiar, teste a broca em um pedaço de metal para conferir o corte.</p>
-            <p>Faça manutenção regular para evitar desgaste prematuro e garantir melhor desempenho.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Perguntas Frequentes sobre Brocas para Ferro</h2>
-            <ul className="list-disc pl-5 space-y-2 text-gray-700">
-              <li><strong>Qual Tipo de Broca Usar para Furar Ferro Fundido?</strong> Para furar ferro fundido, use brocas HSS ou revestidas com titânio. HSS com liga de tungstênio e cromo resistem ao calor. Ajuste o diâmetro, profundidade e velocidade de rotação. Brocas revestidas reduzem desgaste em perfurações prolongadas, prolongando a vida útil.</li>
-              <li><strong>Qual Tipo de Broca Seria Ideal para Ferro 8 mm?</strong> Para furos de 8 mm em ferro, use brocas HSS ou, preferencialmente, de cobalto para maior resistência ao calor. Utilize fluido ou óleo de corte para refrigerar e reduzir desgaste.</li>
-              <li><strong>Qual Tipo de Broca Devo Usar para Fazer Rosca em Ferro?</strong> Para fazer roscas em ferro use brocas HSS para perfurar o furo guia e, em seguida, o macho manualmente; não use a furadeira para o macho. Avance 1/4 de volta e recue 2/4 para soltar aparagem. Brocas com ângulo adequado (ex.: 60° para roscas métricas) e lubrificação (óleo de corte) melhoram precisão, dureza e qualidade da rosca.</li>
-              <li><strong>É possível furar parede ou madeira com broca de ferro?</strong> Furar madeira ou parede com broca de ferro não é recomendado. Essas brocas são projetadas para metal; na madeira seu formato não proporciona cortes limpos. Para madeira, use brocas específicas (espiral ou de haste chata). Para paredes de alvenaria ou concreto, utilize brocas para percussão com ponta de vídea/carboneto. Escolher a broca correta evita danos ao material e à ferramenta: metal para ferro/aço, madeira para madeira, e brocas próprias para alvenaria/concreto.</li>
-            </ul>
-          </div>
-
-          {/* Conclusion */}
-          <section className="mt-16 text-center border-t border-gray-100 pt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão: qual a melhor broca de ferro</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left">
-              <p>A escolha da melhor broca de ferro depende do projeto e do material a ser perfurado.</p>
-              <p>Para metais, brocas específicas são indicadas pela resistência e pela capacidade de perfuração em altas velocidades.</p>
-              <p>Considere diâmetro e comprimento compatíveis com o furo desejado.</p>
-              <p>Para qualidade, o kit Bosch com 7 peças é excelente.</p>
-              <p>Para variedade de tamanhos, o kit Tnt é indicado.</p>
-              <p>Quem busca bom custo-benefício pode optar pelo kit Tramontina, que oferece quase o dobro de brocas com preço similar ao da Bosch.</p>
-              <p>Para alternativa mais econômica, mesmo com menos peças, o jogo Eda atende bem.</p>
-              <p>Uso de lubrificantes durante a furação de metais melhora desempenho e prolonga a vida útil da broca.</p>
-              <p>Escolha brocas adequadas ao material e à aplicação para evitar prejuízos e garantir resultado de qualidade.</p>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-        </div>
-    </>
+          {/* Reviews Individuais (1 ao 3) */}
+          <div className="space-y-16 flex flex-col">
+            {/* Produto 1 */}
+            <section id="eda-9tg-misto-16" className="scroll-mt-24 pt-4">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #1 Kit Misto de Baixo Custo
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,0 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                1. Brocas em Jogo 16 Peças (9TG / Eda)
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-16-pecas-–-Eda.webp"
+                  alt="Brocas em Jogo 16 Peças 9TG"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Esse estojo misto de 16 peças separa seis brocas de aço rápido para ferro (2, 3, 4, 5, 6 e 8 mm), cinco de vídea para parede e cinco de madeira na mesma maleta.
+                </p>
+                <p className="leading-relaxed">
+                  Para serralheria leve de portões, cantoneiras finas e instalações mistas na casa, ele evita sair procurando kits separados a cada troca de superfície.
+                </p>
+                <p className="leading-relaxed">
+                  Os diâmetros contemplam as bitolas mais pedidas para rebites, parafusos sextavados comuns e passagens rápidas em chapas de aço carbono mole.
+                </p>
+                <p className="leading-relaxed">
+                  Por outro lado, a caixa plástica exige cuidado no transporte para não rachar e as brocas de metal não têm liga para uso contínuo em aços endurecidos.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Inclui 6 brocas HSS de 2 a 8 mm para ferro</li>
+                    <li>Resolve metal, alvenaria e madeira em um estojo</li>
+                    <li>Excelente custo-benefício para reparos pontuais</li>
+                    <li>Fácil de guardar na caixa de ferramentas</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Estojo plástico pode trincar com quedas na obra</li>
+                    <li>Não substitui brocas industriais em aço duro</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para quem busca um kit enxuto de emergência capaz de furar suportes metálicos e paredes no mesmo serviço.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: se sua rotina envolve produção contínua em serralheria pesada ou furação em inox.
+                </p>
+              </div>
+              <AffiliateCard id="Jogo de Brocas mistas 16 peças – Eda" />
+            </section>
+
+            {/* Produto 2 */}
+            <section id="mtx-escalonada-4-12" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #2 Melhor Escalonada Compacta
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,3 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                2. Broca Escalonada 4 a 12 mm MTX
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira/Broca-Escalonada-4-a-12-mm-MTX.webp"
+                  alt="Broca Escalonada 4 a 12 mm MTX"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Concentrando nove medidas de 4 a 12 mm em degraus de 1 mm, essa broca escalonada MTX elimina a troca constante de peças ao abrir ou alargar furos em chapas finas.
+                </p>
+                <p className="leading-relaxed">
+                  O aço rápido (HSS) com banho em nitreto reduz o aquecimento na borda da chapa, enquanto a ranhura espiral ajuda a expelir os cavacos sem trancar o giro.
+                </p>
+                <p className="leading-relaxed">
+                  A haste triangular trava firme entre as três castanhas do mandril, evitando que a broca deslize quando passa para um diâmetro maior.
+                </p>
+                <p className="leading-relaxed">
+                  Como toda broca cônica escalonada, ela atende chapas finas de metal, alumínio e PVC, mas não serve para barras maciças mais grossas que a altura de cada degrau.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Nove diâmetros (4 a 12 mm) em um único acessório</li>
+                    <li>Haste triangular firme impede deslizamento no mandril</li>
+                    <li>Corte espiral deixa borda limpa com menos rebarba</li>
+                    <li>Acabamento em nitreto aumenta a vida útil em chapa</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Restrita a chapas finas de até 3–4 mm de espessura</li>
+                    <li>Perde o corte rápido se usada em alta rotação sem óleo</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para montadores de quadros elétricos, calhas, gabinetes e chapas automotivas finas que alternam medidas de 4 a 12 mm.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: em cantoneiras grossas ou barras de ferro maciço acima de 4 mm.
+                </p>
+              </div>
+              <AffiliateCard id="Broca Escalonada 4 a 12 mm MTX" />
+            </section>
+
+            {/* Produto 3 */}
+            <section id="mtx-hss-titanio-3-8" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #3 Melhor Jogo Curto com Titânio
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,1 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                3. Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/Jogo-de-Brocas-Aco-Rapido-para-Metal-3-a-8-mm-5-Pecas-MTX.webp"
+                  alt="Jogo de Brocas Aço Rápido para Metal 3 a 8 mm 5 Peças MTX"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Reunindo exatamente as cinco medidas mais usadas em oficinas e residências — 3, 4, 5, 6 e 8 mm —, esse conjunto MTX aposta no revestimento de nitreto de titânio sobre aço HSS.
+                </p>
+                <p className="leading-relaxed">
+                  A película dourada reduz o atrito direto com o metal, diminuindo o aquecimento na ponta durante furos em perfis de ferro, tubos metalon e chapas de alumínio.
+                </p>
+                <p className="leading-relaxed">
+                  O estojo em polipropileno protege as arestas de choque contra outras ferramentas na maleta e facilita checar a bitola na hora.
+                </p>
+                <p className="leading-relaxed">
+                  Apesar do banho protetor, trata-se de uma linha de entrada que pede rotação moderada e óleo de corte para não cegar em aço inox ou chapas espessas.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Revestimento em nitreto de titânio reduz o calor no corte</li>
+                    <li>Bitolas essenciais de 3 a 8 mm sem sobras inúteis</li>
+                    <li>Estojo compacto em polipropileno mantém organização</li>
+                    <li>Corte estável em ferro doce, latão e alumínio</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Não acompanha medida de 10 mm ou furos finos abaixo de 3 mm</li>
+                    <li>Desgasta rápido em aço inoxidável sob uso contínuo</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para reposição rápida de brocas médias em manutenção residencial e montagem de estruturas leves em metalon.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: se você trabalha todo dia com aço inox ou precisa de furos maiores até 13 mm.
+                </p>
+              </div>
+              <AffiliateCard id="Jogo de Brocas Aço Rápido Metal 3 a 8 mm 5 Peças MTX" />
+            </section>
+          </div>
+
+          {/* Banner do Meio após o 3º Produto */}
+          <BunnerDoMeio />
+
+          {/* Reviews Individuais (4 ao 9) */}
+          <div className="space-y-16 flex flex-col mt-8">
+            {/* Produto 4 */}
+            <section id="lorben-escalonada-4-32" className="scroll-mt-24 pt-4">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #4 Maior Diâmetro em Escala (4 a 32 mm)
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,4 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                4. Lorben Broca Escalonada Espiral Profissional 4 a 32 mm (GT6210)
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/LORBEN-Broca-Escalonada-Espiral-Profissional-de-4-a-32-mm-｜-GT6210.webp"
+                  alt="LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm GT6210"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Para abrir passagens grandes de eletrodutos e prensa-cabos sem recorrer à serra copo, a Lorben GT6210 concentra 15 degraus de 4 mm até 32 mm em uma só peça.
+                </p>
+                <p className="leading-relaxed">
+                  O canal espiral revestido em titânio corta aço carbono fino, alumínio, latão, cobre e chapas plásticas deixando a borda regular e com menos rebarba.
+                </p>
+                <p className="leading-relaxed">
+                  A haste hexagonal segura o torque quando você avança para os degraus acima de 20 mm, onde a resistência da chapa costuma tentar girar a broca no mandril.
+                </p>
+                <p className="leading-relaxed">
+                  Por começar direto em 4 mm com corpo largo, convém fazer um furo guia pequeno com broca de 3 mm e trabalhar em rotação baixa com óleo de corte para não queimar o gume.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>15 medidas entre 4 mm e 32 mm sem trocar ferramenta</li>
+                    <li>Haste hexagonal garante firmeza sob carga alta</li>
+                    <li>Canal espiral facilita a saída de cavaco sem travar</li>
+                    <li>Atende chapas metálicas, PVC, acrílico e compensado fino</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Ponta inicial pode patinar sem punção ou furo piloto</li>
+                    <li>Aquece depressa se operada em velocidade alta sem fluido</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para eletricistas, instaladores e serralheiros que precisam abrir furos de até 32 mm em chapas finas de painéis e caixas metálicas.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: em chapas espessas ou madeiras maciças com mais de 4 mm de espessura.
+                </p>
+              </div>
+              <AffiliateCard id="LORBEN Broca Escalonada Espiral Profissional de 4 a 32 mm ｜ GT6210" />
+            </section>
+
+            {/* Produto 5 */}
+            <section id="neiko-escalonada-5-pecas" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #5 Kit Profissional Escalonado (50 Medidas)
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,7 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                5. Neiko Conjunto de Brocas Escalonadas 5 Peças (10197A)
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/NEIKO-Conjunto-de-Brocas-Escalonadas-5-Pecas-｜-10197A.webp"
+                  alt="NEIKO Conjunto de Brocas Escalonadas 5 Peças 10197A"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Quando uma única broca escalonada fica curta para a variedade de furos de uma oficina, o conjunto Neiko 10197A entrega cinco peças cobrindo 50 diâmetros de 1/8" a 1-3/8".
+                </p>
+                <p className="leading-relaxed">
+                  Fabricadas em aço rápido com revestimento de titânio e duas flautas retas, as peças removem cavacos rápido em chapas finas de alumínio, cobre, latão e aço inox leve.
+                </p>
+                <p className="leading-relaxed">
+                  As hastes com três faces retificadas encaixam sem folga no mandril e o estojo acolchoado protege cada cone contra batidas.
+                </p>
+                <p className="leading-relaxed">
+                  Por trabalhar em medidas em polegadas e exigir velocidade controlada para preservar o banho de titânio, o conjunto rende melhor com óleo de corte e furadeira de rotação regulável.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Cinco brocas cobrem 50 medidas de 1/8" a 1-3/8"</li>
+                    <li>Duas flautas garantem desbaste limpo sem vibrar</li>
+                    <li>Haste de três faces não escorrega no aperto do mandril</li>
+                    <li>Maleta protege os degraus entre transportes</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Não atende chapas grossas nem barras maciças</li>
+                    <li>Superaquece se forçada em inox sem controle de RPM</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para oficinas automotivas, montagem de painéis e trabalhos frequentes em chapas variadas que seguem bitolas em polegadas.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: se você precisa apenas de medidas métricas em milímetros para perfurar barras de aço maciço.
+                </p>
+              </div>
+              <AffiliateCard id="NEIKO Conjunto de Brocas Escalonadas 5 Peças ｜ 10197A" />
+            </section>
+
+            {/* Produto 6 */}
+            <section id="bosch-xline-33" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #6 Kit Mais Versátil (Brocas + Bits)
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,6 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                6. Bosch Kit de Pontas e Brocas X-Line 33 Peças
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/Bosch-｜-Kit-de-Pontas-e-Brocas-X-Line-33-Pecas-Bosch.webp"
+                  alt="Bosch Kit de Pontas e Brocas X-Line 33 Peças"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Para quem fura chapas metálicas leves e logo em seguida precisa fixar parafusos ou soquetes na mesma estrutura, o Bosch X-Line 33 peças concentra tudo em uma maleta rígida.
+                </p>
+                <p className="leading-relaxed">
+                  O conjunto traz sete brocas HSS para metal (2 a 5 mm), acompanhadas de brocas para madeira, alvenaria, escareador, suporte magnético universal e bits variados.
+                </p>
+                <p className="leading-relaxed">
+                  As brocas HSS da Bosch entregam ótima concentricidade em perfis finos de alumínio e ferro doce, evitando furos ovalados quando a peça está bem presa.
+                </p>
+                <p className="leading-relaxed">
+                  Vale considerar que a seleção de metal para em 5 mm e a trava da maleta pede cuidado ao abrir, não sendo um jogo dedicado a furos largos em aço espesso.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Inclui brocas HSS precisas somadas a bits, soquetes e escareador</li>
+                    <li>Maleta X-Line organiza todas as peças com identificação clara</li>
+                    <li>Suporte magnético facilita parafusamento após a furação</li>
+                    <li>Controle de qualidade superior nos diâmetros finos</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Brocas de metal limitadas ao diâmetro máximo de 5 mm</li>
+                    <li>Trava plástica da caixa pode ficar rígida com o tempo</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: como kit central de manutenção doméstica e montagem de estruturas leves onde furos guia de até 5 mm resolvem quase tudo.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: se você já tem bits de sobra e precisa de brocas para ferro entre 6 mm e 13 mm.
+                </p>
+              </div>
+              <AffiliateCard id="Bosch ｜ Kit de Pontas e Brocas X-Line 33 Peças Bosch" />
+            </section>
+
+            {/* Produto 7 */}
+            <section id="eda-polegadas-13" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #7 Melhor Custo por Unidade
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 8,9 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                7. Brocas em Jogo com 13 Peças Polegadas Eda
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/Brocas-Em-Jogo-Com-13-Pecas-Polegadas-–-Eda-Melhor-preco-no-valor-unitario.webp"
+                  alt="Brocas Em Jogo Com 13 Peças Polegadas Eda"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Quem precisa de várias brocas pequenas para metal gastando o mínimo por unidade encontra nesse jogo da Eda 13 medidas em polegadas entre 1/16" e 1/4" (1,6 a 6,3 mm).
+                </p>
+                <p className="leading-relaxed">
+                  A ponta com ângulo de 135° ajuda a iniciar o corte no alumínio, latão e chapas finas de ferro com menor tendência a escapar lateralmente na marcação.
+                </p>
+                <p className="leading-relaxed">
+                  O aço rápido HSS 4241 entrega desempenho honesto para rebites, parafusos pequenos e reparos ocasionais na bancada doméstica.
+                </p>
+                <p className="leading-relaxed">
+                  Por usar aço HSS 4241 básico em vez de ligas com cobalto, ele perde o fio rápido se for exigido em chapas de aço duro sem óleo de corte.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Preço unitário muito baixo com 13 medidas fracionadas</li>
+                    <li>Ângulo de 135° facilita o início da perfuração</li>
+                    <li>Estojo compacto cabe facilmente em bolsas e gavetas</li>
+                    <li>Bom kit reserva para peças finas que quebram fácil</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Liga HSS 4241 desgasta depressa em aços endurecidos</li>
+                    <li>Medidas só em polegadas até 6,3 mm (1/4")</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para ter brocas finas de reserva para rebites pop, alumínio e serviços leves sem pesar no orçamento.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: em serviços pesados ou quando você precisa de diâmetros métricos maiores que 6,5 mm.
+                </p>
+              </div>
+              <AffiliateCard id="Brocas Em Jogo Com 13 Peças Polegadas – Eda" />
+            </section>
+
+            {/* Produto 8 */}
+            <section id="tnt-hss-25-pecas" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #8 Maior Variedade de Tamanhos (25 Peças)
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,5 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                8. Kit Jogo de Brocas para Ferro 25 Peças HSS 1,0 a 13 mm TNT
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/Kit-Jogo-De-Brocas-para-ferro-com-25-pcs-Hss-Pmetais-de-10mm-a-13mm-–-TNT-Alta-diversidade-de-tamanhos.webp"
+                  alt="Kit Jogo De Brocas para ferro com 25 pcs Hss de 1,0mm a 13mm TNT"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Ter 25 brocas HSS cobrindo de 1,0 mm até 13,0 mm em saltos de 0,5 mm significa nunca precisar improvisar furo folgado ou apertado demais na serralheria.
+                </p>
+                <p className="leading-relaxed">
+                  Essa sequência completa atende desde furos piloto milimétricos até a bitola máxima de 13 mm suportada pelo mandril de 1/2" em barras de ferro, aço comum e alumínio.
+                </p>
+                <p className="leading-relaxed">
+                  O estojo metálico rígido com abas indexadas supera maletas plásticas na proteção contra impactos e facilita conferir cada peça após o expediente.
+                </p>
+                <p className="leading-relaxed">
+                  O conjunto entrega bom custo pela quantidade, mas o aço polido exige óleo protetor contra umidade após o uso e controle de rotação para segurar o fio em metais duros.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Escala completa de 1,0 a 13 mm variando de 0,5 em 0,5 mm</li>
+                    <li>Estojo metálico durável protege e organiza as 25 medidas</li>
+                    <li>Cobre todas as bitolas de furo para roscas métricas comuns</li>
+                    <li>Excelente relação custo-benefício para bancada fixa</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Estojo metálico completo é mais pesado na mochila</li>
+                    <li>Pode oxidar se guardado úmido sem película de óleo</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para oficinas de manutenção, mecânica e serralheria que exigem medidas intermediárias precisas como 4,2 mm, 6,5 mm ou 10,5 mm até 13 mm.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: se você carrega pouca ferramenta na bolsa e usa apenas três ou quatro medidas básicas.
+                </p>
+              </div>
+              <AffiliateCard id="Kit Jogo De Brocas para ferro com 25 pçs Hss P/metais de 1,0mm à 13mm – TNT" />
+            </section>
+
+            {/* Produto 9 */}
+            <section id="bosch-metal-mini-7" className="scroll-mt-24 pt-10 border-t border-gray-200">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold px-2.5 py-1 rounded uppercase">
+                  #9 Melhor Confiabilidade Compacta
+                </span>
+                <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-1 rounded">
+                  Nota 9,5 / 10
+                </span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                9. Jogo de Brocas Metal Mini X-Line 2 a 10 mm Bosch
+              </h3>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/Jogo-de-brocas-Metal-Mini-X-Line-2-10mm-–-Bosch-Otima-avaliacao.webp"
+                  alt="Jogo de brocas Metal Mini X-Line 2-10mm Bosch"
+                  width={400}
+                  height={400}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Quando você prefere poucas peças com aço mais consistente em vez de caixas gigantes de entrada, o Bosch Metal Mini X-Line traz sete diâmetros certos: 2, 3, 4, 5, 6, 8 e 10 mm.
+                </p>
+                <p className="leading-relaxed">
+                  Fabricadas em aço rápido (HSS) retificado com geometria espiral bem afiada, as brocas avançam no ferro e no alumínio com menor vibração e furo mais fiel à medida.
+                </p>
+                <p className="leading-relaxed">
+                  O estojo compacto de bolso tem visor frontal para checar as medidas rapidamente e serve tanto em furadeiras quanto em parafusadeiras com mandril de 3/8".
+                </p>
+                <p className="leading-relaxed">
+                  Embora atenda com sobra manutenções e serralheria leve, não traz bitolas acima de 10 mm e pede óleo de corte em perfurações seguidas no aço.
+                </p>
+              </div>
+              <div className="grid md:grid-cols-2 gap-6 mt-8">
+                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-green-700" />
+                    <span>Prós</span>
+                  </h4>
+                  <ul className="space-y-2 text-green-800 text-sm">
+                    <li>Metalurgia consistente da Bosch evita empeno nas peças finas</li>
+                    <li>Seleção certeira de 2 a 10 mm sem peso extra</li>
+                    <li>Estojo compacto resistente mantém o corte protegido</li>
+                    <li>Funciona bem em furadeiras e parafusadeiras de 10 mm</li>
+                  </ul>
+                </div>
+                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2">
+                    <XIcon className="w-5 h-5 text-red-700" />
+                    <span>Contras</span>
+                  </h4>
+                  <ul className="space-y-2 text-red-800 text-sm">
+                    <li>Não inclui medidas intermediárias como 7 mm ou acima de 10 mm</li>
+                    <li>Sem liga de cobalto para produção pesada em aço inox</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="mt-6 bg-gray-50 p-5 rounded-xl border border-gray-200 text-sm text-gray-700 space-y-2">
+                <p className="leading-relaxed">
+                  Quando vale a pena: para quem quer um kit enxuto, confiável e preciso para instalar ferragens, suportes e dobradiças em metal até 10 mm.
+                </p>
+                <p className="leading-relaxed">
+                  Quando evitar: se o serviço pede furos em meia escala (3,5 mm, 4,5 mm) ou diâmetros acima de 10 mm.
+                </p>
+              </div>
+              <AffiliateCard id="Jogo de brocas Metal Mini X-Line 2-10mm – Bosch" />
+            </section>
+          </div>
+
+          {/* Cross-Sell Complementar */}
+          <div className="my-16 p-6 md:p-8 bg-gray-100 rounded-2xl border border-gray-200">
+            <h2 className="text-2xl font-bold text-center text-[#1a1a1a] mb-3">
+              Furadeiras e Proteção para Furar Ferro Sem Travar
+            </h2>
+            <p className="text-gray-700 text-center max-w-2xl mx-auto mb-8 leading-relaxed">
+              Para controlar a rotação no metal sem queimar a ponta HSS, escolha uma{' '}
+              <a href="/melhor-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                furadeira com gatilho eletrônico
+              </a>{' '}
+              e mandril firme de{' '}
+              <a href="/qual-o-melhor-mandril-1-2-ou-3-8/" className="text-[#854d0e] font-semibold hover:underline">
+                1/2" ou 3/8"
+              </a>
+              , sempre com óculos de segurança.
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/melhor-parafusadeira/Furadeira de Impacto 850W – Bosch.webp"
+                    alt="Furadeira de Impacto 850W Bosch GSB 16 RE"
+                    width={200}
+                    height={200}
+                    loading="lazy"
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  850W / Controle Eletrônico
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Bosch GSB 16 RE (850W)</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Gatilho progressivo e pré-seleção de velocidade para furar ferro devagar sem destemperar.
+                </p>
+                <a
+                  href={products['furadeira-impacto-bosch-850w']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  aria-label="Ver preço de Furadeira de Impacto 850W Bosch"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full uppercase"
+                >
+                  Ver Preço
+                </a>
+              </div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/melhor-parafusadeira/DeWalt DWD502.webp"
+                    alt="Furadeira DeWalt DWD502 750W"
+                    width={200}
+                    height={200}
+                    loading="lazy"
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  750W / Leve 1,9 kg
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">DeWalt DWD502 (750W)</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Empunhadura auxiliar firme e boa ventilação para perfurar estruturas metálicas.
+                </p>
+                <a
+                  href={products['furadeira-dewalt-dwd502']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  aria-label="Ver preço de Furadeira DeWalt DWD502"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full uppercase"
+                >
+                  Ver Preço
+                </a>
+              </div>
+
+              <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition-shadow text-center flex flex-col items-center">
+                <div className="h-24 flex items-center justify-center mb-4">
+                  <img
+                    src="/images/blog/1/Óculos de proteção incolor segurança epi supermedy.webp"
+                    alt="Óculos de proteção incolor"
+                    width={200}
+                    height={200}
+                    loading="lazy"
+                    className="max-h-20 w-auto object-contain mix-blend-multiply"
+                  />
+                </div>
+                <span className="inline-block bg-yellow-100 text-[#713f12] text-xs font-bold px-2.5 py-0.5 rounded-full mb-2">
+                  EPI Obrigatório no Metal
+                </span>
+                <h3 className="font-bold text-[#1a1a1a] text-base mb-2">Óculos de Proteção Incolor</h3>
+                <p className="text-gray-600 text-xs mb-4 leading-relaxed">
+                  Protege os olhos contra limalha quente e estilhaços se uma broca fina quebrar.
+                </p>
+                <a
+                  href={products['Óculos de proteção']?.link || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  aria-label="Ver preço de Óculos de proteção incolor"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] text-sm font-bold px-5 py-2.5 rounded-lg transition-colors mt-auto w-full uppercase"
+                >
+                  Ver Preço
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Guia Técnico de Perfuração em Metal */}
+          <section className="space-y-12 mb-16">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+                Qual a Diferença Entre Broca para Ferro, Madeira e Concreto?
+              </h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  As peças para metal trabalham com aço rápido (HSS) tratado para suportar alta temperatura de atrito sem perder a dureza da aresta.
+                </p>
+                <p className="leading-relaxed">
+                  Já as peças de{' '}
+                  <a href="/melhor-broca-para-madeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    broca para madeira
+                  </a>{' '}
+                  têm ponta agulha de centralização que quebra no primeiro contato com o ferro, enquanto a{' '}
+                  <a href="/o-que-e-broca-de-videa/" className="text-[#854d0e] font-semibold hover:underline">
+                    broca de vídea
+                  </a>{' '}
+                  traz pastilha de impacto feita para alvenaria.
+                </p>
+                <p className="leading-relaxed">
+                  Em emergência, a broca HSS até fura tábuas simples, mas o inverso — tentar furar aço usando ponta de madeira ou concreto — destrói o acessório e coloca sua mão em risco.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+                Tipos de Brocas para Ferro: HSS, Titânio, Cobalto, Escalonada e Serra Copo
+              </h2>
+              <p className="text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                Cada formato resolve uma espessura de chapa ou diâmetro de furo sem forçar o motor além do necessário.
+              </p>
+              <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm mb-8">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead className="bg-gray-100 text-[#1a1a1a]">
+                    <tr>
+                      <th className="p-3 font-bold">Tipo de Broca</th>
+                      <th className="p-3 font-bold">Resistência ao Calor</th>
+                      <th className="p-3 font-bold">Espessura Ideal</th>
+                      <th className="p-3 font-bold">Aplicação</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-200 text-gray-700">
+                    {metalBitTypesRows.map((row) => (
+                      <tr key={row.bitType} className="hover:bg-gray-50">
+                        <td className="p-3 font-bold text-[#1a1a1a]">{row.bitType}</td>
+                        <td className="p-3">{row.heatResistance}</td>
+                        <td className="p-3">{row.thickness}</td>
+                        <td className="p-3">{row.idealFor}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-3">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Broca de Aço Rápido (HSS)</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    O padrão HSS cobre quase toda furação em serralheria leve e manutenção desde que receba controle de rotação e óleo de corte.
+                  </p>
+                </div>
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-3">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Broca Serra Copo</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Para aberturas acima de 20 mm em chapas, a serra copo bi-metal corta apenas a borda circular, exigindo menos torque do que uma broca maciça gigante.
+                  </p>
+                </div>
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-3">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Broca Escariadora</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Usada em baixa rotação na saída da furação para tirar rebarbas cortantes ou abrir chanfro cônico para parafuso de cabeça chata.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+                Como Escolher Broca para Ferro e Aço Sem Queimar a Ponta
+              </h2>
+              <div className="space-y-6 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <div className="space-y-3">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Ângulo de Ponta (118° vs. 135°), Titânio e Simetria</h3>
+                  <p className="leading-relaxed">
+                    Pontas de 118° cortam bem aço carbono comum e alumínio após marcação com punção, enquanto ângulos mais abertos de 135° mordem metais mais rígidos sem deslizar no início.
+                  </p>
+                  <p className="leading-relaxed">
+                    Já o tratamento em nitreto de titânio (TiN) diminui o atrito com o cavaco e retarda o aquecimento, prolongando o fio frente ao aço rápido polido sem banho.
+                  </p>
+                  <p className="leading-relaxed">
+                    Antes de usar uma broca grande em peça grossa, confira também a tabela de equivalência no guia de{' '}
+                    <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                      qual broca usar na furadeira
+                    </a>{' '}
+                    e verifique se a profundidade útil alcança o outro lado da barra.
+                  </p>
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Cuidados na Bancada e Como Afiar no Esmeril</h3>
+                  <p className="leading-relaxed">
+                    Marque sempre o centro do furo com uma punção de bico, desligue o martelete da furadeira, trave a peça com sargento ou morsa e use óleo de corte durante todo o avanço.
+                  </p>
+                  <p className="leading-relaxed">
+                    Quando a broca parar de soltar fitas contínuas de cavaco e começar a chiar soltando fumaça, resfrie em água e recupere o ângulo de 118° seguindo o passo a passo de{' '}
+                    <a href="/como-afiar-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+                      como afiar brocas
+                    </a>
+                    .
+                  </p>
+                  <p className="leading-relaxed">
+                    Para conservar os kits entre os serviços, guarde cada broca limpa no estojo fechado ou com protetor de ponta para não bater o gume contra outras peças nem enferrujar.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Erros Comuns na Bancada */}
+          <section className="mb-14 bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+              <span>Erros Comuns ao Furar Ferro e Aço</span>
+            </h2>
+            <ul className="space-y-3 text-gray-800 text-sm sm:text-base list-disc pl-5">
+              <li>Acelerar o gatilho no máximo a seco, destemperando a ponta HSS e endurecendo o aço no ponto do furo.</li>
+              <li>Tentar abrir furos de 10 mm ou 12 mm direto sem fazer antes um furo guia de 3 mm ou 4 mm.</li>
+              <li>Esquecer o martelete (impacto) ligado na furadeira, o que lasca as arestas da broca metálica na primeira batida.</li>
+            </ul>
+          </section>
+
+          {/* Dica Prática do Especialista */}
+          <section className="mb-16">
+            <div className="bg-yellow-50 border border-[#FFD700] rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/andre-carvalho.webp"
+                  alt="André Carvalho, especialista em ferramentas do Guia Mestre"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Em qualquer chapa de ferro ou aço, bata uma punção no ponto exato antes de encostar a broca e mantenha rotação baixa com pressão firme o bastante para sair fita contínua de metal.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Se a chapa for de aço inox, reduza ainda mais a rotação, reforce o fluido de corte e alivie a pressão logo no instante em que a ponta começar a varar o verso para não travar nem quebrar a haste.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/andre-carvalho/" className="underline hover:text-[#1a1a1a]">
+                      André Carvalho
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">
+              Perguntas Frequentes sobre Brocas para Ferro e Aço
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Conclusão */}
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              Conclusão: Qual Broca para Ferro e Aço Escolher?
+            </h2>
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Para manutenção residencial com alta precisão entre 2 e 10 mm, o Bosch Metal Mini X-Line entrega a melhor regularidade, enquanto o Bosch X-Line de 33 peças ganha se você também precisa de bits e pontas de alvenaria.
+              </p>
+              <p className="leading-relaxed">
+                Em oficinas que pedem toda bitola de meio em meio milímetro até 13 mm, o estojo metálico TNT de 25 peças resolve a bancada inteira, e o kit MTX com nitreto de titânio atende bem reparos de 3 a 8 mm.
+              </p>
+              <p className="leading-relaxed">
+                Já para chapas finas e gabinetes metálicos, a escalonada MTX (4–12 mm), a Lorben (4–32 mm) e o jogo Neiko 10197A aceleram o serviço — sempre operando em rotação controlada e com óleo de corte.
+              </p>
+            </div>
+          </section>
+        </article>
+      </div>
+      <ExitIntentPopup />
+    </div>
   );
 };

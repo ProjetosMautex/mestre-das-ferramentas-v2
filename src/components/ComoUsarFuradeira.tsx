@@ -1,326 +1,650 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { BunnerDoMeio } from './BunnerDoMeio';
 import { ExitIntentPopup } from './ExitIntentPopup';
 
-export const ComoUsarFuradeira = () => {
-  useEffect(() => {
-    document.title = "Como Usar Furadeira com Segurança Passo a Passo Completo - Mestre das Ferramentas";
-  }, []);
+interface DrillSurfaceRow {
+  material: string;
+  bitType: string;
+  impactMode: string;
+  technique: string;
+}
+
+const drillSurfaceRows: DrillSurfaceRow[] = [
+  {
+    material: 'Madeira, MDF e compensado',
+    bitType: '3 pontas (ou chata / Forstner)',
+    impactMode: 'Desligado (rotação simples)',
+    technique: 'Apoie madeira de sacrifício atrás para não lascar a saída',
+  },
+  {
+    material: 'Ferro, alumínio e aço fino',
+    bitType: 'Aço Rápido (HSS) 118° ou 135°',
+    impactMode: 'Desligado (rotação simples)',
+    technique: 'Bata punção de centro, use baixa RPM e óleo de corte',
+  },
+  {
+    material: 'Tijolo, reboco e concreto',
+    bitType: 'Vídea (ponta de metal duro)',
+    impactMode: 'Ligado (ícone de martelo)',
+    technique: 'Faça vai e vem periódico para expulsar pó sem travar',
+  },
+  {
+    material: 'Azulejo e porcelanato sobre parede',
+    bitType: 'Vídea ou diamantada/cerâmica',
+    impactMode: 'Desligado no esmalte; ligado só no tijolo',
+    technique: 'Cole fita crepe na marcação para a ponta não patinar',
+  },
+];
+
+const faqItems = [
+  {
+    question: 'Como evitar atingir canos de água ou fios elétricos ao furar a parede?',
+    paragraphs: [
+      'Nunca fure no alinhamento vertical nem horizontal direto de tomadas, interruptores, registros ou torneiras em cozinhas, banheiros e lavanderias.',
+      'Se precisar fixar armários ou suportes perto de prumadas hidráulicas ou quadros de luz, confira a planta do imóvel ou use um detector eletrônico de metais e tensão antes de encostar a broca.',
+    ],
+  },
+  {
+    question: 'Quando devo ligar a função de impacto (martelete) da furadeira?',
+    paragraphs: [
+      'Use o modo impacto exclusivamente em alvenaria, reboco, bloco e concreto após já ter atravessado qualquer revestimento cerâmico superficial.',
+      'Manter o impacto ligado em madeira, ferro ou sobre o esmalte de azulejos trinca a peça, quebra a ponta guia e desgasta o mandril sem necessidade.',
+    ],
+  },
+  {
+    question: 'Como controlar a profundidade exata do furo para a bucha não ficar sobrando?',
+    paragraphs: [
+      'Encoste a bucha escolhida (6 mm, 8 mm ou 10 mm) ao lado da broca e dê duas voltas de fita crepe na haste marcando exatamente o comprimento da bucha mais 3 mm de folga para o pó.',
+      'Durante a perfuração, basta recuar e parar assim que a borda da fita encostar na face da parede.',
+    ],
+  },
+  {
+    question: 'Como impedir que o pó de gesso ou tijolo suje o chão e caia dentro do mandril?',
+    paragraphs: [
+      'Dobre um post-it em formato de canaleta ou cole um envelope pequeno aberto logo abaixo do ponto marcado na parede para aparar o pó enquanto você fura.',
+      'Ao furar tetos acima da cabeça, encaixe uma tampa plástica perfurada na base da broca para evitar que o pó escorra direto para dentro do mandril.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+export const ComoUsarFuradeira: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="flex flex-col font-sans bg-gray-50">
-      <div className="flex-grow">
-        {/* Article Header */}
-        <div className="bg-[#1a1a1a] border-b border-gray-800">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-              Como Usar Furadeira com Segurança <br />
-              <span className="text-[#FFD700]">Passo a Passo Completo</span>
+    <div className="bg-gray-50 min-h-screen font-sans text-gray-800">
+      <div className="bg-white">
+        {/* Hero Section */}
+        <section className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+          <img
+            src="/images/blog/melhor-furadeira/como-usar-furadeira.webp"
+            alt="Operador usando furadeira com segurança e alinhamento perpendicular"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Guia Prático de Perfuração
+            </span>
+            <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
+              Como Usar Furadeira Sem Erros: Guia Prático de Segurança
             </h1>
-            
-            <div className="flex items-center justify-center text-gray-300 mb-8">
-              <div className="flex items-center">
-                <a href="/author/severino-torquato/" className="flex items-center hover:text-[#FFD700] transition-colors group">
-                  <img 
-                    src="/images/autores/severino-torquato.webp" 
-                    alt="Severino Torquato" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform mr-2"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://ui-avatars.com/api/?name=Severino+Torquato&background=FFD700&color=1a1a1a";
-                    }}
-                  />
-                  Severino Torquato
-                </a>
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Veja como escolher a broca exata para parede, madeira ou ferro, prender a haste no mandril sem trepidar e ajustar o impacto sem trincar acabamentos.
+            </p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/severino-torquato/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/severino-torquato.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
+                />
+                <span>Por Severino Torquato</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Fazer a broca patinar riscando o azulejo, abrir um buraco largo demais para a bucha ou empurrar a máquina contra a parede até cheirar verniz queimado são falhas simples de evitar quando você conhece os três controles principais da furadeira.
+            </p>
+            <p className="leading-relaxed">
+              Aprender como usar furadeira do jeito certo resume-se a deixar a rotação cortar o material por você, travar a haste lisa da broca centralizada no mandril e ligar o seletor de impacto somente na alvenaria.
+            </p>
+            <p className="leading-relaxed">
+              Se você ainda avalia modelos para comprar ou trocar o equipamento de casa, vale conferir antes nosso comparativo com a{' '}
+              <a href="/melhor-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                melhor furadeira
+              </a>{' '}
+              para cada faixa de potência e uso.
+            </p>
+          </div>
+
+          {/* O que é e Tipos de Furadeira */}
+          <section className="space-y-10 mb-14">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+                O Que é uma Furadeira e Como Ela Trabalha Sem Forçar o Motor
+              </h2>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Internamente, a furadeira converte a energia elétrica da tomada ou da bateria em rotação controlada transmitida até as três castanhas do mandril.
+                </p>
+                <p className="leading-relaxed">
+                  Empurrar a máquina com o peso do corpo aquece a ponta da broca e força os rolamentos; sua mão serve apenas para estabilizar o ângulo de 90° e manter pressão leve e constante enquanto o gume corta.
+                </p>
               </div>
             </div>
-          </div>
-        </div>
 
-        {/* Content Section */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="prose prose-lg max-w-none text-gray-700">
-            
-            {/* Main Image generated according to instructions */}
-            <div className="w-full flex justify-center mb-8">
-              <img 
-                src="/images/blog/1/passo-a-passo-furadeira.webp" 
-                alt="Passo a passo de como usar furadeira em madeira, metal e parede com segurança"
-                title="Passo a passo de como usar furadeira em madeira, metal e parede com segurança"
-                width="800"
-                height="533"
-                className="w-full h-auto rounded-xl shadow-lg"
-                loading="lazy"
-              />
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Tipos de Furadeiras e Suas Funções Reais
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6 mb-8">
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Furadeira Elétrica com Fio</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Ligada na tomada, entrega potência constante sem quedas de carga em reformas longas e fica sempre pronta na maleta mesmo após meses parada na gaveta.
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Furadeira a Bateria (Íon-Lítio)</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Dispensa extensões elétricas dentro de armários, telhados e escadas, mantendo tensão firme até o fim da carga quando equipada com células de íon-lítio.
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Furadeira de Impacto</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Soma micro-golpes axiais ao giro rotativo para pulverizar tijolo, reboco e concreto, devendo ter o botão de martelo desligado ao furar madeira, aço ou azulejo.
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-xl font-bold text-[#1a1a1a]">Furadeira de Bancada</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Fixada sobre coluna rígida, garante furos repetitivos exatamente a 90° em marcenaria fina e serralheria sem oscilação do braço do operador.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-full flex justify-center bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/1/furadeira-bancada.webp"
+                  alt="Furadeira de bancada fixa para perfurações perpendiculares de precisão"
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain rounded-xl mix-blend-multiply"
+                />
+              </div>
+            </div>
+          </section>
+
+          {/* Tabela de Referência por Material */}
+          <section className="mb-14">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+              Tabela Rápida: Broca Certa, Modo e Técnica por Material
+            </h2>
+            <p className="text-gray-700 mb-6 leading-relaxed">
+              Consulte a combinação correta antes de acionar o gatilho; mais detalhes sobre medidas estão no guia de{' '}
+              <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                qual broca usar na furadeira
+              </a>
+              .
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead className="bg-[#1a1a1a] text-white">
+                  <tr>
+                    <th className="p-3 font-bold">Superfície</th>
+                    <th className="p-3 font-bold">Broca Indicada</th>
+                    <th className="p-3 font-bold">Seletor de Impacto</th>
+                    <th className="p-3 font-bold">Técnica Segura</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {drillSurfaceRows.map((row) => (
+                    <tr key={row.material} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a]">{row.material}</td>
+                      <td className="p-3">{row.bitType}</td>
+                      <td className="p-3">{row.impactMode}</td>
+                      <td className="p-3">{row.technique}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Escolhendo a Broca Certa */}
+          <section className="mb-14 space-y-8">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              Como Escolher a Broca Certa Para Madeira, Metal e Parede
+            </h2>
+
+            <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-3">
+              <h3 className="text-xl font-bold text-[#1a1a1a]">Madeira: Ponta de Três Pontas</h3>
+              <p className="text-gray-700 leading-relaxed text-base">
+                As peças de{' '}
+                <a href="/melhor-broca-para-madeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  broca para madeira
+                </a>{' '}
+                trazem ponta guia central fina que ancora o centro sem escorregar sobre pinus ou laminado de MDF, riscando a borda antes de cortar o miolo sem lascas.
+              </p>
             </div>
 
-            <p className="mb-4">Quem nunca tentou pendurar um quadro no final de semana e acabou com um buraco na parede que mais parecia uma cratera?</p>
-            <p className="mb-4">Eu vejo isso acontecer direto.</p>
-            <p className="mb-4">Instalar uma prateleira ou consertar um armário exige jeito, não força.</p>
-            <p className="mb-4">Muitas vezes, a frustração bate não porque a ferramenta é ruim, mas porque não entendemos como usá-la a nosso favor.</p>
-            <p className="mb-4">Dominar a furadeira é o primeiro passo para ganhar autonomia em casa, economizando dinheiro com pequenos serviços e garantindo que o seu projeto de fim de semana não vire uma dor de cabeça na segunda-feira.</p>
-            <p className="mb-8">Vou te mostrar o caminho para perder o medo e ganhar precisão, sem estragar as paredes ou queimar o motor.</p>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a]">Metal: Aço Rápido (HSS)</h3>
+                <div className="flex justify-center bg-gray-50 rounded-lg p-4">
+                  <img
+                    src="/images/blog/1/broca-aco-rapido-hss.webp"
+                    alt="Broca de aço rápido HSS para perfuração em metais"
+                    width={800}
+                    height={533}
+                    loading="lazy"
+                    className="max-h-48 w-auto object-contain rounded-lg mix-blend-multiply"
+                  />
+                </div>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Projetada para suportar calor de atrito, a{' '}
+                  <a href="/o-que-e-broca-de-aco-rapido/" className="text-[#854d0e] font-semibold hover:underline">
+                    broca de aço rápido (HSS)
+                  </a>{' '}
+                  deve girar devagar com óleo de corte ou óleo de máquina para a ponta não ficar azulada e perder o fio.
+                </p>
+              </div>
 
-
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">O que é uma Furadeira e Como Funciona?</h2>
-            <p className="mb-4">Se você olhar por dentro, a furadeira não é nenhum bicho de sete cabeças.</p>
-            <p className="mb-4">O coração dela é um motor elétrico que gira uma peça na ponta chamada mandril — é ele quem morde e segura a broca no lugar.</p>
-            <p className="mb-4">Quando você aperta o gatilho, a broca gira e raspa o material (seja madeira ou concreto) até abrir o furo.</p>
-            <p className="mb-4">Entender isso é o pulo do gato.</p>
-            <p className="mb-4">Se você empurrar a máquina com todo o seu peso contra a parede, o motor vai sofrer e a broca vai superaquecer.</p>
-            <p className="mb-4">O segredo é deixar a rotação da máquina trabalhar por você.</p>
-            <p className="mb-8">Quem faz a força bruta é a ferramenta, a sua mão está ali apenas para dar direção e firmeza.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Tipos de Furadeiras e suas Funções</h2>
-            <p className="mb-4">Não adianta tentar abrir uma lata de tinta com uma faca de manteiga.</p>
-            <p className="mb-4">Usar a ferramenta errada para o serviço é a receita certa para passar nervoso.</p>
-            <p className="mb-4">Ao longo dos anos, vi muita gente queimar motor novo tentando furar viga de concreto com furadeira para madeira.</p>
-            <p className="mb-4">O mercado criou modelos específicos justamente para facilitar a nossa vida e proteger o equipamento.</p>
-            <p className="mb-4">Conhecer qual é a máquina certa para o seu tipo de reparo é a diferença entre terminar o serviço em dez minutos ou passar a tarde inteira brigando com a parede.</p>
-            <p className="mb-8">Aliás, se você ainda não tem a sua ferramenta ou está pensando em fazer um upgrade, vale a pena conferir o nosso guia completo para escolher a <strong><a href="/melhor-furadeira/" className="text-blue-600 hover:text-blue-800 underline">melhor furadeira</a></strong> do mercado e não jogar dinheiro fora.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Furadeiras Elétricas</h3>
-            <p className="mb-4">A velha de guerra que vai na tomada.</p>
-            <p className="mb-4">Essa é a ferramenta que não te deixa na mão no meio de um projeto demorado, porque não depende de bateria.</p>
-            <p className="mb-4">Ela tem o motor mais forte e aguenta o tranco se você precisar montar um guarda-roupa inteiro numa tarde.</p>
-            <p className="mb-4">Para quem faz trabalhos esporádicos em casa, ela é fantástica porque você tira da gaveta depois de seis meses e ela está pronta para uso (diferente das baterias que descarregam sozinhas).</p>
-            <p className="mb-8">É a escolha certeira para quem quer potência garantida sem se preocupar com recargas.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Furadeiras a Bateria</h3>
-            <p className="mb-4">Se você precisa consertar o telhado, apertar o trinco do portão na rua ou enfiar a mão dentro do armário da pia, a furadeira a bateria é a melhor invenção.</p>
-            <p className="mb-4">A ausência de cabos puxando a sua mão dá uma agilidade incrível para serviços rápidos e repetitivos.</p>
-            <p className="mb-4">O cuidado aqui é com o bolso e a paciência.</p>
-            <p className="mb-4">Modelos muito baratos vêm com baterias fracas que perdem força no meio do furo.</p>
-            <p className="mb-4">Hoje em dia, o ideal é focar nas baterias de Íons de Lítio (elas não "viciam").</p>
-            <p className="mb-8">É a máquina perfeita para ter sempre à mão na gaveta da cozinha para pequenos apertos.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Furadeiras de Impacto</h3>
-            <p className="mb-4">Sabe aquela parede dura de concreto que não fura por nada?</p>
-            <p className="mb-4">É aqui que entra a furadeira de impacto.</p>
-            <p className="mb-4">Além de girar, ela tem uma engrenagem dentro que dá pequenos "soquinhos" para frente, em alta velocidade.</p>
-            <p className="mb-4">É como se ela estivesse martelando e girando ao mesmo tempo.</p>
-            <p className="mb-4">Essa função de impacto (geralmente marcada com o desenho de um martelinho no botão superior) quebra a resistência do tijolo e do cimento.</p>
-            <p className="mb-8">Mas atenção: nunca ligue o impacto para furar madeira, cerâmica ou metal, senão você vai rachar o azulejo e estragar a sua broca em segundos.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Furadeiras de Bancada</h3>
-            <div className="w-full flex justify-center mb-8">
-              <img 
-                src="/images/blog/1/furadeira-bancada.webp" 
-                alt="Furadeira de bancada ideal para trabalhos de marcenaria de precisão e oficinas"
-                title="Furadeira de bancada ideal para trabalhos de marcenaria de precisão e oficinas"
-                width="800"
-                height="533"
-                className="w-full h-auto rounded-xl shadow-lg"
-                loading="lazy"
-              />
+              <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a]">Parede e Concreto: Vídea</h3>
+                <div className="flex justify-center bg-gray-50 rounded-lg p-4">
+                  <img
+                    src="/images/blog/1/broca-videa-alvenaria.webp"
+                    alt="Broca de vídea com pastilha em flecha para alvenaria e concreto"
+                    width={800}
+                    height={533}
+                    loading="lazy"
+                    className="max-h-48 w-auto object-contain rounded-lg mix-blend-multiply"
+                  />
+                </div>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  Reconhecida pela ponta larga em forma de flecha, a{' '}
+                  <a href="/o-que-e-broca-de-videa/" className="text-[#854d0e] font-semibold hover:underline">
+                    broca de vídea
+                  </a>{' '}
+                  tritura concreto, tijolo e pedra com auxílio do modo impacto da furadeira.
+                </p>
+              </div>
             </div>
-            <p className="mb-4">Dificilmente você vai ter uma dessas na área de serviço, mas se você faz artesanato ou marcenaria por hobby na garagem, ela muda o jogo.</p>
-            <p className="mb-4">Ela fica presa numa base e desce a broca num ângulo perfeitamente reto, como uma guilhotina controlada.</p>
-            <p className="mb-4">Ela elimina o famoso "furo torto" que a gente faz quando a mão treme.</p>
-            <p className="mb-4">Serve para furar dobradiças de armário com precisão milimétrica ou fazer vários furos em sequência numa placa de metal.</p>
-            <p className="mb-8">É um investimento para quem já passou dos consertos básicos e está criando peças do zero.</p>
+          </section>
 
-            <div className="my-12">
-              <BunnerDoMeio />
-            </div>
+          <BunnerDoMeio />
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Escolhendo a Broca Certa para Cada Trabalho</h2>
-            <p className="mb-4">Uma furadeira de mil reais com a broca errada não fura nem caixa de papelão direito.</p>
-            <p className="mb-4">A broca é quem faz o trabalho sujo.</p>
-            <p className="mb-4">Vejo muito iniciante usar a mesma broca que usou na parede para tentar furar o rack da sala, e o resultado é madeira lascada e prateleira estragada.</p>
-            <p className="mb-4">Cada material exige uma ponta com um desenho diferente.</p>
-            <p className="mb-8">Usar o conjunto certo vai deixar o seu trabalho mais fácil, o acabamento perfeito e ainda salva o motor da sua ferramenta de forçar à toa.</p>
-
-
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Que broca usar para furar madeira?</h3>
-            <p className="mb-4">Para a madeira não lascar e não estragar a pintura do seu móvel, você precisa da broca de três pontas.</p>
-            <p className="mb-4">Ela tem um biquinho central bem afiado que funciona como um guia.</p>
-            <p className="mb-4">Você espeta essa pontinha onde marcou com o lápis e ela trava, impedindo que a broca fuja para os lados quando o motor liga.</p>
-            <p className="mb-8">O acabamento fica limpo, sem arrancar lascas das bordas do furo.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Que broca usar para furar metal</h3>
-            <div className="w-full flex justify-center mb-8">
-              <img 
-                src="/images/blog/1/broca-aco-rapido-hss.webp" 
-                alt="Broca de aço rápido HSS ideal para perfurar superfícies de metal com precisão"
-                title="Broca de aço rápido HSS ideal para perfurar superfícies de metal com precisão"
-                width="800"
-                height="533"
-                className="w-full h-auto rounded-xl shadow-lg"
-                loading="lazy"
-              />
-            </div>
-            <p className="mb-4">Aqui a conversa é sobre calor.</p>
-            <p className="mb-4">Furar metal gera muito atrito.</p>
-            <p className="mb-4">Se você usar uma broca comum, a ponta derrete e fica cega no primeiro furo.</p>
-            <p className="mb-4">A broca correta é a de Aço Rápido (HSS).</p>
-            <p className="mb-4">Ela tem um formato espiral liso na ponta e aguenta o tranco térmico.</p>
-            <p className="mb-4">Uma dica de quem já derreteu muita broca: pingue uma gotinha de óleo de máquina (ou até óleo de cozinha, num aperto) em cima do furo enquanto fura.</p>
-            <p className="mb-8">Isso esfria o atrito e a broca corta muito mais rápido.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Que broca usar para furar parede de alvenaria</h3>
-            <div className="w-full flex justify-center mb-8">
-              <img 
-                src="/images/blog/1/broca-videa-alvenaria.webp" 
-                alt="Broca de vídea específica para furar parede de alvenaria, tijolo e concreto com segurança"
-                title="Broca de vídea específica para furar parede de alvenaria, tijolo e concreto com segurança"
-                width="800"
-                height="533"
-                className="w-full h-auto rounded-xl shadow-lg"
-                loading="lazy"
-              />
-            </div>
-            <p className="mb-4">Para enfrentar concreto e tijolo, você precisa da broca de vídea.</p>
-            <p className="mb-4">Se você olhar a ponta dela, vai ver que tem uma plaquinha soldada, parecendo uma espátula minúscula.</p>
-            <p className="mb-4">Essa pecinha é de um metal superduro e não tem corte afiado; a função dela é "socos" e esfarelar a parede enquanto gira (usando a função martelete).</p>
-            <p className="mb-8">Tentar furar parede com broca de metal lisa vai só arranhar a tinta e cegar a ferramenta.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Como Colocar a Broca na Furadeira</h2>
-            <div className="w-full flex justify-center mb-8">
-              <img 
-                src="/images/blog/1/como-colocar-broca.webp" 
-                alt="Como utilizar a chave de mandril para apertar a broca da furadeira"
-                title="Como utilizar a chave de mandril para apertar a broca da furadeira"
-                width="800"
-                height="533"
-                className="w-full h-auto rounded-xl shadow-lg"
-                loading="lazy"
-              />
-            </div>
-            <p className="mb-4">Colocar a broca torta no mandril faz a furadeira tremer igual britadeira e alarga o furo inteiro, estragando a bucha.</p>
-            <p className="mb-4">Sempre tire a máquina da tomada antes de mexer.</p>
-            <p className="mb-4">Abra a boca do mandril girando com a mão.</p>
-            <p className="mb-4">Coloque a broca bem funda, garantindo que as "garras" do mandril peguem na parte lisa de trás da broca, não nas ranhuras.</p>
-            <p className="mb-4">Aperte firme.</p>
-            <p className="mb-8">Se sua máquina usar chavinha, encaixe a chave nos buraquinhos e dê um aperto final para a broca não patinar lá dentro.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Equipamentos adicionais de segurança:</h2>
-            <p className="mb-4">Não subestime o pozinho da parede.</p>
-            <p className="mb-4">Quando você fura alvenaria na altura do rosto, aquele pó fino de cimento cai direto no seu olho.</p>
-            <p className="mb-4">Óculos de proteção transparente (daqueles baratinhos de acrílico) não são frescura, são a diferença entre terminar o serviço rápido e parar no oftalmologista para tirar um cisco arranhando a córnea.</p>
-            <p className="mb-4">Para pó de cimento, uma máscara simples de pano já salva o seu nariz.</p>
-            <p className="mb-8">E evite usar luvas largas; o tecido pode enrolar no mandril girando e puxar a sua mão.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Passo a Passo para Usar uma Furadeira</h2>
-            <p className="mb-4">Fazer o furo certo não é encostar e apertar o botão com força.</p>
-            <p className="mb-4">Tem um ritual simples que garante que o parafuso vai casar direitinho com a parede depois.</p>
-            <p className="mb-8">Seguir essa ordem salva você de rachar os móveis ou achar um cano de água escondido atrás do azulejo do banheiro.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Preparação e Segurança</h3>
-            <p className="mb-4">Primeiro, olhe bem onde vai furar.</p>
-            <p className="mb-4">Vai furar parede de banheiro ou cozinha?</p>
-            <p className="mb-4">Cuidado para não alinhar o furo na mesma direção da torneira ou do registro do chuveiro (cano de água passa reto nessas linhas).</p>
-            <p className="mb-4">Marque o ponto com um lápis.</p>
-            <p className="mb-8">Dica de ouro: cole um post-it dobrado embaixo do furo, na parede; ele funciona como uma "pazinha" e segura o pó, poupando você de varrer a casa inteira depois.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Ajustando a Furadeira</h3>
-            <p className="mb-4">Se a sua furadeira tiver controle de velocidade no gatilho, comece apertando bem de leve.</p>
-            <p className="mb-4">Se você puxar o botão de uma vez, a broca dá um tranco e risca a parede inteira.</p>
-            <p className="mb-4">Gire a chave de função: se for parede dura, coloque no desenho do martelinho (impacto).</p>
-            <p className="mb-8">Se for madeira, metal ou cerâmica, deixe no desenho da broca lisa (sem impacto).</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Técnica de Perfuração</h3>
-            <p className="mb-4">Na hora de furar, segure a máquina firme, como se estivesse segurando um copo cheio de água, para mantê-la reta.</p>
-            <p className="mb-4">Se você entortar o pulso para cima ou para baixo, o furo vai ficar oval e a bucha vai ficar frouxa.</p>
-            <p className="mb-4">Faça o furo devagar, puxando a broca para fora um pouquinho no meio do caminho para limpar o pó lá de dentro.</p>
-            <p className="mb-8">Deixe a velocidade da máquina fazer o serviço; se você colocar muito peso, a broca entorta e quebra lá dentro.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Usando a Furadeira para Diferentes Tarefas</h2>
-            <p className="mb-4">Cada canto da casa pede um trato diferente.</p>
-            <p className="mb-4">O jeito que você fura a placa do guarda-roupa não é o mesmo jeito que fura o tijolo da sala.</p>
-            <p className="mb-8">Dominar o peso da mão para cada superfície é o que vai deixar o seu reparo com cara de serviço profissional.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Perfuração em Madeira</h3>
-            <p className="mb-4">A madeira é mole, mas engana.</p>
-            <p className="mb-4">Se você entrar com a broca muito rápido de uma vez só, quando ela vazar do outro lado da placa, vai arrancar uma lasca enorme (estourar o fundo).</p>
-            <p className="mb-4">Para não lascar a saída, coloque um pedaço de madeira velha sobrando atrás da peça que está furando, para servir de "escoro".</p>
-            <p className="mb-4">Assim a broca vaza limpa.</p>
-            <p className="mb-8">Mantenha a máquina firme e deixe ela ir no tempo dela.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Perfuração em Metal</h3>
-            <p className="mb-4">O metal assusta, mas é só ter paciência.</p>
-            <p className="mb-4">Antes de ligar, pegue um prego grosso e dê uma batidinha com o martelo bem no ponto marcado, fazendo um "furinho guia".</p>
-            <p className="mb-4">Isso impede a broca de ficar "sambando" no metal liso na hora de começar.</p>
-            <p className="mb-4">Use a furadeira bem devagar, girando lento, e lembre do pingo de óleo.</p>
-            <p className="mb-8">Se a broca esquentar demais e ficar azulada, ela estragou (destemperou).</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Perfuração em Concreto e Alvenaria</h3>
-            <p className="mb-4">Aqui a força bruta não resolve, quem resolve é o martelinho (impacto).</p>
-            <p className="mb-4">Marque o lugar.</p>
-            <p className="mb-4">Se for no rejunte, ótimo, é mais mole.</p>
-            <p className="mb-4">Se for furar o azulejo, um truque mestre: cole um pedaço de fita crepe em cima da marca antes de furar.</p>
-            <p className="mb-4">Isso não deixa a broca lisa escorregar e arranhar o esmalte da cerâmica.</p>
-            <p className="mb-8">Fure a cerâmica sem impacto; ligue o impacto só quando a broca passar do azulejo e alcançar o tijolo.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Como colocar um parafuso na madeira?</h3>
-            <p className="mb-4">Tentar enfiar um parafuso grosso direto na madeira, na força, é a pior ideia: a madeira racha na hora.</p>
-            <p className="mb-4">O segredo do marceneiro? Faça um "furo piloto" primeiro.</p>
-            <p className="mb-4">Pegue uma broca bem mais fina que o parafuso e fure o caminho.</p>
-            <p className="mb-4">Depois, você entra com o parafuso de mão (ou parafusadeira).</p>
-            <p className="mb-8">Esse furinho guia tira a pressão de dentro da madeira e deixa o parafuso assentar firme sem trincar a peça.</p>
-
-            <div className="my-12">
-              <BunnerDoMeio />
+          {/* Como Colocar a Broca e EPIs */}
+          <section className="my-14 space-y-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Como Colocar a Broca no Mandril e Equipamentos de Proteção
+              </h2>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/1/como-colocar-broca.webp"
+                  alt="Fixação correta da haste lisa da broca dentro das castanhas do mandril"
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  className="max-h-80 w-auto object-contain rounded-xl mix-blend-multiply"
+                />
+              </div>
+              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                <p className="leading-relaxed">
+                  Desconecte o plugue da tomada ou remova a bateria antes de tocar no mandril, abrindo as três castanhas até encaixar toda a parte cilíndrica lisa da haste sem morder o canal espiral da broca.
+                </p>
+                <p className="leading-relaxed">
+                  Em mandris com chave, aperte nos três furos laterais ao redor do colar para garantir concentricidade total; em modelos de aperto rápido, gire firme até o clique de trava.
+                </p>
+                <p className="leading-relaxed">
+                  Vista óculos de proteção incolores contra pó abrasivo e limalhas, coloque máscara simples ao furar alvenaria ou MDF e evite luvas de tecido folgadas ou mangas soltas perto do eixo giratório.
+                </p>
+              </div>
             </div>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Exemplos de Aplicações Comuns</h2>
-            <p className="mb-8">A verdadeira utilidade de ter essa máquina na gaveta aparece naqueles probleminhas chatos de casa que a gente vai adiando por preguiça de chamar alguém.</p>
+            {/* Passo a Passo */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Passo a Passo para Furar Com Segurança e Precisão
+              </h2>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/1/passo-a-passo-furadeira.webp"
+                  alt="Passo a passo para furar parede, madeira e metal com precisão"
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  className="max-h-80 w-auto object-contain rounded-xl mix-blend-multiply"
+                />
+              </div>
 
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Pendurar Quadros</h3>
-            <p className="mb-4">Escolha a bucha certa.</p>
-            <p className="mb-4">Para parede normal, a bucha universal tamanho 6 ou 8 resolve a vida.</p>
-            <p className="mb-4">A dica é fazer o furo exatamente na profundidade da bucha (você pode enrolar uma fita crepe na broca para marcar a profundidade certa).</p>
-            <p className="mb-8">Assim, a bucha não fica saltada para fora e o quadro não fica "bambo" encostado na parede.</p>
+              <div className="space-y-5">
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                      1
+                    </span>
+                    <h3 className="text-xl font-bold text-[#1a1a1a]">Inspecione a parede, marque e prenda um coletor de pó</h3>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed text-base">
+                    Evite linhas de registros, torneiras e tomadas para não atingir canos ou eletrodutos, marque o ponto com lápis ou punção e cole um envelope ou post-it dobrado logo abaixo para aparar o pó.
+                  </p>
+                </div>
 
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Montagem de Móveis</h3>
-            <p className="mb-4">Se for usar a ferramenta como parafusadeira para montar rack ou guarda-roupa, reduza a força dela no seletor da ponta (se ela tiver embreagem, coloque nos números menores).</p>
-            <p className="mb-4">Isso é vital para não espanar o buraco da dobradiça da porta do armário.</p>
-            <p className="mb-8">Apertou? O parafuso encostou na madeira? Pare de girar.</p>
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                      2
+                    </span>
+                    <h3 className="text-xl font-bold text-[#1a1a1a]">Ajuste o modo de impacto e inicie devagar no gatilho</h3>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed text-base">
+                    Confirme o seletor no modo rotação para madeira, metal ou cerâmica e no modo martelo apenas quando atingir tijolo ou concreto, apertando o gatilho aos poucos até a ponta firmar no furo.
+                  </p>
+                </div>
 
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Instalação de Prateleiras</h3>
-            <p className="mb-4">A grande bronca de prateleira é ficar torta.</p>
-            <p className="mb-4">Nenhuma prateleira cai por falta de força na parede, mas sim porque furamos torto e a bucha fica folgada.</p>
-            <p className="mb-4">Use um nível de mão baratinho (ou o app do celular) para marcar os pontos.</p>
-            <p className="mb-4">Fure bem retinho.</p>
-            <p className="mb-8">Se você colocar torto, a prateleira vai forçar só os parafusos de cima e acabar arrancando as buchas da parede com o tempo.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Dicas de Manutenção e Armazenamento</h2>
-            <p className="mb-4">Ferramenta largada jogada na área de serviço é dinheiro no lixo.</p>
-            <p className="mb-4">A maresia (se você mora no litoral) ou a umidade debaixo do tanque travam o mandril em poucos meses.</p>
-            <p className="mb-8">O zelo garante que a máquina esteja inteira quando aquele vazamento chato aparecer num domingo de noite.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Limpeza e Armazenamento</h3>
-            <p className="mb-4">Bateu na parede? A ferramenta vai ficar cheia de pó branco de cimento, que puxa umidade e enferruja as peças de metal.</p>
-            <p className="mb-4">Passe um pincel seco nela antes de guardar.</p>
-            <p className="mb-4">Nunca jogue a ferramenta solta na caixa com chave de fenda e alicates roçando nela; guarde na maleta ou enrolada num pano grosso.</p>
-            <p className="mb-8">Se o mandril (a boca) começar a ficar duro de girar, pingue um óleozinho desengripante nele e guarde assim.</p>
-
-            <h3 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Verificação de Componentes</h3>
-            <p className="mb-4">Sempre dê uma olhada no cabo de tomada perto da base da furadeira (onde ele dobra mais).</p>
-            <p className="mb-4">Ali o fio costuma quebrar por dentro se você enrolar muito apertado.</p>
-            <p className="mb-4">Fio descascado ali dá choque na mão ou fecha curto.</p>
-            <p className="mb-8">Trate o cabo com carinho, enrole soltinho ao redor da máquina e ela dura décadas.</p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Conclusão</h2>
-            <div className="w-full flex justify-center mb-8">
-              <img 
-                src="/images/blog/1/dicas-manutencao-furadeira.webp" 
-                alt="Dicas extras para uso seguro e prolongado da sua furadeira em casa"
-                title="Dicas extras para uso seguro e prolongado da sua furadeira em casa"
-                width="800"
-                height="533"
-                className="w-full h-auto rounded-xl shadow-lg"
-                loading="lazy"
-              />
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-2">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                      3
+                    </span>
+                    <h3 className="text-xl font-bold text-[#1a1a1a]">Mantenha 90° e faça o movimento de vai e vem</h3>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed text-base">
+                    Segure a ferramenta com as duas mãos alinhada perpendicularmente à superfície e recue a broca girando a cada segundo de avanço para limpar o pó ou cavacos sem superaquecer.
+                  </p>
+                </div>
+              </div>
             </div>
-            <p className="mb-4">A diferença entre passar raiva arrumando a casa ou resolver o serviço em cinco minutos não é a força, é o conhecimento.</p>
-            <p className="mb-4">Quando você entende que a broca de madeira não fura ferro, e que o azulejo pede fita crepe antes de furar, você deixa de ser o refém das diárias de manutenção.</p>
-            <p className="mb-4">Com calma, óculos no rosto e a máquina firme na mão, você domina qualquer reparo que a sua casa pedir.</p>
-            <p className="mb-8">Pegue sua furadeira, a bucha certa, aquele quadro que está encostado há meses e faça o seu primeiro furo do jeito correto hoje mesmo!</p>
+          </section>
 
-          </div>
-        </div>
+          {/* Técnicas por Tarefa + Aplicações Comuns */}
+          <section className="mb-14 space-y-10">
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Cuidados Específicos em Cada Superfície e Aplicações em Casa
+              </h2>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Madeira e Furo-Guia para Parafusos</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Apoie um pedaço de compensado atrás da saída para não estourar fibras e abra sempre um furo-guia fino antes de inserir parafusos na madeira — veja detalhes em{' '}
+                    <a href="/como-furar-madeira-com-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                      como furar madeira
+                    </a>
+                    .
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Metal e Chapas de Ferro</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Marque com punção para a broca não desviar, use velocidade baixa e óleo de corte, conferindo o guia completo para{' '}
+                    <a href="/como-furar-ferro-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                      furar ferro com furadeira
+                    </a>
+                    .
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Azulejo e Concreto Rígido</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Aplique fita crepe no ponto marcado e atravesse o esmalte sem impacto seguindo o passo a passo de{' '}
+                    <a href="/como-furar-azulejo-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                      como furar azulejo
+                    </a>
+                    , ativando o martelete apenas ao entrar na alvenaria (veja{' '}
+                    <a href="/como-furar-parede-de-concreto-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                      como furar concreto
+                    </a>
+                    ).
+                  </p>
+                </div>
+
+                <div className="bg-gray-50 p-6 rounded-xl border border-gray-200 space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a]">Quadros, Móveis e Prateleiras</h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Para quadros (buchas 6 ou 8), marque a profundidade com fita na broca; em prateleiras, trace os dois pontos com nível de bolha; em móveis de MDF, regule o torque no mínimo se usar embreagem.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Manutenção */}
+            <div>
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+                Manutenção, Limpeza e Verificação do Cabo
+              </h2>
+              <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-6 border border-gray-100">
+                <img
+                  src="/images/blog/1/dicas-manutencao-furadeira.webp"
+                  alt="Limpeza das entradas de ar e inspeção do mandril e cabo da furadeira"
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  className="max-h-72 w-auto object-contain rounded-xl mix-blend-multiply"
+                />
+              </div>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Limpeza e Armazenamento</span>
+                  </h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Escove o pó abrasivo das frestas de ventilação e do mandril após cada serviço, evite solventes fortes na carcaça e guarde em maleta seca longe de umidade.
+                  </p>
+                </div>
+                <div className="bg-white p-6 rounded-xl border border-gray-200 shadow-sm space-y-2">
+                  <h3 className="text-lg font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <CheckIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Cabo de Energia Sem Tensão</span>
+                  </h3>
+                  <p className="text-gray-700 text-sm leading-relaxed">
+                    Verifique a borracha na saída do cabo junto ao punho para detectar rachaduras e guarde o fio enrolado com folga em vez de esticá-lo apertado ao redor do corpo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Erros Comuns na Bancada */}
+          <section className="mb-14 bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+              <span>Erros Comuns ao Operar a Furadeira</span>
+            </h2>
+            <ul className="space-y-3 text-gray-800 text-sm sm:text-base list-disc pl-5">
+              <li>Acionar o modo impacto logo em cima do esmalte de azulejo ou porcelanato, trincando a peça cerâmica no primeiro toque.</li>
+              <li>Prender a broca pelas espirais dentro do mandril ou deixar a chave de aperto presa antes de ligar na tomada.</li>
+              <li>Furar ferro em velocidade máxima a seco, destemperando a ponta da broca HSS em segundos.</li>
+            </ul>
+          </section>
+
+          {/* Dica Prática do Especialista */}
+          <section className="mb-16">
+            <div className="bg-yellow-50 border border-[#FFD700] rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/severino-torquato.webp"
+                  alt="Severino Torquato, especialista em ferramentas elétricas"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Ao instalar prateleiras ou suportes de TV em paredes muito duras onde uma broca de 10 mm trava ou desvia, abra primeiro o guia exatamente no ponto com uma broca de vídea de 5 mm ou 6 mm e só depois alargue para a medida final da bucha.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    E se notar que a parede esfarelou alargando o furo antes da bucha entrar justa, enrole uma tira fina de bucha ou palito de madeira ao redor sem forçar a rosca até espanar o tijolo.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/severino-torquato/" className="underline hover:text-[#1a1a1a]">
+                      Severino Torquato
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">
+              Perguntas Frequentes sobre Uso da Furadeira
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Conclusão */}
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              Conclusão: Broca Certa, Modo Correto e Ritmo Controlado
+            </h2>
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Usar a furadeira com segurança depende de casar a broca com a superfície — três pontas para madeira, HSS para ferro e vídea para alvenaria — e acionar o seletor de impacto apenas quando estiver perfurando parede ou concreto.
+              </p>
+              <p className="leading-relaxed">
+                Mantendo a haste travada na parte lisa do mandril, avançando em movimentos curtos de vai e vem e protegendo olhos e vias aéreas, seus furos saem limpos, no prumo e sem desgaste precoce do motor.
+              </p>
+            </div>
+          </section>
+        </article>
       </div>
       <ExitIntentPopup />
     </div>
