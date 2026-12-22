@@ -95,7 +95,7 @@ export const products: Record<string, Product> = {
   },
   "bosch-gsr-7-14-e-400w": {
     name: "Bosch GSR 7-14 E 400W",
-    link: "https://meli.la/1ek9Bnj"
+    link: "https://meli.la/2Q24r7z"
   },
   "black-decker-kc4815b": {
     name: "Black Decker KC4815B",
@@ -146,7 +146,7 @@ export const products: Record<string, Product> = {
   },
   "mondial-fpf-05": {
     name: "Mondial FPF-05",
-    link: "https://meli.la/2L8BycK"
+    link: "https://meli.la/22K4khW"
   },
   "furadeira-impacto-bosch-850w": {
     name: "Furadeira de Impacto 850W – Bosch",
@@ -349,11 +349,11 @@ export const products: Record<string, Product> = {
   // --- Mandris ---
   "MTX Mandril P/ Furadeira Com Rosca 13mm 1/2 Pol e Chave de Aperto": {
     name: "MTX Mandril P/ Furadeira Com Rosca 13mm 1/2 Pol e Chave de Aperto",
-    link: "https://meli.la/1HQymvq"
+    link: "https://meli.la/2BcZB4X"
   },
   "Mandril-com-rosca-aperto-rapido-38″-–-Eda": {
     name: "Mandril com rosca aperto rápido 3/8″ – Eda",
-    link: "https://amzn.to/4lOs5sR"
+    link: "https://meli.la/329EMNx"
   },
   "Mandril 3/8″ com Chave (1.5 a 10mm) – Eda 2WU": {
     name: "Mandril 3/8″ com Chave (1.5 a 10mm) – Eda 2WU",
@@ -361,11 +361,11 @@ export const products: Record<string, Product> = {
   },
   "Mandril-13mm-para-parafusadeira-bosch-gsb-18v-50": {
     name: "Mandril 13mm (1/2'') Para Parafusadeira Bosch Gsb 18v-50",
-    link: "https://meli.la/1gigcpU"
+    link: "https://meli.la/1W6wYwv"
   },
   "Mandril-38-aperto-rapido-10mm-vonder": {
     name: "Mandril 3/8 Aperto Rápido 10mm Muito Forte E Pratico Vonder",
-    link: "https://meli.la/1jTmuus"
+    link: "https://meli.la/2Z3QEip"
   },
   "Vonder Parafusadeira/Furadeira PFV 012": {
     name: "Vonder Parafusadeira/Furadeira PFV 012",
@@ -381,15 +381,15 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira e Furadeira Mondial FPF06M": {
     name: "Parafusadeira e Furadeira Mondial FPF06M",
-    link: "https://amzn.to/4cZak7L"
+    link: "https://meli.la/2H6d9bC"
   },
   "Furadeira de Impacto Mondial 550W FI-09": {
     name: "Furadeira de Impacto Mondial 550W FI-09",
-    link: "https://meli.la/1HBJM7q"
+    link: "https://meli.la/2iSgSTU"
   },
   "Parafusadeira Philco Force 3 em 1 PPF120MF": {
     name: "Parafusadeira Philco Force 3 em 1 PPF120MF",
-    link: "https://meli.la/1FobRnx"
+    link: "https://meli.la/1rLmesF"
   },
   "Parafusadeira Furadeira de Impacto GSB 180-LI": {
     name: "Parafusadeira Furadeira de Impacto GSB 180-LI",
@@ -397,12 +397,12 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira/Furadeira Impacto GBS 18V50": {
     name: "Parafusadeira/Furadeira Impacto GBS 18V50",
-    link: "https://meli.la/1EGG3KN",
+    link: "https://meli.la/1sVAru9",
     image: "/images/Parafusadeira Furadeira Gsb18v-50 2 Bateria kit Cor Azul Frequência 60Hz Bosch teste.webp"
   },
   "BOSCH Parafusadeira Furadeira GSB 12V-30": {
     name: "BOSCH Parafusadeira Furadeira GSB 12V-30",
-    link: "https://meli.la/26KBuFG"
+    link: "https://meli.la/1J57HZk"
   },
   "Bosch ｜ Furadeira de Impacto Profissional ｜ GSB 450": {
     name: "Bosch ｜ Furadeira de Impacto Profissional ｜ GSB 450",
@@ -410,7 +410,7 @@ export const products: Record<string, Product> = {
   },
   "Furadeira de Impacto GSB 13 RE-M": {
     name: "Furadeira de Impacto GSB 13 RE-M",
-    link: "https://meli.la/2p7vQne",
+    link: "https://meli.la/2iPLAQf",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-750-W-em-Maleta-127-V-｜-GSB-13-RE-M.webp"
   },
   "Furadeira de Impacto 850 W GSB 16 RE": {
@@ -426,16 +426,26 @@ export const products: Record<string, Product> = {
     link: "https://meli.la/2DCSieo"
   },
   "Furadeira Makita HP1640/1": {
-    name: "Furadeira Makita HP1640/1",
-    link: "https://amzn.to/4bvFdOA"
+    name: "Furadeira Makita HP1640",
+    link: "https://meli.la/1J4QzyX"
   },
   "Furadeira Makita HP1640KX": {
-    name: "Furadeira Makita HP1640KX",
-    link: "https://amzn.to/4sON9kU"
+    name: "Furadeira Makita HP1640KX1 (Com Maleta e Kit de Brocas)",
+    link: "https://meli.la/2iMHXEZ"
   },
   "Parafusadeira e Furadeira Makita HP333": {
     name: "Parafusadeira e Furadeira Makita HP333",
-    link: "https://meli.la/1ch14Nu"
+    link: "https://meli.la/1BYVXSF"
+  },
+  "Furadeira e Parafusadeira Makita DHP486": {
+    name: "Furadeira e Parafusadeira 18V Makita DHP486 (2 Baterias 6.0Ah + Maleta)",
+    link: "https://meli.la/1wHnPqg",
+    image: "/images/blog/2/Parafusadeira Furadeira 18v Dhp486 Makita 2 Bat 6a Maleta.webp"
+  },
+  "Furadeira Makita M6501B": {
+    name: "Furadeira Sem Impacto Makita M6501B 230W",
+    link: "https://meli.la/31gbmSb",
+    image: "/images/blog/2/Furadeira Makita M6501b.webp"
   },
   "Furadeira e parafusadeira Makita DHP482RAE": {
     name: "Furadeira e parafusadeira Makita DHP482RAE",
@@ -446,12 +456,12 @@ export const products: Record<string, Product> = {
     link: "https://meli.la/1T1N4WY"
   },
   "Modelo da marca Nakasaki": {
-    name: "Modelo da marca Nakasaki",
-    link: "https://meli.la/1jeozGb"
+    name: "Parafusadeira e Furadeira Nakasaki com Maleta e Acessórios",
+    link: "https://meli.la/2M7UWws"
   },
   "parafusadeira-deko-dkbl20id02-s3": {
     name: "Parafusadeira DEKO-DKBL20ID02-S3",
-    link: "https://meli.la/1ehp9Hz"
+    link: "https://meli.la/2PVoKxU"
   },
   "parafusadeira-deko-dkcd20xl01-h5": {
     name: "Parafusadeira DEKO-DKCD20XL01-H5",
@@ -463,15 +473,15 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Wesco WS3231U": {
     name: "Parafusadeira Wesco WS3231U",
-    link: "https://amzn.to/3NvAYuA"
+    link: "https://meli.la/2njDMiW"
   },
   "Parafusadeira Wesco WS2555K": {
     name: "Parafusadeira Wesco WS2555K",
-    link: "https://amzn.to/3NwZwDq"
+    link: "https://meli.la/1ZnKeyc"
   },
   "Furadeira de Impacto Wesco WS3174": {
     name: "Furadeira de Impacto Wesco WS3174",
-    link: "https://meli.la/2FRyESJ"
+    link: "https://meli.la/1A5cV78"
   },
   "Furadeira Wesco WS3176": {
     name: "Furadeira Wesco WS3176",
@@ -479,11 +489,11 @@ export const products: Record<string, Product> = {
   },
   "Furadeira Wesco WS3173": {
     name: "Furadeira Wesco WS3173",
-    link: "https://amzn.to/4sq5Vzu"
+    link: "https://link.amazon/B0e8gu5Ob"
   },
   "Furadeira e Parafusadeira Wesco WS2390": {
     name: "Furadeira e Parafusadeira Wesco WS2390",
-    link: "https://meli.la/2sKQB8s"
+    link: "https://meli.la/1vGBeCC"
   },
   "Parafusadeira Titanium Carbon 5657": {
     name: "Parafusadeira Titanium Carbon 5657",
@@ -513,24 +523,29 @@ export const products: Record<string, Product> = {
     name: "Parafusadeira Dwt Pbd360",
     link: "https://meli.la/1gwVFCF"
   },
+  "Parafusadeira Furadeira 20V DWT PFD 020": {
+    name: "Parafusadeira Furadeira 20V DWT PFD 020",
+    link: "https://meli.la/1jxCZJG",
+    image: "/images/blog/2/Parafusadeira Furadeira A Bateria 20v Pfd020 Bivolt Dwt.webp"
+  },
   "Furadeira DWT FID-710": {
     name: "Furadeira DWT FID-710",
-    link: "https://meli.la/1eCVXyN",
+    link: "https://meli.la/1GuCEVC",
     image: "/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-710.webp"
   },
   "Furadeira DWT FID-550": {
     name: "Furadeira DWT FID-550",
-    link: "https://meli.la/13mV3Bu",
+    link: "https://meli.la/1Miy9o4",
     image: "/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-550.webp"
   },
   "Furadeira DWT FID-595": {
     name: "Furadeira DWT FID-595",
-    link: "https://meli.la/1LequqY",
+    link: "https://meli.la/1eSDCYm",
     image: "/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-38-DWT-FID-595.webp"
   },
   "Furadeira DWT FSD-450": {
     name: "Furadeira DWT FSD-450",
-    link: "https://meli.la/1XjyVmo",
+    link: "https://meli.la/2a4c57G",
     image: "/images/blog/melhores-marcas-de-furadeira/Furadeira-38-DWT-FSD-450.webp"
   },
   "Parafusadeira-DWT-12V": {
@@ -885,7 +900,7 @@ export const products: Record<string, Product> = {
   },
   "Furadeira com impacto – Vonder": {
     name: "Furadeira com impacto – Vonder",
-    link: "https://link.amazon/B09LmpCgq",
+    link: "https://meli.la/2DC3MQn",
     image: "/images/blog/melhores-marcas-de-furadeira/Furadeira com impacto – Vonder.webp"
   },
   "Furadeira Parafusadeira Impacto 12v 2bat Hp333dwye Makita": {

@@ -1,118 +1,412 @@
-import React from 'react';
-import { products, type ProductId } from '../data/products';
-import { Check, X, Info } from 'lucide-react';
-import { BunnerDoMeio } from './BunnerDoMeio';
+import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
+import { BunnerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface MakitaShowcaseItem {
+  id: string;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const showcaseItems: MakitaShowcaseItem[] = [
+  {
+    id: 'makita-hp1640',
+    productId: 'Furadeira Makita HP1640/1',
+    shortName: 'Makita HP1640 (760W)',
+    category: 'Impacto Profissional Com Fio',
+    score: '9.7',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP16401-Makita.webp',
+  },
+  {
+    id: 'makita-hp1640kx1',
+    productId: 'Furadeira Makita HP1640KX',
+    shortName: 'Makita HP1640KX1 (Maleta + Brocas)',
+    category: 'Kit Completo Para Obra',
+    score: '9.8',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp',
+  },
+  {
+    id: 'makita-hp333',
+    productId: 'Parafusadeira e Furadeira Makita HP333',
+    shortName: 'Makita HP333 12V CXT (2 Baterias)',
+    category: 'Compacta Sem Fio e Montagens',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Parafusadeira e Furadeira de Impacto HP333 com 2 Baterias – Makita.webp',
+  },
+  {
+    id: 'makita-dhp486',
+    productId: 'Furadeira e Parafusadeira Makita DHP486',
+    shortName: 'Makita DHP486 18V Brushless (130 Nm)',
+    category: 'Uso Severo 18V LXT (2 Bat. 6Ah)',
+    score: '9.9',
+    thumbImage: '/images/blog/2/Parafusadeira Furadeira 18v Dhp486 Makita 2 Bat 6a Maleta.webp',
+  },
+  {
+    id: 'makita-m6501b',
+    productId: 'Furadeira Makita M6501B',
+    shortName: 'Makita M6501B (230W Sem Impacto)',
+    category: 'Precisão em Madeira e Chapas',
+    score: '9.2',
+    thumbImage: '/images/blog/2/Furadeira Makita M6501b.webp',
+  },
+];
+
+const comparativeRows = [
+  {
+    model: 'Makita HP1640',
+    power: '760W (Com fio)',
+    spec: '0-2.800 rpm / Impacto',
+    chuck: '1/2" (13 mm) c/ chave',
+    capacity: '30 mm mad. / 13 mm aço / 16 mm conc.',
+    bestFor: 'Alvenaria e uso contínuo',
+  },
+  {
+    model: 'Makita HP1640KX1',
+    power: '760W (Com fio + Kit)',
+    spec: '0-2.800 rpm / Impacto',
+    chuck: '1/2" (13 mm) c/ chave',
+    capacity: '30 mm mad. / 13 mm aço / 16 mm conc.',
+    bestFor: 'Quem quer maleta e brocas juntos',
+  },
+  {
+    model: 'Makita HP333 CXT',
+    power: '12V (2 baterias)',
+    spec: '30 Nm / 0-1.700 rpm',
+    chuck: '3/8" (10 mm) rápido',
+    capacity: '21 mm mad. / 10 mm aço / 8 mm alv.',
+    bestFor: 'Marcenaria e locais apertados',
+  },
+  {
+    model: 'Makita DHP486 LXT',
+    power: '18V (2 bat. 6,0 Ah)',
+    spec: '130 Nm / Brushless',
+    chuck: '1/2" (13 mm) rápido',
+    capacity: '50 mm mad. / 13 mm aço e conc.',
+    bestFor: 'Serviços pesados sem fio',
+  },
+  {
+    model: 'Makita M6501B',
+    power: '230W (Com fio)',
+    spec: '4.500 rpm (Sem impacto)',
+    chuck: '1/4" (6,5 mm)',
+    capacity: 'Madeira fina e chapas metálicas',
+    bestFor: 'Furos limpos sem rebarba',
+  },
+];
+
+const crossSellProducts = {
+  kitMakita34: {
+    name: 'Conjunto de Brocas e Bits Makita – 34 Peças',
+    tag: 'Encaixe Universal',
+    description: 'Maleta original Makita com pontas e brocas variadas para madeira, metal e alvenaria.',
+    link: products['Conjunto de Brocas e Bits Makita – 34 Peças']?.link || '#',
+    image: '/images/blog/melhor-furadeira-e-parafusadeira/Conjunto de Brocas e Bits Makita – 34 Peças.webp',
+  },
+  kitTitanio103: {
+    name: 'Kit Maleta Titânio 103 Peças Bosch',
+    tag: 'Bancada Completa',
+    description: 'Estojo completo de brocas de titânio, aço rápido, vídea e bits para qualquer emergência.',
+    link: products['bosch-kit-maleta-titanio-103-pecas']?.link || 'https://meli.la/2enDio3',
+    image: '/images/blog/1/kit brocas de titanio.webp',
+  },
+  kitEpi: {
+    name: 'Óculos de Proteção Antiembaçante',
+    tag: 'Segurança em Obra',
+    description: 'Protege os olhos contra limalha metálica e poeira de concreto durante furos acima da cabeça.',
+    link: products['Óculos de proteção']?.link || 'https://meli.la/1XUZWGd',
+    image: '/images/blog/1/Kit de Acessórios.webp',
+  },
+};
+
+const faqItems = [
+  {
+    question: 'Qual a diferença entre a Makita HP1640 e a HP1640KX1?',
+    answer:
+      'A máquina base é a mesma furadeira de impacto de 760W com mandril de 13 mm e rotação variável de até 2.800 rpm. A diferença está na embalagem: a HP1640KX1 acompanha maleta plástica e um jogo de brocas pronto para uso, enquanto a HP1640 foca na ferramenta avulsa.',
+  },
+  {
+    question: 'As brocas e bits de outras marcas servem nas furadeiras Makita?',
+    answer:
+      'Sim, os cinco modelos listados adotam mandril de aperto padrão com castanhas ajustáveis, compatível com brocas cilíndricas e bits sextavados comuns encontrados no mercado.',
+  },
+  {
+    question: 'Vale escolher furadeira Makita com fio ou a bateria?',
+    answer:
+      'Depende da sua rotina: modelos com fio como a HP1640 entregam potência ininterrupta de 760W em bancadas e obras próximas à tomada, enquanto linhas sem fio como HP333 (12V CXT) e DHP486 (18V LXT) garantem liberdade em andaimes e montagens externas.',
+  },
+  {
+    question: 'Quando a Makita M6501B de 230W vale mais a pena que um modelo de impacto?',
+    answer:
+      'Ela é indicada exclusivamente para madeira leve, plásticos e chapas metálicas finas que exigem acabamento limpo a até 4.500 rpm. Por não ter função impacto, nunca deve ser usada em paredes de alvenaria ou concreto.',
+  },
+  {
+    question: 'Quais cuidados mantêm a durabilidade das furadeiras Makita em obra?',
+    answer:
+      'Limpe periodicamente as entradas de ventilação para evitar acúmulo de pó de cimento e verifique o desgaste das escovas de carvão nos modelos escovados, substituindo-as antes que o comutador perca contato.',
+  },
+];
+
+const Check = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const X = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const Info = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="16" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);
+
+const ArrowRight = ({ size = 18, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+const HelpCircle = ({ size = 22, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const ShoppingBag = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+);
 
 export const MelhorFuradeiraMakita: React.FC = () => {
-  const featuredIds: ProductId[] = [
-    "Furadeira Makita HP1640",
-    "Furadeira Makita HP1640/1",
-    "Furadeira Makita HP1640KX",
-    "Parafusadeira e Furadeira Makita HP333",
-    "Furadeira e parafusadeira Makita DHP482RAE",
-    "Furadeira e parafusadeira CLX228AX"
-  ];
+  const [quizProfile, setQuizProfile] = useState<'casa' | 'obra' | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <>
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-furadeira-e-parafusadeira/melhor-furadeira-makita_.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-              onError={(e) => {
-                e.currentTarget.src = "https://picsum.photos/seed/makita-drill/1920/1080?blur=4";
-              }}
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              As 6 Melhores Furadeiras Makita em 2026: <br/>
-              <span className="text-[#FFD700]">compare os modelos mais indicados</span>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/andre-carvalho/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/andre-carvalho.webp" 
-                    alt="Andre Carvalho" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://picsum.photos/seed/andre/32/32";
-                    }}
-                  />
-                  Andre Carvalho
-                </a>
-              </div>
-            </div>
-          </div>
+    <article className="bg-white">
+      {/* Hero Section */}
+      <header className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/melhor-furadeira-e-parafusadeira/melhor-furadeira-makita_.webp"
+            alt="Seleção das melhores furadeiras Makita na bancada"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-20 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Se você está em busca de uma furadeira confiável e potente, as opções da Makita são sempre uma boa escolha.
-            </p>
-            <p>
-              Com uma variedade de modelos que atendem diferentes necessidades e orçamentos, é fácil se perder nas opções disponíveis.
-            </p>
-            <p>
-              Neste artigo, vamos analisar as seis melhores furadeiras da Makita, destacando o que cada uma tem a oferecer, para te ajudar a fazer a melhor escolha para seus projetos.
-            </p>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-block bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Guia Técnico de Bancada
+          </span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+            As 5 Melhores Furadeiras Makita em 2026:
+            <span className="text-[#FFD700] block mt-2">Linha HP, 12V, 18V e Precisão</span>
+          </h1>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
+            <a
+              href="/author/andre-carvalho/"
+              className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold"
+            >
+              <img
+                src="/images/autores/andre-carvalho-thumb.webp"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full border-2 border-[#FFD700] object-cover"
+              />
+              Por André Carvalho
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Introdução Direta */}
+        <section className="max-w-none text-gray-700 mb-12">
+          <p className="mb-5 leading-relaxed text-lg sm:text-xl font-medium text-gray-800">
+            Escolher uma furadeira na bancada ou no canteiro de obras exige olhar primeiro para potência útil, tamanho de mandril e presença de impacto antes de comparar preço.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Entre modelos com fio de 760W para alvenaria, linhas sem fio de 12V e 18V e máquinas leves de alta rotação para marcenaria, cada série da Makita atende a um esforço mecânico distinto.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Errar essa compatibilidade costuma cobrar a conta rápido em brocas cegas, lascas na madeira ou motor trabalhando em sobrecarga.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Para evitar escolhas erradas, reunimos os cinco modelos mais consistentes da marca hoje e cruzamos capacidade de perfuração, controle de giro e autonomia real de uso, além de deixar nosso guia geral de{' '}
+            <a href="/como-escolher-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+              como escolher uma furadeira
+            </a>{' '}
+            disponível para consulta rápida.
+          </p>
+        </section>
+
+        {/* Simulador Rápido */}
+        <section className="my-10 p-6 bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white rounded-2xl shadow-xl border border-gray-800">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#FFD700] mb-2">
+            Simulador Rápido: Qual Makita Combina com Você?
+          </h2>
+          <p className="text-gray-300 text-sm mb-5">
+            Escolha o tipo de uso predominante para ir direto à recomendação certa:
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setQuizProfile('casa')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'casa'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Móveis, Montagens e Furos Precisos</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuizProfile('obra')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'obra'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Concreto, Alvenaria e Uso Pesado</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
           </div>
 
-          {/* Vitrine / Showcase Table */}
-          <div className="mb-16 max-w-[800px] mx-auto bg-slate-50 p-2.5 rounded-lg sm:p-5">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Melhores furadeiras Makita para comprar online</h2>
-            
-            <table className="w-full border-collapse bg-white rounded-lg shadow-sm overflow-hidden">
-              <tbody>
-                {featuredIds.map((id, index) => {
-                  const product = products[id];
-                  let imgSrc = "";
-                  if (index === 0) imgSrc = "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP1640-–-Makita.webp";
-                  else if (index === 1) imgSrc = "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP16401-Makita.webp";
-                  else if (index === 2) imgSrc = "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp";
-                  else if (index === 3) imgSrc = "/images/blog/melhor-furadeira-e-parafusadeira/Parafusadeira e Furadeira de Impacto HP333 com 2 Baterias – Makita.webp";
-                  else if (index === 4) imgSrc = "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-e-parafusadeira-Makita-DHP482RAE.webp";
-                  else if (index === 5) imgSrc = "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-e-parafusadeira-de-impacto-a-bateria-CLX228AX.webp";
+          {quizProfile && (
+            <div className="mt-5 p-4 bg-gray-800/80 border border-gray-700 rounded-xl text-sm text-gray-200 leading-relaxed">
+              {quizProfile === 'casa' ? (
+                <p>
+                  Recomendação direta: para móveis e reparos sem fio em cantos apertados, escolha a{' '}
+                  <a href="#makita-hp333" className="text-[#FFD700] font-bold underline">
+                    Makita HP333 (12V CXT)
+                  </a>
+                  ; se trabalhar focado em madeira fina e chapas na bancada sem impacto, vá de{' '}
+                  <a href="#makita-m6501b" className="text-[#FFD700] font-bold underline">
+                    Makita M6501B (230W)
+                  </a>
+                  .
+                </p>
+              ) : (
+                <p>
+                  Recomendação direta: para obra contínua na tomada, a{' '}
+                  <a href="#makita-hp1640" className="text-[#FFD700] font-bold underline">
+                    Makita HP1640 (760W)
+                  </a>{' '}
+                  e o kit{' '}
+                  <a href="#makita-hp1640kx1" className="text-[#FFD700] font-bold underline">
+                    HP1640KX1 (Maleta + Brocas)
+                  </a>{' '}
+                  dominam o concreto; precisando de força máxima sem fio, escolha a{' '}
+                  <a href="#makita-dhp486" className="text-[#FFD700] font-bold underline">
+                    Makita DHP486 (130 Nm)
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          )}
+        </section>
 
+        {/* Vitrine / Tabela Resumo Mobile-First */}
+        <section id="vitrine" className="mb-16 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+            Melhores Furadeiras Makita Para Comprar Online
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table className="w-full border-collapse">
+              <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                <tr>
+                  <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                  <th className="p-3 text-left">Modelo / Opção</th>
+                  <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                  <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                  <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {showcaseItems.map((item) => {
+                  const prod = products[item.productId];
+                  const displayName = prod?.name || item.shortName;
+                  const affiliateUrl = prod?.link || '#';
                   return (
-                    <tr key={id} className="border-b border-slate-200 last:border-b-0">
-                      <td className="w-[65px] p-2 align-middle text-center sm:w-[80px] sm:p-3">
-                        <div className="w-[40px] h-[40px] border border-slate-100 rounded flex items-center justify-center p-0.5 sm:w-[60px] sm:h-[60px] mx-auto">
-                          <img 
-                            src={imgSrc}
-                            alt={product.name} 
-                            width="60"
-                            height="60"
+                    <tr key={item.id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
+                      <td className="p-2 align-middle text-center">
+                        <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                          <img
+                            src={item.thumbImage}
+                            alt={displayName}
+                            title={displayName}
+                            width={60}
+                            height={60}
                             className="max-w-full max-h-full block object-contain mix-blend-multiply"
                             loading="lazy"
-                            onError={(e) => {
-                              e.currentTarget.src = "https://picsum.photos/seed/makita/60/60";
-                            }}
                           />
                         </div>
                       </td>
-                      <td className="p-2 align-middle sm:p-4">
-                        <div className="text-[14px] font-bold leading-tight line-clamp-3 text-slate-700 m-0 sm:text-[16px]">
-                          {product.name}
-                        </div>
+                      <td className="p-2 align-middle">
+                        <a
+                          href={`#${item.id}`}
+                          className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                        >
+                          {item.shortName}
+                        </a>
+                        <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                        <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">Nota: {item.score} / 10</div>
                       </td>
-                      <td className="w-[90px] p-2 align-middle text-right sm:w-[140px] sm:p-4">
-                        <a 
-                          href={product.link}
+                      <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                        {item.category}
+                      </td>
+                      <td className="p-2 align-middle text-center hidden sm:table-cell">
+                        <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                          {item.score} / 10
+                        </span>
+                      </td>
+                      <td className="p-2 align-middle text-center">
+                        <a
+                          href={affiliateUrl}
                           target="_blank"
-                          rel="noopener noreferrer sponsored"
-                          className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-[11px] py-1.5 px-2.5 rounded whitespace-nowrap inline-block hover:opacity-90 sm:py-2.5 sm:px-5 sm:text-[14px]"
+                          rel="noopener noreferrer sponsored nofollow"
+                          className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
                         >
                           Ver Preço
                         </a>
@@ -123,506 +417,705 @@ export const MelhorFuradeiraMakita: React.FC = () => {
               </tbody>
             </table>
           </div>
+        </section>
 
-          {/* Product Details */}
-          <div className="space-y-16">
-            <section id="furadeira-makita-hp1640" className="scroll-mt-24">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                1. Furadeira Com Impacto 1/2″ HP1640 – Makita
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                <img 
-                  src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP1640-–-Makita.webp" 
-                  alt="Furadeira Makita HP1640" 
-                  className="max-h-80 object-contain mix-blend-multiply"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://picsum.photos/seed/makita1/300/300";
-                  }}
-                />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira de Impacto 1/2″ HP1640 da Makita é robusta e versátil, ideal para uso doméstico e profissional leve.</p>
-                <p>Com motor de 760 W, perfura madeira, metal e concreto com eficiência e boa durabilidade.</p>
-                <p>O mandril de 1/2″ (13 mm) permite trocas rápidas de brocas, e a velocidade variável de até 2800 rpm garante precisão em diferentes tipos de materiais.</p>
-                <p>A capacidade de perfuração é de até 30 mm em madeira, 13 mm em aço e 16 mm em concreto, com impacto eficiente e controle reversível.</p>
-                <p>Possui empunhadura lateral, limitador de profundidade e maleta de transporte, oferecendo conforto, praticidade e segurança durante o uso.</p>
-                <p>Seu design ergonômico e construção resistente proporcionam uso confortável, menor fadiga e excelente desempenho em diversas aplicações.</p>
-              </div>
-              
-              <AffiliateCard id="Furadeira Makita HP1640" />
-
-              <div className="bg-gray-50 rounded-xl p-6 md:p-8 border border-gray-200 mt-8">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Info className="text-[#FFD700]" /> Especificações Técnicas
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Potência:</span> 760 W</p>
-                    <p><span className="font-bold">Tipo de Mandril:</span> 1/2″ (13 mm)</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Velocidade de Rotação:</span> Até 2800 rpm, variável e reversível</p>
-                    <p><span className="font-bold">Capacidade de Perfuração:</span> 30 mm em madeira, 13 mm em aço e 16 mm em concreto</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2">
-                    <Check size={20} /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Potente (760 W)</li>
-                    <li>Vem com maleta e acessórios</li>
-                    <li>Velocidade variável e reversível</li>
-                    <li>Boa ergonomia</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
-                    <X size={20} /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Não possui luz LED</li>
-                    <li>Não tem sistema antivibração</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="furadeira-makita-hp1640-1" className="scroll-mt-24">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                2. Furadeira Com Impacto 1/2″ HP1640/1 Makita
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                <img 
-                  src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP16401-Makita.webp" 
-                  alt="Furadeira Makita HP1640/1" 
-                  className="max-h-80 object-contain mix-blend-multiply"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://picsum.photos/seed/makita2/300/300";
-                  }}
-                />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira com Impacto 1/2″ HP1640/1 da Makita é robusta e versátil, indicada para profissionais e uso doméstico.</p>
-                <p>Com 760W de potência, oferece desempenho eficiente em madeira, metal e concreto.</p>
-                <p>O mandril de 13 mm (1/2”) permite perfurações de até 30 mm em madeira, 13 mm em aço e 16 mm em concreto.</p>
-                <p>Possui velocidade variável de 0 a 2800 rpm e rotação reversível, garantindo controle e precisão nas aplicações.</p>
-                <p>Seu design ergonômico com empunhadura emborrachada e punho lateral proporciona firmeza e conforto, reduzindo a fadiga durante o uso prolongado.</p>
-                <p>Durável e resistente, é adequada para trabalhos contínuos e de alta exigência.</p>
-              </div>
-              
-              <AffiliateCard id="Furadeira Makita HP1640/1" />
-
-              <div className="bg-gray-50 rounded-xl p-6 md:p-8 border border-gray-200 mt-8">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Info className="text-[#FFD700]" /> Especificações Técnicas
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Potência:</span> 760 W</p>
-                    <p><span className="font-bold">Tipo de Mandril:</span> 1/2″ (13 mm)</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Velocidade de Rotação:</span> Até 2800 rpm, variável e reversível</p>
-                    <p><span className="font-bold">Capacidade de Perfuração:</span> 30 mm em madeira, 13 mm em aço e 16 mm em concreto</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2">
-                    <Check size={20} /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Potente (760W)</li>
-                    <li>Design ergonômico</li>
-                    <li>Velocidade variável e reversível</li>
-                    <li>Mandril de 13 mm</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
-                    <X size={20} /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Cabo curto</li>
-                    <li>Peso moderado para uso leve</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <BunnerDoMeio />
-
-            <section id="furadeira-makita-hp1640kx" className="scroll-mt-24">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                3. Furadeira de Impacto com Kit de Brocas e Maleta Makita HP1640KX
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                <img 
-                  src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp" 
-                  alt="Furadeira Makita HP1640KX" 
-                  className="max-h-80 object-contain mix-blend-multiply"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://picsum.photos/seed/makita3/300/300";
-                  }}
-                />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira de Impacto HP1640KX1 da Makita é a evolução em praticidade para quem busca uma máquina robusta tanto para o dia a dia quanto para demandas profissionais.</p>
-                <p>Com motor de 760 W, ela oferece alta performance em perfurações de até 16 mm em concreto, 13 mm em aço e 30 mm em madeira, adaptando-se facilmente a diferentes superfícies através do sistema de impacto.</p>
-                <p>O grande diferencial deste modelo é o custo-benefício do conjunto: ele já vem acompanhado de um kit com 9 brocas e uma maleta resistente, permitindo que você comece seus projetos imediatamente.</p>
-                <p>Conta com velocidade variável no gatilho e rotação reversível, o que garante precisão no início do furo e facilidade ao retirar a broca. Além disso, possui dupla isolação e design ergonômico com punho lateral, oferecendo mais segurança e conforto durante o manuseio.</p>
-              </div>
-              
-              <AffiliateCard id="Furadeira Makita HP1640KX" />
-
-              <div className="bg-gray-50 rounded-xl p-6 md:p-8 border border-gray-200 mt-8">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Info className="text-[#FFD700]" /> Especificações Técnicas
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Potência:</span> 760 W</p>
-                    <p><span className="font-bold">Tipo de Mandril:</span> 1/2″ (13 mm)</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Velocidade de Rotação:</span> Até 2800 rpm, variável e reversível</p>
-                    <p><span className="font-bold">Itens Inclusos:</span> Maleta e kit de brocas</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2">
-                    <Check size={20} /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Potente e muito robusta</li>
-                    <li>Acompanha kit de brocas e maleta</li>
-                    <li>Velocidade variável e reversível</li>
-                    <li>Excelente custo-benefício (combo completo)</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
-                    <X size={20} /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Uso apenas com fio</li>
-                    <li>Mandril requer uso de chave</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="parafusadeira-e-furadeira-makita-hp333" className="scroll-mt-24">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                4. Parafusadeira e Furadeira de Impacto HP333 com 2 Baterias – Makita
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                <img 
-                  src="/images/blog/melhor-furadeira-e-parafusadeira/Parafusadeira e Furadeira de Impacto HP333 com 2 Baterias – Makita.webp" 
-                  alt="Parafusadeira e Furadeira Makita HP333" 
-                  className="max-h-80 object-contain mix-blend-multiply"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://picsum.photos/seed/makita4/300/300";
-                  }}
-                />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Parafusadeira e Furadeira de Impacto Makita HP333 é uma das opções mais vendidas da marca por equilibrar perfeitamente peso e eficiência. Sendo um modelo CXT (Compact eXtreme Technology), ela é extremamente compacta e ergonômica, ideal para quem precisa trabalhar em locais apertados ou realizar montagens de móveis com precisão sem cansar o braço.</p>
-                <p>O grande destaque deste kit é a autonomia: ele acompanha 2 baterias de 12V (1.5 Ah) e um carregador bivolt, garantindo que você nunca fique na mão durante o serviço.</p>
-                <p>Com um torque máximo de 30 Nm e duas velocidades mecânicas, ela encara com facilidade parafusamentos em madeira e metal, além de possuir a função de impacto para perfurações leves em alvenaria. Possui ainda luz LED integrada, freio instantâneo e mandril de aperto rápido para trocas ágeis de acessórios.</p>
-              </div>
-              
-              <AffiliateCard id="Parafusadeira e Furadeira Makita HP333" />
-
-              <div className="bg-gray-50 rounded-xl p-6 md:p-8 border border-gray-200 mt-8">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Info className="text-[#FFD700]" /> Especificações Técnicas
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Bateria:</span> 12V (Acompanha 2 baterias)</p>
-                    <p><span className="font-bold">Torque Máximo:</span> 30 Nm</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Velocidade:</span> 2 velocidades mecânicas (0-450 / 0-1700 rpm)</p>
-                    <p><span className="font-bold">Recursos Extras:</span> Luz LED, freio instantâneo</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2">
-                    <Check size={20} /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Leve e fácil de manusear</li>
-                    <li>Kit com 2 baterias e carregador</li>
-                    <li>Possui função de impacto</li>
-                    <li>Ótimo custo-benefício</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
-                    <X size={20} /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Torque limitado para serviços pesados</li>
-                    <li>Baterias de baixa amperagem (1.5 Ah)</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="furadeira-e-parafusadeira-makita-dhp482rae" className="scroll-mt-24">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                5. Furadeira e parafusadeira Makita DHP482RAE
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                <img 
-                  src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-e-parafusadeira-Makita-DHP482RAE.webp" 
-                  alt="Furadeira e parafusadeira Makita DHP482RAE" 
-                  className="max-h-80 object-contain mix-blend-multiply"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://picsum.photos/seed/makita5/300/300";
-                  }}
-                />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira e Parafusadeira Makita DHP482RAE é uma ferramenta versátil, unindo potência e praticidade para profissionais e usuários domésticos.</p>
-                <p>Equipada com motor robusto, oferece duas velocidades e 21 níveis de torque, garantindo controle preciso em diferentes materiais como madeira, metal, concreto e plástico.</p>
-                <p>Conta com design ergonômico e peso equilibrado, o que reduz o cansaço durante o uso prolongado.</p>
-                <p>Sua bateria de íons de lítio de 18V e 3Ah proporciona boa autonomia e desempenho constante, além de vir acompanhada de carregador.</p>
-                <p>O mandril de 13 mm, a função reversa e o modo percussão (martelete) tornam o modelo adequado para perfurações exigentes.</p>
-                <p>A luz LED integrada melhora a visibilidade em áreas de baixa iluminação, e a ferramenta ainda conta com resistência a poeira e respingos d’água.</p>
-              </div>
-              
-              <AffiliateCard id="Furadeira e parafusadeira Makita DHP482RAE" />
-
-              <div className="bg-gray-50 rounded-xl p-6 md:p-8 border border-gray-200 mt-8">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Info className="text-[#FFD700]" /> Especificações Técnicas
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Bateria:</span> 18V 3.0Ah (Acompanha carregador)</p>
-                    <p><span className="font-bold">Tipo de Mandril:</span> 1/2″ (13 mm)</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Velocidade:</span> 2 velocidades mecânicas</p>
-                    <p><span className="font-bold">Recursos Extras:</span> Luz LED, 21 níveis de torque, modo percussão</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2">
-                    <Check size={20} /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Potente e eficiente (18V)</li>
-                    <li>Controle de torque ajustável (21 níveis)</li>
-                    <li>Luz LED embutida</li>
-                    <li>Design ergonômico e resistente a poeira/água</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
-                    <X size={20} /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Preço elevado</li>
-                    <li>Acompanha apenas uma bateria</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="furadeira-e-parafusadeira-clx228ax" className="scroll-mt-24">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                6. Furadeira e parafusadeira de impacto a bateria CLX228AX
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                <img 
-                  src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-e-parafusadeira-de-impacto-a-bateria-CLX228AX.webp" 
-                  alt="Furadeira e parafusadeira CLX228AX" 
-                  className="max-h-80 object-contain mix-blend-multiply"
-                  loading="lazy"
-                  onError={(e) => {
-                    e.currentTarget.src = "https://picsum.photos/seed/makita6/300/300";
-                  }}
-                />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira e Parafusadeira de Impacto a Bateria CLX228SAX da Makita combina potência e praticidade em um conjunto compacto e leve.</p>
-                <p>O kit conta com duas ferramentas — a furadeira/parafusadeira HP333D e a parafusadeira de impacto TD110D — ambas de 12V, ideais para trabalhos em madeira, metal e alvenaria leve.</p>
-                <p>Com motor de alta rotação e função de impacto, a HP333D oferece controle preciso com velocidades ajustáveis e torque máximo de 30 N.m.</p>
-                <p>A TD110D garante força de aperto com até 110 N.m de torque e encaixe sextavado de 1/4″, ideal para fixações rápidas e eficientes.</p>
-                <p>O design ergonômico das duas ferramentas proporciona conforto durante o uso prolongado, enquanto as baterias de íon-lítio de 12V mantêm boa autonomia e recarga rápida.</p>
-                <p>Um conjunto versátil e confiável para profissionais e hobbistas que buscam desempenho e portabilidade.</p>
-              </div>
-              
-              <AffiliateCard id="Furadeira e parafusadeira CLX228AX" />
-
-              <div className="bg-gray-50 rounded-xl p-6 md:p-8 border border-gray-200 mt-8">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Info className="text-[#FFD700]" /> Especificações Técnicas
-                </h3>
-                <div className="grid md:grid-cols-2 gap-4 text-sm">
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Bateria:</span> 12V (Acompanha 2 baterias e carregador)</p>
-                    <p><span className="font-bold">Ferramentas Inclusas:</span> HP333D (Furadeira/Parafusadeira) e TD110D (Parafusadeira de Impacto)</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p><span className="font-bold">Torque:</span> HP333D (30 N.m) / TD110D (110 N.m)</p>
-                    <p><span className="font-bold">Recursos Extras:</span> Maleta de alumínio inclusa</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2">
-                    <Check size={20} /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Leve e fácil de manusear</li>
-                    <li>Boa autonomia de bateria</li>
-                    <li>Duas ferramentas no mesmo kit com maleta</li>
-                    <li>Torque eficiente para diferentes materiais</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2">
-                    <X size={20} /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Voltagem fixa em 220V (dependendo do carregador)</li>
-                    <li>Capacidade de perfuração limitada em alvenaria pesada</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
+        {/* Tabela Comparativa Técnica */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4">
+            Comparativo Técnico Lado a Lado
+          </h2>
+          <p className="mb-6 leading-relaxed text-base sm:text-lg text-gray-700">
+            Confira as especificações mecânicas de cada furadeira Makita antes de avançar para a análise individual dos cinco modelos.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+            <table className="w-full border-collapse text-left bg-white text-sm">
+              <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                <tr>
+                  <th className="p-3.5 font-bold">Modelo</th>
+                  <th className="p-3.5 font-bold">Alimentação</th>
+                  <th className="p-3.5 font-bold">Torque / Rotação</th>
+                  <th className="p-3.5 font-bold">Mandril</th>
+                  <th className="p-3.5 font-bold">Capacidade Máxima</th>
+                  <th className="p-3.5 font-bold">Uso Ideal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparativeRows.map((row) => (
+                  <tr key={row.model} className="border-b border-gray-100 last:border-b-0 hover:bg-yellow-50/40">
+                    <td className="p-3.5 font-bold text-[#1a1a1a] whitespace-nowrap">{row.model}</td>
+                    <td className="p-3.5 text-gray-700">{row.power}</td>
+                    <td className="p-3.5 text-gray-700">{row.spec}</td>
+                    <td className="p-3.5 text-gray-700">{row.chuck}</td>
+                    <td className="p-3.5 text-gray-700">{row.capacity}</td>
+                    <td className="p-3.5 font-medium text-[#854d0e]">{row.bestFor}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
+        </section>
 
-          {/* Buying Guide */}
-          <div className="mt-16 prose prose-lg max-w-none text-gray-700">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Como escolher a melhor furadeira Makita</h2>
-            <p>
-              Escolher a melhor furadeira Makita exige atenção ao tipo de uso e às suas necessidades específicas. Para entender melhor os critérios técnicos que definem uma boa compra, leia mais em <a href="/como-escolher-furadeira/" className="text-[#0056b3] hover:underline">como escolher furadeira</a>.
-            </p>
-            <p>
-              Antes de decidir, vale entender as diferenças entre os modelos, os recursos tecnológicos disponíveis e o desempenho em rotação e profundidade. Esses fatores ajudam a identificar a opção mais adequada em termos de eficiência, conforto e custo-benefício. A seguir, veja como cada aspecto influencia na escolha da furadeira ideal.
-            </p>
+        {/* Análises Individuais dos 5 Produtos */}
+        <div className="space-y-16">
+          {/* Produto 1: Makita HP1640 */}
+          <section id="makita-hp1640" className="scroll-mt-24 pt-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              1. Furadeira de Impacto Makita HP1640 760W (Mandril 1/2&quot;)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP16401-Makita.webp"
+                alt="Furadeira de Impacto Makita HP1640 760W com mandril de 1/2 polegada"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Tipos de furadeira</h3>
-            <p>As furadeiras se dividem em vários tipos conforme função e aplicação.</p>
-            <ul>
-              <li>As elétricas, com fio ou sem fio, são as mais comuns, oferecendo mobilidade e conveniência.</li>
-              <li>As portáteis, movidas a bateria ou tomadas, utilizam a rotação das brocas e podem ter rotação reversa para ajudar na retirada.</li>
-              <li>As a bateria destacam-se pela portabilidade.</li>
-              <li>As de impacto geram batidas para perfurar concreto e alvenaria.</li>
-              <li>As de coluna proporcionam estabilidade e precisão em madeira e metal.</li>
-              <li>Modelos versáteis combinam funções para maior eficácia.</li>
-              <li>As de bancada, fixas, garantem furos precisos e uso profissional.</li>
-            </ul>
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Makita HP1640 é referência direta nos canteiros de obras para quem precisa enfrentar alvenaria e concreto sem oscilações de força ao longo do expediente.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Equipada com motor elétrico de 760W e mandril de 1/2&quot; (13 mm), ela combina corpo reforçado e punho emborrachado que firma a pegada durante perfurações contínuas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A rotação variável no gatilho alcança até 2.800 rpm com função reversível, permitindo iniciar o furo devagar em superfícies lisas e soltar a broca sem esforço.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em capacidade nominal, atinge 30 mm em madeira, 13 mm em aço e 16 mm em concreto, mantendo folga térmica quando operada com a broca correta para cada material.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Se você quiser conferir mais detalhes de desempenho em obra dessa linha, veja também nosso{' '}
+                <a href="/furadeira-makita-hp1640-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                  teste dedicado da Makita HP1640
+                </a>
+                .
+              </p>
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Tecnologia</h3>
-            <p>A tecnologia melhora a eficácia e eficiência das furadeiras Makita.</p>
-            <ul>
-              <li>Controle eletrônico de velocidade permite ajustes para diferentes materiais, melhorando desempenho e durabilidade.</li>
-              <li>Modelos modernos têm ergonomia emborrachada, várias velocidades e reversão.</li>
-              <li>Baterias de íon de lítio oferecem maior autonomia e recarga rápida.</li>
-              <li>Sistemas antivibração reduzem fadiga e aumentam conforto.</li>
-              <li>Muitos modelos têm função de impacto, facilitando perfuração.</li>
-            </ul>
-            <p>Essas inovações tornam as furadeiras mais potentes, seguras e adequadas a profissionais e entusiastas.</p>
+            <AffiliateCard id="Furadeira Makita HP1640/1" />
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Rotação por minuto</h3>
-            <p>A rotação por minuto (rpm) é essencial na escolha de uma furadeira.</p>
-            <ul>
-              <li>Modelos recomendados variam entre 1500 e 3150 rpm.</li>
-              <li>Para usos simples e ocasionais, até 1500 rpm costuma ser suficiente.</li>
-              <li>Para uso profissional e trabalhos exigentes, prefira furadeiras com rotações mais altas.</li>
-            </ul>
-            <p>Compare modelos conforme o tipo e intensidade do trabalho.</p>
+            <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+                <Info className="text-[#854d0e]" /> Especificações Técnicas
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div className="space-y-2">
+                  <p>Potência: 760W (alimentação com fio)</p>
+                  <p>Mandril: 1/2&quot; (13 mm) com chave</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Rotação: 0 a 2.800 rpm variável e reversível</p>
+                  <p>Perfuração máxima: 30 mm madeira / 13 mm aço / 16 mm concreto</p>
+                </div>
+              </div>
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Profundidade máxima</h3>
-            <p>A profundidade máxima é essencial ao escolher uma furadeira.</p>
-            <p>A Furadeira sem Impacto 1/4″ da Makita permite perfurações de 10-13 mm em aço, 20-38 mm em madeira e 10-16 mm em concreto.</p>
-            <p>Regulagem garante precisão e evita danos, sendo versátil para uso doméstico e reformas.</p>
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Motor forte de 760W para trabalho contínuo</li>
+                  <li>Mandril robusto de 13 mm para brocas maiores</li>
+                  <li>Gatilho com velocidade variável e reversão</li>
+                  <li>Empunhadura firme e ergonômica</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Depende de tomada e extensão em locais altos</li>
+                  <li>Não acompanha maleta nem kit de brocas na versão simples</li>
+                </ul>
+              </div>
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Custo-benefício</h3>
-            <p>A Furadeira Sem Impacto 1/4″ da Makita oferece excelente custo-benefício para entusiastas e profissionais.</p>
-            <p>Apesar de não ser a mais barata, seu preço reflete qualidade, eficiência e durabilidade, reduzindo substituições.</p>
-            <p>Versátil, atende desde pequenos reparos até projetos complexos, agregando valor.</p>
-            <p>A marca é reconhecida pela confiabilidade, garantindo desempenho consistente.</p>
-            <p>Eficiência energética e acabamento preciso resultam em economia de tempo e material, importante para uso diário profissional.</p>
-            <p>Assim, o investimento compensa pelo desempenho prolongado e menor custo ao longo da vida útil.</p>
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+                <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Quando você já possui suas brocas e quer uma máquina durável com fio para instalar suportes, prateleiras e estruturas em alvenaria.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Se o trabalho acontece longe de tomadas ou se você busca parafusadeira leve para montagem rápida de móveis em série.
+                </p>
+              </div>
+            </div>
+          </section>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Garantia e assistência técnica</h3>
-            <p>A Furadeira Sem Impacto 1/4″ da Makita oferece garantia de dois anos, refletindo a confiança da marca.</p>
-            <p>Em caso de defeito de fabricação, a empresa repara ou substitui o produto.</p>
-            <p>A extensa rede de assistência técnica autorizada facilita o acesso à manutenção qualificada em diversas regiões, garantindo suporte ágil e eficiente.</p>
-            <p>Tanto profissionais quanto entusiastas contam com atendimento especializado, assegurando solução rápida de eventuais problemas e maior tranquilidade no uso do equipamento.</p>
+          {/* Produto 2: Makita HP1640KX1 */}
+          <section id="makita-hp1640kx1" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              2. Furadeira de Impacto Makita HP1640KX1 Com Maleta e Kit de Brocas
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp"
+                alt="Furadeira de Impacto Makita HP1640KX1 com maleta e kit de brocas"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Extras</h3>
-            <p>Os extras tornam a experiência de uso da furadeira Makita ainda mais prática e confortável.</p>
-            <p>Recursos como empunhadura emborrachada, seletor de velocidade e função reversa facilitam o controle durante o trabalho.</p>
-            <p>Alguns modelos também funcionam como parafusadeira, oferecendo versatilidade para diferentes tipos de tarefa.</p>
-            <p>O design leve e compacto permite alcançar locais de difícil acesso, tornando o uso mais ágil e preciso tanto para profissionais quanto para quem realiza pequenos reparos em casa.</p>
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Makita HP1640KX1 entrega a mesma base mecânica consagrada de 760W em um conjunto pensado para quem precisa sair da loja pronto para furar e guardar tudo organizado.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Além da furadeira e do punho lateral, o pacote inclui maleta plástica resistente e kit com nove brocas voltadas às superfícies mais comuns da oficina.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril de 1/2&quot; (13 mm) trabalha junto com o controle variável de até 2.800 rpm e seletor de reversão, assegurando precisão no ataque ao furo e estabilidade em uso prolongado.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                As capacidades permanecem em 30 mm para madeira, 13 mm para aço e 16 mm para concreto, atendendo com folga manutenções residenciais pesadas e instalações elétricas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A dupla isolação e a boa distribuição de peso no cabo reduzem o cansaço do operador em sequências repetidas de perfuração.
+              </p>
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Para que serve a furadeira Makita?</h3>
-            <p>A furadeira Makita é uma ferramenta versátil para uso profissional e doméstico.</p>
-            <p>Com motor potente, perfura madeira, metal, plástico e, dependendo do modelo, concreto.</p>
-            <p>A disponibilidade de diversos acessórios amplia suas funções, facilitando instalação de prateleiras e montagem de móveis.</p>
-            <p>Modelos com função de impacto tornam mais fácil perfurar alvenaria e materiais densos.</p>
-            <p>Design ergonômico e leve proporciona conforto e agilidade, aumentando produtividade e permitindo trabalho de qualidade.</p>
-            <p>Sua construção robusta e desempenho confiável fazem da Makita uma opção recomendada para quem busca eficiência e durabilidade em perfurações.</p>
+            <AffiliateCard id="Furadeira Makita HP1640KX" />
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Durabilidade dos modelos</h3>
-            <p>A durabilidade das furadeiras Makita destaca-se por materiais de alta qualidade e construção robusta, suportando uso intenso e oferecendo longa vida útil.</p>
-            <p>Motores potentes e transmissões resistentes mantêm o desempenho com o tempo.</p>
-            <p>Manutenção regular — limpeza e verificação de peças — prolonga significativamente a vida útil, garantindo ótimo custo-benefício.</p>
-            <p>Usuários elogiam a resistência e confiabilidade em diversas aplicações.</p>
+            <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+                <Info className="text-[#854d0e]" /> Especificações Técnicas
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div className="space-y-2">
+                  <p>Potência: 760W com dupla isolação</p>
+                  <p>Mandril: 1/2&quot; (13 mm) com chave</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Rotação: Até 2.800 rpm variável e reversível</p>
+                  <p>Itens inclusos: Maleta rígida e jogo com 9 brocas</p>
+                </div>
+              </div>
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Perguntas frequentes</h3>
-            <p>Uma das perguntas mais comuns sobre as furadeiras Makita é sobre a compatibilidade com acessórios e brocas.</p>
-            <p>Geralmente, os modelos Makita possuem encaixes padrão que permitem a utilização de uma ampla gama de acessórios, facilitando a personalização da ferramenta para diferentes tipos de trabalho.</p>
-            <p>Outra dúvida frequente refere-se à diferença entre as furadeiras com fio e as sem fio.</p>
-            <p>As furadeiras sem fio oferecem maior mobilidade, mas as com fio costumam ter potência contínua, ideal para trabalhos mais pesados.</p>
-            <p>Muitos usuários também questionam sobre qual a melhor furadeira da Makita; muitos concordam que a Furadeira de Impacto de 1010W 110V HP2070X é uma excelente opção, devido à sua potência e funcionalidades que facilitam o trabalho.</p>
-            <p>Da mesma forma, os profissionais frequentemente perguntam sobre a melhor furadeira para uso profissional, e muitos recomendam a Furadeira Industrial 1/2 POL de Impacto 760W HP1640K, conhecida por sua alta performance e ergonomia.</p>
-            <p>Do mesmo modo, a diferença entre as marcas Makita e Bosch costuma ser uma questão comum; enquanto a Makita se destaca por oferecer ferramentas acessíveis, muitos preferem a Bosch por sua maior garantia.</p>
-            <p>A manutenção das ferramentas também é uma preocupação frequente; seguir as orientações do fabricante é essencial para garantir seu desempenho a longo prazo.</p>
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Já vem completa com maleta e kit de brocas</li>
+                  <li>Motor robusto de 760W pronto para alvenaria e ferro</li>
+                  <li>Controle progressivo de velocidade no gatilho</li>
+                  <li>Excelente custo-benefício no formato combo</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Operação limitada ao alcance do cabo elétrico</li>
+                  <li>Mandril tradicional exige aperto com chave</li>
+                </ul>
+              </div>
+            </div>
 
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Conclusão: qual a melhor furadeira Makita</h3>
-            <p>Escolher a melhor furadeira Makita exige avaliar necessidades e tipo de uso.</p>
-            <p>Para trabalhos intensos e contínuos, modelos com fio oferecem potência estável e maior capacidade de perfuração.</p>
-            <p>Furadeiras sem fio garantem mobilidade e versatilidade, ideais para locais sem acesso fácil a tomada.</p>
-            <p>Entre as opções, a Furadeira Industrial 1/2 POL de Impacto 760W HP1640K, apesar de custo um pouco maior, oferece boa potência e funcionalidades que justificam o investimento.</p>
-            <p>Para quem precisa de ainda mais desempenho, a Furadeira de Impacto 1010W 110V HP2070X se destaca, com rotação máxima de 2900 rpm, adequada para perfurações em materiais variados.</p>
-            <p>Além da potência, ergonomia e disponibilidade de acessórios influenciam a escolha: ferramentas mais completas proporcionam melhor experiência.</p>
-            <p>A Makita é reconhecida pela durabilidade e qualidade, o que contribui para um investimento seguro.</p>
-            <p>Considerando potência, ergonomia, acessórios e frequência de uso, o comprador conseguirá selecionar a furadeira Makita que melhor se adapta ao seu perfil e às suas necessidades.</p>
-          </div>
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+                <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Se você está montando sua caixa de ferramentas do zero ou quer transportar furadeira e brocas protegidas no porta-malas.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Caso precise de mobilidade sem cabo ou trabalhe apenas com parafusamento delicado em MDF fino.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Produto 3: Makita HP333 */}
+          <section id="makita-hp333" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              3. Parafusadeira e Furadeira de Impacto Makita HP333 com 2 Baterias
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Parafusadeira e Furadeira de Impacto HP333 com 2 Baterias – Makita.webp"
+                alt="Parafusadeira e Furadeira de Impacto Makita HP333 12V com duas baterias"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Da plataforma CXT de 12V, a Makita HP333 resolve o desafio de quem monta móveis, instala armários ou trabalha dentro de nichos apertados onde ferramentas grandes não cabem.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O grande trunfo desse conjunto está em vir com duas baterias de íons de lítio de 12V e carregador bivolt, permitindo trabalhar com uma enquanto a outra recarrega.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela entrega torque máximo de 30 Nm e duas marchas mecânicas (0-450 rpm para aperto controlado e 0-1.700 rpm para furos rápidos), além de mandril de aperto rápido de 10 mm.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Nas perfurações, atende até 21 mm em madeira e 10 mm em metal, contando também com função impacto para pequenos reparos em parede de tijolo ou reboco.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Iluminação LED frontal e freio instantâneo completam um pacote leve para quem passa o dia em escadas e montagens residenciais.
+              </p>
+            </div>
+
+            <AffiliateCard id="Parafusadeira e Furadeira Makita HP333" />
+
+            <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+                <Info className="text-[#854d0e]" /> Especificações Técnicas
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div className="space-y-2">
+                  <p>Bateria: 12V CXT (acompanha 2 baterias 1,5 Ah + carregador)</p>
+                  <p>Torque Máximo: 30 Nm com seletor de embreagem</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Velocidade: 2 marchas mecânicas (0-450 / 0-1.700 rpm)</p>
+                  <p>Mandril e Recursos: Aperto rápido 10 mm, LED e freio instantâneo</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Corpo curto e leve que entra dentro de gaveteiros e nichos</li>
+                  <li>Kit com 2 baterias e carregador bivolt sem pausas forçadas</li>
+                  <li>Função impacto ajuda em furos leves de bucha 6 e 8</li>
+                  <li>Troca ágil de pontas no mandril de aperto rápido</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Torque de 30 Nm não substitui máquinas 18V em vigas pesadas</li>
+                  <li>Baterias de 1,5 Ah pedem revezamento em uso contínuo</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+                <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Para marceneiros, montadores de móveis planejados, eletricistas e uso doméstico frequente que valoriza ergonomia acima do peso.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Se sua rotina envolve brocas grandes em concreto estrutural ou serra copo pesada em madeira maciça.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <BunnerDoMeio />
+
+          {/* Produto 4: Makita DHP486 */}
+          <section id="makita-dhp486" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              4. Furadeira e Parafusadeira 18V Makita DHP486 (2 Baterias 6.0Ah + Maleta)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/2/Parafusadeira Furadeira 18v Dhp486 Makita 2 Bat 6a Maleta.webp"
+                alt="Furadeira e Parafusadeira 18V Makita DHP486 Brushless com 2 baterias 6.0Ah e maleta"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Desenvolvida para demandas severas de obra, a Makita DHP486 ocupa o topo de linha da família 18V LXT quando força bruta e autonomia sem fio são obrigatórias.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu torque máximo chega a impressionantes 130 Nm, exigindo postura firme no punho auxiliar e atenção ao ajuste de embreagem para não torcer parafusos menores.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O conjunto conta com{' '}
+                <a href="/o-que-e-uma-parafusadeira-brushless/" className="text-[#854d0e] font-semibold hover:underline">
+                  motor brushless
+                </a>{' '}
+                sem escovas de carvão, gerenciando melhor a energia das duas baterias de 6,0 Ah para aguentar turnos inteiros longe da tomada.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em perfuração pesada, suporta até 50 mm em madeira e 13 mm tanto em aço quanto em concreto, com mandril de aperto rápido de 1/2&quot; (13 mm) pronto para brocas grossas e serras copo.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A maleta inclusa acomoda máquina, carregador e baterias de alta capacidade com segurança no transporte diário para obras externas.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira e Parafusadeira Makita DHP486" />
+
+            <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+                <Info className="text-[#854d0e]" /> Especificações Técnicas
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div className="space-y-2">
+                  <p>Plataforma: 18V LXT com motor Brushless</p>
+                  <p>Torque Máximo: 130 Nm (uso pesado)</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Kit: 2 baterias de 6,0 Ah e maleta de transporte</p>
+                  <p>Capacidade e Mandril: Aperto rápido 13 mm / 50 mm madeira / 13 mm aço e concreto</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Torque brutal de 130 Nm para carpintaria e estruturas</li>
+                  <li>Motor Brushless eficiente e de baixa manutenção</li>
+                  <li>Acompanha duas baterias de longa duração (6,0 Ah) e maleta</li>
+                  <li>Mandril metálico de aperto rápido 1/2&quot; (13 mm)</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Investimento alto para quem faz apenas reparos ocasionais</li>
+                  <li>Conjunto mais pesado com baterias de 6,0 Ah acopladas</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+                <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Para carpinteiros, serralheiros, instaladores de energia solar e construtores que exigem força máxima sem depender de extensão elétrica.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Em montagens leves de móveis ou furos esporádicos em casa, onde uma 12V é muito mais ágil e econômica.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Produto 5: Makita M6501B */}
+          <section id="makita-m6501b" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              5. Furadeira Sem Impacto Makita M6501B 230W (Alta Rotação)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/2/Furadeira Makita M6501b.webp"
+                alt="Furadeira Sem Impacto Makita M6501B de 230W e alta rotação"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Quando o objetivo é precisão milimétrica e furos sem rebarbas em marcenaria leve, serralheria fina ou plásticos, a Makita M6501B assume um papel estratégico na bancada.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu motor de 230W prioriza giro veloz sobre força bruta, atingindo 4.500 rpm com mandril compacto de 6,5 mm (1/4&quot;).
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Por não possuir mecanismo de percussão, a operação permanece estável e suave, protegendo chapas finas e laminados contra rachaduras ao redor do furo.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Entender a{' '}
+                <a href="/furadeira-com-ou-sem-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                  diferença entre furadeira com e sem impacto
+                </a>{' '}
+                evita submeter um equipamento de nicho como este a alvenaria dura ou concreto.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Trabalhando dentro de sua faixa recomendada, o corpo enxuto entrega manuseio ágil e controle fino impossível de replicar em máquinas pesadas de obra.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira Makita M6501B" />
+
+            <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+                <Info className="text-[#854d0e]" /> Especificações Técnicas
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div className="space-y-2">
+                  <p>Potência: 230W (alimentação com fio)</p>
+                  <p>Mandril: 1/4&quot; (6,5 mm)</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Rotação: Até 4.500 rpm</p>
+                  <p>Sistema: Somente rotação (sem função impacto)</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Alta velocidade de 4.500 rpm para furos limpos</li>
+                  <li>Corpo muito compacto e leve para segurar com uma mão</li>
+                  <li>Zero vibração de impacto em peças delicadas</li>
+                  <li>Preço acessível com assinatura técnica Makita</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Não fura parede de alvenaria ou concreto</li>
+                  <li>Mandril limitado a hastes de até 6,5 mm</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+                <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Em oficinas de móveis finos, alumínio leve, esquadrias e furações repetitivas com brocas finas em bancada fixa.
+                </p>
+              </div>
+              <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+                <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+                <p className="text-sm text-gray-700 leading-relaxed">
+                  Se você precisa de uma única furadeira versátil em casa para também colocar buchas na parede.
+                </p>
+              </div>
+            </div>
+          </section>
         </div>
-    </>
+
+        {/* Banner de Cross-Sell: Acessórios Recomendados */}
+        <section className="my-16 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-2 text-[#854d0e] font-bold text-xs uppercase tracking-wider mb-2">
+            <ShoppingBag size={18} />
+            Complete Seu Kit de Bancada
+          </div>
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-2">
+            Acessórios Essenciais Para Tirar Máximo Proveito da Sua Makita
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base mb-6">
+            Escolher a broca e a proteção corretas evita queimar pontas ou comprometer o acabamento já nos primeiros furos.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {Object.values(crossSellProducts).map((item) => (
+              <div key={item.name} className="bg-white rounded-xl border border-gray-200 p-4 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div className="h-36 flex items-center justify-center mb-3 bg-gray-50 rounded-lg p-2">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={800}
+                      height={533}
+                      loading="lazy"
+                      className="max-h-full w-auto object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <span className="inline-block bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+                    {item.tag}
+                  </span>
+                  <h3 className="text-base font-bold text-[#1a1a1a] mb-2 leading-snug">{item.name}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600 mb-4 leading-relaxed">{item.description}</p>
+                </div>
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-xs uppercase tracking-wide py-2.5 px-4 rounded-lg text-center no-underline transition-colors shadow-sm"
+                >
+                  VER PREÇO
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Guia de Compra Técnico */}
+        <section className="my-16 text-gray-700">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6">
+            Critérios Práticos Para Escolher Sua Furadeira Makita
+          </h2>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Antes de fechar a compra, cruzar tipo de alimentação, controle de rotação, capacidade de corte e pós-venda garante que a máquina trabalhe com folga por anos.
+          </p>
+
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1a1a1a] mt-8 mb-3">
+            Com Fio ou Bateria (CXT vs. LXT) e Função Impacto
+          </h3>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Modelos com fio como HP1640 e HP1640KX1 entregam potência contínua de 760W em obras com tomada acessível e custam menos por watt entregue.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Já as plataformas de íons de lítio CXT (12V, foco em compacidade) e LXT (18V, foco em força bruta) eliminam extensões elétricas e evitam pausas quando acompanham duas baterias.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Para perfurar concreto ou alvenaria, o modo impacto é indispensável, enquanto versões exclusivamente rotativas como a M6501B entregam furos mais limpos em madeira e chapas finas.
+          </p>
+
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1a1a1a] mt-8 mb-3">
+            Rotação por Minuto (RPM) e Profundidade Máxima
+          </h3>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Gatilhos com velocidade variável permitem dosar o giro conforme a dureza da superfície: velocidades altas favorecem madeira macia, enquanto aço e alvenaria pedem avanço gradual para não queimar a ponta.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Respeitar o diâmetro limite indicado para madeira, aço e concreto protege o eixo do mandril contra folgas prematuras e impede que o motor aqueça além do projeto.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Combinar o limite correto com{' '}
+            <a href="/melhor-jogo-de-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+              jogos de brocas
+            </a>{' '}
+            de aço rápido ou vídea de boa qualidade reduz pela metade o esforço manual na empunhadura.
+          </p>
+
+          <h3 className="text-xl sm:text-2xl font-bold text-[#1a1a1a] mt-8 mb-3">
+            Durabilidade, Ergonomia e Assistência Técnica
+          </h3>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            O padrão construtivo da marca une carcaças resistentes, pegada emborrachada Soft Grip para reduzir fadiga e ampla disponibilidade de peças originais em assistências autorizadas no Brasil.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Nos modelos tradicionais com escovas, manter as saídas de ar desobstruídas e acompanhar o momento certo da{' '}
+            <a href="/como-trocar-o-carvao-da-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+              troca das escovas de carvão
+            </a>{' '}
+            preserva o torque original da ferramenta por muitos anos.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Recursos práticos como rotação reversível, dupla isolação e luz LED em versões sem fio completam a versatilidade para parafusar, escarear e furar no mesmo equipamento.
+          </p>
+
+          {/* Box Dica do Especialista */}
+          <div className="mt-8 bg-yellow-50 border-l-4 border-[#FFD700] rounded-r-xl p-6 text-gray-800 shadow-sm">
+            <h4 className="font-bold text-[#713f12] text-lg mb-2">Dica do Especialista na Bancada</h4>
+            <p className="leading-relaxed text-sm sm:text-base text-gray-700 mb-3">
+              Na hora de furar parede de alvenaria ou aço com a HP1640, não empurre a ferramenta com o peso do corpo tentando acelerar o corte.
+            </p>
+            <p className="leading-relaxed text-sm sm:text-base text-gray-700">
+              Deixe a percussão ou a rotação da broca remover o pó em avanço constante e puxe a ponta para fora a cada poucos centímetros para refrigerar o fio.
+            </p>
+          </div>
+        </section>
+
+        <BunnerDoMeio />
+
+        {/* FAQ Interativo */}
+        <section className="my-16">
+          <div className="flex items-center gap-2 text-[#854d0e] font-bold text-xs uppercase tracking-wider mb-2">
+            <HelpCircle size={18} />
+            Tire Suas Dúvidas
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6">
+            Perguntas Frequentes Sobre Furadeiras Makita
+          </h2>
+
+          <div className="space-y-3">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={item.question} className="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] font-bold text-xs flex items-center justify-center shrink-0">
+                        {idx + 1}
+                      </span>
+                      <span className="font-bold text-[#1a1a1a] text-sm sm:text-base">{item.question}</span>
+                    </div>
+                    {isOpen ? (
+                      <ChevronUp size={18} className="text-gray-600 shrink-0" />
+                    ) : (
+                      <ChevronDown size={18} className="text-gray-600 shrink-0" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 pt-1 text-gray-700 text-sm sm:text-base leading-relaxed border-t border-gray-100">
+                      <p className="mt-3">{item.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Conclusão */}
+        <section className="mt-16 bg-[#1a1a1a] text-white rounded-2xl p-6 sm:p-10 shadow-lg">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#FFD700] mb-4">
+            Conclusão: Qual Furadeira Makita Escolher?
+          </h2>
+          <p className="text-gray-200 mb-4 leading-relaxed text-base sm:text-lg">
+            A melhor furadeira Makita para sua rotina nasce do equilíbrio entre o material mais duro que você vai perfurar e a liberdade de movimento exigida no local.
+          </p>
+          <p className="text-gray-200 mb-4 leading-relaxed text-base sm:text-lg">
+            Se você quer robustez elétrica em alvenaria, a HP1640 resolve a obra com folga, enquanto a HP1640KX1 entrega a mesma máquina já acompanhada de maleta e brocas.
+          </p>
+          <p className="text-gray-200 mb-4 leading-relaxed text-base sm:text-lg">
+            Para marcenaria e montagens em locais apertados sem cabo, a HP333 de 12V com duas baterias equilibra peso leve e produtividade, e a DHP486 de 18V (130 Nm) domina o uso severo profissional.
+          </p>
+          <p className="text-gray-200 mb-6 leading-relaxed text-base sm:text-lg">
+            Por fim, quem trabalha focado em furos limpos e rápidos em madeira fina ou chapas metálicas encontra na M6501B de 230W o controle mais preciso da seleção.
+          </p>
+
+          <a
+            href="#vitrine"
+            className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 no-underline transition-colors shadow-sm"
+          >
+            Comparar Ofertas na Vitrine
+            <ArrowRight size={18} />
+          </a>
+        </section>
+      </div>
+
+      <ExitIntentPopup />
+    </article>
   );
 };

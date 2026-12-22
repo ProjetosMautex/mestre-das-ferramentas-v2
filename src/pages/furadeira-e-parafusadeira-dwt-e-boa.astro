@@ -1,15 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { FuradeiraEParafusadeiraDwtEBoa } from '../components/FuradeiraEParafusadeiraDwtEBoa';
+
+const title = "Furadeira e Parafusadeira DWT é Boa em 2026? Análise de 5 Modelos e Alternativas | Mestre das Ferramentas";
+const description = "Avaliamos PFD 020 20V, FID-710, FID-550, FID-595 e FSD-450 da DWT, assistência do grupo Vonder, reclamações e alternativas Bosch e Vonder.";
 ---
 
-<Layout 
-  title="Furadeira e Parafusadeira DWT é Boa? Análise Técnica Completa"
-  description="Quer saber se a DWT vale o investimento? Analisamos o torque, a robustez industrial e o custo-benefício dos modelos de 12V, 18V e com fio da marca."
->
+<Layout title={title} description={description}>
   <main>
-    {/* client:load é essencial para carregar os componentes interativos do React no Astro */}
-    <FuradeiraEParafusadeiraDwtEBoa client:load />
+    <FuradeiraEParafusadeiraDwtEBoa client:idle />
   </main>
 </Layout>
 

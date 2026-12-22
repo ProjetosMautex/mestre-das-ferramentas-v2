@@ -1,552 +1,685 @@
 import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
 import { BunnerDoMeio } from './BunnerDoMeio';
 import { ExitIntentPopup } from './ExitIntentPopup';
-import { products, type ProductId } from '../data/products';
-import { Check, X, Info, HelpCircle, ArrowRight } from 'lucide-react';
+
+interface ShowcaseItem {
+  id: string;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    id: 'dwt-pfd-020',
+    productId: 'Parafusadeira Furadeira 20V DWT PFD 020',
+    shortName: 'DWT PFD 020 (20V Sem Fio)',
+    category: 'Kit 2 Baterias + Maleta',
+    score: '9.0',
+    thumbImage: '/images/blog/2/Parafusadeira Furadeira A Bateria 20v Pfd020 Bivolt Dwt.webp',
+  },
+  {
+    id: 'dwt-fid-710',
+    productId: 'Furadeira DWT FID-710',
+    shortName: 'DWT FID-710 (710W Impacto)',
+    category: 'Equilíbrio Geral em Alvenaria',
+    score: '9.2',
+    thumbImage: '/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-710.webp',
+  },
+  {
+    id: 'dwt-fid-550',
+    productId: 'Furadeira DWT FID-550',
+    shortName: 'DWT FID-550 (550W / 1,8 kg)',
+    category: 'Reformas Leves e Uso Doméstico',
+    score: '8.9',
+    thumbImage: '/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-550.webp',
+  },
+  {
+    id: 'dwt-fid-595',
+    productId: 'Furadeira DWT FID-595',
+    shortName: 'DWT FID-595 (500W / 44.800 IPM)',
+    category: 'Compacta (1,5 kg) Para Espaços Apertados',
+    score: '9.0',
+    thumbImage: '/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-38-DWT-FID-595.webp',
+  },
+  {
+    id: 'dwt-fsd-450',
+    productId: 'Furadeira DWT FSD-450',
+    shortName: 'DWT FSD-450 (3/8" Sem Impacto)',
+    category: 'Precisão em Madeira e Chapas Finas',
+    score: '8.8',
+    thumbImage: '/images/blog/melhores-marcas-de-furadeira/Furadeira-38-DWT-FSD-450.webp',
+  },
+  {
+    id: 'vonder-fiv-595n',
+    productId: 'Furadeira com impacto – Vonder',
+    shortName: 'Vonder FIV 595N (Alternativa)',
+    category: 'Antivibração e Rede Nacional',
+    score: '8.7',
+    thumbImage: '/images/blog/melhores-marcas-de-furadeira/Furadeira com impacto – Vonder.webp',
+  },
+  {
+    id: 'bosch-gsb-13-re',
+    productId: 'Furadeira de Impacto GSB 13 RE-M',
+    shortName: 'Bosch GSB 13 RE (750W / 57.000 IPM)',
+    category: 'Alternativa Profissional Com Fio',
+    score: '9.8',
+    thumbImage: '/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-750-W-em-Maleta-127-V-｜-GSB-13-RE-M.webp',
+  },
+  {
+    id: 'bosch-gsb-183-li',
+    productId: 'Bosch GSB 183-LI',
+    shortName: 'Bosch GSB 183-LI (18V / 60 Nm)',
+    category: 'Alternativa Profissional Sem Fio',
+    score: '9.6',
+    thumbImage: '/images/blog/melhor-parafusadeira/Bosch GSB 183-LI.webp',
+  },
+];
+
+const comparativeRows = [
+  {
+    model: 'DWT PFD 020',
+    power: '20V (2 bat. 1,3 Ah)',
+    spec: '18 níveis de torque',
+    chuck: 'Aperto rápido',
+    impact: 'Não',
+    bestFor: 'Parafusamentos e madeira sem fio',
+  },
+  {
+    model: 'DWT FID-710',
+    power: '710W (Com fio)',
+    spec: '0-2.800 rpm variável',
+    chuck: '1/2" (13 mm) c/ chave',
+    impact: 'Sim',
+    bestFor: 'Alvenaria e uso geral em casa',
+  },
+  {
+    model: 'DWT FID-550',
+    power: '550W (1,8 kg)',
+    spec: 'Botão trava + reversão',
+    chuck: '1/2" (13 mm) c/ chave',
+    impact: 'Sim',
+    bestFor: 'Furos acima da cabeça',
+  },
+  {
+    model: 'DWT FID-595',
+    power: '500W (1,5 kg)',
+    spec: '44.800 IPM',
+    chuck: '3/8" (10 mm)',
+    impact: 'Sim',
+    bestFor: 'Cantos estreitos e reparos leves',
+  },
+  {
+    model: 'DWT FSD-450',
+    power: 'Com fio (1,3 kg)',
+    spec: 'Velocidade variável',
+    chuck: '3/8" (10 mm) rápido',
+    impact: 'Não',
+    bestFor: 'Marcenaria e metal fino',
+  },
+  {
+    model: 'Vonder FIV 595N',
+    power: 'Com fio',
+    spec: '2.800 rpm + antivibração',
+    chuck: '3/8" (10 mm)',
+    impact: 'Sim',
+    bestFor: 'Alternativa de reparos simples',
+  },
+  {
+    model: 'Bosch GSB 13 RE',
+    power: '750W (1,8 kg)',
+    spec: '57.000 IPM',
+    chuck: '1/2" (13 mm)',
+    impact: 'Sim',
+    bestFor: 'Concreto e uso profissional com fio',
+  },
+  {
+    model: 'Bosch GSB 183-LI',
+    power: '18V Li-Ion',
+    spec: '60 Nm + impacto',
+    chuck: '1/2" (13 mm) metálico',
+    impact: 'Sim',
+    bestFor: 'Salto profissional sem fio',
+  },
+];
+
+const crossSellProducts = {
+  kitTitanio103: {
+    name: 'Kit Maleta Titânio 103 Peças Bosch',
+    tag: 'Brocas e Pontas',
+    description: 'Estojo completo de brocas para madeira, metal e concreto para acompanhar sua furadeira DWT.',
+    link: products['bosch-kit-maleta-titanio-103-pecas']?.link || 'https://meli.la/2enDio3',
+    image: '/images/blog/1/kit brocas de titanio.webp',
+  },
+  kitBits25: {
+    name: 'Bosch Kit Mini X-Line 25 Pontas',
+    tag: 'Bits Magnéticos',
+    description: 'Bits de aço tratado com extensor magnético para aproveitar os 18 níveis de torque da PFD 020.',
+    link: products['BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400']?.link || '#',
+    image: '/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp',
+  },
+  kitEpi: {
+    name: 'Óculos de Proteção Antiembaçante',
+    tag: 'Segurança em Obra',
+    description: 'Protege os olhos contra lascas de madeira, poeira de alvenaria e cavacos de aço.',
+    link: products['Óculos de proteção']?.link || 'https://meli.la/1XUZWGd',
+    image: '/images/blog/1/Kit de Acessórios.webp',
+  },
+};
+
+const faqItems = [
+  {
+    question: 'A DWT faz parte do mesmo grupo da Vonder?',
+    answer:
+      'Sim, a marca pertence ao mesmo grupo empresarial que administra a Vonder no Brasil, o que ajuda na distribuição logística de equipamentos e na disponibilidade de assistência técnica nacional frente a importadoras sem sede.',
+  },
+  {
+    question: 'A furadeira DWT pode queimar fácil em concreto armado?',
+    answer:
+      'Modelos de 500W a 550W como FID-595 e FID-550 foram dimensionados para alvenaria leve e reparos residenciais; forçá-los por horas seguidas em concreto estrutural duro causa superaquecimento previsível. Nesses casos, suba para a FID-710 com pausas ou migre para uma linha profissional como a Bosch GSB 13 RE.',
+  },
+  {
+    question: 'Qual DWT escolher se eu também preciso parafusar móveis sem fio?',
+    answer:
+      'A única parafusadeira sem fio da seleção é a DWT PFD 020 de 20V, que vem com duas baterias de 1,3 Ah, maleta, luz LED e 18 posições de torque.',
+  },
+  {
+    question: 'A DWT FSD-450 serve para furar parede de tijolo?',
+    answer:
+      'Não, a FSD-450 não possui função impacto. Ela é específica para furos limpos em madeira e chapas finas de metal sem lascar a superfície.',
+  },
+];
+
+const Check = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const X = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const Info = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="16" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);
+
+const ArrowRight = ({ size = 18, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+const HelpCircle = ({ size = 22, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const ShoppingBag = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+);
 
 export const FuradeiraEParafusadeiraDwtEBoa: React.FC = () => {
-  const [simulatorAnswer, setSimulatorAnswer] = useState<string | null>(null);
-
-  const productMetadata: Record<string, { category: string; score: string; shortName: string }> = {
-    "Com Impacto 12″, Fid 852, 220 V – Dwt": {
-      shortName: "DWT FID 852",
-      category: "Impacto Pesado",
-      score: "9.5 / 10"
-    },
-    "Furadeira DWT FID-710": {
-      shortName: "DWT FID-710",
-      category: "Custo-Benefício / Impacto",
-      score: "9.2 / 10"
-    },
-    "Furadeira DWT FID-550": {
-      shortName: "DWT FID-550",
-      category: "Leve / Doméstico",
-      score: "8.9 / 10"
-    },
-    "Furadeira DWT FID-595": {
-      shortName: "DWT FID-595",
-      category: "Ergonômica",
-      score: "9.0 / 10"
-    },
-    "Furadeira DWT FSD-450": {
-      shortName: "DWT FSD-450",
-      category: "Sem Impacto / Precisão",
-      score: "8.8 / 10"
-    },
-    "Furadeira com impacto – Vonder": {
-      shortName: "Vonder Impacto",
-      category: "Alternativa Básica",
-      score: "8.5 / 10"
-    },
-    "Furadeira de Impacto GSB 13 RE-M": {
-      shortName: "Bosch GSB 13 RE",
-      category: "Profissional Premium",
-      score: "9.8 / 10"
-    }
-  };
-
-  const featuredIds: ProductId[] = [
-    "Furadeira DWT FID-710",
-    "Furadeira DWT FID-550",
-    "Furadeira DWT FID-595",
-    "Furadeira DWT FSD-450",
-    "Furadeira com impacto – Vonder",
-    "Furadeira de Impacto GSB 13 RE-M"
-  ];
+  const [quizProfile, setQuizProfile] = useState<'casa' | 'obra' | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <>
-        <ExitIntentPopup />
-        
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/1/furadeira-e-parafusadeira-dwt-e-boa.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Furadeira DWT é Boa? Vale a Pena? <br/>
-              <span className="text-[#FFD700]">Mestre das Ferramentas</span> <br/>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/severino-torquato.webp" 
-                    alt="Severino Torquato" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                  />
-                  Severino Torquato
-                </a>
-              </div>
-            </div>
-          </div>
+    <article className="bg-white">
+      {/* Hero Section */}
+      <header className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/1/furadeira-e-parafusadeira-dwt-e-boa.webp"
+            alt="Furadeira e parafusadeira DWT avaliadas na bancada"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-20 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          
-          {/* SIMULADOR RÁPIDO DE ESCOLHA */}
-          <div className="my-8 p-6 bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-xl border border-slate-700">
-            <div className="flex items-center gap-3 mb-4">
-              <HelpCircle className="text-[#FFD700] w-6 h-6 animate-pulse" />
-              <h2 className="text-xl font-bold">Simulador Rápido: Qual o seu nível de exigência para uma furadeira?</h2>
-            </div>
-            <p className="text-slate-300 text-sm mb-4">Responda em 1 clique para encontrar a recomendação certa:</p>
-            
-            <div className="grid sm:grid-cols-2 gap-3">
-              <button 
-                onClick={() => setSimulatorAnswer('Trabalhos esporádicos em casa')}
-                className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${simulatorAnswer === 'Trabalhos esporádicos em casa' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
-              >
-                <span>Trabalhos esporádicos em casa</span>
-                <ArrowRight size={18} />
-              </button>
-              <button 
-                onClick={() => setSimulatorAnswer('Reformas frequentes e pesadas')}
-                className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${simulatorAnswer === 'Reformas frequentes e pesadas' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
-              >
-                <span>Reformas frequentes e pesadas</span>
-                <ArrowRight size={18} />
-              </button>
-            </div>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-block bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Análise Técnica de Marca
+          </span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+            Furadeira e Parafusadeira DWT é Boa em 2026?
+            <span className="text-[#FFD700] block mt-2">Análise Real de 5 Modelos e Alternativas</span>
+          </h1>
 
-            {simulatorAnswer && (
-              <div className="mt-6 p-4 bg-slate-700/50 border border-slate-600 rounded-xl animate-fadeIn">
-                {simulatorAnswer === 'Trabalhos esporádicos em casa' ? (
-                  <p className="text-sm leading-relaxed">
-                    💡 <strong>Recomendação:</strong> <strong>Ótimo!</strong> Modelos menores e mais leves da DWT vão sobrar em potência para o seu uso, economizando seu dinheiro e poupando esforço. A <a href="#Furadeira-DWT-FID-710" className="text-[#FFD700] underline font-bold">FID-710</a> é uma excelente pedida!
-                  </p>
-                ) : (
-                  <p className="text-sm leading-relaxed">
-                    🏗️ <strong>Recomendação:</strong> <strong>Excelente!</strong> Você vai precisar de modelos como a <a href="#Com-Impacto-12-Fid-852" className="text-[#FFD700] underline font-bold">FID 852</a>, que aguentam o tranco e o impacto bruto da alvenaria sem travar. Como uma alternativa ainda mais robusta para uso profissional pesado, recomendo a <a href="#Furadeira-de-Impacto-Bosch" className="text-[#FFD700] underline font-bold">Bosch GSB 13 RE</a>!
-                  </p>
-                )}
-              </div>
-            )}
+          <div className="flex flex-wrap items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
+            <a
+              href="/author/severino-torquato/"
+              className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold"
+            >
+              <img
+                src="/images/autores/severino-torquato-small.webp"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full border-2 border-[#FFD700] object-cover"
+              />
+              Por Severino Torquato
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Introdução Direta */}
+        <section className="max-w-none text-gray-700 mb-12">
+          <p className="mb-5 leading-relaxed text-lg sm:text-xl font-medium text-gray-800">
+            Avaliar se a furadeira e parafusadeira DWT é boa exige olhar além do preço baixo e verificar como a construção interna responde quando a máquina enfrenta madeira, aço ou parede de alvenaria.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Pertencente ao mesmo grupo empresarial da Vonder no Brasil, a DWT aposta em ferramentas sem enfeites estéticos para oferecer custo acessível junto à reposição nacional de peças.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Nesta análise reunimos cinco modelos essenciais da marca — começando pela parafusadeira 20V sem fio PFD 020 até as furadeiras elétricas de 450W a 710W — comparados com alternativas da Vonder e da Bosch, além de nosso guia base de{' '}
+            <a href="/como-escolher-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+              como escolher uma furadeira
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* Simulador Rápido Compacto */}
+        <section className="my-10 p-6 bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white rounded-2xl shadow-xl border border-gray-800">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#FFD700] mb-2">
+            Simulador Rápido: Qual DWT ou Alternativa Escolher?
+          </h2>
+          <p className="text-gray-300 text-sm mb-5">
+            Escolha a sua prioridade na oficina para ir direto ao modelo certo:
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setQuizProfile('casa')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'casa'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Reparos, Móveis e Uso Residencial</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuizProfile('obra')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'obra'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Alvenaria Frequente e Longa Vida Útil</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
           </div>
 
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p>Na hora de equipar a oficina ou realizar reparos domésticos, a escolha da ferramenta certa costuma gerar muitas incertezas.</p>
-              <p>Encontrar o equilíbrio entre eficiência, resistência e o valor investido é um desafio constante para quem não quer desperdiçar recursos.</p>
-              <p>Diante de tantas opções no mercado, é natural questionar se uma furadeira DWT é boa o suficiente para suportar demandas diárias ou projetos mais exigentes.</p>
-              <p>Analisar criteriosamente os aspectos técnicos e a reputação da marca é o primeiro passo para realizar uma aquisição consciente e evitar frustrações futuras com equipamentos que não atendem às expectativas de uso.</p>
-          </div>
+          {quizProfile && (
+            <div className="mt-5 p-4 bg-gray-800/80 border border-gray-700 rounded-xl text-sm text-gray-200 leading-relaxed">
+              {quizProfile === 'casa' ? (
+                <p>
+                  Recomendação direta: para parafusar sem fios, veja a{' '}
+                  <a href="#dwt-pfd-020" className="text-[#FFD700] font-bold underline">
+                    DWT PFD 020 (20V)
+                  </a>
+                  ; para furos leves em casa na tomada, escolha a{' '}
+                  <a href="#dwt-fid-710" className="text-[#FFD700] font-bold underline">
+                    DWT FID-710 (710W)
+                  </a>{' '}
+                  ou a compacta{' '}
+                  <a href="#dwt-fid-595" className="text-[#FFD700] font-bold underline">
+                    FID-595
+                  </a>
+                  .
+                </p>
+              ) : (
+                <p>
+                  Recomendação direta: se a rotina envolve parede dura com frequência, dê preferência à alternativa profissional{' '}
+                  <a href="#bosch-gsb-13-re" className="text-[#FFD700] font-bold underline">
+                    Bosch GSB 13 RE (750W)
+                  </a>{' '}
+                  ou à sem fio{' '}
+                  <a href="#bosch-gsb-183-li" className="text-[#FFD700] font-bold underline">
+                    Bosch GSB 183-LI (60 Nm)
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          )}
+        </section>
 
-          {/* MISTURA DA TABELA COM A VITRINE */}
-          <div className="mb-16 max-w-[850px] mx-auto bg-slate-50 p-2.5 rounded-2xl sm:p-5 border border-slate-200 shadow-sm">
-            <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">Principais modelos</h2>
-            
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-              <table className="w-full border-collapse">
-                <thead className="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
-                  <tr>
-                    <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
-                    <th className="p-3 text-left">Modelo</th>
-                    <th className="p-3 text-left hidden md:table-cell">Categoria</th>
-                    <th className="p-3 text-center hidden sm:table-cell">Nota</th>
-                    <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+        {/* Vitrine / Tabela Resumo Mobile-First */}
+        <section id="vitrine" className="mb-16 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+            Principais Modelos DWT e Alternativas
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table className="w-full border-collapse">
+              <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                <tr>
+                  <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                  <th className="p-3 text-left">Modelo / Opção</th>
+                  <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                  <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                  <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {showcaseItems.map((item) => {
+                  const prod = products[item.productId];
+                  const displayName = prod?.name || item.shortName;
+                  const affiliateUrl = prod?.link || '#';
+                  return (
+                    <tr key={item.id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
+                      <td className="p-2 align-middle text-center">
+                        <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                          <img
+                            src={item.thumbImage}
+                            alt={displayName}
+                            title={displayName}
+                            width={60}
+                            height={60}
+                            className="max-w-full max-h-full block object-contain mix-blend-multiply"
+                            loading="lazy"
+                          />
+                        </div>
+                      </td>
+                      <td className="p-2 align-middle">
+                        <a
+                          href={`#${item.id}`}
+                          className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                        >
+                          {item.shortName}
+                        </a>
+                        <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                        <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">Nota: {item.score} / 10</div>
+                      </td>
+                      <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                        {item.category}
+                      </td>
+                      <td className="p-2 align-middle text-center hidden sm:table-cell">
+                        <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                          {item.score} / 10
+                        </span>
+                      </td>
+                      <td className="p-2 align-middle text-center">
+                        <a
+                          href={affiliateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored nofollow"
+                          className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
+                        >
+                          Ver Preço
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Tabela Comparativa Técnica */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4">
+            Comparativo Técnico Entre DWT, Vonder e Bosch
+          </h2>
+          <p className="mb-6 leading-relaxed text-base sm:text-lg text-gray-700">
+            Confira tensão, potência, mandril e presença de impacto para filtrar rapidamente qual ferramenta suporta sua demanda.
+          </p>
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+            <table className="w-full border-collapse text-left bg-white text-sm">
+              <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                <tr>
+                  <th className="p-3.5 font-bold">Modelo</th>
+                  <th className="p-3.5 font-bold">Energia</th>
+                  <th className="p-3.5 font-bold">Torque / Rotação</th>
+                  <th className="p-3.5 font-bold">Mandril</th>
+                  <th className="p-3.5 font-bold">Impacto</th>
+                  <th className="p-3.5 font-bold">Uso Ideal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparativeRows.map((row) => (
+                  <tr key={row.model} className="border-b border-gray-100 last:border-b-0 hover:bg-yellow-50/40">
+                    <td className="p-3.5 font-bold text-[#1a1a1a] whitespace-nowrap">{row.model}</td>
+                    <td className="p-3.5 text-gray-700">{row.power}</td>
+                    <td className="p-3.5 text-gray-700">{row.spec}</td>
+                    <td className="p-3.5 text-gray-700">{row.chuck}</td>
+                    <td className="p-3.5 text-gray-700">{row.impact}</td>
+                    <td className="p-3.5 font-medium text-[#854d0e]">{row.bestFor}</td>
                   </tr>
-                </thead>
-                <tbody>
-                  {featuredIds.map((id) => {
-                    const product = products[id];
-                    if (!product) return null;
-                    const meta = productMetadata[id] || { shortName: product.name, category: "Geral", score: "9.0 / 10" };
-                    return (
-                      <tr key={id} className="border-b border-slate-200 last:border-b-0 hover:bg-slate-50 transition-colors">
-                        <td className="p-2 align-middle text-center">
-                          <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-slate-100 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
-                            <img 
-                              src={product.image || "/images/placeholder.webp"}
-                              alt={meta.shortName} 
-                              width="60"
-                              height="60"
-                              className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                              loading="lazy"
-                            />
-                          </div>
-                        </td>
-                        <td className="p-2 align-middle">
-                          <div className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
-                            {meta.shortName}
-                          </div>
-                          {/* On mobile, show category and note below the name */}
-                          <div className="text-[11px] text-slate-500 mt-1 md:hidden">
-                            {meta.category}
-                          </div>
-                          <div className="text-[11px] font-bold text-yellow-700 mt-0.5 sm:hidden">
-                            Nota: {meta.score}
-                          </div>
-                        </td>
-                        <td className="p-2 align-middle text-slate-600 text-xs sm:text-sm hidden md:table-cell">
-                          {meta.category}
-                        </td>
-                        <td className="p-2 align-middle text-center hidden sm:table-cell">
-                          <span className="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                            {meta.score}
-                          </span>
-                        </td>
-                        <td className="p-2 align-middle text-right">
-                          <a 
-                            href={product.link}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                            className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-[11px] py-2 px-3 rounded-lg whitespace-nowrap inline-block hover:bg-yellow-400 transition-colors shadow-sm sm:py-2.5 sm:px-5 sm:text-[14px]"
-                          >
-                            Ver Preço
-                          </a>
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
+                ))}
+              </tbody>
+            </table>
           </div>
+        </section>
 
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Lista de Furadeiras DWT</h2>
-            <div className="w-full flex justify-center mb-8">
-              <img src="/images/blog/1/lista_de_furadeiras_dwt.webp" alt="Lista com as melhores opções de furadeiras DWT para comprar" title="Lista com as melhores opções de furadeiras DWT para comprar" className="max-h-80 object-contain mix-blend-multiply rounded" loading="lazy" />
-            </div>
-            <p>Para garantir que você tome a decisão mais acertada, selecionei os modelos que se destacam no catálogo da marca.</p>
-              <p>Esta curadoria filtra as opções que equilibram potência, ergonomia e durabilidade, atendendo desde pequenos reparos domésticos até demandas específicas de marcenaria ou construção civil.</p>
-              <p>A seguir, apresento uma análise detalhada das características que tornam cada um desses equipamentos candidatos ideais para compor a sua bancada de trabalho, permitindo que você identifique qual versão melhor se adapta à intensidade e à natureza dos seus projetos.</p>
-          </div>
-
-          <div className="space-y-16 flex flex-col pt-8">
-            
-            
-
-            <section id="Furadeira-DWT-FID-710" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Furadeira de Impacto 1/2" DWT FID-710</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-710.webp" alt="Furadeira de Impacto 1/2 polegada DWT FID-710 com 710W de potência" title="Furadeira de Impacto 1/2 polegada DWT FID-710 com 710W de potência" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Se você busca o equilíbrio ideal entre versatilidade e potência para o dia a dia, a FID-710 é a escolha sensata.</p>
-              <p>Com 710W de potência, ela encara perfurações em alvenaria e trabalhos de parafusamento com a precisão que projetos domésticos exigem.</p>
-              <p>Graças à velocidade variável de até 2.800 rpm, você ganha controle total para evitar danos em superfícies sensíveis.</p>
-              <p>É uma máquina compacta, pensada para quem precisa de agilidade sem abrir mão do auxílio do limitador de profundidade.</p>
-              <p>Embora o motor com escovas exija manutenção periódica preventiva e o uso de chave para ajustar o mandril possa parecer um detalhe antiquado em comparação a sistemas de aperto rápido, sua confiabilidade em tarefas recorrentes justifica o investimento.</p>
-              </div>
-
-              <AffiliateCard id="Furadeira DWT FID-710" />
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Controle preciso de velocidade</li>
-                    <li>Potência ideal para uso doméstico</li>
-                    <li>Design compacto e manuseável</li>
-                    <li>Acessórios inclusos de fábrica</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Troca de brocas manual</li>
-                    <li>Manutenção periódica de escovas</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Furadeira-DWT-FID-550" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Furadeira de Impacto 1/2" DWT FID-550</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-550.webp" alt="Furadeira de Impacto 1/2 DWT FID-550 com empunhadura Soft Grip" title="Furadeira de Impacto 1/2 DWT FID-550 com empunhadura Soft Grip" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A FID-550 é a escolha ideal para quem busca leveza sem sacrificar a versatilidade.</p>
-              <p>Com 1,8 kg e empunhadura Soft Grip, ela reduz drasticamente a fadiga durante reformas prolongadas.</p>
-              <p>Seus 550W entregam força suficiente para alvenaria e metal, enquanto o sistema reversível resolve rapidamente aquele travamento indesejado da broca.</p>
-              <p>É a parceira equilibrada para quem valoriza conforto em tarefas recorrentes.</p>
-              <p>Vale notar que, pelo regime de uso profissional limitado, exige intervalos de descanso para preservar o motor.</p>
-              </div>
-
-              <AffiliateCard id="Furadeira DWT FID-550" />
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Ergonomia superior com Soft Grip</li>
-                    <li>Sistema reversível antitrava</li>
-                    <li>Leveza para uso contínuo</li>
-                    <li>Precisão em materiais diversos</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Ciclos de trabalho limitados</li>
-                    <li>Necessita pausas frequentes</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <BunnerDoMeio />
-
-            <section id="Furadeira-DWT-FID-595" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Furadeira de Impacto 3/8" DWT FID-595</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-38-DWT-FID-595.webp" alt="Furadeira de Impacto 3/8 polegadas DWT FID-595 compacta e ergonômica" title="Furadeira de Impacto 3/8 polegadas DWT FID-595 compacta e ergonômica" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A FID-595N é a aliada ideal para quem lida com espaços apertados e precisa de agilidade sem abrir mão da precisão.</p>
-              <p>Com apenas 1,5 kg, ela elimina o cansaço em trabalhos prolongados de marcenaria ou montagem doméstica.</p>
-              <p>Apesar de compacta, seus 500W entregam uma performance surpreendente, alcançando 44.800 batidas por minuto, o que facilita furos precisos em madeira e alvenaria leve.</p>
-              <p>O acabamento Soft Grip oferece a firmeza necessária para manter o controle total do gatilho.</p>
-              <p>Vale ressaltar que, devido ao mandril de 3/8, este modelo possui limitações para brocas de diâmetro maior, sendo mais indicada para reparos rápidos e instalações residenciais do que para grandes obras estruturais.</p>
-              </div>
-
-              <AffiliateCard id="Furadeira DWT FID-595" />
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Leveza excepcional para manuseio</li>
-                    <li>Alta cadência de impacto</li>
-                    <li>Design ergonômico Soft Grip</li>
-                    <li>Excelente para locais estreitos</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Mandril limitado a 10mm</li>
-                    <li>Não indicada para perfurações pesadas</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Furadeira-DWT-FSD-450" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Furadeira 3/8" DWT FSD-450</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhores-marcas-de-furadeira/Furadeira-38-DWT-FSD-450.webp" alt="Furadeira 3/8 polegadas DWT FSD-450 para precisão em marcenaria" title="Furadeira 3/8 polegadas DWT FSD-450 para precisão em marcenaria" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Para quem busca precisão em marcenaria e montagens delicadas, a FSD-450 é a escolha ideal.</p>
-              <p>Diferente dos modelos de impacto, esta versão é focada em acabamento, eliminando riscos de rachaduras em madeiras nobres ou metais finos.</p>
-              <p>Com o mandril de aperto rápido, você ganha agilidade ao trocar brocas, poupando tempo precioso em projetos sequenciais.</p>
-              <p>Graças ao seu peso reduzido de 1,3 kg e o gancho para cinto, ela se torna uma extensão natural da mão, permitindo trabalhar em locais apertados sem fadiga.</p>
-              <p>Vale pontuar que, por ser um equipamento sem impacto, ela não deve ser submetida a furos em alvenaria, limitando seu uso a materiais mais maleáveis.</p>
-              </div>
-
-              <AffiliateCard id="Furadeira DWT FSD-450" />
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Troca rápida de acessórios</li>
-                    <li>Leveza para manuseio prolongado</li>
-                    <li>Controle total de velocidade</li>
-                    <li>Ideal para trabalhos finos</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Ineficaz para concreto</li>
-                    <li>Potência limitada ao porte</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-
-            <section id="Com-Impacto-12-Fid-852" className="scroll-mt-24 pt-8 border-t border-gray-100">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Com Impacto 12″, Fid 852, 220 V – Dwt</h3>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/1/Com Impacto 12″, Fid 852, 220 V – Dwt.webp" alt="Furadeira Com Impacto 1/2 polegada Fid 852 220V DWT para marcenaria e reformas" title="Furadeira Com Impacto 1/2 polegada Fid 852 220V DWT para marcenaria e reformas" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Para quem busca potência bruta em marcenaria ou reformas estruturais, a FID 852 é uma aliada robusta.</p>
-              <p>Seus 850W permitem encarar concreto e alvenaria sem travar, enquanto as duas velocidades mecânicas conferem o controle necessário para não espanar parafusos ou danificar superfícies delicadas.</p>
-              <p>O sistema de dupla isolação garante maior segurança ao operador, e o punho auxiliar minimiza a fadiga em tarefas que exigem tempo prolongado.</p>
-              <p>Contudo, considere que seu peso de 3,32 kg pode ser um fator cansativo em usos intensos acima da cabeça.</p>
-              <p>É uma máquina pensada para quem prioriza força em vez de leveza.</p>
-                <p className="text-[#d32f2f] font-bold mt-4">Nota importante: Infelizmente, não encontrei essa furadeira em lugar nenhum para compra atualmente. Como alternativa, recomendo conferir os outros modelos da marca ou as opções da Vonder e Bosch abaixo.</p>
-              </div>
-
-              <AffiliateCard id="Com Impacto 12″, Fid 852, 220 V – Dwt" buttonText="VEJA ALTERNATIVAS" />
-
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
-                <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                  <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                  <ul className="space-y-2 text-green-700 text-sm">
-                    <li>Potência elevada para alvenaria</li>
-                    <li>Controle de velocidade eletrônico</li>
-                    <li>Duas marchas mecânicas</li>
-                    <li>Segurança com dupla isolação</li>
-                  </ul>
-                </div>
-                <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                  <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                  <ul className="space-y-2 text-red-700 text-sm">
-                    <li>Peso elevado para longos períodos</li>
-                    <li>Exige esforço físico constante</li>
-                  </ul>
-                </div>
-              </div>
-            </section>
-            
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Sobre a DWT</h2>
-            <div className="w-full flex justify-center mb-8">
-              <img src="/images/blog/1/sobre_a_dwt.webp" alt="História e qualidade da marca de ferramentas DWT no Brasil" title="História e qualidade da marca de ferramentas DWT no Brasil" className="max-h-80 object-contain mix-blend-multiply rounded" loading="lazy" />
-            </div>
-            <p>A DWT consolidou sua presença no cenário global ao adotar um rigoroso controle de qualidade, mirando profissionais que exigem durabilidade sem abrir mão de um design ergonômico.</p>
-              <p>Pertencente ao grupo que detém a Vonder, a marca se beneficia de uma logística robusta no Brasil, o que facilita o acesso a peças e serviços.</p>
-              <p>Mais do que apenas estética, suas ferramentas são projetadas com foco na funcionalidade, buscando equilibrar custo operacional e desempenho em demandas intensas.</p>
-              <p>Essa estratégia de mercado visa entregar equipamentos que suportem o dia a dia de uma oficina ou obra sem exigir um investimento proibitivo.</p>
-              <p>Ao escolher a DWT, você não leva apenas uma máquina, mas um ecossistema de suporte que prioriza a confiabilidade necessária para quem depende da ferramenta para gerar renda.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Onde são fabricadas as furadeiras DWT</h2>
-            <p>As furadeiras DWT são produzidas na China, seguindo rigorosos padrões globais de engenharia.</p>
-              <p>A marca investe em um controle de qualidade centralizado para assegurar que cada componente atenda às exigências técnicas antes de chegar às prateleiras brasileiras.</p>
-              <p>Essa estratégia de manufatura permite oferecer ferramentas com tecnologia atualizada por um preço muito mais competitivo que concorrentes europeias.</p>
-              <p>Embora a fabricação ocorra no mercado asiático, a gestão do produto e a assistência pós-venda são coordenadas pelo mesmo grupo que opera a Vonder no Brasil.</p>
-              <p>Portanto, você está adquirindo um equipamento que combina a eficiência produtiva chinesa com uma estrutura de suporte local consolidada, essencial para quem busca segurança no investimento e disponibilidade de peças para manutenções futuras.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Qualidade das furadeiras DWT</h2>
-            <p>As furadeiras DWT entregam um padrão de robustez notável para a categoria, equilibrando bem a engenharia dos componentes internos com um custo acessível.</p>
-              <p>A marca foca em versatilidade, oferecendo potências que variam de 450W a 1050W, atendendo tanto o entusiasta do faça você mesmo quanto o profissional que demanda uma máquina secundária para tarefas menos exigentes.</p>
-              <p>O segredo da longevidade desses equipamentos reside no uso adequado conforme a capacidade indicada em cada modelo.</p>
-              <p>Quando submetidas às condições para as quais foram projetadas, essas ferramentas demonstram uma resistência surpreendente, superando muitas concorrentes diretas do segmento de entrada e provando que o controle de qualidade rigoroso realmente faz a diferença na entrega final.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Custo benefício</h2>
-            <p>O investimento em uma furadeira DWT revela uma proposta de valor clara: entregar funcionalidades profissionais por uma fração do preço das marcas premium.</p>
-              <p>Elas se posicionam estrategicamente entre o amadorismo precário e o custo proibitivo dos modelos industriais.</p>
-              <p>Ao alinhar a capacidade da máquina com a natureza do seu projeto, o retorno é imediato.</p>
-              <p>Você adquire um equipamento capaz de cumprir o cronograma de obras sem comprometer o fluxo de caixa, o que a torna uma escolha racional para quem prioriza a eficiência financeira.</p>
-              <p>Em suma, a marca entrega exatamente o que promete, garantindo que cada centavo aplicado seja convertido em produtividade prática dentro de sua oficina ou rotina de reparos.</p>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-12 bg-slate-50 p-6 rounded-xl border border-slate-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Principais Reclamações Registradas</h2>
-            <p>Nenhuma marca está imune a críticas, e compreender o histórico de experiências de outros usuários é um passo fundamental para alinhar suas expectativas antes da compra.</p>
-              <p>Ao investigar o feedback do mercado, identifiquei pontos recorrentes que variam desde a percepção sobre a vida útil de componentes de desgaste até desafios logísticos no suporte pós-venda.</p>
-              <p>Entender a natureza dessas insatisfações é essencial para que você saiba como prevenir problemas comuns e, caso necessário, como agir para garantir a resolução de eventuais falhas operacionais.</p>
-            
-            <div className="mt-8 space-y-6">
-              <h3 className="text-xl font-bold text-[#1a1a1a]">Parafusadeira sem qualidade</h3>
-              <p>É comum encontrar relatos sobre parafusadeiras DWT que apresentam falhas precoces, gerando frustração em tarefas simples de manutenção doméstica.</p>
-              <p>Alguns usuários apontam que, após o primeiro ano de uso, o equipamento perde eficiência ou deixa de operar, o que levanta questionamentos legítimos sobre a vida útil dos componentes internos.</p>
-              <p>É fundamental notar que esses episódios, embora preocupantes, nem sempre refletem um vício de fabricação em toda a linha.</p>
-              <p>Muitas vezes, o suporte técnico consegue intervir e resolver o problema, restaurando o funcionamento da máquina.</p>
-              <p>No entanto, esses casos servem de alerta para quem busca uma ferramenta de uso contínuo: verifique sempre a política de garantia e mantenha o registro de compra acessível, garantindo que você tenha respaldo caso o desempenho fique abaixo das expectativas.</p>
-              
-              <h3 className="text-xl font-bold text-[#1a1a1a] mt-8">Ferramenta descartável DWT</h3>
-              <p>É comum ouvir usuários rotularem equipamentos como descartáveis logo após uma falha técnica em condições profissionais severas.</p>
-              <p>Contudo, essa percepção geralmente surge de um descompasso entre a capacidade da ferramenta e a carga de trabalho exigida.</p>
-              <p>Projetar uma furadeira para uso doméstico ou hobby significa que ela não foi concebida para suportar o desgaste de uma obra contínua.</p>
-              <p>Quando o produto apresenta defeito precoce, o caminho correto não é o descarte, mas o acionamento da garantia.</p>
-              <p>A marca mantém um compromisso claro com a resolução dessas pendências, provando que, mesmo diante de problemas, existe uma estrutura de suporte capaz de recuperar o investimento, desde que o usuário respeite as limitações técnicas de cada modelo.</p>
-              
-              <h3 className="text-xl font-bold text-[#1a1a1a] mt-8">Assistência Técnica não resolve</h3>
-              <p>O calcanhar de Aquiles de qualquer marca de custo-benefício reside, por vezes, na agilidade do suporte pós-venda.</p>
-              <p>Relatos de consumidores apontam que, em casos específicos de falhas em equipamentos mais robustos, a resolução via assistência técnica pode se tornar um processo demorado.</p>
-              <p>O descontentamento geralmente não surge da qualidade técnica da máquina em si, mas da dificuldade em obter uma solução definitiva ou a peça de reposição em tempo hábil.</p>
-              <p>Essa percepção de atendimento inconclusivo gera um desgaste que vai além do prejuízo financeiro, travando o cronograma de quem depende da ferramenta para trabalhar.</p>
-              <p>Recomendo sempre registrar o protocolo de atendimento e manter a nota fiscal digitalizada; ter esses documentos em mãos acelera significativamente qualquer pleito junto ao SAC da marca.</p>
-            </div>
-          </div>
-
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mb-12 mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Alternativas para Furadeira DWT</h2>
-            <p>O mercado de ferramentas elétricas é vasto e, por vezes, a escolha ideal depende de nuances técnicas ou de suporte que podem variar conforme o perfil de uso de cada profissional ou entusiasta.</p>
-              <p>Ao buscar opções no mercado, é importante comparar não apenas as especificações de potência e ergonomia, mas também a filosofia de cada fabricante em relação à durabilidade e assistência técnica.</p>
-              <p>Apresento abaixo outras marcas e modelos de referência, permitindo que você avalie qual coração mecânico melhor atende às exigências das tarefas que você pretende realizar.</p>
-          </div>
-
-          <section id="Furadeira-com-impacto-Vonder" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Furadeira com impacto – Vonder</h3>
-            <div className="w-full flex justify-center mb-8">
-               <img src="/images/blog/melhores-marcas-de-furadeira/Furadeira com impacto – Vonder.webp" alt="Alternativa: Furadeira com impacto Vonder para reparos domésticos" title="Alternativa: Furadeira com impacto Vonder para reparos domésticos" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-            </div>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Se você busca uma solução que preza pela simplicidade operacional, a furadeira de impacto da Vonder entrega exatamente o que promete para reparos caseiros.</p>
-              <p>O modelo é direto ao ponto: eficiente em furos de alvenaria e versátil para madeiras ou metais, sem complicações desnecessárias.</p>
-              <p>Com 2.800 RPM, ela oferece a agilidade que o dia a dia exige, especialmente para quem monta móveis, instala prateleiras ou precisa aprender <a href="/como-usar-furadeira-para-colocar-cortina/" className="text-blue-600 underline font-bold hover:text-blue-800">como usar furadeira para colocar cortina</a> sem precisar de uma parafernália de acessórios.</p>
-              <p>Vale considerar que, por ser vendida sem kits extras, você precisará investir em brocas específicas separadamente.</p>
-              <p>É uma máquina robusta para quem valoriza a praticidade de uma marca com forte presença nacional e facilidade de manutenção.</p>
+        {/* Lista de Modelos DWT */}
+        <div className="space-y-16">
+          {/* 1. DWT PFD 020 */}
+          <section id="dwt-pfd-020" className="scroll-mt-24 pt-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              1. Parafusadeira e Furadeira 20V DWT PFD 020 (Sem Fio)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/2/Parafusadeira Furadeira A Bateria 20v Pfd020 Bivolt Dwt.webp"
+                alt="Parafusadeira e Furadeira a Bateria 20V DWT PFD 020 bivolt"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
             </div>
 
-            <AffiliateCard id="Furadeira com impacto – Vonder" />
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem precisa trabalhar longe de tomadas com uma parafusadeira sem fio da marca, a DWT PFD 020 de 20V resolve fixações exigentes e perfurações em madeira ou aço sem cabos atrapalhando.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu seletor conta com 18 posições de torque para regular a força com precisão e evitar estragos em superfícies sensíveis de móveis ou chapas finas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O kit sai da caixa bem equipado com duas baterias, carregador bivolt, maleta rígida e iluminação LED frontal para cantos escuros.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em contrapartida, a capacidade de 1,3 Ah por bateria pede alternância em tarefas longas e o peso total do conjunto de 2,8 kg exige mais fôlego acima da cabeça.
+              </p>
+            </div>
 
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
+            <AffiliateCard id="Parafusadeira Furadeira 20V DWT PFD 020" />
+
+            <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+              <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+                <Info className="text-[#854d0e]" /> Especificações Técnicas
+              </h3>
+              <div className="grid md:grid-cols-2 gap-4 text-sm text-gray-700">
+                <div className="space-y-2">
+                  <p>Tensão: 20V com carregador bivolt</p>
+                  <p>Embreagem: 18 níveis de ajuste de torque + perfuração</p>
+                </div>
+                <div className="space-y-2">
+                  <p>Baterias e Kit: 2 baterias de 1,3 Ah e maleta</p>
+                  <p>Peso e Recursos: 2,8 kg, mandril de aperto rápido e luz LED</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
               <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm">
-                  <li>Operação intuitiva e direta</li>
-                  <li>Velocidade ideal para montagens</li>
-                  <li>Alta disponibilidade de peças</li>
-                  <li>Versátil para diversos materiais</li>
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Mobilidade total sem depender de extensão</li>
+                  <li>Kit completo com duas baterias e maleta</li>
+                  <li>18 posições de torque para controle em móveis</li>
+                  <li>Luz LED frontal bem posicionada</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm">
-                  <li>Vendida sem acessórios inclusos</li>
-                  <li>Foco limitado ao uso doméstico</li>
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Baterias de 1,3 Ah têm autonomia moderada</li>
+                  <li>Peso elevado em usos contínuos acima dos ombros</li>
                 </ul>
               </div>
             </div>
           </section>
 
-          <section id="Furadeira-de-Impacto-Bosch" className="scroll-mt-24 pt-8 border-t border-gray-100 mt-8">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6">Furadeira de Impacto – Bosch</h3>
-            <div className="w-full flex justify-center mb-8">
-               <img src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-750-W-em-Maleta-127-V-｜-GSB-13-RE-M.webp" alt="Alternativa: Furadeira de Impacto Bosch GSB 13 RE para uso profissional" title="Alternativa: Furadeira de Impacto Bosch GSB 13 RE para uso profissional" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-            </div>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Para quem não abre mão de um patamar superior de precisão e performance, a Bosch GSB 13 RE é uma escolha incontestável.</p>
-              <p>Com 750W de potência e impressionantes 57.000 impactos por minuto, ela transforma o concreto e a alvenaria em superfícies fáceis de perfurar.</p>
-              <p>O motor robusto, aliado ao mandril de 13mm, entrega uma durabilidade que justifica o investimento para quem atua em frentes profissionais ou reformas frequentes.</p>
-              <p>O design equilibrado de 1,8 kg reduz o esforço manual, permitindo longas jornadas de trabalho com controle absoluto.</p>
-              <p>Embora o custo seja mais elevado que os modelos DWT, a longevidade e a engenharia de ponta da marca alemã compensam cada centavo, desde que você compreenda que a manutenção de ferramentas de alta performance exige peças originais e profissionais especializados.</p>
+          {/* 2. DWT FID-710 */}
+          <section id="dwt-fid-710" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              2. Furadeira de Impacto 1/2&quot; DWT FID-710 (710W)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-710.webp"
+                alt="Furadeira de Impacto 1/2 polegada DWT FID-710 de 710W"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
             </div>
 
-            <AffiliateCard id="Furadeira de Impacto GSB 13 RE-M" />
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem busca equilíbrio entre força elétrica e custo acessível na DWT, a FID-710 entrega 710W capazes de encarar alvenaria, madeira e aço em reformas residenciais.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A velocidade variável de até 2.800 rpm permite começar o furo devagar em azulejos ou madeira antes de acelerar, reduzindo o risco de a broca escapar.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O motor possui dupla isolação e acompanha punho auxiliar, enquanto o mandril de 1/2&quot; (13 mm) exige aperto com chave para prender firme brocas mais grossas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Como trabalha com escovas convencionais, acompanhar o desgaste e saber a hora da{' '}
+                <a href="/como-trocar-o-carvao-da-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  troca do carvão da furadeira
+                </a>{' '}
+                mantém o equipamento saudável por vários anos.
+              </p>
+            </div>
 
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
+            <AffiliateCard id="Furadeira DWT FID-710" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
               <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm">
-                  <li>Potência extrema para alvenaria</li>
-                  <li>Alta cadência de impactos</li>
-                  <li>Ergonomia e peso otimizados</li>
-                  <li>Durabilidade de classe profissional</li>
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Potência versátil de 710W para alvenaria e madeira</li>
+                  <li>Controle progressivo de velocidade até 2.800 rpm</li>
+                  <li>Dupla isolação elétrica</li>
+                  <li>Acompanha punho auxiliar para firmeza</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm">
-                  <li>Custo de investimento superior</li>
-                  <li>Manutenção técnica mais onerosa</li>
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Troca de brocas manual com chave de mandril</li>
+                  <li>Requer manutenção periódica das escovas de carvão</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* 3. DWT FID-550 */}
+          <section id="dwt-fid-550" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              3. Furadeira de Impacto 1/2&quot; DWT FID-550 (550W)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-12-DWT-FID-550.webp"
+                alt="Furadeira de Impacto 1/2 polegada DWT FID-550 de 550W"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Voltada a reformas domésticas leves, a DWT FID-550 combina 550W de potência com peso enxuto de 1,8 kg e acabamento Soft Grip confortável para trabalhar acima da cabeça.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela atende perfurações em tijolo, madeira e metal, trazendo seletor reversível para destravar brocas presas e botão-trava para furos contínuos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Por ser um motor de porte intermediário, exige pausas curtas para resfriamento em sequências intensas, evitando sobrecarga térmica nos enrolamentos.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira DWT FID-550" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Leveza de 1,8 kg reduz a fadiga no punho</li>
+                  <li>Empunhadura Soft Grip ergonômica</li>
+                  <li>Sistema reversível e botão-trava no gatilho</li>
+                  <li>Versátil para instalações comuns em casa</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Não dimensionada para uso pesado em obra contínua</li>
+                  <li>Pede intervalos de resfriamento sob carga longa</li>
                 </ul>
               </div>
             </div>
@@ -554,19 +687,484 @@ export const FuradeiraEParafusadeiraDwtEBoa: React.FC = () => {
 
           <BunnerDoMeio />
 
-          <section className="mt-16 text-center border-t border-gray-100 pt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão: A Furadeira DWT é boa ou não?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left">
-              <p>A furadeira DWT é uma excelente escolha para quem busca equilibrar orçamento e desempenho.</p>
-              <p>Ao posicionar-se entre o hobby amador e a necessidade profissional, a marca entrega máquinas robustas, capazes de realizar desde pequenas instalações domésticas até demandas mais intensas de oficina.</p>
-              <p>A chave para o sucesso desta aquisição reside no alinhamento: identifique exatamente o esforço que seu projeto exige.</p>
-              <p>Se você respeitar as limitações técnicas e o ciclo de manutenção preventiva, terá em mãos uma ferramenta com valor prático inquestionável e longa vida útil.</p>
-              <p>O veredito é claro: a DWT cumpre o que promete, desde que aplicada à função correta.</p>
-              <p>Escolha o modelo que se molda à sua rotina e transforme a execução dos seus projetos em um processo profissional, ágil e altamente eficiente.</p>
+          {/* 4. DWT FID-595 */}
+          <section id="dwt-fid-595" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              4. Furadeira de Impacto 3/8&quot; DWT FID-595 (500W)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhores-marcas-de-furadeira/Furadeira-de-Impacto-38-DWT-FID-595.webp"
+                alt="Furadeira de Impacto 3/8 polegada DWT FID-595"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com apenas 1,5 kg e corpo reduzido, a DWT FID-595 foi pensada para espaços apertados e manutenções rápidas em armários, rodapés e paredes residenciais.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seus 500W alcançam até 44.800 impactos por minuto, garantindo avanço ágil em alvenaria leve com buchas de 6 mm e 8 mm sem cansar os braços.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Como o mandril é de 3/8&quot; (10 mm), o diâmetro de brocas fica restrito a hastes menores, não sendo indicada para furos estruturais pesados.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira DWT FID-595" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Leve (1,5 kg) e fácil de manobrar em nichos estreitos</li>
+                  <li>Alta cadência de 44.800 IPM para seu tamanho</li>
+                  <li>Empunhadura Soft Grip confortável</li>
+                  <li>Excelente custo para reparos domésticos</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Mandril limitado a 10 mm (3/8&quot;)</li>
+                  <li>Não atende perfurações pesadas em concreto armado</li>
+                </ul>
+              </div>
             </div>
           </section>
 
+          {/* 5. DWT FSD-450 */}
+          <section id="dwt-fsd-450" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              5. Furadeira 3/8&quot; DWT FSD-450 (Sem Impacto)
+            </h2>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhores-marcas-de-furadeira/Furadeira-38-DWT-FSD-450.webp"
+                alt="Furadeira 3/8 polegada DWT FSD-450 sem impacto para marcenaria"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Desenvolvida especificamente para marcenaria limpa e chapas metálicas finas, a DWT FSD-450 pesa apenas 1,3 kg e substitui a trepidação do impacto por rotação suave e precisa.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril de aperto rápido de 10 mm agiliza trocas constantes de brocas na bancada, enquanto o gancho para cinto facilita o uso em montagens em escada.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Por trabalhar sem função impacto, entenda antes a{' '}
+                <a href="/furadeira-com-ou-sem-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                  diferença entre furadeira com e sem impacto
+                </a>{' '}
+                e nunca force este modelo contra parede de concreto ou tijolo.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira DWT FSD-450" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Mandril de aperto rápido prático sem chave</li>
+                  <li>Peso ultraleve de 1,3 kg e gancho de cinto</li>
+                  <li>Velocidade variável precisa para madeira nobre</li>
+                  <li>Acabamento limpo sem lascar peças delicadas</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Não perfura concreto nem alvenaria</li>
+                  <li>Mandril limitado a 10 mm</li>
+                </ul>
+              </div>
+            </div>
+          </section>
         </div>
-    </>
+
+        {/* Sobre a DWT e Principais Reclamações */}
+        <section className="my-16 text-gray-700">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+            Sobre a DWT, Origem, Custo-Benefício e Reclamações
+          </h2>
+          <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+            <img
+              src="/images/blog/1/sobre_a_dwt.webp"
+              alt="Estrutura da marca DWT e suporte no Brasil junto ao grupo Vonder"
+              width={800}
+              height={533}
+              loading="lazy"
+              className="max-h-72 w-auto object-contain mix-blend-multiply rounded"
+            />
+          </div>
+
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Fabricadas na China sob controle centralizado de qualidade, as ferramentas DWT compartilham estrutura administrativa e logística no Brasil com o mesmo grupo que gerencia a Vonder.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Isso posiciona a marca entre modelos genéricos descartáveis e máquinas industriais caras, oferecendo funcionalidade direta e boa disponibilidade de peças para oficinas domésticas.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Você também pode comparar esse padrão com a marca irmã em nossa análise completa de{' '}
+            <a href="/parafusadeira-vonder-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+              parafusadeira Vonder é boa
+            </a>
+            .
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-5 mt-8">
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-base font-bold text-[#1a1a1a] mb-2">Desgaste sob Sobrecarga</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Queixas de perda precoce de rendimento geralmente vêm do esforço acima da faixa nominal; guardar a nota fiscal eletrônica e registrar a garantia protege em caso de defeito real.
+              </p>
+            </div>
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-base font-bold text-[#1a1a1a] mb-2">O Mito de Descartável</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Forçar motores de 500W em concreto armado por horas seguidas causa queima previsível; respeitar o ciclo de uso e a superfície certa garante boa vida útil.
+              </p>
+            </div>
+            <div className="bg-gray-50 p-5 rounded-xl border border-gray-200">
+              <h3 className="text-base font-bold text-[#1a1a1a] mb-2">Agilidade na Assistência</h3>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Alguns compradores relatam lentidão regional para peças no pós-venda; manter protocolos anotados e nota fiscal digitalizada acelera o atendimento junto ao SAC.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 3 Alternativas Analisadas */}
+        <section className="mb-10 text-gray-700">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4">
+            3 Alternativas à Furadeira e Parafusadeira DWT
+          </h2>
+          <p className="leading-relaxed text-base sm:text-lg">
+            Se você quiser comparar com modelos focados em suporte amplo ou dar um salto de durabilidade profissional, avalie abaixo opções da Vonder e da Bosch.
+          </p>
+        </section>
+
+        <div className="space-y-16">
+          {/* Alternativa 1: Vonder FIV 595N */}
+          <section id="vonder-fiv-595n" className="scroll-mt-24">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              1. Furadeira com Impacto Vonder FIV 595N
+            </h3>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhores-marcas-de-furadeira/Furadeira com impacto – Vonder.webp"
+                alt="Furadeira com Impacto Vonder FIV 595N"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com operação direta para pequenos reparos em casa, a Vonder FIV 595N entrega até 2.800 rpm com sistema antivibração e revestimento Soft Grip para manter firmeza em alvenaria, madeira e metais.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela ajuda bastante quem precisa de praticidade imediata, inclusive em tarefas rápidas explicadas em nosso guia de{' '}
+                <a href="/como-usar-furadeira-para-colocar-cortina/" className="text-[#854d0e] font-semibold hover:underline">
+                  como usar furadeira para colocar cortina
+                </a>
+                .
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Atenção apenas à garantia de fábrica de três meses na categoria básica e à necessidade de não forçar o equipamento em concreto muito rígido.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira com impacto – Vonder" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Sistema antivibração e pegada Soft Grip</li>
+                  <li>Boa rotação de 2.800 rpm para reparos rápidos</li>
+                  <li>Ampla rede de assistência Vonder no país</li>
+                  <li>Simples e intuitiva de operar</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Garantia de fábrica reduzida para 3 meses</li>
+                  <li>Limitada para concreto pesado contínuo</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Alternativa 2: Bosch GSB 13 RE-M */}
+          <section id="bosch-gsb-13-re" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              2. Furadeira de Impacto Bosch GSB 13 RE (750W)
+            </h3>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-750-W-em-Maleta-127-V-｜-GSB-13-RE-M.webp"
+                alt="Furadeira de Impacto Bosch GSB 13 RE 750W"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para dar um salto de robustez em alvenaria dura e concreto, a Bosch GSB 13 RE une motor de 750W, impressionantes 57.000 impactos por minuto e mandril de 13 mm estável.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Pesando 1,8 kg com centro de gravidade bem distribuído e controle de velocidade no gatilho, ela acompanha jornadas longas de obra com 12 meses de garantia oficial.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu investimento é mais alto que o das furadeiras DWT, mas paga o retorno pela durabilidade mecânica e menor queda de rotação sob carga.
+              </p>
+            </div>
+
+            <AffiliateCard id="Furadeira de Impacto GSB 13 RE-M" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Cadência alta de 57.000 IPM em concreto rígido</li>
+                  <li>Motor de 750W muito durável com 12 meses de garantia</li>
+                  <li>Peso bem balanceado em 1,8 kg</li>
+                  <li>Mandril firme de 13 mm para brocas maiores</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Preço mais elevado que a linha DWT</li>
+                  <li>Não é bivolt (verifique 127V ou 220V antes da compra)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* Alternativa 3: Bosch GSB 183-LI */}
+          <section id="bosch-gsb-183-li" className="scroll-mt-24 pt-6 border-t border-gray-200">
+            <h3 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              3. Parafusadeira e Furadeira Bosch GSB 183-LI (18V / 60 Nm)
+            </h3>
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+              <img
+                src="/images/blog/melhor-parafusadeira/Bosch GSB 183-LI.webp"
+                alt="Parafusadeira e Furadeira Bosch GSB 183-LI 18V com mandril metálico"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-80 w-auto object-contain mix-blend-multiply"
+              />
+            </div>
+
+            <div className="text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Se a ideia é migrar da DWT PFD 020 para uma máquina sem fio capaz de unir torque forte de 60 Nm, função impacto e assistência em todo o país, a Bosch GSB 183-LI entrega esse salto.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril metálico de 13 mm (1/2&quot;) garante retenção segura em brocas de aço e vídea, evitando as folgas que aparecem com o tempo em modelos econômicos de entrada.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Operando dentro da linha profissional de 18V da fabricante alemã, ela oferece garantia de fábrica de 12 meses e aparece entre os destaques do nosso guia de{' '}
+                <a href="/melhor-parafusadeira-bosch/" className="text-[#854d0e] font-semibold hover:underline">
+                  melhor parafusadeira Bosch
+                </a>
+                .
+              </p>
+            </div>
+
+            <AffiliateCard id="Bosch GSB 183-LI" />
+
+            <div className="grid md:grid-cols-2 gap-6 mt-6">
+              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+                <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                  <Check size={18} /> Prós
+                </h4>
+                <ul className="space-y-2 text-green-800 text-sm">
+                  <li>Torque de 60 Nm com impacto sem depender de cabos</li>
+                  <li>Mandril metálico de 13 mm resistente a cargas altas</li>
+                  <li>Baterias compatíveis com o sistema 18V Bosch</li>
+                  <li>Garantia de 12 meses e ampla rede autorizada</li>
+                </ul>
+              </div>
+              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+                <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                  <X size={18} /> Contras
+                </h4>
+                <ul className="space-y-2 text-red-800 text-sm">
+                  <li>Investimento inicial mais alto que a PFD 020</li>
+                  <li>Mais pesada que modelos compactos de 12V</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Banner de Cross-Sell */}
+        <section className="my-16 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="flex items-center gap-2 text-[#854d0e] font-bold text-xs uppercase tracking-wider mb-2">
+            <ShoppingBag size={18} />
+            Complete Sua Caixa de Ferramentas
+          </div>
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-2">
+            Acessórios Recomendados Para Furos Limpos e Segurança
+          </h2>
+          <p className="text-gray-600 text-sm sm:text-base mb-6">
+            Modelos elétricos como a FID-710 e a FID-550 rendem muito mais quando combinados com brocas bem afiadas e bits magnéticos duráveis.
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-5">
+            {Object.values(crossSellProducts).map((item) => (
+              <div key={item.name} className="bg-white rounded-xl border border-gray-200 p-4 flex flex-col justify-between shadow-sm">
+                <div>
+                  <div className="h-36 flex items-center justify-center mb-3 bg-gray-50 rounded-lg p-2">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={800}
+                      height={533}
+                      loading="lazy"
+                      className="max-h-full w-auto object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <span className="inline-block bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+                    {item.tag}
+                  </span>
+                  <h3 className="text-base font-bold text-[#1a1a1a] mb-2 leading-snug">{item.name}</h3>
+                  <p className="text-xs sm:text-sm text-gray-600 mb-4 leading-relaxed">{item.description}</p>
+                </div>
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-xs uppercase tracking-wide py-2.5 px-4 rounded-lg text-center no-underline transition-colors shadow-sm"
+                >
+                  VER PREÇO
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Box Dica do Especialista */}
+        <section className="my-12">
+          <div className="bg-yellow-50 border-l-4 border-[#FFD700] rounded-r-xl p-6 text-gray-800 shadow-sm">
+            <h3 className="font-bold text-[#713f12] text-lg mb-2">Dica do Especialista Para Prolongar a Vida Útil da DWT</h3>
+            <p className="leading-relaxed text-sm sm:text-base text-gray-700 mb-3">
+              Nas versões elétricas de entrada como FID-550 e FID-595, nunca trave o gatilho em potência reduzida por minutos seguidos emparelhado a muita pressão manual.
+            </p>
+            <p className="leading-relaxed text-sm sm:text-base text-gray-700">
+              A ventoinha do induzido gira mais devagar em baixas rotações, então deixe o motor respirar em furos de parede e remova a poeira das frestas após terminar o serviço.
+            </p>
+          </div>
+        </section>
+
+        <BunnerDoMeio />
+
+        {/* FAQ Interativo */}
+        <section className="my-16">
+          <div className="flex items-center gap-2 text-[#854d0e] font-bold text-xs uppercase tracking-wider mb-2">
+            <HelpCircle size={18} />
+            Dúvidas Comuns
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6">
+            Perguntas Frequentes Sobre a Marca DWT
+          </h2>
+
+          <div className="space-y-3">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={item.question} className="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-4 sm:p-5 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <div className="flex items-center gap-3">
+                      <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] font-bold text-xs flex items-center justify-center shrink-0">
+                        {idx + 1}
+                      </span>
+                      <span className="font-bold text-[#1a1a1a] text-sm sm:text-base">{item.question}</span>
+                    </div>
+                    {isOpen ? (
+                      <ChevronUp size={18} className="text-gray-600 shrink-0" />
+                    ) : (
+                      <ChevronDown size={18} className="text-gray-600 shrink-0" />
+                    )}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 pt-1 text-gray-700 text-sm sm:text-base leading-relaxed border-t border-gray-100">
+                      <p className="mt-3">{item.answer}</p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Conclusão */}
+        <section className="mt-16 bg-[#1a1a1a] text-white rounded-2xl p-6 sm:p-10 shadow-lg">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#FFD700] mb-4">
+            Conclusão: A Furadeira e Parafusadeira DWT Vale a Pena?
+          </h2>
+          <p className="text-gray-200 mb-4 leading-relaxed text-base sm:text-lg">
+            Sim: a DWT entrega um meio-termo funcional e honesto para uso doméstico, oficinas leves e manutenções ocasionais, apoiado pela rede nacional do grupo Vonder.
+          </p>
+          <p className="text-gray-200 mb-4 leading-relaxed text-base sm:text-lg">
+            Para fixações sem fio vale olhar a PFD 020 de 20V, na parede do dia a dia a FID-710 oferece a melhor reserva de potência, a FID-550 e a FID-595 focam leveza e a FSD-450 acerta em cheio na marcenaria sem impacto.
+          </p>
+          <p className="text-gray-200 mb-6 leading-relaxed text-base sm:text-lg">
+            Se a sua rotina exige uso contínuo em concreto estrutural ou obras diárias, subir diretamente para a Bosch GSB 13 RE ou para a GSB 183-LI garante folga mecânica superior.
+          </p>
+
+          <a
+            href="#vitrine"
+            className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold px-6 py-3 rounded-xl inline-flex items-center gap-2 no-underline transition-colors shadow-sm"
+          >
+            Comparar Modelos na Vitrine
+            <ArrowRight size={18} />
+          </a>
+        </section>
+      </div>
+
+      <ExitIntentPopup />
+    </article>
   );
 };

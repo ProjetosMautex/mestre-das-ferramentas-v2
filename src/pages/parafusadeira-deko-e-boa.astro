@@ -1,15 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { ParafusadeiraDekoEBoa } from '../components/ParafusadeiraDekoEBoa';
+
+const title = "Parafusadeira Deko é Boa em 2026? Análise dos Modelos 12V, 20V e Alternativas | Mestre das Ferramentas";
+const description = "Avaliamos os modelos DKBL20ID02-S3, DKCD20XL01-H5 e DKCD12XL01-H5 da Deko, opiniões reais de pós-venda e alternativas da DeWalt, Bosch e WAP.";
 ---
 
-<Layout 
-  title="Parafusadeira Deko é Boa? Vale a Pena Comprar no AliExpress ou Brasil?"
-  description="Analisamos a parafusadeira Deko: torque, bateria e durabilidade. Descubra se essa marca chinesa que virou febre no Brasil realmente entrega o que promete."
->
+<Layout title={title} description={description}>
   <main>
-    {/* client:load garante que componentes interativos do React funcionem no ambiente Astro */}
-    <ParafusadeiraDekoEBoa client:load />
+    <ParafusadeiraDekoEBoa client:idle />
   </main>
 </Layout>
 

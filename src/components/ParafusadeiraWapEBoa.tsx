@@ -763,7 +763,11 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Modelos Alternativos da WAP (Para Parede e Obra)</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
               <p className="leading-relaxed">
-                Fora da WAP, marcas como Vonder, Black+Decker e Wesco entregam boas alternativas residenciais, mas dentro do próprio catálogo da marca você resolve fácil a falta de impacto da BPF-12K3.
+                Fora da WAP, marcas como Vonder, Black+Decker e{' '}
+                <a href="/furadeira-e-parafusadeira-wesco-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                  Wesco
+                </a>{' '}
+                entregam boas alternativas residenciais, mas dentro do próprio catálogo da marca você resolve fácil a falta de impacto da BPF-12K3.
               </p>
               <p className="leading-relaxed">
                 Confira abaixo os três modelos da fabricante voltados para quem precisa furar parede ou encarar reformas pesadas.

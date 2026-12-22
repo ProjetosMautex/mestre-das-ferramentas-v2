@@ -828,6 +828,10 @@ export const ParafusadeiraVonderEBoa: React.FC = () => {
                   <a href="/melhor-furadeira-e-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
                     melhor furadeira e parafusadeira
                   </a>
+                  , ou comparar com a marca irmã do mesmo grupo na nossa{' '}
+                  <a href="/furadeira-e-parafusadeira-dwt-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                    análise da furadeira e parafusadeira DWT
+                  </a>
                   .
                 </p>
               </div>

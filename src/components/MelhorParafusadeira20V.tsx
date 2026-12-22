@@ -700,6 +700,13 @@ export const MelhorParafusadeira20V: React.FC = () => {
                 'Ela fura madeira, metal fino e alvenaria leve sem exigir o orçamento das marcas industriais, acompanhando ainda bits e brocas iniciais.',
                 'Luz LED e indicador de carga completam o conjunto prático para reformas eventuais em casa.',
                 'Em troca do preço baixo, o mandril de 10 mm (3/8") limita o uso de brocas de haste larga e não acompanha o ritmo de obras pesadas diárias.',
+                <>
+                  Para conhecer outros modelos da mesma fabricante em 12V e 20V, veja também nossa{' '}
+                  <a href="/parafusadeira-deko-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                    análise da parafusadeira Deko
+                  </a>
+                  .
+                </>,
               ]}
               pros={[
                 'Preço competitivo já com duas baterias 20V inclusas',

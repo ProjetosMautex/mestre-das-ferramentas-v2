@@ -1,243 +1,537 @@
-import React, { useEffect } from 'react';
+import React, { useState } from 'react';
 import { BunnerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
 
-export const ComoUsarSerraCopoNaFuradeira = () => {
-  useEffect(() => {
-    document.title = "Como usar serra copo na furadeira: guia simples para não errar - Mestre das Ferramentas";
-  }, []);
+interface HoleSawRow {
+  type: string;
+  materials: string;
+  speedAndCooling: string;
+  drillMode: string;
+}
+
+const holeSawRows: HoleSawRow[] = [
+  {
+    type: 'Aço carbono (dentes grossos)',
+    materials: 'Madeira macia, MDF, compensado e PVC',
+    speedAndCooling: 'Rotação baixa a média, corte a seco com pausas para pó',
+    drillMode: 'Sem impacto (apenas rotação)',
+  },
+  {
+    type: 'Bimetálica (HSS-Co)',
+    materials: 'Aço, alumínio, ferro fino, madeira e plásticos',
+    speedAndCooling: 'Rotação bem baixa + óleo ou fluido de corte no metal',
+    drillMode: 'Sem impacto e gatilho constante',
+  },
+  {
+    type: 'Diamantada (borda contínua)',
+    materials: 'Mármore, granito, porcelanato e azulejo',
+    speedAndCooling: 'Rotação controlada + resfriamento contínuo com água',
+    drillMode: 'Sem impacto para não trincar a borda',
+  },
+  {
+    type: 'Vídea / carboneto soldado',
+    materials: 'Alvenaria, tijolo, bloco e concreto leve',
+    speedAndCooling: 'Baixa velocidade com recuos frequentes para expulsar pó',
+    drillMode: 'Conforme manual do copo (haste SDS ou mandril firme)',
+  },
+];
+
+const steps = [
+  {
+    number: 1,
+    title: 'Imobilize a peça e monte suporte e broca piloto sem folga',
+    paragraphs: [
+      'Prenda a tábua, chapa ou perfil metálico na bancada usando sargentos firmes para que o torque elevado do copo não gire a peça contra suas mãos.',
+      'Rosqueie o copo no suporte (haste guia), confira se a broca piloto central está afiada e aperte a haste firmemente nos três pontos do mandril com a ferramenta desligada da energia.',
+    ],
+  },
+  {
+    number: 2,
+    title: 'Centralize a broca piloto e entre a 90 graus em baixa rotação',
+    paragraphs: [
+      'Apoie a ponta da broca piloto exatamente sobre o centro marcado a lápis ou punção e mantenha a furadeira perfeitamente perpendicular antes de ligar o motor.',
+      'Comece em velocidade baixa para a broca guia ancorar o centro e permitir que os dentes do copo encostem por igual em toda a circunferência sem pular.',
+    ],
+  },
+  {
+    number: 3,
+    title: 'Avance sem forçar o motor e respeite múltiplas passagens',
+    paragraphs: [
+      'Mantenha pressão firme mas suave sobre o eixo, deixando os dentes cortarem o canal em vez de esmagar o material com o peso do corpo.',
+      'Em peças grossas ou cortes profundos, recue o copo algumas vezes durante o serviço para limpar serragem, cavacos ou pó acumulado que aumentam o atrito e travam a parede do cilindro.',
+    ],
+  },
+  {
+    number: 4,
+    title: 'Diminua o ritmo na saída e retire o disco cortado com segurança',
+    paragraphs: [
+      'Nos últimos milímetros antes de atravessar o verso da peça, alivie a pressão para evitar lascas na saída e trancos repentinos no punho.',
+      'Com a máquina parada e desconectada da energia, empurre o núcleo preso pelas fendas laterais do copo usando uma chave de fenda sem danificar os dentes.',
+    ],
+  },
+];
+
+const commonMistakes = [
+  'Usar velocidade máxima em serra copo grande ou sobre chapas de aço, queimando os dentes em poucos segundos por excesso de atrito.',
+  'Tentar cortar mármore, porcelanato ou vidro a seco ou com o modo impacto ativado, trincando a pedra e arrancando o diamante da borda.',
+  'Segurar uma peça solta de madeira com uma mão enquanto fura com a outra, sofrendo risco sério de rebote quando o copo trava.',
+  'Comprar o diâmetro exato da tubulação sem prever de 2 mm a 3 mm de folga para encaixe ou passagem de conexões.',
+];
+
+const faqItems = [
+  {
+    question: 'Como tirar o disco de madeira que ficou entalado dentro da serra copo?',
+    paragraphs: [
+      'Nunca bata o copo diretamente contra a bancada para não entortar a haste nem cegar os dentes.',
+      'Com a máquina desligada da energia, encaixe a ponta de uma chave de fenda pelas janelas laterais existentes no corpo do copo e alavanque suavemente alternando os dois lados até o núcleo sair.',
+    ],
+  },
+  {
+    question: 'Quanto menor o diâmetro da serra copo, maior pode ser a rotação?',
+    paragraphs: [
+      'Sim, quanto maior o diâmetro do cilindro, maior é a velocidade linear na borda dos dentes e maior o esforço exigido do motor.',
+      'Copos pequenos de 19 mm a 25 mm aceitam giro moderado, enquanto copos acima de 60 mm ou 80 mm pedem rotação bem baixa para não superaquecer nem dar trancos.',
+    ],
+  },
+  {
+    question: 'Devo ativar a função impacto ao usar serra copo diamantada em parede ou piso?',
+    paragraphs: [
+      'Não, serras copo diamantadas trabalham por abrasão contínua e devem operar sempre sem impacto e com resfriamento constante por água.',
+      'Ligar o martelete em porcelanato, mármore ou cerâmica racha o revestimento na hora e destrói o anel diamantado.',
+    ],
+  },
+  {
+    question: 'Vale mais a pena comprar uma serra copo avulsa ou um kit completo?',
+    paragraphs: [
+      'Se você precisa abrir apenas um furo específico — por exemplo, para passa-cabos de mesa ou uma saída pontual de tubulação —, comprar uma peça avulsa de qualidade (bimetálica ou vídea) sai mais barato e dura mais.',
+      'Já instaladores hidráulicos, eletricistas e quem executa obras frequentes economizam muito com kits completos organizados por diâmetros variados.',
+    ],
+  },
+];
+
+const CheckIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+    <path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14" />
+  </svg>
+);
+
+const ChevronDownIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={2.2}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+export const ComoUsarSerraCopoNaFuradeira: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   return (
-    <div className="flex flex-col font-sans bg-gray-50">
-      <main className="flex-grow">
-        {/* Article Header */}
-        <div className="bg-[#1a1a1a] border-b border-gray-800">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold text-white mb-6 leading-tight">
-              Como usar serra copo na furadeira: <br />
-              <span className="text-[#FFD700]">guia simples para não errar</span>
+    <div className="bg-gray-50 min-h-screen font-sans text-gray-800">
+      <div className="bg-white">
+        {/* Hero Section */}
+        <section className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+          <img
+            src="/images/blog/melhor-furadeira/como-usar-serra-copo-na-furadeira.webp"
+            alt="Perfuração circular precisa utilizando serra copo acoplada à furadeira"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-20 blur-sm pointer-events-none"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 via-[#1a1a1a]/95 to-[#1a1a1a]" />
+
+          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span className="inline-block bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+              Guia de Corte Circular
+            </span>
+            <h1 className="text-3xl md:text-5xl font-black mb-6 leading-tight tracking-tight text-white">
+              Como Usar Serra Copo na Furadeira:{' '}
+              <span className="text-[#FFD700]">Haste Guia, Rotação e Corte Limpo</span>
             </h1>
-            
-            <div className="flex items-center justify-center text-gray-300 mb-8">
-              <div className="flex items-center">
-                <a href="/author/andre-carvalho/" className="flex items-center hover:text-[#FFD700] transition-colors group">
-                  <img 
-                    src="/images/autores/andre-carvalho.webp" 
-                    alt="Andre Carvalho" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform mr-2"
-                    onError={(e) => {
-                      e.currentTarget.src = "https://ui-avatars.com/api/?name=Andre+Carvalho&background=FFD700&color=1a1a1a";
-                    }}
-                  />
-                  Andre Carvalho
-                </a>
-              </div>
+            <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+              Veja como escolher o copo certo para madeira, metal, mármore ou concreto, ajustar suporte e broca piloto e furar diâmetros grandes sem travar o motor.
+            </p>
+            <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
+              <a
+                href="/author/andre-carvalho/"
+                className="inline-flex items-center gap-2.5 text-sm font-semibold text-white hover:text-[#FFD700] transition-colors"
+              >
+                <img
+                  src="/images/autores/andre-carvalho.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full object-cover border border-[#FFD700]/60"
+                />
+                <span>Por André Carvalho</span>
+              </a>
             </div>
           </div>
-        </div>
+        </section>
 
-        {/* Content Section */}
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-          <div className="prose prose-lg max-w-none text-gray-700">
-            <p className="lead text-xl text-gray-600 mb-8">
-              Usar uma serra copo na furadeira pode parecer desafiador, mas com algumas orientações básicas, você pode fazer isso de maneira simples e eficaz.
-              <br /><br />
-              Esse acessório é perfeito para criar furos em diferentes materiais, desde madeira até metal.
-              <br /><br />
-              Se você está pronto para explorar essa ferramenta e garantir que suas furações sejam precisas e limpas, este guia é para você.
-              <br /><br />
-              Vamos lá!
+        <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          {/* Introdução direta de bancada */}
+          <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
+            <p className="leading-relaxed">
+              Abrir passagens de tubulação, conduítes ou luminárias com serra copo costuma dar tranco no punho e queimar dentes apenas quando se entra em rotação alta demais ou com a peça solta na bancada.
             </p>
+            <p className="leading-relaxed">
+              Dominar como usar serra copo na furadeira resume-se a escolher a composição de corte certa para cada material, travar suporte e broca piloto sem folga e deixar os dentes cortarem em giro baixo com resfriamento adequado.
+            </p>
+            <p className="leading-relaxed">
+              Como copos de diâmetro largo exigem alto torque do eixo, vale conferir opções de máquinas preparadas no nosso ranking de{' '}
+              <a href="/melhor-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                melhores furadeiras
+              </a>
+              .
+            </p>
+          </div>
 
-            <div className="my-12">
-              <BunnerDoMeio />
+          {/* Tabela Resumo de Tipos de Serra Copo */}
+          <section className="mb-14">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-4 border-l-4 border-[#FFD700] pl-4">
+              Principais Tipos de Serra Copo e Rotação Indicada
+            </h2>
+            <p className="text-gray-700 mb-6 leading-relaxed">
+              Cada superfície exige um dente e um ritmo de rotação específicos para não destemperar a borda nem lascar o acabamento.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead className="bg-[#1a1a1a] text-white">
+                  <tr>
+                    <th className="p-3 font-bold">Tipo de Serra Copo</th>
+                    <th className="p-3 font-bold">Materiais Indicados</th>
+                    <th className="p-3 font-bold">Rotação e Resfriamento</th>
+                    <th className="p-3 font-bold">Modo da Furadeira</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {holeSawRows.map((row) => (
+                    <tr key={row.type} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a]">{row.type}</td>
+                      <td className="p-3">{row.materials}</td>
+                      <td className="p-3">{row.speedAndCooling}</td>
+                      <td className="p-3">{row.drillMode}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
+          </section>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">O que é uma serra copo e para que serve?</h2>
-            <p className="mb-6">
-              A serra copo é uma ferramenta de corte projetada para fazer furos circulares em uma variedade de materiais, como madeira, metal, plástico e alvenaria.
-              <br /><br />
-              Sua forma de copo permite que ela remova um núcleo do material, resultando em um furo limpo e preciso.
-              <br /><br />
-              Essa ferramenta é especialmente útil em projetos que requerem aberturas maiores, por exemplo, para a instalação de tomadas elétricas, sistemas de encanamento ou ventilação.
-              <br /><br />
-              Disponíveis em diferentes tamanhos e materiais, as serras copo se encaixam na maioria das furadeiras, tornando-se essenciais tanto para profissionais da construção civil quanto para entusiastas do faça você mesmo.
-              <br /><br />
-              Combinando praticidade e eficiência, elas são uma escolha popular para tarefas que exigem cortes mais detalhados e precisos.
-            </p>
+          {/* O que é uma serra copo */}
+          <section className="mb-14 space-y-4">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              O Que É uma Serra Copo e Para Que Serve?
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Diferente das brocas helicoidais comuns, que trituram toda a área do furo em cavacos, a serra copo corta apenas a circunferência externa e extrai um núcleo inteiro do meio da peça.
+              </p>
+              <p className="leading-relaxed">
+                Esse formato economiza esforço do motor e entrega aberturas grandes — geralmente de 19 mm até mais de 100 mm — perfeitas para passar canos hidráulicos, tomadas, caixas elétricas, passa-cabos de móveis e dutos de ventilação.
+              </p>
+            </div>
+          </section>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Quais são os principais tipos de serra copo?</h2>
-            <p className="mb-6">
-              Existem diversos tipos de serra copo, cada uma projetada para atender a necessidades específicas de corte.
-              <br /><br />
-              As serras copo de madeira são ideais para furos em materiais mais macios, enquanto as serras de metal são adequadas para o corte de superfícies metálicas, oferecendo resistência ao calor e à abrasão.
-              <br /><br />
-              Para projetos que envolvem alvenaria, as serras copo de diamante ou de carboneto são as mais recomendadas, pois proporcionam cortes precisos em concreto e cerâmica.
-              <br /><br />
-              Existem também serras copo bimetálicas, que unem as qualidades das serras de metal com as de alta resistência, aumentando a versatilidade do uso.
-              <br /><br />
-              Assim, a escolha do tipo correto de serra copo não apenas melhora a eficiência do corte, mas também contribui para a durabilidade da ferramenta.
-            </p>
+          {/* Passo a Passo com imagem */}
+          <section className="mb-14">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              Como Usar Serra Copo Corretamente na Furadeira
+            </h2>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Como usar serra copo corretamente na furadeira</h2>
-            
-            <div className="my-10">
-              <img 
-                src="/images/blog/melhor-furadeira/como-usar-serra-copo-na-furadeira-1.webp" 
-                alt="Como usar serra copo corretamente na furadeira" 
-                className="w-full h-auto rounded-xl shadow-lg"
+            <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/melhor-furadeira/como-usar-serra-copo-na-furadeira-1.webp"
+                alt="Execução controlada de corte com serra copo alinhada a 90 graus na furadeira"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-96 w-auto object-contain rounded-xl"
               />
             </div>
 
-            <p className="mb-6">
-              Para usar a serra copo corretamente na furadeira, você vai precisar primeiro de uma <a href="/melhor-furadeira/" className="text-blue-600 hover:underline font-medium">furadeira robusta</a>.
-              <br /><br />
-              Depois comece selecionando o tamanho adequado da serra de acordo com o furo desejado.
-              Em seguida, assegure-se de que a peça que será cortada esteja fixa, garantindo assim segurança e precisão durante o processo.
-              <br /><br />
-              Como também é importante ajustar a furadeira para a velocidade ideal, geralmente em baixa rotação, pois isso ajuda a evitar o superaquecimento da serra durante o uso.
-              <br /><br />
-              Posicione a serra copo perpendicularmente à superfície do material.
-              Inicie a perfuração aplicando uma leve pressão, permitindo que a serra execute o trabalho de forma eficiente.
-              <br /><br />
-              Caso esteja lidando com materiais mais densos, como metal ou alvenaria, vale a pena utilizar um lubrificante para aumentar a durabilidade da ferramenta e facilitar o corte.
-              <br /><br />
-              Por fim, sempre mantenha a área de trabalho organizada e utilize equipamentos de proteção, como óculos e luvas, para prevenir acidentes.
-            </p>
+            <div className="space-y-6">
+              {steps.map((step) => (
+                <div key={step.number} className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-3">
+                  <div className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-full bg-[#FFD700] text-[#1a1a1a] font-extrabold text-sm flex items-center justify-center shrink-0">
+                      {step.number}
+                    </span>
+                    <h3 className="text-xl font-bold text-[#1a1a1a]">{step.title}</h3>
+                  </div>
+                  {step.paragraphs.map((text, idx) => (
+                    <p key={idx} className="text-gray-700 leading-relaxed text-base">
+                      {text}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </section>
 
-            <div className="my-12">
-              <BunnerDoMeio />
+          <BunnerDoMeio />
+
+          {/* Aplicações: Madeira, Metal, Mármore e Concreto */}
+          <section className="my-14 space-y-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              Aplicações: Madeira, Metal, Mármore e Concreto
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-3">
+                <h3 className="text-xl font-bold text-[#1a1a1a]">
+                  Madeira, MDF e Chapas Metálicas
+                </h3>
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                  Em madeira e MDF, o corte é rápido e exige apenas pausas curtas para não queimar a borda com serragem comprimida — veja mais dicas de avanço limpo em{' '}
+                  <a href="/como-furar-madeira-com-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    como furar madeira
+                  </a>
+                  .
+                </p>
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                  Já em aço e alumínio, utilize sempre serra copo bimetálica (HSS-Co) em giro bem lento e aplique fluido de corte sobre o sulco; confira técnicas complementares em{' '}
+                  <a href="/como-furar-ferro-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    como furar ferro com furadeira
+                  </a>
+                  .
+                </p>
+              </div>
+
+              <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-3">
+                <h3 className="text-xl font-bold text-[#1a1a1a]">
+                  Mármore, Porcelanato e Concreto
+                </h3>
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                  Em mármore, granito e porcelanato, use serra copo diamantada sem impacto e mantenha água contínua sobre o corte, iniciando levemente inclinado em cerca de 45 graus para fazer uma meia-lua guia antes de alinhar a 90 graus.
+                </p>
+                <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                  No concreto ou alvenaria espessa, trabalhe com copo de vídea ou diamantado adequado, avançando em etapas e retirando resíduos do canal; para outras aberturas em parede rígida, veja{' '}
+                  <a href="/como-furar-parede-de-concreto-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    como furar parede de concreto com furadeira
+                  </a>
+                  .
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* Diâmetro, Suporte Guia, Marcas e Kit vs Simples */}
+          <section className="mb-14 space-y-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+              Diâmetro, Suporte Guia, Marcas e Kit vs. Peça Avulsa
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Antes de comprar o copo, meça o tubo ou componente com trena e some de 2 mm a 3 mm de folga para a passagem entrar justa sem forçar, conferindo também se o mandril e a potência da sua furadeira suportam o diâmetro escolhido — entenda as capacidades em{' '}
+                <a href="/qual-melhor-mandril-para-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  qual melhor mandril para furadeira
+                </a>
+                .
+              </p>
+              <p className="leading-relaxed">
+                Invista em uma haste suporte firme e em brocas piloto afiadas e sem folga no encaixe, pois qualquer jogo nesse conjunto faz os dentes baterem tortos e perderem o fio rapidamente.
+              </p>
+              <p className="leading-relaxed">
+                Entre fabricantes consolidados, linhas da Bosch entregam ótima regularidade de corte em vários materiais, opções da DeWalt suportam rotinas exigentes em metal e alvenaria, e modelos da Makita equilibram resistência e custo para projetos frequentes.
+              </p>
+              <p className="leading-relaxed">
+                Quanto ao formato de compra, escolha peça avulsa quando precisar de apenas uma medida específica com máxima vida útil, ou prefira um kit completo se você instala hidráulica e elétrica com diâmetros variados.
+              </p>
+            </div>
+          </section>
+
+          {/* Segurança e Conservação */}
+          <section className="mb-14 grid md:grid-cols-2 gap-6">
+            <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-3">
+              <h2 className="text-2xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+                Segurança Obrigatória na Operação
+              </h2>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Use óculos de proteção contra cavacos lançados, protetor auricular e empunhadura lateral na furadeira sempre que houver, segurando firme caso o copo trave e gere efeito rebote.
+              </p>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Nunca use luvas largas ou mangas soltas perto do mandril giratório e desconecte a máquina da tomada ou retire a bateria antes de trocar qualquer acessório.
+              </p>
             </div>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Aplicações: serra copo para madeira, metal e mármore</h2>
-            <p className="mb-6">
-              A serra copo é uma ferramenta versátil, adequada para diferentes materiais, incluindo madeira, metal e mármore.
-              <br /><br />
-              Quando utilizada em madeira, ela proporciona cortes limpos e precisos, sendo ideal para projetos de marcenaria e instalação de acessórios.
-              <br /><br />
-              Em aplicações que envolvem metal, é essencial escolher uma serra copo projetada especificamente para esse uso, garantindo que sua lâmina seja confeccionada em aço rápido ou bimetálico, o que maximiza a durabilidade e a eficiência ao realizar cortes.
-              <br /><br />
-              Para o mármore, recomenda-se optar por serras copo com revestimentos diamantados, que são projetadas para pedras, garantindo cortes eficientes e minimizando o risco de danos na superfície.
-              <br /><br />
-              Em todas essas situações, a escolha do tamanho apropriado da serra copo é fundamental não só para resultados satisfatórios, mas também para assegurar a segurança durante o uso.
-            </p>
+            <div className="bg-gray-50 p-6 rounded-2xl border border-gray-200 space-y-3">
+              <h2 className="text-2xl font-bold text-[#1a1a1a] border-l-4 border-[#FFD700] pl-4">
+                Como Prolongar a Vida Útil do Copo
+              </h2>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Limpe serragem, limalhas e pó de concreto das janelas e dentes logo após terminar o corte, evitando ferrugem e travamentos na próxima montagem.
+              </p>
+              <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+                Respeite a aplicação de cada lâmina, confira o fio da broca piloto antes de cada uso e guarde todo o conjunto seco dentro do estojo.
+              </p>
+            </div>
+          </section>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Como trabalhar com a serra copo no concreto</h2>
-            <p className="mb-6">
-              Trabalhar com serra copo no concreto exige preparação e segurança.
-              Use serra copo para betão com lâminas diamantadas.
-              <br /><br />
-              Marque o ponto e faça uma depressão inicial para evitar deslize.
-              Aplique pressão moderada e velocidade constante; evite variações bruscas.
-              <br /><br />
-              Use água para resfriar a lâmina e reduzir poeira.
-              Faça pausas para evitar superaquecimento.
-              <br /><br />
-              Assim você obtém furos precisos e limpos.
-            </p>
+          {/* Erros Comuns */}
+          <section className="mb-14 bg-amber-50 border border-amber-200 rounded-2xl p-6 sm:p-8">
+            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
+              <span>Erros Comuns ao Furar com Serra Copo</span>
+            </h2>
+            <ul className="space-y-3 text-gray-800 text-sm sm:text-base list-disc pl-5">
+              {commonMistakes.map((mistake, idx) => (
+                <li key={idx}>{mistake}</li>
+              ))}
+            </ul>
+          </section>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Corte em diferentes profundidades</h2>
-            <p className="mb-6">
-              Quando se usa serra copo, ajuste a profundidade conforme o material.
-              <br /><br />
-              Em madeira, cortes rasos são rápidos; em alvenaria ou metal, aumente e use guias de profundidade para precisão.
-              <br /><br />
-              Muitos modelos têm ajuste preciso; para profundidades maiores, faça múltiplas passagens para evitar danos e obter acabamento limpo.
-              <br /><br />
-              Evite perfurar além da camada desejada para proteger camadas inferiores.
-            </p>
+          {/* Dica Prática do Especialista */}
+          <section className="mb-16">
+            <div className="bg-yellow-50 border border-[#FFD700] rounded-2xl p-6 sm:p-8 shadow-sm">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                <img
+                  src="/images/autores/andre-carvalho.webp"
+                  alt="André Carvalho, especialista em ferramentas elétricas"
+                  width={128}
+                  height={128}
+                  loading="lazy"
+                  className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
+                />
+                <div className="space-y-3">
+                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                    <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
+                    <span>Dica Prática do Especialista na Bancada</span>
+                  </h2>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Para evitar lascas e arrepiados feios ao atravessar uma porta ou tampo de madeira laminada com serra copo, comece furando até a ponta da broca piloto apontar do outro lado e então pare o corte antes de varar toda a chapa.
+                  </p>
+                  <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
+                    Em seguida, dê a volta na peça, encaixe a broca piloto exatamente nesse furo guia e termine a última metade pelo verso — os dois cortes se encontram no meio deixando as duas faces perfeitamente limpas.
+                  </p>
+                  <p className="text-xs text-[#713f12] font-semibold">
+                    Assinado por{' '}
+                    <a href="/author/andre-carvalho/" className="underline hover:text-[#1a1a1a]">
+                      André Carvalho
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Escolha do diâmetro do copo</h2>
-            <p className="mb-6">
-              A escolha do diâmetro da serra copo é fundamental para que o furo atenda ao projeto.
-              Considere o tamanho da abertura necessário, o material a ser furado e a compatibilidade com sua furadeira.
-              <br /><br />
-              Diâmetros variam de 19 mm a mais de 100 mm, servindo para fiações, ventilação ou tubulações.
-              <br /><br />
-              Verifique se a furadeira suporta a serra copo escolhida para evitar contratempos.
-              Uma seleção adequada do diâmetro facilita o trabalho e reduz erros no corte.
-            </p>
+          <BunnerDoMeio />
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Serra copo Bosch, DeWalt ou Makita: qual escolher?</h2>
-            <p className="mb-6">
-              A escolha da marca da serra copo pode influenciar significativamente a qualidade do seu trabalho.
-              <br /><br />
-              As serras copo da Bosch são conhecidas por sua durabilidade e precisão, sendo ideais para usuários que buscam um desempenho consistente em diversos materiais.
-              <br /><br />
-              Por sua vez, a DeWalt é frequentemente associada a um desempenho robusto, especialmente projetadas para tarefas mais exigentes, como em alvenaria e metal, garantindo uma furação eficiente mesmo em condições desafiadoras.
-              <br /><br />
-              Já a Makita, como também oferecer um ótimo equilíbrio entre preço e qualidade, é uma escolha popular entre quem se dedica a projetos de bricolagem, tornando-se uma opção viável para aqueles que buscam eficiência sem comprometer o orçamento.
-              <br /><br />
-              Portanto, ao escolher a serra copo, é fundamental observar as especificações de cada modelo, como a compatibilidade com sua furadeira e a ampla gama de diâmetros disponíveis, garantindo que você selecione a melhor opção para as suas necessidades específicas de furação.
-            </p>
+          {/* FAQ Acordeão */}
+          <section className="my-16">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">
+              Perguntas Frequentes Sobre Serra Copo na Furadeira
+            </h2>
+            <div className="space-y-4">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full p-5 sm:p-6 text-left flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
+                    >
+                      <span className="flex items-center gap-3 font-bold text-[#1a1a1a] text-base sm:text-lg">
+                        <span className="w-7 h-7 rounded-full bg-[#FFD700] text-[#1a1a1a] text-xs font-extrabold flex items-center justify-center shrink-0">
+                          {idx + 1}
+                        </span>
+                        <span>{item.question}</span>
+                      </span>
+                      <ChevronDownIcon
+                        className={`w-5 h-5 text-gray-600 shrink-0 transition-transform duration-200 ${
+                          isOpen ? 'rotate-180' : ''
+                        }`}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div className="px-5 sm:px-6 pb-6 pt-2 border-t border-gray-100 space-y-3 text-gray-700 leading-relaxed text-sm sm:text-base">
+                        {item.paragraphs.map((p, pIdx) => (
+                          <p key={pIdx} className="leading-relaxed">
+                            {p}
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
 
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Acessórios úteis: suporte e brocas para serra copo</h2>
-            <p className="mb-6">
-              Para otimizar o uso da serra copo e garantir um desempenho superior, é importante considerar alguns acessórios úteis.
-              <br /><br />
-              Um suporte para serra copo é essencial, pois proporciona maior estabilidade durante o corte, evitando que a ferramenta escorregue e garantindo um furo mais preciso.
-              <br /><br />
-              Outro aspecto a ser considerado é a escolha das brocas; utilizar brocas de piloto, por exemplo, não só auxilia na condução da serra copo em materiais mais resistentes, mas também minimiza o risco de destruição durante o processo de furação.
-              <br /><br />
-              É fundamental garantir que as brocas sejam compatíveis com o tamanho da serra copo e adequadas ao material a ser perfurado.
-              <br /><br />
-              Com essas ferramentas, você não só aumentará a eficiência do trabalho, mas também prolongará a vida útil da ferramenta, assegurando resultados de alta qualidade nas suas tarefas de furação.
-            </p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Dicas de segurança no uso da serra copo</h2>
-            <p className="mb-6">
-              Ao utilizar a serra copo, a segurança deve ser uma prioridade.
-              Comece sempre usando equipamento de proteção individual, como óculos, luvas e protetores auriculares, para evitar lesões.
-              <br /><br />
-              É crucial garantir que a peça de trabalho esteja firmemente fixada na bancada ou em um suporte adequado, impedindo movimentos indesejados durante o corte.
-              <br /><br />
-              Como também assegure-se de que a serra copo esteja bem fixada na furadeira e que a broca de piloto esteja em perfeito estado; isso não apenas aumentará a segurança, mas também tornará o trabalho mais eficiente.
-              <br /><br />
-              Nunca se esqueça de manter as mãos afastadas da área de corte e, ao trabalhar com materiais mais resistentes, inicie com uma velocidade reduzida, aumentando gradualmente conforme necessário.
-              Isso ajuda a evitar superaquecimentos e possíveis quebras na ferramenta.
-              <br /><br />
-              Por fim, lembre-se de que não deve se forçar a serra copo; permita que ela execute o corte de maneira natural, o que garantirá uma furação limpa e precisa.
-            </p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Como prolongar a vida útil da serra copo</h2>
-            <p className="mb-6">
-              Para garantir uma vida útil mais longa da serra copo, é fundamental realizar a manutenção adequada após cada uso.
-              Limpe a serra copo para remover resíduos de material que possam causar corrosão ou obstruir os dentes de corte.
-              <br /><br />
-              Armazene-a em um local seco e seguro, evitando exposição a umidade e impactos que podem danificá-la.
-              <br /><br />
-              Sempre que utilizar a serra copo, atente-se a usar apenas em materiais que sejam compatíveis com a especificação da ferramenta; a aplicação em superfícies demasiado duras ou inadequadas pode levar a um desgaste acelerado.
-              <br /><br />
-              Não se esqueça de verificar o estado da broca de piloto, pois uma broca em boas condições é essencial para manter a eficácia no corte, influenciando diretamente na durabilidade da serra copo.
-              <br /><br />
-              Como também previna o superaquecimento ajustando a velocidade da furadeira e aplicando pressão moderada durante o uso, fatores que são cruciais para evitar danos à peça.
-            </p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Diferença entre serra copo simples e kit completo</h2>
-            <p className="mb-6">
-              A principal diferença entre a serra copo simples e o kit completo reside na versatilidade e na variedade de tamanhos e materiais inclusos.
-              <br /><br />
-              A serra copo simples oferece uma única ferramenta, muitas vezes escolhida de acordo com uma necessidade específica, como furar um tipo de material em um tamanho determinado.
-              <br /><br />
-              Em contraste, um kit completo costuma incluir várias serras copo que abrangem diferentes diâmetros e materiais, sendo extremamente útil em projetos nos quais se requer uma diversidade de furos.
-              <br /><br />
-              Isso garante ao usuário soluções práticas para diferentes aplicações, tornando o kit ideal para trabalhos que exigem agilidade, especialmente em instalação de sistemas elétricos ou hidráulicos, onde a necessidade de aberturas de variados tamanhos é comum.
-              <br /><br />
-              Portanto, ao decidir entre as duas opções, considere a amplitude dos projetos que você pode enfrentar e a eficiência que um kit pode proporcionar.
-            </p>
-
-            <h2 className="text-3xl font-bold text-gray-900 mt-12 mb-6">Conclusão</h2>
-            <p className="mb-6">
-              Furar parede de concreto torna-se uma tarefa muito mais simples quando você escolhe as ferramentas certas e segue as etapas com atenção.
-              <br /><br />
-              Ao entender como preparar a furadeira, selecionar a broca adequada e aplicar as técnicas corretas, você garante um trabalho mais limpo, rápido e seguro.
-              <br /><br />
-              Com cuidados básicos de marcação, limpeza e segurança, é possível alcançar resultados profissionais mesmo sem experiência avançada.
-              <br /><br />
-              Seguindo o passo a passo e aplicando as orientações deste guia, você evita erros comuns e conquista furos precisos para qualquer tipo de instalação.
-            </p>
-          </div>
-        </div>
-      </main>
+          {/* Conclusão */}
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
+              Conclusão: Rotação Baixa e Peça Firme Garantem Corte Perfeito
+            </h2>
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Saber como usar serra copo na furadeira elimina trancos, dentes queimados e furos tortos: escolha o copo compatível com madeira, metal, mármore ou concreto, prenda a peça com sargentos e entre a 90 graus em velocidade controlada.
+              </p>
+              <p className="leading-relaxed">
+                Respeitando o resfriamento com fluido ou água quando necessário, limpando as fendas após cada corte e conferindo o aperto da haste, você executa aberturas largas com acabamento limpo e segurança total.
+              </p>
+            </div>
+          </section>
+        </article>
+      </div>
+      <ExitIntentPopup />
     </div>
   );
 };

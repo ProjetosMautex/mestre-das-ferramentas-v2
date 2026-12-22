@@ -187,94 +187,94 @@ export const articles: Article[] = [
     excerpt: "Veja como identificar o tipo de parede, desviar de canos e conduítes, acertar broca e bucha e furar em 90 graus sem sujeira."
   },
   {
-    title: "Como furar parede de concreto com furadeira: passo a passo simples e seguro",
+    title: "Como Furar Parede de Concreto com Furadeira: Broca de Vídea, Percussão e Resfriamento",
     url: "/como-furar-parede-de-concreto-com-furadeira/",
     image: "/images/blog/melhor-furadeira/como-furar-parede-de-concreto-com-furadeira.webp",
-    excerpt: "Furar uma parede de concreto pode parecer uma tarefa desafiadora, mas com a ferramenta certa e algumas orientações, você pode realizar essa tarefa de forma rápida e segura."
+    excerpt: "Passo a passo técnico para furar parede e viga de concreto com segurança: escolha da broca de vídea, furadeira vs. martelete, furo piloto e limpeza."
   },
   {
-    title: "Como usar serra copo na furadeira: guia simples para não errar",
+    title: "Como Usar Serra Copo na Furadeira: Haste Guia, Rotação e Corte Limpo",
     url: "/como-usar-serra-copo-na-furadeira/",
     image: "/images/blog/melhor-furadeira/como-usar-serra-copo-na-furadeira.webp",
-    excerpt: "Usar uma serra copo na furadeira pode parecer desafiador, mas com algumas orientações básicas, você pode fazer isso de maneira simples e eficaz."
+    excerpt: "Veja qual serra copo usar em madeira, metal, mármore ou concreto e o passo a passo seguro com rotação baixa para cortar sem travar."
   },
   {
-    title: "Como saber se a furadeira é 110 ou 220? Guia rápido e seguro",
+    title: "Como Saber se a Furadeira é 110 ou 220: Etiqueta, Bivolt e Riscos na Tomada",
     url: "/como-saber-se-a-furadeira-e-110-ou-220/",
     image: "/images/blog/melhor-furadeira/como-saber-se-a-furadeira-e-110-ou-220_.webp",
-    excerpt: "Escolher a furadeira certa pode ser um desafio, especialmente quando se trata de saber se ela é 110 or 220 volts."
+    excerpt: "Veja onde checar a tensão real do motor, diferenciar modelos bivolt manuais ou automáticos e evitar prejuízos ao ligar 110V em 220V."
   },
   {
-    title: "Como saber se a Parafusadeira DeWalt é original? Guia rápido com sinais reais",
+    title: "Como Saber se a Parafusadeira DeWalt é Original: Selo, Número de Série e Acabamento",
     url: "/como-saber-se-a-parafusadeira-dewalt-e-original/",
     image: "/images/blog/melhor-furadeira/Como-saber-se-a-parafusadeira-dewalt-e-original.webp",
-    excerpt: "Com tantas opções no mercado, garantir que sua parafusadeira DeWalt é realmente original pode ser um desafio."
+    excerpt: "Confira os sinais reais de autenticidade na caixa, acabamento, compartimento de bateria, número de modelo, código de data e série da DeWalt."
   },
   {
-    title: "Como aumentar a potência da parafusadeira: Truques simples que funcionam",
+    title: "Como Aumentar a Potência da Parafusadeira: Manutenção, Bateria e Ajustes Seguros",
     url: "/como-aumentar-a-potencia-da-parafusadeira/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/como-aumentar-a-potencia-da-parafusadeira_.webp",
-    excerpt: "Se você já ficou na mão durante uma tarefa simples por causa da fraca potência da sua parafusadeira, sabe o quanto isso pode ser frustrante."
+    excerpt: "Recupere a força perdida na bancada ajustando marcha e torque, lubrificando engrenagens e escolhendo baterias originais de maior capacidade sem gambiarras."
   },
   {
-    title: "Como Tirar Rebite com Parafusadeira (Passo a Passo Simples e Seguro)",
+    title: "Como Tirar Rebite com Parafusadeira: Broca HSS, Punção e Retirada Limpa",
     url: "/como-tirar-rebite-com-parafusadeira/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Como-tirar-rebite-com-parafusadeira.webp",
-    excerpt: "Se você já se deparou com a necessidade de remover rebites e não sabe como, este guia é para você."
+    excerpt: "Passo a passo técnico com punção e broca de aço rápido (HSS) para desgastar só a cabeça do rebite e remover o pino sem danificar a chapa."
   },
   {
-    title: "Parafusadeira a bateria ou elétrica: qual a melhor opção",
+    title: "Parafusadeira a Bateria ou Elétrica: Autonomia, Força Contínua e Escolha Certa",
     url: "/qual-melhor-compra-parafusadeira-a-bateria-ou-a-eletrica/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/qual-melhor-compra-parafusadeira-a-bateria-ou-a-eletrica.webp",
-    excerpt: "Ao escolher uma parafusadeira, muitos se perguntam se a versão a bateria ou a elétrica é a melhor."
+    excerpt: "Compare mobilidade sem fio, potência contínua na tomada, cuidados de armazenamento e custo de longo prazo entre modelos a bateria e elétricos."
   },
   {
-    title: "5 Melhores Mandris para Furadeira em 2026? Veja o tipo certo pra cada uso",
+    title: "Os 5 Melhores Mandris para Furadeira em 2026: Aperto Rápido ou Com Chave?",
     url: "/qual-melhor-mandril-para-furadeira/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/qual-melhor-mandril-para-furadeira.webp",
-    excerpt: "Escolher o mandril certo para sua furadeira pode fazer toda a diferença em seus projetos."
+    excerpt: "Compare modelos de 3/8 e 1/2 polegada da Bosch, MTX, Eda e Vonder e aprenda a escolher rosca, material e sistema de aperto ideais."
   },
   {
-    title: "Parafusadeira Mondial é boa? Testei e conto se vale a pena",
+    title: "Parafusadeira Mondial é Boa? Desempenho, Bateria e Alternativas",
     url: "/parafusadeira-mondial-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Parafusadeira-e-Furadeira-–-Mondial.webp",
-    excerpt: "Nos últimos anos, as parafusadeiras se tornaram ferramentas essenciais para quem gosta de DIY ou precisa realizar reparos em casa."
+    excerpt: "Avaliamos os modelos FPF06M, FPF-05M e FI-09 da Mondial em torque, bateria e pós-venda, comparando com rivais da Bosch, Vonder e Philco."
   },
   {
-    title: "8 Melhores Parafusadeiras Bosch em 2026: qual modelo vale mais a pena?",
+    title: "As 8 Melhores Parafusadeiras Bosch em 2026: Linha 12V, 18V e Com Fio",
     url: "/melhor-parafusadeira-bosch/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Melhor parafusadeira bosch.webp",
-    excerpt: "Com a Bosch se consolidando como uma das principais marcas em parafusadeiras, é hora de conhecer os melhores modelos."
+    excerpt: "Comparamos GSB 185-LI, 183-LI, 180-LI, 18V-50, GSR 1000, 12V-30, GO 3,6V e GSR 7-14 E em torque, motor brushless e autonomia."
   },
   {
-    title: "As 6 Melhores Furadeiras Makita em 2026: compare os modelos mais indicados",
+    title: "As 5 Melhores Furadeiras Makita em 2026: Linha HP, 12V, 18V e Precisão",
     url: "/melhor-furadeira-makita/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-furadeira-makita_.webp",
-    excerpt: "Se você está em busca de uma furadeira confiável e potente, as opções da Makita são sempre uma boa escolha."
+    excerpt: "Comparamos os 5 modelos essenciais da Makita (HP1640, HP1640KX1, HP333, DHP486 e M6501B) por potência, mandril, impacto e precisão na oficina."
   },
   {
-    title: "Parafusadeira Nakasaki é boa? Testei e te conto se vale a pena",
+    title: "Parafusadeira Nakasaki é Boa em 2026? Análise, Limites e Alternativas",
     url: "/parafusadeira-nakasaki-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/parafusadeira-nakasaki-e-boa_.webp",
-    excerpt: "Se você está em busca de praticidade e eficiência para seus projetos de bricolagem, provavelmente já ouviu falar da parafusadeira Nakasaki."
+    excerpt: "Avaliamos o kit da parafusadeira Nakasaki com maleta, duas baterias e acessórios, suas limitações de pós-venda e alternativas de WAP e Bosch."
   },
   {
-    title: "Parafusadeira Deko é boa? Análise da marca",
+    title: "Parafusadeira Deko é Boa em 2026? Análise dos Modelos 12V, 20V e Alternativas",
     url: "/parafusadeira-deko-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/parafusadeira deko é boa.webp",
-    excerpt: "A Deko é uma marca que tem ganhado atenção no mercado de ferramentas manuais, especialmente por suas parafusadeiras. Descubra se vale a pena investir."
+    excerpt: "Avaliamos os três principais modelos da Deko (12V e 20V), pontos positivos e negativos na bancada e alternativas da DeWalt, Bosch e WAP."
   },
   {
-    title: "Furadeira e Parafusadeira Wesco é boa? Testei e conto se vale a pena",
+    title: "Furadeira e Parafusadeira Wesco é Boa em 2026? Análise de 6 Modelos e Garantia",
     url: "/furadeira-e-parafusadeira-wesco-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/furadeira-e-parafusadeira-wesco-e-boa.webp",
-    excerpt: "Você já se perguntou se a furadeira e parafusadeira da Wesco são realmente boas? Com tantas opções no mercado, é compreensível ficar em dúvida sobre qual escolher."
+    excerpt: "Avaliamos os modelos com fio e bateria da Wesco (300W a 1000W e 12V a 18V), garantia do grupo Positec e indicações por tipo de serviço."
   },
   {
-    title: "Furadeira DWT é Boa? Vale a Pena?",
+    title: "Furadeira e Parafusadeira DWT é Boa em 2026? Análise de 5 Modelos e Alternativas",
     url: "/furadeira-e-parafusadeira-dwt-e-boa/",
     image: "/images/blog/1/furadeira-e-parafusadeira-dwt-e-boa.webp",
-    excerpt: "Furadeira DWT é boa? Descubra se os modelos da marca atendem sua necessidade de trabalho ou uso doméstico. Analisamos potência, durabilidade e custo-benefício."
+    excerpt: "Avaliamos PFD 020 20V, FID-710, FID-550, FID-595 e FSD-450 da DWT, estrutura pós-venda junto ao grupo Vonder e alternativas Bosch e Vonder."
   },
   {
     title: "Furadeira Tramontina é boa? Testei e conto se vale a pena",

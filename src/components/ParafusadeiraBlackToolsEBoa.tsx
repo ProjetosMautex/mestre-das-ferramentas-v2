@@ -1028,13 +1028,17 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                 Se você prefere investir em uma linha industrial para durar anos na obra ou quer uma opção compacta de entrada de marca nacional, vale comparar os dois modelos abaixo.
               </p>
               <p className="leading-relaxed">
-                Para ver outras opções da marca alemã e entender melhor o catálogo da concorrente nacional, confira nossas análises de{' '}
+                Para ver outras opções da marca alemã e comparar concorrentes de entrada e nacionais, confira nossas análises de{' '}
                 <a href="/melhor-parafusadeira-bosch/" className="text-[#854d0e] font-semibold hover:underline">
                   melhor parafusadeira Bosch
-                </a>{' '}
-                e{' '}
+                </a>
+                ,{' '}
                 <a href="/parafusadeira-wap-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
                   parafusadeira WAP é boa
+                </a>{' '}
+                e{' '}
+                <a href="/parafusadeira-nakasaki-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira Nakasaki é boa
                 </a>
                 .
               </p>

@@ -1,15 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { FuradeiraEParafusadeiraWescoEBoa } from '../components/FuradeiraEParafusadeiraWescoEBoa';
+
+const title = "Furadeira e Parafusadeira Wesco é Boa em 2026? Análise de 6 Modelos e Garantia | Mestre das Ferramentas";
+const description = "Avaliamos os modelos WS3231U, WS2555K, WS3174, WS3176, WS3173 e WS2390 da Wesco por potência, torque, garantia Positec e uso na bancada.";
 ---
 
-<Layout 
-  title="Furadeira e Parafusadeira Wesco é Boa? Avaliamos Potência e Durabilidade"
-  description="A Wesco vale a pena? Analisamos os modelos de 750W, 1000W e as opções a bateria de 18V para você descobrir se essa marca é a melhor escolha para seu trabalho."
->
+<Layout title={title} description={description}>
   <main>
-    {/* O client:load é obrigatório para que os elementos interativos do React funcionem no Astro */}
-    <FuradeiraEParafusadeiraWescoEBoa client:load />
+    <FuradeiraEParafusadeiraWescoEBoa client:idle />
   </main>
 </Layout>
 
