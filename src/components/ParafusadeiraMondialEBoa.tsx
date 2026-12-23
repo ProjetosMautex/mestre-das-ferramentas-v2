@@ -281,6 +281,10 @@ export const ParafusadeiraMondialEBoa: React.FC = () => {
               E se você quiser ampliar a pesquisa antes de decidir, vale conferir também nossa curadoria de{' '}
               <a href="/melhor-parafusadeira-custo-beneficio/" className="text-[#854d0e] font-semibold hover:underline">
                 melhores parafusadeiras custo-benefício
+              </a>{' '}
+              ou nossa análise de{' '}
+              <a href="/parafusadeira-hammer-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                parafusadeira Hammer é boa
               </a>
               .
             </p>
@@ -973,6 +977,10 @@ export const ParafusadeiraMondialEBoa: React.FC = () => {
                   Entrega torque de 20 Nm, até 1.500 RPM, mandril de 10 mm, indicador de carga e maleta com 15 acessórios úteis (brocas, bits, soquetes e extensor magnético) — ou compare também modelos econômicos populares em{' '}
                   <a href="/parafusadeira-wap-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
                     parafusadeira WAP é boa
+                  </a>{' '}
+                  ou leia o review dedicado em{' '}
+                  <a href="/furadeira-e-parafusadeira-philco-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                    furadeira e parafusadeira Philco é boa
                   </a>
                   .
                 </p>

@@ -277,52 +277,52 @@ export const articles: Article[] = [
     excerpt: "Avaliamos PFD 020 20V, FID-710, FID-550, FID-595 e FSD-450 da DWT, estrutura pós-venda junto ao grupo Vonder e alternativas Bosch e Vonder."
   },
   {
-    title: "Furadeira Tramontina é boa? Testei e conto se vale a pena",
+    title: "Furadeira Tramontina é Boa em 2026? Análise da Linha 500W, 42362 e Garantia",
     url: "/furadeira-tramontina-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/furadeira-tramontina-e-boa.webp",
-    excerpt: "Se você está em busca de uma furadeira que reúna qualidade e preço justo, com certeza já ouviu falar da Tramontina."
+    excerpt: "Avaliamos a furadeira de impacto Tramontina 500W e o modelo 42362, explicando mandril de 10 mm, função parafusadeira e garantia nacional de 1 ano."
   },
   {
-    title: "Parafusadeira Hammer é boa? Testei e conto se vale a pena",
+    title: "Parafusadeira Hammer é Boa em 2026? Análise PLI-10, GYFI-1000, GYPLI120 e Alternativas",
     url: "/parafusadeira-hammer-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/parafusadeira-hammer-e-boa.webp",
-    excerpt: "Se você está em busca de uma ferramenta confiável para facilitar seus projetos de montagem e reparo, a Parafusadeira Hammer pode ter chamado sua atenção."
+    excerpt: "Avaliamos os modelos PLI-10, GYFI-1000 e GYPLI120 da Hammer, analisando bateria, torque e pós-venda frente a alternativas Vonder e Black+Decker."
   },
   {
-    title: "Furadeira e Parafusadeira Philco é boa? Testei e conto se vale a pena",
+    title: "Furadeira e Parafusadeira Philco é Boa em 2026? Análise da PPF120MF e Garantia",
     url: "/furadeira-e-parafusadeira-philco-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/furadeira-e-parafusadeira-philco-e-boa.webp",
-    excerpt: "Se você está em busca de uma furadeira e parafusadeira que una qualidade e preço acessível, a Philco pode ser uma opção interessante."
+    excerpt: "Avaliamos a Philco Force 3 em 1 PPF120MF (12V, 20 Nm, impacto e 23 níveis de torque), segurança de uso, pontos de atenção e garantia de 1 ano."
   },
   {
-    title: "Parafusadeira Stanley é boa? Testei e conto se vale a pena",
+    title: "Parafusadeira Stanley é Boa em 2026? Análise das Linhas 20V V20 e 12V",
     url: "/parafusadeira-stanley-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/parafusadeira-stanley-e-boa.webp",
-    excerpt: "Se você está em busca de uma ferramenta que facilite seu dia a dia em projetos de montagem e reparo, com certeza já se deparou com a Parafusadeira Stanley."
+    excerpt: "Avaliamos os principais modelos da parafusadeira Stanley — SCD711C1K 20V, kit SCD711C1H de 119 peças e SCD121S2K 12V — com foco em torque, autonomia e durabilidade."
   },
   {
-    title: "Furadeira Skil é boa? Testei e conto se vale a pena",
+    title: "Furadeira Skil é Boa em 2026? Análise da 6600 570W e Custo-Benefício",
     url: "/furadeira-skil-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/furadeira-skil-e-boa_.webp",
-    excerpt: "Nos dias de hoje, escolher a ferramenta certa pode fazer toda a diferença em um projeto. A Furadeira Skil tem se destacado no mercado, prometendo desempenho e praticidade."
+    excerpt: "Analisamos a furadeira de impacto Skil 6600 de 570W: desempenho em alvenaria e madeira, mandril de 10 mm, peso de 1,2 kg, pontos fracos e garantia."
   },
   {
-    title: "10 Melhores Brocas para Concreto em 2026 análise das marcas mais duráveis",
+    title: "Melhores Brocas para Concreto em 2026: Top 10 de Vídea e SDS Plus",
     url: "/melhor-broca-para-concreto/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-broca-para-concreto.webp",
-    excerpt: "Com a evolução constante das ferramentas de construção, escolher a broca ideal para concreto pode fazer toda a diferença na sua obra ou projeto DIY."
+    excerpt: "Comparamos as melhores brocas para concreto: jogos MTX, Tramontina, Bosch CYL-1, SDS Plus, DeWalt DW5207 e HEX-9 para porcelanato e alvenaria."
   },
   {
-    title: "As 9 Melhores Parafusadeiras 12V de 2026 (Bosch, WAP, Black+Decker e mais)",
+    title: "Melhores Parafusadeiras 12V em 2026: Top 9 Modelos Testados",
     url: "/melhor-parafusadeira-12v/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/melhor-parafusadeira-12v.webp",
-    excerpt: "As parafusadeiras 12V se destacam no mercado por sua combinação de potência e portabilidade, tornando-se indispensáveis para profissionais e entusiastas do Faça Você Mesmo."
+    excerpt: "Comparamos as 9 melhores parafusadeiras 12V — WAP 12K3 e 12K4, Vonder PFV 012 e PFV 012i, Bosch GSR 1000 e GSB 120-LI, Mondial, Black+Decker e Makita HP333."
   },
   {
-    title: "8 Melhores Furadeiras Bosch em 2026: veja o modelo ideal para cada tipo de uso",
+    title: "Melhores Furadeiras Bosch em 2026: Top 8 de Impacto e Bateria",
     url: "/melhor-furadeira-bosch/",
     image: "/images/blog/melhor-parafusadeira/melhor furadeira bosch.webp",
-    excerpt: "Escolher a furadeira certa pode fazer toda a diferença em um projeto, seja ele pequeno ou grande."
+    excerpt: "Avaliamos as 8 melhores furadeiras Bosch — GSB 450, GSB 550, GSB 13 RE-M, GSB 183-LI, GSB 16 RE, GSB 20-2 RE, GSR 7-14 E e GSR 1000 — com ficha e uso ideal."
   },
   {
     title: "Furadeira Titanium é boa? Testei e te conto se vale a pena",

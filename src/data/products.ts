@@ -170,15 +170,11 @@ export const products: Record<string, Product> = {
   },
   "furadeira-bosch-gsb-550-re": {
     name: "Bosch GSB 550 RE",
-    link: "https://meli.la/15uvkuX"
+    link: "https://meli.la/2zNWbaK"
   },
   "furadeira-impacto-skil-570w": {
     name: "Furadeira de Impacto 570W – Skil",
     link: "https://meli.la/2k9FC23"
-  },
-  "Parafusadeira-e-Furadeira-Vonder-12-V": {
-    name: "Parafusadeira Vonder 12 V",
-    link: "https://amzn.to/4svsPoA"
   },
   "Parafusadeira-The-Black-Tools-TB-21PX": {
     name: "Parafusadeira-The-Black-Tools-TB-21PX",
@@ -389,7 +385,7 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Philco Force 3 em 1 PPF120MF": {
     name: "Parafusadeira Philco Force 3 em 1 PPF120MF",
-    link: "https://meli.la/1rLmesF"
+    link: "https://meli.la/1ZM9ihP"
   },
   "Parafusadeira Furadeira de Impacto GSB 180-LI": {
     name: "Parafusadeira Furadeira de Impacto GSB 180-LI",
@@ -415,11 +411,11 @@ export const products: Record<string, Product> = {
   },
   "Furadeira de Impacto 850 W GSB 16 RE": {
     name: "Furadeira de Impacto 850 W GSB 16 RE",
-    link: "https://meli.la/1X5tqY6"
+    link: "https://meli.la/1osLF9Q"
   },
   "Furadeira de Impacto 870 W GSB 20-2 RE": {
     name: "Furadeira de Impacto 870 W GSB 20-2 RE",
-    link: "https://meli.la/2EbRRn4"
+    link: "https://meli.la/2fc5cGr"
   },
   "Furadeira Makita HP1640": {
     name: "Furadeira Makita HP1640",
@@ -552,21 +548,26 @@ export const products: Record<string, Product> = {
     name: "Parafusadeira-DWT-12V",
     link: "https://amzn.to/3PzOBcC"
   },
+  "Furadeira De Impacto Tramontina 500W": {
+    name: "Furadeira De Impacto Tramontina 500W",
+    link: "https://meli.la/1DTPXBk",
+    image: "/images/blog/2/Furadeira De Impacto Tramontina 500w.webp"
+  },
   "Furadeira Tramontina 42362": {
-    name: "Furadeira Tramontina 42362",
-    link: "https://amzn.to/3NBXbqE"
+    name: "Furadeira Impacto 3/8 500W Tramontina 42362",
+    link: "https://meli.la/2PPDeQV"
   },
   "Parafusadeira Hammer PLI-10": {
     name: "Parafusadeira Hammer PLI-10",
-    link: "https://amzn.to/3PyM1DK"
+    link: "https://meli.la/1vXXzqH"
   },
   "Furadeira Hammer GYFI-1000": {
     name: "Furadeira Hammer GYFI-1000",
-    link: "https://amzn.to/47AmFf9"
+    link: "https://link.amazon/B0251brDR"
   },
   "Parafusadeira e Furadeira Hammer GYPLI120": {
     name: "Parafusadeira e Furadeira Hammer GYPLI120",
-    link: "https://amzn.to/4skD3bP"
+    link: "https://link.amazon/B0d4HRl65"
   },
   "Furadeira e Parafusadeira Stanley SCD711C1K": {
     name: "Furadeira e Parafusadeira Stanley SCD711C1K",
@@ -575,15 +576,15 @@ export const products: Record<string, Product> = {
   },
   "Furadeira e Parafusadeira Stanley SCD121S2K": {
     name: "Furadeira e Parafusadeira Stanley SCD121S2K",
-    link: "https://amzn.to/4dwyxSY"
+    link: "https://meli.la/1gafcHi"
   },
   "Furadeira Skil 6600": {
     name: "Furadeira Skil 6600",
-    link: "https://amzn.to/4bY8iDJ"
+    link: "https://meli.la/1huLw1V"
   },
   "Jogo de Brocas para Concreto – MTX": {
     name: "Jogo de Brocas para Concreto – MTX",
-    link: "https://amzn.to/4rMit2Y"
+    link: "https://meli.la/1233aKx"
   },
   "Jogo de Brocas para Concreto – Tramontina": {
     name: "Jogo de Brocas para Concreto – Tramontina",
@@ -591,35 +592,35 @@ export const products: Record<string, Product> = {
   },
   "Jogo de Broca para Concreto – Bosch": {
     name: "Jogo de Broca para Concreto – Bosch",
-    link: "https://amzn.to/4t0JGQm"
+    link: "https://meli.la/19bjqfn"
   },
   "BOSCH Pacote de Brocas CYL-1 Bosch ｜ 2 608 590 090": {
     name: "BOSCH Pacote de Brocas CYL-1 Bosch ｜ 2 608 590 090",
-    link: "https://amzn.to/4818uQ9"
+    link: "https://meli.la/2BM7FQV"
   },
   "EDA Brocas com Ponta de Vídia 8 Peças ｜ 5TW": {
     name: "EDA Brocas com Ponta de Vídia 8 Peças ｜ 5TW",
-    link: "https://amzn.to/4bVfkcp"
+    link: "https://meli.la/2eGfBxY"
   },
   "MTX Broca para Concreto 6 X 100 mm Golden Line": {
     name: "MTX Broca para Concreto 6 X 100 mm Golden Line",
-    link: "https://meli.la/1rdnTE7"
+    link: "https://meli.la/2erofDW"
   },
   "BOSCH Jogo de Brocas SDS Plus-1 para Concreto ｜ 2607019447": {
     name: "BOSCH Jogo de Brocas SDS Plus-1 para Concreto ｜ 2607019447",
-    link: "https://meli.la/2fTdVBu"
+    link: "https://meli.la/2A69uRL"
   },
   "MTX Broca para Concreto 6 X 210 mm Tipo SDS Plus": {
     name: "MTX Broca para Concreto 6 X 210 mm Tipo SDS Plus",
-    link: "https://amzn.to/47iGPtT"
+    link: "https://meli.la/1N6SeAh"
   },
   "DEWALT Conjunto de Brocas de Alvenaria ｜ DW5207": {
     name: "DEWALT Conjunto de Brocas de Alvenaria ｜ DW5207",
-    link: "https://amzn.to/4brNEvH"
+    link: "https://link.amazon/B0fr3gg5R"
   },
   "BOSCH Jogo de Brocas EXPERT HEX-9 Hard Ceramic ｜ 2608900597": {
     name: "BOSCH Jogo de Brocas EXPERT HEX-9 Hard Ceramic ｜ 2608900597",
-    link: "https://amzn.to/3PmHww5"
+    link: "https://meli.la/2z9QfXQ"
   },
   "Conjunto de Brocas e Bits Makita – 34 Peças": {
     name: "Conjunto de Brocas e Bits Makita – 34 Peças",
@@ -723,7 +724,7 @@ export const products: Record<string, Product> = {
   },
   "Bosch ｜ Parafusadeira Furadeira 12 V ｜ GSB 120-LI": {
     name: "Bosch ｜ Parafusadeira Furadeira 12 V ｜ GSB 120-LI",
-    link: "https://amzn.to/3Pooq8S"
+    link: "https://meli.la/1r3Kiis"
   },
   "EINHELL Parafusadeira e Furadeira de Impacto ｜ TE-CD 18/2 LI-I 2B": {
     name: "EINHELL Parafusadeira e Furadeira de Impacto ｜ TE-CD 18/2 LI-I 2B",

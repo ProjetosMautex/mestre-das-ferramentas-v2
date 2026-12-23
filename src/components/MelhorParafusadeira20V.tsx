@@ -1134,7 +1134,11 @@ export const MelhorParafusadeira20V: React.FC = () => {
                 Para força máxima em canteiro pesado e serras copo grandes, a DeWalt DCD996 domina pela transmissão de três marchas, enquanto a DeWalt DCD7781D2 entrega o melhor equilíbrio diário com 65 Nm e duas baterias.
               </p>
               <p className="leading-relaxed">
-                Se você quer tecnologia brushless em 20V gastando um pouco menos, a Stanley SCD711C2K (com duas baterias) e o kit SCD711C1H-BR (com 119 acessórios) atendem muito bem.
+                Se você quer tecnologia 20V gastando um pouco menos, confira nossa análise completa sobre{' '}
+                <a href="/parafusadeira-stanley-e-boa/" className="text-[#FFD700] font-semibold hover:underline">
+                  parafusadeira Stanley
+                </a>
+                , onde avaliamos a SCD711C2K (com duas baterias) e o kit SCD711C1H-BR (com 119 acessórios).
               </p>
               <p className="leading-relaxed">
                 Para economizar em reformas residenciais ocasionais, avalie a Deko DKCD20ID01-5S3 com impacto ou a Vonder PFV 238 apenas em madeira.

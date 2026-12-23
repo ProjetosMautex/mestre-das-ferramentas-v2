@@ -1,22 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { MelhorFuradeiraBosch } from '../components/MelhorFuradeiraBosch';
+
+const title = "Melhores Furadeiras Bosch em 2026: Top 8 de Impacto e Bateria";
+const description = "Avaliamos as 8 melhores furadeiras Bosch — GSB 450, GSB 550, GSB 13 RE-M, GSB 183-LI, GSB 16 RE, GSB 20-2 RE, GSR 7-14 E e GSR 1000 — com ficha e uso ideal.";
 ---
 
-<Layout 
-  title="Melhor Furadeira Bosch em 2026: Guia de Compra Completo"
-  description="Buscando a melhor furadeira Bosch? Analisamos os modelos de impacto, GSB e a linha Heavy Duty para você não errar na escolha."
->
-  <main>
-    {/* client:load garante que componentes interativos do React funcionem no Astro */}
-    <MelhorFuradeiraBosch client:load />
-  </main>
+<Layout title={title} description={description}>
+  <MelhorFuradeiraBosch client:idle />
 </Layout>
-
-<style>
-  main {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-  }
-</style>

@@ -2,11 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { MelhorBrocaParaConcreto } from '../components/MelhorBrocaParaConcreto';
 
-const title = "10 Melhores Brocas para Concreto em 2026: análise das marcas mais duráveis";
-const description = "Com a evolução constante das ferramentas de construção, escolher a broca ideal para concreto pode fazer toda a diferença na sua obra ou projeto DIY.";
+const title = "Melhores Brocas para Concreto em 2026: Top 10 de Vídea e SDS Plus";
+const description = "Comparamos as melhores brocas para concreto: jogos MTX, Tramontina, Bosch CYL-1, SDS Plus, DeWalt DW5207 e HEX-9 para porcelanato e alvenaria.";
 ---
 
 <Layout title={title} description={description}>
-  {/* O client:load é necessário para que os ícones do Lucide e interações funcionem */}
-  <MelhorBrocaParaConcreto client:load />
+  <MelhorBrocaParaConcreto client:idle />
 </Layout>
