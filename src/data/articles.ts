@@ -325,88 +325,88 @@ export const articles: Article[] = [
     excerpt: "Avaliamos as 8 melhores furadeiras Bosch — GSB 450, GSB 550, GSB 13 RE-M, GSB 183-LI, GSB 16 RE, GSB 20-2 RE, GSR 7-14 E e GSR 1000 — com ficha e uso ideal."
   },
   {
-    title: "Furadeira Titanium é boa? Testei e te conto se vale a pena",
+    title: "Furadeira Titanium é Boa em 2026? Análise da 21V, 12V e 500W",
     url: "/furadeira-titanium-e-boa/",
     image: "/images/blog/melhores-marcas-de-furadeira/furadeira titanium é boa.webp",
-    excerpt: "A Furadeira Titanium ganhou destaque no mercado, prometendo eficiência e durabilidade. Mas será que tudo isso se traduz em uma experiência prática satisfatória?"
+    excerpt: "Avaliamos a furadeira Titanium nos modelos Carbon 5657 21V, Platina 12V com 300 peças e Force Plus 500W, além de alternativas como Bosch GSB 450 e Black+Decker TM500."
   },
   {
-    title: "7 Melhores Parafusadeiras de Impacto Profissionais em 2026",
+    title: "Melhores Parafusadeiras de Impacto Profissionais em 2026: Top 7",
     url: "/melhor-parafusadeira-de-impacto/",
     image: "/images/blog/1/melhor-parafusadeira-de-impacto.webp",
-    excerpt: "Cansado de ferramentas que travam ou perdem força na hora H? Descubra como escolher a parafusadeira de impacto profissional ideal e eleve sua produtividade."
+    excerpt: "Comparamos as 7 melhores parafusadeiras de impacto profissionais (Bosch GSB 18V-50 e 185-LI, DeWalt DCD996 e DCD7781D2, Makita DHP485, Stanley e Hanabi) com foco em brushless e torque real."
   },
   {
-    title: "Parafusadeira Bosch GSR 1000 Smart é Boa? Veja Nosso Teste na Prática",
+    title: "Bosch GSR 1000 Smart é Boa em 2026? Análise, Ficha Técnica e Limites",
     url: "/parafusadeira-bosch-gsr-1000-smart-e-boa/",
     image: "/images/blog/1/parafusadeira-bosch-gsr-1000-smart-e-boa.webp",
-    excerpt: "A Bosch GSR 1000 Smart é a escolha ideal para o seu dia a dia? Descubra se ela entrega a precisão e a ergonomia necessárias para seus reparos domésticos."
+    excerpt: "Analisamos a parafusadeira Bosch GSR 1000 Smart 12V: 15 Nm de torque, peso de 0,9 kg, bateria integrada de 1h, desempenho em madeira e quando vale a pena."
   },
   {
-    title: "Parafusadeira Bosch GSR 7-14E é boa? Testei e conto se vale a pena",
+    title: "Bosch GSR 7-14E é Boa em 2026? Análise do Cabo de 4m e Torque",
     url: "/parafusadeira-bosch-gsr-7-14e-e-boa/",
     image: "/images/blog/melhor-parafusadeira/parafusadeira-bosch-gsr-7-14e-e-boa.webp",
-    excerpt: "Se você está em busca de uma parafusadeira que seja prática e eficiente, a Bosch GSR 7-14E pode ter chamado sua atenção. Confira nossa análise."
+    excerpt: "Avaliamos a parafusadeira elétrica Bosch GSR 7-14 E 400W: cabo de 4 metros, 24 níveis de torque, duas velocidades, mandril sem chave e quando vale a pena."
   },
   {
-    title: "Parafusadeira Vonder PFV 012 é boa? Testei e conto se vale a pena",
+    title: "Parafusadeira Vonder PFV 012 é Boa em 2026? Análise, Torque e Bateria",
     url: "/parafusadeira-vonder-pfv-012-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/ParafusadeiraFuradeira-Com-Bateria-PFV-012.webp",
-    excerpt: "A parafusadeira Vonder PFV 012 promete facilitar o dia a dia de quem precisa de praticidade e desempenho. Confira nossa análise."
+    excerpt: "Analisamos a parafusadeira Vonder PFV 012 12V: 23 Nm de torque, 18 posições, recarga de 3 a 5 horas, uso em madeira e MDF e limitações."
   },
   {
-    title: "Furadeira Bosch 450W é boa? Testei e te conto se vale a pena",
+    title: "Furadeira Bosch 450W GSB 450 RE é Boa em 2026? Teste e Ficha",
     url: "/furadeira-bosch-450w-e-boa/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/furadeira-bosch-450w-e-boa_.webp",
-    excerpt: "Se você está em busca de uma furadeira que una potência e praticidade, provavelmente já ouviu falar da Furadeira Bosch 450W. Mas será que ela realmente cumpre o que promete?"
+    excerpt: "Avaliamos a furadeira de impacto Bosch GSB 450 RE de 450W: rotação de 3.100 rpm, capacidade em concreto e madeira, peso de 1,6 kg, cabo de 2 m e limitações."
   },
   {
-    title: "Furadeira Bosch GSB 550 RE é boa? Testei e te conto se vale a pena",
+    title: "Furadeira Bosch GSB 550 RE é Boa em 2026? 550W, 49.600 IPM e Uso",
     url: "/furadeira-bosch-550w-e-boa/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/Furadeira Bosch 550W é Boa.webp",
-    excerpt: "Você está em busca de uma furadeira que não comprometa a qualidade e ainda ofereça um bom custo-benefício? A Furadeira Bosch GSB 550 RE pode ser uma opção a considerar."
+    excerpt: "Avaliamos a furadeira Bosch GSB 550 RE de 550W: 2.800 rpm, até 49.600 ipm, mandril de 13 mm, peso de 1,7 kg, funções e onde ela tem limitações."
   },
   {
-    title: "Furadeira Black+Decker 560W é boa? Testei e conto se vale a pena",
+    title: "Furadeira Black+Decker 560W é Boa em 2026? TM500, Prós e Preço",
     url: "/furadeira-bleken-decker-560w-e-boa/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/furadeira-bleken-decker-560w-e-boa_.webp",
-    excerpt: "Se você está em busca de uma furadeira que não decepcione em casa, a Black+Decker 560W pode ser uma opção a se considerar."
+    excerpt: "Avaliamos a furadeira de impacto Black+Decker 560W (TM500): até 2.800 rpm, 45.000 ipm, duplo isolamento, trava contínua, limites em concreto duro e faixa de preço."
   },
   {
-    title: "Furadeira Makita HP1640 é boa? Testei e te conto se vale a pena",
+    title: "Furadeira Makita HP1640 é Boa em 2026? HP1640 vs HP1640KX1",
     url: "/furadeira-makita-hp1640-e-boa/",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP16401-Makita.webp",
-    excerpt: "Investir em ferramentas de qualidade é crucial para qualquer profissional ou entusiasta do “faça você mesmo”."
+    excerpt: "Analisamos a furadeira de impacto Makita HP1640 (e kit HP1640KX1) de 760W: até 16 mm em concreto, peso de 2 kg, mandril 1/2\", manutenção de carvão e prós e contras."
   },
   {
-    title: "Como saber se a parafusadeira está carregada? 5 formas de verificar",
+    title: "Como Saber se a Parafusadeira Está Carregada: 5 Sinais Reais",
     url: "/como-saber-se-a-parafusadeira-esta-carregada/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/como-saber-se-a-parafusadeira-esta-carregada_.webp",
-    excerpt: "Verificar se a parafusadeira está carregada pode ser um passo crucial antes de começar um projeto."
+    excerpt: "Aprenda cinco métodos confiáveis na bancada para conferir se a bateria completou a recarga e conheça os cuidados essenciais de armazenamento e conservação."
   },
   {
-    title: "Melhor Parafusadeira Brushless As 6 Campeãs de 2026 (Guia Real)",
+    title: "Melhor Parafusadeira Brushless em 2026: Top 5 Modelos",
     url: "/melhor-parafusadeira-brushless/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/melhor-parafusadeira-brushless-capa.webp",
-    excerpt: "Encontrar a parafusadeira ideal para cada tipo de trabalho pode ser um desafio, especialmente com tantas opções no mercado."
+    excerpt: "Comparamos cinco parafusadeiras sem escovas da DeWALT, Bosch e Stanley avaliando torque, controle eletrônico, autonomia por carga e durabilidade na bancada."
   },
   {
-    title: "O que é uma parafusadeira brushless? Entenda por que ela é mais potente",
+    title: "O Que É Parafusadeira Brushless: Como Funciona na Prática",
     url: "/o-que-e-uma-parafusadeira-brushless/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/O-que-e-uma-parafusadeira-brushless.webp",
-    excerpt: "As parafusadeiras são ferramentas essenciais em diversos projetos. Entre elas, as versões brushless têm ganhado destaque por sua potência e eficiência."
+    excerpt: "Entenda a engenharia do motor sem escovas de carvão, seus ganhos reais em autonomia, torque e durabilidade, e quando vale mais do que um modelo comum."
   },
   {
-    title: "Chave de Impacto vs Parafusadeira: qual a diferença e qual usar em cada trabalho?",
+    title: "Chave de Impacto ou Parafusadeira: Diferenças Reais de Uso",
     url: "/qual-a-diferenca-entre-chave-de-impacto-e-parafusadeira/",
-    image: "/images/blog/melhor-parafusadeira-custo-beneficio/O-que-e-uma-parafusadeira-brushless-1.webp",
-    excerpt: "Quando se trata de ferramentas elétricas, a chave de impacto e a parafusadeira são duas opções populares, mas com características distintas."
+    image: "/images/blog/1/a-chave-de-impacto-e-sempre-a-melhor-opcao.webp",
+    excerpt: "Compare o mecanismo de martelo e bigorna da chave de impacto contra a embreagem da parafusadeira e veja quando usar cada ferramenta sem danificar o material."
   },
   {
-    title: "Guia para escolher a melhor bateria para parafusadeira",
+    title: "Melhor Bateria Para Parafusadeira: Como Escolher Voltagem e Ah",
     url: "/melhor-bateria-para-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/Melhor-bateria-para-parafusadeira.webp",
-    excerpt: "Ao investir em uma parafusadeira, a escolha da bateria é um fator crucial que pode influenciar diretamente a sua experiência de uso."
+    excerpt: "Entenda o que observar entre células de íon-lítio, voltagem, capacidade em Ah, encaixe físico e cuidados na bancada para prolongar a vida útil da bateria."
   },
   {
     title: "Vale a pena comprar parafusadeira? Quando escolher furadeira ou parafusadeira",

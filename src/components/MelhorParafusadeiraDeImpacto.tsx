@@ -1,835 +1,923 @@
 import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
 import { BunnerDoMeio } from './BunnerDoMeio';
 import { ExitIntentPopup } from './ExitIntentPopup';
-import { products, type ProductId } from '../data/products';
-import { Check, X, ArrowRight, HelpCircle } from 'lucide-react';
+
+interface ShowcaseItem {
+  id: string;
+  rank: number;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+interface ReviewItem {
+  id: string;
+  title: string;
+  productId: keyof typeof products;
+  image: string;
+  imageAlt: string;
+  paragraphs: string[];
+  pros: string[];
+  cons: string[];
+  worthIt: string;
+  avoidIf: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    id: 'impacto-1',
+    rank: 1,
+    productId: 'Parafusadeira/Furadeira Impacto GBS 18V50',
+    shortName: 'Bosch GSB 18V-50 (18V Brushless)',
+    category: 'Profissional Equilibrada (70 Nm)',
+    score: '9.5',
+    thumbImage:
+      '/images/Parafusadeira Furadeira Gsb18v-50 2 Bateria kit Cor Azul Frequência 60Hz Bosch teste-thumb.webp',
+  },
+  {
+    id: 'impacto-2',
+    rank: 2,
+    productId: 'Parafusadeira E Furadeira De Impacto 18v Gsb185 Li Com Trena Azul teste',
+    shortName: 'Bosch GSB 185-LI (Kit 300 Peças)',
+    category: 'Melhor Custo-Benefício Profissional',
+    score: '9.6',
+    thumbImage: '/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas-small.webp',
+  },
+  {
+    id: 'impacto-3',
+    rank: 3,
+    productId: 'Parafusadeira Furadeira Dcd996 20v',
+    shortName: 'DeWalt DCD996 20V MAX XR',
+    category: 'Referência Obra Pesada (2x 5,0 Ah)',
+    score: '9.8',
+    thumbImage: '/images/blog/2/Kit Furadeira Dcd996 20v Brushless Com Carregador Dewalt.webp',
+  },
+  {
+    id: 'impacto-4',
+    rank: 4,
+    productId: 'furadeira e parafusadeira Makita DHP485RF1J',
+    shortName: 'Makita DHP485 18V (Tecnologia XPT)',
+    category: 'Dia Inteiro e Recarga em 22 Min',
+    score: '9.4',
+    thumbImage: '/images/blog/1/Parafusadeira e Furadeira de Impacto Makita ｜ DHP485RF1J.webp',
+  },
+  {
+    id: 'impacto-5',
+    rank: 5,
+    productId: 'parafusadeira-dewalt-dcd7781d2',
+    shortName: 'DeWalt DCD7781D2 (2 Baterias 2,0 Ah)',
+    category: 'Compra Racional em Kit (65 Nm)',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp',
+  },
+  {
+    id: 'impacto-6',
+    rank: 6,
+    productId: 'Furadeira e Parafusadeira Stanley SCD711C1K',
+    shortName: 'Stanley SCD711C1K-BR 20V',
+    category: 'Manutenção Predial (50 Nm)',
+    score: '9.0',
+    thumbImage:
+      '/images/blog/melhores-marcas-de-furadeira/Furadeira e Parafusadeira de Impacto Stanley 20V – SCD711C1K.webp',
+  },
+  {
+    id: 'impacto-7',
+    rank: 7,
+    productId: 'Hanabi NW-6003',
+    shortName: 'Hanabi NW-6003 Brushless',
+    category: 'Entrada Econômica (2x 4,0 Ah)',
+    score: '8.5',
+    thumbImage: '/images/blog/melhor-parafusadeira/Hanabi NW-6003.webp',
+  },
+];
+
+const comparativeRows = [
+  { model: 'Bosch GSB 18V-50', torque: '70 Nm (Brushless)', battery: '2 baterias 2,0 Ah', chuck: '13 mm', bestFor: 'Marcenaria e obra média' },
+  { model: 'Bosch GSB 185-LI', torque: '60 Nm (Brushless)', battery: '1 bateria + 300 peças', chuck: '13 mm', bestFor: 'Montadores autônomos' },
+  { model: 'DeWalt DCD996', torque: '820 UWO / 38.250 IPM', battery: '2 baterias XR 5,0 Ah', chuck: '13 mm (3 vel.)', bestFor: 'Concreto armado e aço' },
+  { model: 'Makita DHP485', torque: '50 Nm (XPT selada)', battery: 'Recarga rápida 22 min', chuck: '13 mm', bestFor: 'Jornada contínua em campo' },
+  { model: 'DeWalt DCD7781D2', torque: '65 Nm (Brushless)', battery: '2 baterias 2,0 Ah (1,3 kg)', chuck: '13 mm', bestFor: 'Instalações e telhados' },
+  { model: 'Stanley SCD711C1K', torque: '50 Nm / 25.500 IPM', battery: '1 bateria 20V V20', chuck: '13 mm (22 pos.)', bestFor: 'Reformas com teto de gasto' },
+  { model: 'Hanabi NW-6003', torque: '70 Nm (Brushless)', battery: '2 baterias 4,0 Ah', chuck: '13 mm metálico', bestFor: 'Entrada econômica em oficina' },
+];
+
+const reviewsPart1: ReviewItem[] = [
+  {
+    id: 'impacto-1',
+    title: '1. Bosch GSB 18V-50: Equilíbrio Profissional Para o Dia a Dia',
+    productId: 'Parafusadeira/Furadeira Impacto GBS 18V50',
+    image:
+      '/images/Parafusadeira Furadeira Gsb18v-50 2 Bateria kit Cor Azul Frequência 60Hz Bosch teste-thumb.webp',
+    imageAlt: 'Bosch GSB 18V-50 Brushless com duas baterias e maleta',
+    paragraphs: [
+      'Equipada com motor brushless e 70 Nm de torque, a Bosch GSB 18V-50 entrega força estável tanto para apertar parafusos estruturais em madeira densa quanto para abrir furos em alvenaria sem exigir troca constante de escovas.',
+      'O mandril metálico de 13 mm segura firme brocas largas sem patinar sob carga e o revestimento Soft Grip reduz vibrações no pulso durante jornadas prolongadas.',
+      'Considere apenas que o conjunto com baterias de 2,0 Ah (1,45 kg no corpo) pede alternância frequente de carga caso você passe o turno inteiro usando serras copo grandes.',
+    ],
+    pros: [
+      'Motor brushless durável com 70 Nm de torque real',
+      'Mandril metálico de 13 mm firme sob carga pesada',
+      'Acabamento Soft Grip confortável em longas jornadas',
+      'Excelente equilíbrio entre potência e controle eletrônico',
+    ],
+    cons: [
+      'Baterias de 2,0 Ah pedem trocas mais frequentes em furos largos',
+      'Peso de 1,45 kg acima de linhas ultracompactas de 12V',
+    ],
+    worthIt: 'Para instaladores e marceneiros que querem uma 18V brushless confiável para quase toda tarefa de obra.',
+    avoidIf: 'Se você precisa de 5,0 Ah de fábrica para furos pesados o dia todo sem trocar bateria.',
+  },
+  {
+    id: 'impacto-2',
+    title: '2. Bosch GSB 185-LI (18V): Melhor Custo-Benefício Profissional',
+    productId: 'Parafusadeira E Furadeira De Impacto 18v Gsb185 Li Com Trena Azul teste',
+    image: '/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas-small.webp',
+    imageAlt: 'Bosch GSB 185-LI 18V Brushless com maleta e 300 peças',
+    paragraphs: [
+      'Combinando 60 Nm de torque com motor brushless em um corpo curto e ágil, a Bosch GSB 185-LI entra em vãos apertados de armários onde máquinas maiores acabam travando.',
+      'O pacote com kit de 300 acessórios evita gastos imediatos com brocas e pontas, somando garantia que pode chegar a dois anos mediante registro no aplicativo BeConnected.',
+      'Como o conjunto traz apenas uma bateria e foco em montadores ou instaladores autônomos, não é a ferramenta certa para perfuração pesada contínua em concreto estrutural.',
+    ],
+    pros: [
+      'Motor sem escovas com ótima relação preço-entrega',
+      'Corpo compacto facilita trabalho em nichos e armários',
+      'Kit amplo com 300 peças pronto para começar',
+      'Garantia de até 2 anos via registro BeConnected',
+    ],
+    cons: [
+      'Traz somente uma bateria no kit de entrada',
+      'Limitada para concreto armado denso em uso contínuo',
+    ],
+    worthIt: 'Compra certeira para autônomos e instaladores entrando na plataforma profissional 18V da Bosch.',
+    avoidIf: 'Se a sua rotina exige duas baterias de imediato longe de tomadas.',
+  },
+  {
+    id: 'impacto-3',
+    title: '3. DeWalt DCD996 20V MAX XR: Referência Para Obra e Uso Pesado',
+    productId: 'Parafusadeira Furadeira Dcd996 20v',
+    image: '/images/blog/2/Kit Furadeira Dcd996 20v Brushless Com Carregador Dewalt.webp',
+    imageAlt: 'DeWalt DCD996 20V Brushless com duas baterias XR 5.0 Ah',
+    paragraphs: [
+      'Com 820 UWO de saída, caixa mecânica totalmente metálica de três velocidades e 38.250 impactos por minuto, a DeWalt DCD996 enfrenta concreto armado, mourões grossos e perfis de aço sem perder giro.',
+      'As duas baterias XR de 5,0 Ah incluídas sustentam um turno pesado inteiro e o sistema LED frontal oferece excelente iluminação no canteiro.',
+      'O compromisso está no peso superior a 2,1 kg, tornando o uso demorado acima da altura dos ombros ou em ajustes delicados cansativo para o braço.',
+    ],
+    pros: [
+      'Motor brushless extremo de 820 UWO e 38.250 IPM',
+      'Três velocidades mecânicas em caixa de aço robusta',
+      'Duas baterias XR 5,0 Ah com autonomia de obra pesada',
+      'LED de alta intensidade com ótimo alcance',
+    ],
+    cons: [
+      'Peso acima de 2,1 kg cansa em aplicações aéreas prolongadas',
+      'Exagero de força e tamanho para marcenaria leve',
+    ],
+    worthIt: 'Indispensável para serralheria pesada, carpintaria estrutural e serras copo grandes.',
+    avoidIf: 'Para montagem fina de móveis planejados ou reparos leves em apartamento.',
+  },
+  {
+    id: 'impacto-4',
+    title: '4. Makita DHP485 18V: Ergonomia e Tecnologia XPT Para o Dia Todo',
+    productId: 'furadeira e parafusadeira Makita DHP485RF1J',
+    image: '/images/blog/1/Parafusadeira e Furadeira de Impacto Makita ｜ DHP485RF1J.webp',
+    imageAlt: 'Makita DHP485 18V Brushless com proteção XPT contra poeira e umidade',
+    paragraphs: [
+      'Construída com vedação XPT contra poeira e respingos, a Makita DHP485 aguenta canteiros empoeirados e áreas externas onde placas eletrônicas comuns sofrem oxidação precoce.',
+      'Seu motor brushless de 50 Nm privilegia constância e conforto no punho o dia inteiro, somado ao carregador rápido que recupera a bateria em cerca de 22 minutos.',
+      'Com torque de 50 Nm e preço elevado na vitrine, ela brilha mais em durabilidade contínua e montagens técnicas do que em perfurações extremas em vigas densas.',
+    ],
+    pros: [
+      'Proteção XPT blinda o interior contra poeira e água',
+      'Recarga ultrarrápida em torno de 22 minutos',
+      'Corpo leve, compacto e confortável para uso contínuo',
+      'Motor brushless confiável para jornadas longas',
+    ],
+    cons: [
+      'Torque de 50 Nm menor que DCD996 e GSB 18V-50 em carga pesada',
+      'Investimento alto frente a kits de custo-benefício',
+    ],
+    worthIt: 'Melhor escolha para quem trabalha em campo aberto, manutenção industrial e ambientes com poeira ou umidade.',
+    avoidIf: 'Se precisar do máximo torque disponível para brocas muito grossas em concreto.',
+  },
+];
+
+const reviewsPart2: ReviewItem[] = [
+  {
+    id: 'impacto-5',
+    title: '5. DeWalt DCD7781D2 20V: Compra Racional em Kit Completo',
+    productId: 'parafusadeira-dewalt-dcd7781d2',
+    image: '/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp',
+    imageAlt: 'DeWalt DCD7781D2 20V com duas baterias e maleta',
+    paragraphs: [
+      'Entrega 65 Nm de torque em motor brushless pesando cerca de 1,3 kg, combinação ideal para quem instala telhados metálicos, fachadas e estruturas de madeira acima da cabeça sem drenar o braço.',
+      'O kit sai pronto com duas baterias de 2,0 Ah e maleta resistente por um preço bem abaixo da irmã maior DCD996.',
+      'Com apenas duas velocidades mecânicas e carregamento médio de uma hora, pede atenção extra ao regular a embreagem em madeiras muito macias.',
+    ],
+    pros: [
+      'Ótima relação peso-torque (1,3 kg e 65 Nm brushless)',
+      'Acompanha duas baterias 2,0 Ah e maleta rígida',
+      'Mandril de 13 mm pronto para brocas profissionais',
+      'Custo bem mais racional que linhas XR topo de gama',
+    ],
+    cons: [
+      'Caixa de apenas duas velocidades mecânicas',
+      'Carregamento em média de 60 minutos por célula',
+    ],
+    worthIt: 'Excelente equilíbrio financeiro na plataforma 20V MAX para equipes e instaladores.',
+    avoidIf: 'Caso enfrente perfuração contínua em vigas de concreto armado todos os dias.',
+  },
+  {
+    id: 'impacto-6',
+    title: '6. Stanley SCD711C1K-BR 20V: Opção Honesta Com Orçamento Curto',
+    productId: 'Furadeira e Parafusadeira Stanley SCD711C1K',
+    image:
+      '/images/blog/melhores-marcas-de-furadeira/Furadeira e Parafusadeira de Impacto Stanley 20V – SCD711C1K.webp',
+    imageAlt: 'Stanley SCD711C1K 20V de impacto com mandril de 13 mm',
+    paragraphs: [
+      'Para quem precisa fugir de máquinas genéricas mantendo o investimento controlado, a Stanley SCD711C1K entrega 50 Nm, 25.500 IPM, mandril de 13 mm e 22 posições de torque em um corpo de 1,3 kg.',
+      'Ela encara reformas prediais, montagens e furos moderados em alvenaria apoiada por dois anos de garantia oficial do fabricante.',
+      'Seu principal limite está no kit de entrada vir com apenas uma bateria, exigindo compra posterior de célula extra V20 se a rotina for ininterrupta.',
+    ],
+    pros: [
+      '22 posições de ajuste e mandril metálico de 13 mm',
+      'Peso enxuto de 1,3 kg com boa pegada emborrachada',
+      'Garantia oficial de 2 anos e suporte consolidado',
+      'Preço mais acessível que Bosch, DeWalt e Makita',
+    ],
+    cons: [
+      'Acompanha somente uma bateria no conjunto padrão',
+      'Menor reserva de autonomia em serviços externos longos',
+    ],
+    worthIt: 'Escolha pragmática para manutenção predial e profissionais iniciando com orçamento ajustado.',
+    avoidIf: 'Se precisar trabalhar sem pausas para recarga desde o primeiro dia.',
+  },
+  {
+    id: 'impacto-7',
+    title: '7. Hanabi NW-6003: Entrada Econômica Brushless Com 2 Baterias 4,0 Ah',
+    productId: 'Hanabi NW-6003',
+    image: '/images/blog/melhor-parafusadeira/Hanabi NW-6003.webp',
+    imageAlt: 'Hanabi NW-6003 Brushless com duas baterias de 4.0 Ah',
+    paragraphs: [
+      'A Hanabi NW-6003 chama atenção pela ficha técnica agressiva pelo preço cobrado: motor brushless, 70 Nm declarados, mandril metálico de 13 mm e duas baterias de 4,0 Ah na caixa.',
+      'Em oficina leve e montagens eventuais ela garante longa autonomia por ciclo sem pesar no capital inicial de quem está começando.',
+      'Vale manter expectativas realistas quanto à assistência técnica limitada no Brasil e menor resistência mecânica sob estresse industrial diário frente ao trio Bosch, DeWalt e Makita.',
+    ],
+    pros: [
+      'Motor brushless com pacote robusto de 2 baterias 4,0 Ah',
+      'Mandril metálico de 13 mm e três funções operacionais',
+      'Alto custo-benefício inicial para equipar oficina própria',
+    ],
+    cons: [
+      'Assistência técnica e reposição de peças muito limitadas',
+      'Durabilidade inferior sob abuso intenso de obra civil',
+    ],
+    worthIt: 'Porta de entrada econômica para oficina caseira ou uso semiprofissional leve sabendo das limitações de pós-venda.',
+    avoidIf: 'Se você depende da máquina todos os dias na obra e não pode arriscar ficar sem assistência.',
+  },
+];
+
+const crossSellProducts = {
+  kitBits25: {
+    name: 'Bosch Kit Mini X-Line 25 Pontas',
+    tag: 'Pontas Para Alto Torque',
+    description:
+      'Bits comuns espanam rápido com 50 Nm a 70 Nm; este jogo reforçado inclui extensor magnético para fixações firmes.',
+    link: products['BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400']?.link || '#',
+    image: '/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp',
+  },
+  brocasCyl1: {
+    name: 'Jogo de Brocas para Concreto Bosch CYL-1',
+    tag: 'Alvenaria Com Impacto',
+    description:
+      'Espiral dupla em "U" para tirar pó rapidamente e aproveitar o mandril de 13 mm em tijolo e reboco sem superaquecer.',
+    link: products['Jogo de Broca para Concreto – Bosch']?.link || 'https://meli.la/19bjqfn',
+    image: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Broca-para-Concreto-Bosch.webp',
+  },
+  kitEpi: {
+    name: 'Óculos de Proteção Antiembaçante',
+    tag: 'Segurança no Canteiro',
+    description:
+      'Protege os olhos contra limalha metálica, lascas de madeira e poeira fina durante furos acima da cabeça.',
+    link: products['Óculos de proteção']?.link || 'https://meli.la/1XUZWGd',
+    image: '/images/blog/1/Kit de Acessórios.webp',
+  },
+};
+
+const faqItems = [
+  {
+    question: 'Qual a parafusadeira mais forte desta lista?',
+    answer:
+      'A DeWalt DCD996 (820 UWO, três velocidades metálicas e 38.250 IPM) entrega a maior força bruta da seleção para concreto estrutural e aço grosso, embora seus mais de 2,1 kg cobrem mais esforço do braço em montagens leves.',
+  },
+  {
+    question: 'Parafusadeira profissional realmente precisa ser brushless?',
+    answer:
+      'Sim: motores sem escovas eliminam atrito interno, reduzem aquecimento, entregam maior autonomia por bateria e dispensam paradas para trocar carvões desgastados no meio da obra.',
+  },
+  {
+    question: 'Qual a diferença real entre ferramentas 18V e 20V MAX?',
+    answer:
+      'Na prática elétrica não há diferença de potência real, pois ambas usam cinco células de lítio em série: 18V representa a tensão nominal de trabalho (Bosch e Makita) e 20V MAX marca o pico inicial recém-saído do carregador (DeWalt e Stanley).',
+  },
+  {
+    question: 'Furadeira de impacto axial substitui chave de impacto tangencial?',
+    answer: (
+      <>
+        Não: a furadeira/parafusadeira com impacto axial golpeia no eixo frontal para furar alvenaria com vídea, enquanto a chave de impacto tangencial aplica golpes rotacionais para cravar parafusos longos sem torcer o pulso — entenda em detalhe{' '}
+        <a
+          href="/qual-a-diferenca-entre-chave-de-impacto-e-parafusadeira/"
+          className="text-[#854d0e] font-semibold hover:underline"
+        >
+          qual a diferença entre chave de impacto e parafusadeira
+        </a>
+        .
+      </>
+    ),
+  },
+];
+
+const Check = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const X = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const Info = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="16" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);
+
+const ArrowRight = ({ size = 18, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+const HelpCircle = ({ size = 22, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const ShoppingBag = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+);
+
+const ProductReviewBlock: React.FC<{ item: ReviewItem }> = ({ item }) => (
+  <section id={item.id} className="scroll-mt-24 pt-10 border-t border-gray-100 first:border-t-0 first:pt-0">
+    <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+      {item.title}
+    </h2>
+    <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+      <img
+        src={item.image}
+        alt={item.imageAlt}
+        width={800}
+        height={533}
+        loading="lazy"
+        className="max-h-80 w-auto object-contain mix-blend-multiply"
+      />
+    </div>
+
+    <div className="text-gray-700">
+      {item.paragraphs.map((text, idx) => (
+        <p key={idx} className="mb-5 leading-relaxed text-base sm:text-lg">
+          {text}
+        </p>
+      ))}
+    </div>
+
+    <AffiliateCard id={item.productId} />
+
+    <div className="grid md:grid-cols-2 gap-6 mt-6">
+      <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+        <h3 className="font-bold text-green-800 mb-3 flex items-center gap-2 text-base">
+          <Check size={18} /> Prós
+        </h3>
+        <ul className="space-y-2 text-green-800 text-sm">
+          {item.pros.map((pro) => (
+            <li key={pro}>{pro}</li>
+          ))}
+        </ul>
+      </div>
+      <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+        <h3 className="font-bold text-red-800 mb-3 flex items-center gap-2 text-base">
+          <X size={18} /> Contras
+        </h3>
+        <ul className="space-y-2 text-red-800 text-sm">
+          {item.cons.map((con) => (
+            <li key={con}>{con}</li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div className="grid md:grid-cols-2 gap-6 mt-6">
+      <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+        <h3 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h3>
+        <p className="text-sm text-gray-800 leading-relaxed">{item.worthIt}</p>
+      </div>
+      <div className="bg-gray-100 p-5 rounded-xl border border-gray-200">
+        <h3 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h3>
+        <p className="text-sm text-gray-700 leading-relaxed">{item.avoidIf}</p>
+      </div>
+    </div>
+  </section>
+);
 
 export const MelhorParafusadeiraDeImpacto: React.FC = () => {
-  const [quizResult, setQuizResult] = useState<string | null>(null);
-
-  const featuredIds: ProductId[] = [
-    "Parafusadeira/Furadeira Impacto GBS 18V50",
-    "Parafusadeira E Furadeira De Impacto 18v Gsb185 Li Com Trena Azul teste",
-    "Parafusadeira Furadeira Dcd996 20v",
-    "furadeira e parafusadeira Makita DHP485RF1J",
-    "parafusadeira-dewalt-dcd7781d2",
-    "Furadeira e Parafusadeira Stanley SCD711C1K",
-    "Hanabi NW-6003"
-  ];
-
-  const productMetadata: Record<ProductId, { category: string; score: string; shortName: string }> = {
-    "Parafusadeira/Furadeira Impacto GBS 18V50": {
-      shortName: "Bosch GSB 18V-50",
-      category: "Profissional Equilibrada",
-      score: "9.5 / 10"
-    },
-    "Parafusadeira E Furadeira De Impacto 18v Gsb185 Li Com Trena Azul teste": {
-      shortName: "Bosch GSB 185-LI",
-      category: "Custo-Benefício Profissional",
-      score: "9.6 / 10"
-    },
-    "Parafusadeira Furadeira Dcd996 20v": {
-      shortName: "DeWalt DCD996",
-      category: "Uso Pesado / Concreto",
-      score: "9.8 / 10"
-    },
-    "furadeira e parafusadeira Makita DHP485RF1J": {
-      shortName: "Makita DHP485",
-      category: "Ergonômica / Uso Contínuo",
-      score: "9.4 / 10"
-    },
-    "parafusadeira-dewalt-dcd7781d2": {
-      shortName: "DeWalt DCD7781D2",
-      category: "Compra Racional (Kit)",
-      score: "9.5 / 10"
-    },
-    "Furadeira e Parafusadeira Stanley SCD711C1K": {
-      shortName: "Stanley SCD711C1K-BR",
-      category: "Marcenaria e Montagem Geral",
-      score: "9.0 / 10"
-    },
-    "Hanabi NW-6003": {
-      shortName: "Hanabi NW-6003",
-      category: "Entrada Profissional",
-      score: "8.5 / 10"
-    }
-  };
+  const [quizProfile, setQuizProfile] = useState<'leve' | 'pesado' | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <>
-      <ExitIntentPopup />
+    <article className="bg-white">
       {/* Hero Section */}
-      <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
+      <header className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            fetchpriority="high"
-            src="/images/blog/1/melhor-parafusadeira-de-impacto.webp" 
-            alt="Background" 
+          <img
+            src="/images/blog/1/melhor-parafusadeira-de-impacto.webp"
+            alt="Parafusadeiras de impacto profissionais avaliadas para obra e marcenaria"
+            width={800}
+            height={533}
+            fetchPriority="high"
             className="w-full h-full object-cover opacity-20 blur-sm"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
         </div>
+
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-            7 Melhores Parafusadeiras de Impacto <br/>
-            <span className="text-[#FFD700]">profissionais em 2026</span>
+          <span className="inline-block bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Guia Comparativo Profissional
+          </span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+            Melhores Parafusadeiras de Impacto em 2026:
+            <span className="text-[#FFD700] block mt-2">Top 7 Profissionais (Bosch, DeWalt, Makita e Mais)</span>
           </h1>
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-            <div className="flex items-center gap-2">
-              <span>Por</span>
-              <a href="/author/andre-carvalho/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                <img 
-                  src="/images/autores/andre-carvalho-thumb.webp" 
-                  alt="Andre Carvalho" 
-                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform object-cover"
-                  onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                />
-                Andre Carvalho
-              </a>
-            </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
+            <a
+              href="/author/andre-carvalho/"
+              className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold"
+            >
+              <img
+                src="/images/autores/andre-carvalho-thumb.webp"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full border-2 border-[#FFD700] object-cover"
+              />
+              Por André Carvalho
+            </a>
           </div>
         </div>
-      </div>
+      </header>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* SIMULADOR RÁPIDO DE ESCOLHA */}
-        <div className="my-8 p-6 bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-xl border border-slate-700">
-          <div className="flex items-center gap-3 mb-4">
-            <HelpCircle className="text-[#FFD700] w-6 h-6 animate-pulse" />
-            <h2 className="text-xl font-bold">Simulador Rápido</h2>
-          </div>
-          <p className="text-slate-300 text-sm mb-4">Qual o foco principal do seu trabalho?</p>
-          
+        {/* Introdução Direta */}
+        <section className="max-w-none text-gray-700 mb-12">
+          <p className="mb-5 leading-relaxed text-lg sm:text-xl font-medium text-gray-800">
+            Escolher a melhor parafusadeira de impacto profissional significa evitar queda de rotação sob carga, superaquecimento no canteiro e paradas forçadas por bateria fraca.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Nesta seleção comparamos sete modelos testados em cenários reais de obra, marcenaria e manutenção predial — indo da DeWalt DCD996 de 820 UWO e Bosch GSB 18V-50 até a Makita DHP485 com proteção XPT e opções acessíveis como Stanley SCD711C1K e Hanabi NW-6003.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Se também busca comparar modelos da mesma plataforma sem focar apenas em percussão pesada, confira nosso ranking completo de{' '}
+            <a href="/melhor-parafusadeira-20v/" className="text-[#854d0e] font-semibold hover:underline">
+              melhores parafusadeiras 20V
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* Simulador Rápido Compacto */}
+        <section className="my-10 p-6 bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white rounded-2xl shadow-xl border border-gray-800">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#FFD700] mb-2">
+            Simulador Rápido: Qual Máquina Aguenta Seu Turno?
+          </h2>
+          <p className="text-gray-300 text-sm mb-5">
+            Selecione sua demanda principal para ver a indicação direta:
+          </p>
           <div className="grid sm:grid-cols-2 gap-3">
-            <button 
-              onClick={() => setQuizResult('leve')}
-              className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${quizResult === 'leve' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
+            <button
+              type="button"
+              onClick={() => setQuizProfile('leve')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'leve'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
             >
-              <span>Marcenaria e instalações leves</span>
-              <ArrowRight size={18} />
+              <span>Marcenaria, Instalações e Montagem</span>
+              <ArrowRight size={16} className="shrink-0" />
             </button>
-            <button 
-              onClick={() => setQuizResult('pesado')}
-              className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${quizResult === 'pesado' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
+
+            <button
+              type="button"
+              onClick={() => setQuizProfile('pesado')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'pesado'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
             >
-              <span>Concreto e estruturas metálicas pesadas</span>
-              <ArrowRight size={18} />
+              <span>Concreto Estrutural e Aço Grosso</span>
+              <ArrowRight size={16} className="shrink-0" />
             </button>
           </div>
 
-          {quizResult && (
-            <div className="mt-6 p-4 bg-slate-700/50 border border-slate-600 rounded-xl animate-fadeIn">
-              {quizResult === 'leve' ? (
-                <p className="text-sm leading-relaxed">
-                  🎯 <strong>Recomendação:</strong> Foque em máquinas equilibradas e ergonômicas como a <a href="#bosch-gsb-18v-50" className="text-[#FFD700] underline font-bold">Bosch GSB 18V-50</a> ou a <a href="#makita-dhp485" className="text-[#FFD700] underline font-bold">Makita DHP485</a>, que entregam força e preservam suas articulações.
+          {quizProfile && (
+            <div className="mt-5 p-4 bg-gray-800/80 border border-gray-700 rounded-xl text-sm text-gray-200 leading-relaxed">
+              {quizProfile === 'leve' ? (
+                <p>
+                  Recomendação direta: foque no equilíbrio entre peso e autonomia com a{' '}
+                  <a href="#impacto-1" className="text-[#FFD700] font-bold underline">
+                    Bosch GSB 18V-50
+                  </a>{' '}
+                  (70 Nm), a{' '}
+                  <a href="#impacto-4" className="text-[#FFD700] font-bold underline">
+                    Makita DHP485
+                  </a>{' '}
+                  (recarga em 22 min) ou a{' '}
+                  <a href="#impacto-5" className="text-[#FFD700] font-bold underline">
+                    DeWalt DCD7781D2
+                  </a>{' '}
+                  de 1,3 kg.
                 </p>
               ) : (
-                <p className="text-sm leading-relaxed">
-                  🎯 <strong>Recomendação:</strong> Você precisa de força bruta. Vá direto na <a href="#dewalt-dcd996" className="text-[#FFD700] underline font-bold">DeWalt DCD996</a>, o verdadeiro trator da categoria que aguenta marretada sem perder o fôlego.
+                <p>
+                  Recomendação direta: vá direto na{' '}
+                  <a href="#impacto-3" className="text-[#FFD700] font-bold underline">
+                    DeWalt DCD996 (820 UWO e 2x 5,0 Ah)
+                  </a>
+                  , que mantém torque constante sob carga extrema onde máquinas intermediárias perdem rendimento.
                 </p>
               )}
             </div>
           )}
-        </div>
+        </section>
 
-        <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-          <p>No canteiro de obras ou na oficina de montagem, máquina parada no meio do expediente significa prejuízo direto no cronograma.</p>
-          <p>Quando o prazo de entrega aperta, você não precisa de promessa de catálogo nem de números inflados de marketing; precisa de uma ferramenta que encare parafuso estrutural e furação repetitiva sem superaquecer o motor ou abrir o bico antes do almoço.</p>
-          <p>Escolher a melhor parafusadeira de impacto profissional é saber exatamente onde o equipamento aguenta o tranco contínuo e onde ele vai te deixar na mão.</p>
-          <p>Depois de mais de 12 anos acompanhando a rotina pesada de obras e serviços industriais, compilei este guia para você não rasgar dinheiro com máquina que não segura a sua demanda.</p>
-          <p>Para poupar seu tempo de bancada, estruturei um comparativo técnico analisando a capacidade real de aperto, a entrega de força em furação mista (madeira, metal e alvenaria), a robustez do mandril e o fôlego das baterias sob carga severa.</p>
-        </div>
+        {/* Vitrine / Tabela Resumo Mobile-First */}
+        <section id="vitrine" className="mb-16 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+            Top 7 Melhores Parafusadeiras de Impacto Profissionais
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table className="w-full border-collapse">
+              <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                <tr>
+                  <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                  <th className="p-3 text-left">Modelo / Opção</th>
+                  <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                  <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                  <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {showcaseItems.map((item) => {
+                  const prod = products[item.productId];
+                  const displayName = prod?.name || item.shortName;
+                  const affiliateUrl = prod?.link || '#';
+                  return (
+                    <tr key={item.id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
+                      <td className="p-2 align-middle text-center">
+                        <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                          <img
+                            src={item.thumbImage}
+                            alt={displayName}
+                            title={displayName}
+                            width={60}
+                            height={60}
+                            className="max-w-full max-h-full block object-contain mix-blend-multiply"
+                            loading="lazy"
+                          />
+                        </div>
+                      </td>
+                      <td className="p-2 align-middle">
+                        <a
+                          href={`#${item.id}`}
+                          className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                        >
+                          {item.rank}. {item.shortName}
+                        </a>
+                        <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                        <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">Nota: {item.score} / 10</div>
+                      </td>
+                      <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                        {item.category}
+                      </td>
+                      <td className="p-2 align-middle text-center hidden sm:table-cell">
+                        <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                          {item.score} / 10
+                        </span>
+                      </td>
+                      <td className="p-2 align-middle text-center">
+                        <a
+                          href={affiliateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored nofollow"
+                          className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
+                        >
+                          Ver Preço
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-                
-
-        <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Principais Modelos por Categoria</h2>
-        <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white mb-12">
-          <table className="w-full border-collapse">
-            <thead className="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
-              <tr>
-                <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
-                <th className="p-3 text-left">Modelo</th>
-                <th className="p-3 text-left hidden md:table-cell">Categoria</th>
-                <th className="p-3 text-center hidden sm:table-cell">Nota</th>
-                <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
-              </tr>
-            </thead>
-            <tbody>
-              {featuredIds.map((id) => {
-                const product = products[id];
-                const meta = productMetadata[id];
-                return (
-                  <tr key={id} className="border-b border-slate-200 last:border-b-0 hover:bg-slate-50 transition-colors">
-                    <td className="p-2 align-middle text-center">
-                      <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-slate-100 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
-                        <img 
-                          src={product?.image || ""}
-                          alt={meta?.shortName || product?.name} 
-                          width="60"
-                          height="60"
-                          className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                          loading="lazy"
-                        />
-                      </div>
-                    </td>
-                    <td className="p-2 align-middle">
-                      <div className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
-                        {meta?.shortName || product?.name}
-                      </div>
-                      {/* On mobile, show category and note below the name */}
-                      <div className="text-[11px] text-slate-500 mt-1 md:hidden">
-                        {meta?.category}
-                      </div>
-                      <div className="text-[11px] font-bold text-yellow-700 mt-0.5 sm:hidden">
-                        Nota: {meta?.score}
-                      </div>
-                    </td>
-                    <td className="p-2 align-middle text-slate-600 text-xs sm:text-sm hidden md:table-cell">
-                      {meta?.category}
-                    </td>
-                    <td className="p-2 align-middle text-center hidden sm:table-cell">
-                      <span className="bg-yellow-100 text-yellow-800 text-xs font-bold px-2 py-0.5 rounded-full whitespace-nowrap">
-                        {meta?.score}
-                      </span>
-                    </td>
-                    <td className="p-2 align-middle text-center">
-                      <a 
-                        href={product?.link}
-                        target="_blank"
-                        rel="noopener noreferrer sponsored"
-                        className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all sm:py-2.5 sm:px-5"
-                      >
-                        Ver Preço
-                      </a>
-                    </td>
+        {/* Comparativo Técnico */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+            Comparativo Técnico Entre os 7 Modelos Profissionais
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+            <table className="w-full border-collapse text-sm text-left">
+              <thead className="bg-[#1a1a1a] text-white text-xs uppercase font-bold">
+                <tr>
+                  <th className="p-3.5">Modelo</th>
+                  <th className="p-3.5">Torque / Motor</th>
+                  <th className="p-3.5">Bateria / Kit</th>
+                  <th className="p-3.5">Mandril</th>
+                  <th className="p-3.5">Uso Indicado</th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparativeRows.map((row) => (
+                  <tr key={row.model} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50">
+                    <th className="p-3.5 font-bold text-[#1a1a1a] whitespace-nowrap">{row.model}</th>
+                    <td className="p-3.5 text-gray-700">{row.torque}</td>
+                    <td className="p-3.5 text-gray-700">{row.battery}</td>
+                    <td className="p-3.5 text-gray-700 whitespace-nowrap">{row.chuck}</td>
+                    <td className="p-3.5 text-gray-700">{row.bestFor}</td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Reviews 1 a 4 */}
+        <div className="space-y-16 mb-12">
+          {reviewsPart1.map((item) => (
+            <ProductReviewBlock key={item.id} item={item} />
+          ))}
         </div>
 
-        <div className="space-y-16">
-          <section id="bosch-gsb-18v-50" className="scroll-mt-24 pt-8">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                Melhor parafusadeira de impacto profissional equilibrada: Bosch GSB 18V-50
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/Parafusadeira Furadeira Gsb18v-50 2 Bateria kit Cor Azul Frequência 60Hz Bosch teste-thumb.webp" 
-                alt="Parafusadeira de Impacto Bosch GSB 18V-50 com motor brushless e maleta profissional" 
-                title="Parafusadeira de Impacto Bosch GSB 18V-50 com motor brushless e maleta profissional"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>Para quem busca equilíbrio ideal entre tração e conforto ergonômico, a Bosch GSB 18V-50 é a escolha padrão ouro da bancada profissional.</p>
-                <p>Em campo, sua força motriz é o motor brushless integrado ao sistema de gerenciamento eletrônico da Bosch.</p>
-                <p>Com 50 Nm de torque máximo e duas marchas mecânicas, tem pegada de sobra para encarar fixações repetitivas em dormentes de madeira, chapas metálicas e alvenaria tradicional sem pedir arrego térmico.</p>
-                <p>O peso de cerca de 1,1 kg (sem bateria) transforma o modelo em uma extensão natural do braço, eliminando a estafa no antebraço após 8 horas montando móveis planejados ou perfurando eletrocalhas.</p>
-                <p>Seu mandril metálico de 13 mm (1/2") fecha com precisão cirúrgica, sem a folga lateral que entorta brocas finas.</p>
-                <p>Ponto de atenção: as baterias de 2,0 Ah do kit padrão priorizam a leveza, mas furações pesadas de 10 mm em tijolo maciço o dia todo exigirão packs de 4,0 Ah para não visitar a tomada antes da hora.</p>
-              </div>
+        {/* Banner do Meio */}
+        <BunnerDoMeio />
 
-            <AffiliateCard id="Parafusadeira/Furadeira Impacto GBS 18V50" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Motor brushless com controle térmico que não frita sob regime severo.</li>
-                    <li>Mandril metálico de 13 mm monobloco com trava de alta pressão.</li>
-                    <li>Excelente balanceamento de peso no punho, reduzindo a fadiga contínua.</li>
-                    <li>Acompanha maleta de transporte resistente e kit funcional de acessórios.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Fôlego limitado para furações em concreto usinado de alta densidade (onde o martelete SDS é mandatório).</li>
-                    <li>Baterias compactas de 2,0 Ah exigem rotação rápida no carregador em uso contínuo.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
-
-          <section id="bosch-gsb-185-li" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                Melhor Custo-Benefício Profissional: Bosch GSB 185-LI (18V)
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas-small.webp" 
-                alt="Parafusadeira Bosch GSB 185-LI 18V com kit de 300 acessórios e excelente custo-benefício" 
-                title="Parafusadeira Bosch GSB 185-LI 18V com kit de 300 acessórios e excelente custo-benefício"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>Para o profissional autônomo e instalador que não quer gastar fortunas em linhas de engenharia pesada, mas não abre mão da confiabilidade de uma grande marca, a Bosch GSB 185-LI é a resposta.</p>
-                <p>Ela foi feita para eliminar o vai-e-vem de ferramentas: entrega respeitáveis 56 Nm de torque, superando máquinas com escovas mais caras.</p>
-                <p>O motor sem escovas é compacto, reduzindo o cabeçote e permitindo parafusar em nichos de armários e cantos de drywall onde ferramentas maiores não entram.</p>
-                <p>O trunfo desta versão é o pacote de entrada com maleta e até 300 acessórios em algumas composições, permitindo sair da loja direto para o cliente final sem custos paralelos.</p>
-                <p>Vale um alinhamento operacional: seu mecanismo de impacto atinge até 27.000 IPM, sendo excelente para tijolos furados, alvenaria padrão e blocos celulares, mas não foi concebido para maratonas de chumbadores pesados em lajes estruturais.</p>
-              </div>
-
-            <AffiliateCard id="Parafusadeira E Furadeira De Impacto 18v Gsb185 Li Com Trena Azul teste" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Motor brushless compacto e de alta eficiência energética.</li>
-                    <li>Kit comercialmente atraente com vasta seleção de pontas e brocas.</li>
-                    <li>Cabeçote curto, facilitando o trabalho em nichos estreitos e forros.</li>
-                    <li>Relação impecável entre torque útil entregue e peso total do conjunto.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Costuma acompanhar apenas uma bateria na versão de entrada, exigindo atenção ao ciclo de trabalho.</li>
-                    <li>Limitada em furação repetitiva de vigas de concreto de alta resistência.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
-
-          <BunnerDoMeio />
-
-          <section id="dewalt-dcd996" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                DeWalt DCD996, a referência para obra e uso pesado
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/blog/Parafusadeira Furadeira Dcd996 20v.webp" 
-                alt="Parafusadeira de Impacto DeWalt DCD996 20V MAX potente para serviços pesados e concreto" 
-                title="Parafusadeira de Impacto DeWalt DCD996 20V MAX potente para serviços pesados e concreto"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>A DeWalt DCD996P2T-BR é o verdadeiro "tanque de guerra" da construção civil.</p>
-                <p>Se sua rotina não admite paradas para a máquina esfriar e exige perfurar concreto armado, mourões de madeira dura ou perfis de aço sem queda de rotação, esta ferramenta resolve.</p>
-                <p>Com motor sem escovas de 820 UWO e caixa inteiramente metálica de 3 velocidades, oferece amplitude que vai da sutileza no aperto controlado até a demolição em alvenaria a 38.250 IPM.</p>
-                <p>Acompanhada originalmente por duas baterias de 5,0 Ah XR e carregador rápido ventilado, elimina a ansiedade de ficar sem carga no meio do expediente: você trabalha o dia todo com uma enquanto a outra descansa pronta.</p>
-                <p>Essa força bruta, contudo, pesa na balança: com mais de 2,1 kg montada com o pack de 5,0 Ah, ela cansa rápido em serviços acima da cabeça ou montagens delicadas.</p>
-                <p>É uma máquina de tração pesada para a pancadaria bruta da construção, onde se paga rápido pelo ganho de velocidade.</p>
-              </div>
-
-            <AffiliateCard id="Parafusadeira Furadeira Dcd996 20v" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Transmissão mecânica de 3 velocidades que ajusta torque e rotação com precisão industrial.</li>
-                    <li>Motor brushless blindado com potência massiva de 820 UWO.</li>
-                    <li>Duas baterias de 5,0 Ah inclusas, garantindo autonomia para o dia inteiro de trabalho pesado.</li>
-                    <li>3 anos de garantia oficial e carcaça reforçada contra quedas e poeira de obra.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Peso elevado, exigindo esforço físico em serviços prolongados acima da cabeça.</li>
-                    <li>Força excessiva para tarefas finas de marcenaria, com risco de espanar parafusos pequenos.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
-
-          <section id="makita-dhp485" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                Makita DHP485, a mais equilibrada para o dia inteiro na mão
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/blog/1/Parafusadeira e Furadeira de Impacto Makita ｜ DHP485RF1J.webp" 
-                alt="Parafusadeira Makita DHP485RF1J 18V ergonômica com tecnologia XPT para uso profissional contínuo" 
-                title="Parafusadeira Makita DHP485RF1J 18V ergonômica com tecnologia XPT para uso profissional contínuo"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>Para o profissional de manutenção, eletricista predial ou montador que passa 10 horas com o dedo no gatilho, a Makita DHP485 da linha 18V LXT é uma aula de ergonomia industrial.</p>
-                <p>Enquanto muitas marcas apenas inflam dados técnicos na caixa, a Makita desenhou uma máquina balanceada no punho, com empunhadura emborrachada que isola vibrações.</p>
-                <p>O grande trunfo comprovado em campo é o sistema XPT: vedações de borracha e labirintos internos que blindam os circuitos contra pó de gesso, fuligem de obra e respingos d'água.</p>
-                <p>Seu motor BL entrega 50 Nm de torque de forma suave, sem trancos, operando frio em furações repetitivas de caixas de passagem.</p>
-                <p>Ela integra o ecossistema LXT, o mais confiável do mercado global, compartilhando baterias com mais de 300 ferramentas da marca.</p>
-                <p>O ponto de atenção é o custo: a linha LXT exige investimento inicial mais elevado.</p>
-                <p>Caso seu uso seja puramente esporádico, você pagará por uma engenharia de resistência à poeira que não será plenamente exigida.</p>
-              </div>
-
-            <AffiliateCard id="furadeira e parafusadeira Makita DHP485RF1J" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Tecnologia de vedação XPT contra poeira abrasiva de construção e umidade.</li>
-                    <li>Motor BL com gerenciamento térmico inteligente que opera extremamente frio.</li>
-                    <li>Melhor ergonomia da categoria para jornadas longas, minimizando dores articulares.</li>
-                    <li>Integração total com o gigantesco ecossistema de baterias 18V LXT da Makita.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Custo de entrada elevado nas versões completas com carregador rápido e baterias.</li>
-                    <li>Não atinge a força bruta de modelos dedicados exclusivamente a furos de grande diâmetro.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
-
-          <section id="dewalt-dcd7781d2" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                DeWalt DCD7781D2, a compra mais racional em kit
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp" 
-                alt="Kit Parafusadeira DeWalt DCD7781D2 com duas baterias e maleta para profissionais" 
-                title="Kit Parafusadeira DeWalt DCD7781D2 com duas baterias e maleta para profissionais"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>A DeWalt DCD7781D2 20V MAX é a escolha mais racional para quem precisa de um setup profissional de ponta sem gastar o valor de uma linha industrial pesada.</p>
-                <p>Evolução notável das antigas parafusadeiras com escovas da marca, ela salta para um motor brushless de 65 Nm de torque real.</p>
-                <p>O número coloca a DCD7781 à frente das concorrentes diretas de preço, tracionando com facilidade parafusos de 6 a 8 mm em madeira densa e perfurando perfis de aço sem engasgos.</p>
-                <p>O kit comercial da versão D2 é o grande diferencial: sai da caixa com duas baterias de 2,0 Ah, carregador rápido e maleta resistente.</p>
-                <p>Com apenas 1,3 kg no corpo, é leve para uso contínuo em instalações elétricas e coberturas metálicas.</p>
-                <p>Alinhe a expectativa na caixa de marchas: diferente da DCD996, ela conta com duas velocidades mecânicas em vez de três, limitando um pouco ajustes intermediários finos.</p>
-                <p>Para 90% dos instaladores e empreiteiras, entrega robustez sem pesar no caixa.</p>
-              </div>
-
-            <AffiliateCard id="parafusadeira-dewalt-dcd7781d2" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Kit completo de fábrica com duas baterias de 2,0 Ah e maleta reforçada.</li>
-                    <li>Motor brushless com torque impressionante de 65 Nm, líder em sua faixa de preço.</li>
-                    <li>Excelente relação entre leveza corporal e capacidade de perfuração com impacto.</li>
-                    <li>Rede autorizada ampla e facilidade incontestável de peças de reposição.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Possui duas marchas mecânicas, sem velocidade intermediária para ajustes de precisão.</li>
-                    <li>Não substitui ferramentas de alto impacto contínuo em brocas de alvenaria acima de 13 mm.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
-
-          <BunnerDoMeio />
-
-          <section id="stanley-scd711c1k" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                Parafusadeira de Impacto Stanley SCD711C1K-BR
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/blog/melhores-marcas-de-furadeira/Furadeira e Parafusadeira de Impacto Stanley 20V – SCD711C1K.webp" 
-                alt="Parafusadeira de Impacto Stanley SCD711C1K 20V com mandril metálico e design compacto" 
-                title="Parafusadeira de Impacto Stanley SCD711C1K 20V com mandril metálico e design compacto"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>data:image/svg+xml,%3Csvg%20xmlns=</p>
-                <p>Para o profissional que quer fugir de marcas genéricas com um orçamento rígido para a equipe, a Stanley SCD711C1K-BR cumpre com honestidade o que promete.</p>
-                <p>Entregando 50 Nm de torque sustentado e percussão de 25.500 IPM, é muito competente para reformas residenciais, montagem de drywall e manutenção predial.</p>
-                <p>Seu mandril metálico de aperto rápido de 13 mm prende com firmeza, evitando que a broca gire em falso ao encontrar ferragens na alvenaria.</p>
-                <p>Com carcaça compacta de 1,3 kg e bom revestimento emborrachado, o manuseio é firme e confortável em dias quentes.</p>
-                <p>O alerta fica para a composição do kit: o modelo costuma vir com apenas uma bateria de 1,5 Ah ou 2,0 Ah.</p>
-                <p>Em ritmo acelerado de obra, você enfrentará pausas forçadas de recarga se não adquirir uma segunda unidade.</p>
-                <p>É uma opção pragmática: entrega confiabilidade mecânica pagando um valor justo, desde que você planeje seu ciclo de energia.</p>
-              </div>
-
-            <AffiliateCard id="Furadeira e Parafusadeira Stanley SCD711C1K" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>50 Nm de torque com excelente tração em madeiras e perfis metálicos finos.</li>
-                    <li>Mandril inteiramente metálico de 13 mm com ótima retenção de bits e brocas.</li>
-                    <li>Empunhadura ergonômica com bom isolamento vibratório.</li>
-                    <li>Ótimo custo de aquisição para uma marca tradicional do grupo Stanley Black & Decker.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>O kit básico inclui apenas uma bateria, criando gargalos de produtividade em obras corridas.</li>
-                    <li>Menor tolerância a abusos térmicos prolongados comparada às linhas pesadas de DeWalt e Makita.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
-
-          <section id="hanabi-nw-6003" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                Hanabi NW-6003, para entrar no profissional gastando menos
-              </h3>
-            <div className="w-full flex justify-center mb-8">
-               <img 
-                src="/images/blog/melhor-parafusadeira/Hanabi NW-6003.webp" 
-                alt="Parafusadeira Hanabi NW-6003 com duas baterias de 4.0Ah e motor brushless barata" 
-                title="Parafusadeira Hanabi NW-6003 com duas baterias de 4.0Ah e motor brushless barata"
-                className="max-h-80 object-contain mix-blend-multiply" 
-                width="800" height="533" 
-                loading="lazy" />
-            </div>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-                <p>A Hanabi NW-6003 é uma alternativa para prestadores de serviço e iniciantes que buscam a eficiência do motor sem escovas (brushless) sem desembolsar o valor das marcas tradicionais.</p>
-                <p>Com torque declarado na faixa de 70 Nm e um pacote agressivo contendo duas baterias de alta capacidade (rotuladas como 4,0 Ah), chama atenção de quem precisa de autonomia imediata sem estourar o orçamento da oficina.</p>
-                <p>Possui seletor com três funções (parafusar, furar e impacto) e mandril de 13 mm, garantindo agilidade no dia a dia.</p>
-                <p>Como especialista de chão de obra, meu papel é alinhar a realidade técnica: marcas importadas sem histórico fabril operam com métricas de torque em condições ideais de bancada; na prática, os 70 Nm comportam-se próximos a uma máquina intermediária de 45 a 50 Nm.</p>
-                <p>Outro fator decisivo é o pós-venda: peças de reposição e assistência autorizada são escassas no Brasil se comparadas à rede de Bosch ou DeWalt.</p>
-                <p>Se sua demanda diária for moderada e você tem ciência dessas limitações, ela serve como porta de entrada econômica para a tecnologia sem escovas.</p>
-              </div>
-
-            <AffiliateCard id="Hanabi NW-6003" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-100">
-                <h4 className="font-bold text-green-800 mb-4 flex items-center gap-2"><Check size={20} /> Prós</h4>
-                <ul className="space-y-2 text-green-700 text-sm list-disc list-inside">
-                    <li>Preço imbatível considerando a entrega de motor brushless com kit de duas baterias.</li>
-                    <li>Boa autonomia geral para serviços de montagem, furações leves e marcenaria.</li>
-                    <li>Mandril de 13 mm e seletor rápido de três modos funcionais.</li>
-                    <li>Excelente opção para equipes auxiliares ou como segunda máquina de apoio na obra.</li>
-                  </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-100">
-                <h4 className="font-bold text-red-800 mb-4 flex items-center gap-2"><X size={20} /> Contras</h4>
-                <ul className="space-y-2 text-red-700 text-sm list-disc list-inside">
-                    <li>Torque real em regime severo fica abaixo das especificações nominais da embalagem.</li>
-                    <li>Assistência técnica e disponibilidade de peças de reposição muito restritas no mercado nacional.</li>
-                  </ul>
-              </div>
-            </div>
-          </section>
+        {/* Reviews 5 a 7 */}
+        <div className="space-y-16 my-16">
+          {reviewsPart2.map((item) => (
+            <ProductReviewBlock key={item.id} item={item} />
+          ))}
         </div>
 
-        <section className="mt-20 pt-12 border-t border-gray-200">
-          
-          
-          
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">O que é uma parafusadeira profissional e o que muda para o uso pesado</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>Uma parafusadeira profissional de verdade não se define por adesivos ou cor de carcaça, mas pela robustez projetada para aguentar ciclos de trabalho com mais de 80% de exigência sem sofrer colapso térmico.</p>
-            <p>Em canteiros pesados, a ferramenta enfrenta poeira de cimento abrasiva, variações de temperatura, vibração contínua e quedas de andaimes.</p>
-            <p>Máquinas residenciais utilizam engrenagens de nylon, buchas simples e fios de enrolamento fino que superaquecem e queimam a fiação após 15 minutos de aperto contínuo.</p>
-            <p>A diferença prática reside na resiliência mecânica: parafusadeiras profissionais contam com caixas de redução forjadas em aço sinterizado, rolamentos duplos para zerar folgas no mandril e placas eletrônicas resinadas contra poeira condutiva e umidade.</p>
-            <p>Elas sustentam rotação mesmo quando o parafuso encontra nós de madeira densa ou ferragens secundárias, sem cortar corrente por superaquecimento a todo instante.</p>
-            <p>Tratar a ferramenta como ativo de produção exige entender que o padrão profissional impede atrasos e reclamações de prazos do cliente.</p>
+        {/* Cross-Sell Estratégico */}
+        <section className="my-16 p-6 md:p-8 bg-gradient-to-br from-yellow-50 to-orange-50/70 rounded-2xl border-2 border-[#FFD700]/50 shadow-sm">
+          <div className="flex items-center gap-3 mb-3">
+            <ShoppingBag className="text-[#854d0e]" />
+            <h2 className="text-2xl font-bold text-[#1a1a1a]">
+              Acessórios Que Suportam Torque Profissional
+            </h2>
           </div>
+          <p className="text-gray-700 mb-6 text-sm sm:text-base">
+            De nada adianta ter 65 Nm a 70 Nm no mandril se as pontas espanam na primeira viga; reforce sua maleta com{' '}
+            <a href="/melhor-bits-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+              melhores bits para parafusadeira
+            </a>{' '}
+            e{' '}
+            <a href="/melhor-broca-para-concreto/" className="text-[#854d0e] font-semibold hover:underline">
+              melhores brocas para concreto
+            </a>
+            .
+          </p>
 
-          <div className="w-full flex justify-center my-8">
-            <img 
-              src="/images/blog/melhor-parafusadeira/parafusadeira-profissional-obra.webp" 
-              alt="Profissional da construção operando uma parafusadeira e furadeira de impacto em uma parede de concreto" 
-              title="Parafusadeira profissional em uso pesado no canteiro de obras"
-              className="max-h-[500px] object-cover rounded-xl shadow-md w-full" 
-              width="800" height="533" 
-              loading="lazy" 
-            />
+          <div className="grid sm:grid-cols-3 gap-4">
+            {Object.values(crossSellProducts).map((item) => (
+              <div key={item.name} className="bg-white p-4 rounded-xl border border-gray-200 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span className="inline-block bg-yellow-100 text-[#713f12] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3">
+                    {item.tag}
+                  </span>
+                  <div className="h-28 flex items-center justify-center bg-gray-50 rounded-lg mb-3 p-2">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={120}
+                      height={120}
+                      loading="lazy"
+                      className="max-h-full object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <h3 className="font-bold text-[#1a1a1a] text-sm mb-1.5">{item.name}</h3>
+                  <p className="text-xs text-gray-600 leading-relaxed mb-4">{item.description}</p>
+                </div>
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="block text-center bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-xs py-2.5 px-3 rounded-lg transition-colors"
+                >
+                  Ver Oferta
+                </a>
+              </div>
+            ))}
           </div>
+        </section>
 
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">Qual a Diferença entre Parafusadeira e Parafusadeira de Impacto?</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>Confundir uma parafusadeira comum com uma de impacto gera prejuízos diários e dores articulares.</p>
-            <p>Existem dois mecanismos distintos no mercado que você precisa dominar:</p>
-            <p>A furadeira e parafusadeira com impacto para alvenaria aplica golpes axiais (socos lineares na direção da ponta da broca).</p>
-            <p>O movimento quebra a resistência do tijolo ou reboco enquanto a broca gira, permitindo perfurar a parede com ponta de vídea.</p>
-            <p>Ao mudar para o modo de parafusar, esse mecanismo desengata totalmente, e ela trabalha por rotação contínua controlada pelo anel de torque mecânico.</p>
-            <p>Já a chave ou parafusadeira de impacto tangencial (com encaixe sextavado de 1/4" em vez de mandril com castanhas) opera diferente: gera impactos rotacionais.</p>
-            <p>Um martelo interno golpeia a bigorna lateralmente centenas de vezes por minuto, multiplicando a torção sem transferir o tranco para o braço do operador.</p>
-            <p>Enquanto a parafusadeira comum tenta torcer seu pulso ao travar um parafuso comprido, a de impacto rotacional crava fixadores de 150 mm sem esforço muscular.</p>
-            <p>Usar o modelo errado sobrecarrega rolamentos e causa cansaço prematuro.</p>
-          </div>
-
-          <div className="overflow-x-auto my-8">
-            <table className="min-w-full border-collapse border border-gray-200 shadow-sm rounded-lg overflow-hidden text-left text-sm md:text-base">
-              <thead className="bg-gray-100 text-gray-800">
-                <tr>
-                  <th className="p-3 border-b whitespace-nowrap">Mecanismo</th>
-                  <th className="p-3 border-b min-w-[200px]">Ação Prática</th>
-                  <th className="p-3 border-b min-w-[200px]">Uso Ideal</th>
-                </tr>
-              </thead>
-              <tbody className="bg-white">
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-medium text-blue-700">Impacto Axial (Furadeira)</td>
-                  <td className="p-3 border-b">Socos lineares contra a parede (como um martelo)</td>
-                  <td className="p-3 border-b">Furar tijolo, reboco e concreto maciço com broca de vídea</td>
-                </tr>
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-medium text-green-700">Impacto Tangencial (Chave)</td>
-                  <td className="p-3 border-b">Golpes rotacionais laterais na bigorna</td>
-                  <td className="p-3 border-b">Cravar parafusos grossos (ex: 150 mm) em madeira sem esforço</td>
-                </tr>
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-medium text-orange-700">Sem Impacto (Parafusar)</td>
-                  <td className="p-3 border-b">Rotação contínua e suave</td>
-                  <td className="p-3 border-b">Montagem de móveis, drywall e superfícies delicadas</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">Como escolher a melhor parafusadeira de impacto para seu trabalho</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>Escolher a máquina certa para a bancada vai além de copiar a ferramenta do colega ou confiar cegamente no catálogo da embalagem.</p>
-            <p>O sucesso da compra está na harmonia entre a engenharia do equipamento e o tipo exato de esforço que a rotina exige.</p>
-            <p>Avaliar cada especificação com olhar prático de canteiro evita pagar por recursos inúteis ou adquirir uma máquina fraca que quebra rápido.</p>
-            <p>A seguir, detalho os critérios indispensáveis que avalio antes de colocar qualquer ferramenta em operação real.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Comece pelo material, não pelo preço</h3>
-            <p>O erro mais comum de iniciantes é basear a compra no valor que cabe na carteira na hora, ignorando os materiais que a máquina enfrentará no dia a dia.</p>
-            <p>Se sua rotina envolve perfis de drywall, gabinetes de MDF ou painéis de madeira macia, priorizar ferramentas pesadas de alto impacto é comprar dor nos ombros; o serviço pede leveza, gatilho sensível e embreagem precisa (como a linha 12V ou 18V compacta da Bosch).</p>
-            <p>Se a meta é fixar telhas sanduíche com autobrocantes em vigas de aço ou furar concreto estrutural para buchas de ancoragem, economizar na ferramenta traz prejuízo certo: você precisará de uma máquina pesada com torque alto e caixa de metal (padrão DeWalt DCD996).</p>
-            <p>Dimensionar a ferramenta pelo material poupa dinheiro, tempo e preserva suas articulações.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">18V ou 20V MAX não muda nada na prática</h3>
-            <p>Não caia nessa jogada clássica de marketing.</p>
-            <p>Na prática do canteiro e na física elétrica, 18V e 20V MAX são rigorosamente a mesma coisa.</p>
-            <p>Ambas utilizam exatamente 5 células de íons de lítio ligadas em série no interior da carcaça.</p>
-            <p>Cada célula entrega 3,6V sob carga operacional (tensão nominal) e atinge 4,0V recém-saída do carregador (tensão de pico sem carga).</p>
-            <p>A matemática é exata:</p>
-            <p>5 células x 3,6V = 18V Nominal (utilizada por Bosch, Makita e Milwaukee).</p>
-            <p>5 células x 4,0V = 20V Máximo (estratégia agressiva adotada pela DeWalt para sugerir mais força na prateleira).</p>
-            <p>Assim que o gatilho é puxado e o furo começa sob carga real, a tensão de qualquer bateria "20V MAX" cai para os mesmos 18V de trabalho.</p>
-            <p>Pare de perder tempo comparando esses números.</p>
-            <p>O que define a força real de uma ferramenta é a densidade das células, a qualidade do enrolamento do motor e a eletrônica que sustenta a amperagem.</p>
-          </div>
-
-          <div className="overflow-x-auto my-8">
-            <table className="min-w-full border-collapse border border-gray-200 shadow-sm rounded-lg overflow-hidden text-left text-sm md:text-base">
-              <thead className="bg-gray-100 text-gray-800">
-                <tr>
-                  <th className="p-3 border-b whitespace-nowrap">Sistema (Bateria)</th>
-                  <th className="p-3 border-b min-w-[200px]">Cálculo de Células</th>
-                  <th className="p-3 border-b min-w-[200px]">Tensão Entregue (Trabalho Real)</th>
-                </tr>
-              </thead>
-              <tbody className="bg-white">
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-medium">18V Nominal (Bosch/Makita)</td>
-                  <td className="p-3 border-b">5 células × 3,6V (nominal)</td>
-                  <td className="p-3 border-b font-bold text-green-700">18 Volts</td>
-                </tr>
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-medium">20V MAX (DeWalt)</td>
-                  <td className="p-3 border-b">5 células × 4,0V (pico recém-carregada)</td>
-                  <td className="p-3 border-b font-bold text-green-700">18 Volts</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Motor brushless quase não é opcional no profissional</h3>
-            <p>Se você trabalha profissionalmente e cobra por produção, insistir em ferramentas com escovas de carvão hoje em dia é um atraso técnico.</p>
-            <p>O motor brushless (sem escovas) não é luxo: é um divisor de águas.</p>
-            <p>Sem o atrito das escovas contra o comutador, a máquina deixa de gerar centelhas, dissipa até 40% menos calor e converte quase toda a energia da bateria em torque mecânico direto.</p>
-            <p>Na prática das obras, o ganho é triplo: a bateria rende até 50% mais furos por carga, o motor trabalha frio em regimes severos e elimina-se a manutenção de abrir a carcaça para trocar carvão desgastado.</p>
-            <p>Todas as máquinas profissionais de ponta que indico utilizam tecnologia sem escovas; abrir mão disso para economizar no investimento inicial é assumir o risco de paradas forçadas.</p>
-          </div>
-
-          <div className="w-full flex justify-center my-8">
-            <img 
-              src="/images/blog/melhor-parafusadeira/motor-brushless-parafusadeira.webp" 
-              alt="Close-up de alta tecnologia detalhando as bobinas de cobre de um motor brushless para ferramenta elétrica" 
-              title="Motor Brushless (sem escovas) proporciona maior autonomia e menor temperatura"
-              className="max-h-[500px] object-cover rounded-xl shadow-md w-full" 
-              width="800" height="533" 
-              loading="lazy" 
-            />
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Torque e velocidades, o que olhar de verdade</h3>
-            <p>O torque — medido em Newton-metros (Nm) — representa a força de torção que a ferramenta aplica no parafuso ou broca.</p>
-            <p>Para trabalhos leves e médios (marcenaria, drywall e manutenção predial), máquinas de 30 a 50 Nm sobram.</p>
-            <p>Para serviços pesados (estruturas metálicas, madeiramento bruto e alvenaria pesada), busque modelos acima de 60 Nm.</p>
-            <p>Desconfie de marcas importadas genéricas que prometem números milagrosos como "100 Nm" em máquinas compactas: em teste real de bancada, a força cai pela metade.</p>
-            <p>Além da força bruta, o controle é o que diferencia o profissional experiente.</p>
-            <p>Prefira ferramentas com seletor de 2 ou 3 velocidades mecânicas.</p>
-            <p>A marcha baixa (baixa rotação e alto torque) é a marcha de força, essencial para tracionar parafusos grossos e serras-copo sem superaquecer o motor.</p>
-            <p>A marcha alta garante furações rápidas e limpas em perfis finos e madeira macia.</p>
-            <p>Ter controle total evita cabeças de parafusos espanadas e peças destruídas.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Para Garantir Mais Eficiência, Prefira Modelos com 20000 IPM ou Mais</h3>
-            <p>Ao avaliar uma parafusadeira com função impacto para alvenaria, o índice de IPM (Impactos por Minuto) determina a rapidez da sua entrega em paredes e blocos.</p>
-            <p>Enquanto o torque gira a broca, o IPM mede a quantidade de golpes lineares que o mecanismo desfere contra a superfície a cada minuto.</p>
-            <p>Se você perfura tijolo maciço, reboco ou blocos de vedação no dia a dia, modelos abaixo de 20.000 IPM tornam o serviço lento, forçando você a empurrar a máquina — o que superaquece a carcaça e desgasta a ponta de vídea da broca.</p>
-            <p>Equipamentos acima de 20.000 IPM (chegando a quase 40.000 IPM em modelos pesados como a DCD996) pulverizam o material rapidamente, permitindo que a broca avance sem tranco e com muito menos esforço braçal.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Modelos com Bateria de Lítio Carregam Mais Rapidamente</h3>
-            <p>Quem trabalhou com as antigas baterias de Níquel-Cádmio (NiCd) lembra das ferramentas pesadas que demoravam horas na tomada e sofriam com o "efeito memória" — se carregadas antes do fim, a célula viciava e perdia capacidade útil.</p>
-            <p>A consolidação do Íon de Lítio (Li-Ion) mudou totalmente esse cenário no canteiro.</p>
-            <p>As células modernas de lítio não têm efeito memória: você pode abastecer a ferramenta no intervalo do almoço sem risco de estragar o pack.</p>
-            <p>Elas contam com sensores que controlam a temperatura interna, permitindo recargas rápidas (de 35 a 50 minutos para baterias de 2,0 Ah a 4,0 Ah em bases ventiladas) sem degradar a vida útil.</p>
-            <p>Além disso, sustentam corrente constante até o final da carga, sem aquela queda lenta de força típica das baterias antigas.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Mandril de Aperto Rápido É Ideal Para Quem Pretende Usar Vários Tipos de Brocas</h3>
-            <p>No ritmo corrido de uma obra, perder tempo procurando chave de mandril dentro da bolsa ou no meio do entulho prejudica o fluxo de trabalho.</p>
-            <p>O mandril de aperto rápido (keyless) trouxe agilidade real: basta segurar a bucha externa e acionar a ferramenta (ou girar manualmente) para travar pontas, brocas e escareadores em poucos segundos.</p>
-            <p>Para uso profissional intenso, a regra de ouro é optar por mandris com capacidade de até 13 mm (1/2") com bucha de aço ou metal sinterizado, fugindo dos modelos plásticos de 10 mm (3/8").</p>
-            <p>O mandril metálico suporta batidas acidentais contra cantos de parede, possui castanhas internas de alta pressão que travam a haste da broca sem deixá-la rodar em falso sob carga pesada e aguenta a vibração de impacto contínua sem travar a rosca.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Opções Que Possuem Luz LED Proporcionam Maior Precisão Durante o Uso</h3>
-            <p>Parece um detalhe secundário nos folhetos, mas trabalhar no canteiro real quase sempre significa atuar sem iluminação ideal: dentro de quadros elétricos, interiores de gabinetes, forros de gesso ou no fim da tarde.</p>
-            <p>O LED embutido na ferramenta elimina a necessidade de segurar uma lanterna com a boca ou ocupar um ajudante só para iluminar a área.</p>
-            <p>Observe onde o LED está instalado: posições abaixo do mandril costumam projetar sombra em cima da fenda do parafuso.</p>
-            <p>Ferramentas profissionais modernas posicionam a iluminação na base da bateria ou ao redor do mandril (sistema de anel de 3 pontos).</p>
-            <p>Isso projeta um cone de luz direto sobre o fixador, permitindo encaixar a ponta do bit com precisão e evitando furos tortos e parafusos espanados.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Ferramenta avulsa ou kit, confira antes de comparar preço</h3>
-            <p>Uma das maiores armadilhas em compras online ocorre quando o profissional encontra uma ferramenta topo de linha com preço muito abaixo do normal e compra sem ler o anúncio.</p>
-            <p>Quase sempre trata-se da versão "Tool Only" (ou "Solo"): vem apenas o corpo da máquina dentro de uma caixa de papelão, sem bateria, carregador ou maleta.</p>
-            <p>Se você já possui outros equipamentos da mesma marca e voltagem, comprar a máquina avulsa é a forma mais inteligente de economizar.</p>
-            <p>Se estiver montando seu primeiro setup ou migrando de marca, receber apenas o corpo nu deixará a máquina parada até você gastar um valor alto comprando bateria e carregador avulsos.</p>
-            <p>Antes de fechar o pedido, confira a descrição do produto: certifique-se de que o código identifique o kit completo (como terminações D2, P2 ou kits com maleta e baterias inclusas).</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Escolha Parafusadeira de Impacto com Bateria Extra para Não Ficar na Mão</h3>
-            <p>Tempo é dinheiro no canteiro, e nada atrasa mais uma obra do que operários parados esperando uma bateria carregar na tomada.</p>
-            <p>Comprar kits que já acompanham duas baterias de fábrica é uma regra elementar de logística profissional.</p>
-            <p>Enquanto você trabalha com a primeira bateria na ferramenta, a reserva descansa no carregador rápido da bancada.</p>
-            <p>Quando o marcador indicar carga baixa, basta alternar os packs e seguir o trabalho sem interrupções.</p>
-            <p>Comprar a segunda bateria dentro do kit original de fábrica chega a ser 50% mais barato do que adquiri-la avulsa no pós-venda.</p>
-            <p>Ter redundância de energia blinda o seu cronograma contra imprevistos operacionais.</p>
-          </div>
-
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">Bosch, DeWalt ou Makita para uso profissional</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>A disputa histórica entre as três maiores fabricantes reflete filosofias industriais distintas — e se você está em dúvida sobre <a href="/qual-a-melhor-parafusadeira-bosch-ou-dewalt/" className="text-blue-600 font-medium hover:underline">qual a melhor parafusadeira bosch ou dewalt</a>, vale entender onde cada engenharia entrega mais na prática do canteiro.</p>
-            <p>Compreender essas diferenças ajuda a escolher a máquina ideal para o seu perfil:</p>
-            <p>Bosch: O equilíbrio da engenharia alemã.</p>
-            <p>Destaca-se pela proteção eletrônica (ECP/EMP) contra queima por sobrecarga, eletrônica refinada e mandris de precisão.</p>
-            <p>É a favorita de montadores industriais, marceneiros e profissionais de manutenção que precisam de robustez com controle fino de aperto.</p>
-            <p>DeWalt: O padrão americano de força bruta e tração de canteiro.</p>
-            <p>Famosa por engrenagens pesadas, carcaças resistentes a quedas severas no piso de obra e números de torque que lideram testes de bancada.</p>
-            <p>Aguenta o tranco pesado de pedreiros, instaladores de estruturas metálicas e furações difíceis.</p>
-            <p>Makita: O refinamento ergonômico japonês com alta vedação contra poeira fina via tecnologia XPT.</p>
-            <p>As máquinas da Makita vibram menos no braço, cansam menos em turnos longos e operam no ecossistema de baterias intercambiáveis mais completo do mercado (linha LXT 18V), com vasta rede autorizada no Brasil.</p>
-            <p>Para demandas de linhas industriais automotivas de ciclo ininterrupto, a americana Milwaukee desponta como alternativa de ultra-torque.</p>
-            <p>Para a rotina do mercado profissional brasileiro, escolher Bosch, DeWalt ou Makita garante ferramentas com tração comprovada e ampla reposição de peças.</p>
-          </div>
-
-          <div className="overflow-x-auto my-8">
-            <table className="min-w-full border-collapse border border-gray-200 shadow-sm rounded-lg overflow-hidden text-left text-sm md:text-base">
-              <thead className="bg-gray-100 text-gray-800">
-                <tr>
-                  <th className="p-3 border-b whitespace-nowrap">Marca</th>
-                  <th className="p-3 border-b min-w-[200px]">Vantagem Principal</th>
-                  <th className="p-3 border-b min-w-[200px]">Perfil Ideal do Operador</th>
-                </tr>
-              </thead>
-              <tbody className="bg-white">
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-bold text-blue-800">Bosch</td>
-                  <td className="p-3 border-b">Proteção eletrônica e precisão fina (ECP/EMP)</td>
-                  <td className="p-3 border-b">Marceneiros, instaladores e montadores industriais</td>
-                </tr>
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-bold text-yellow-700">DeWalt</td>
-                  <td className="p-3 border-b">Força bruta, engrenagens pesadas e tração líder</td>
-                  <td className="p-3 border-b">Pedreiros, canteiro pesado e estruturas metálicas</td>
-                </tr>
-                <tr className="hover:bg-gray-50">
-                  <td className="p-3 border-b font-bold text-teal-700">Makita</td>
-                  <td className="p-3 border-b">Ergonomia refinada e vedação antipoeira (XPT)</td>
-                  <td className="p-3 border-b">Eletricistas e jornadas super longas sem fadiga</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">Os erros que fazem o profissional se arrepender da compra</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>O arrependimento após investir pesado em uma ferramenta surge do descompasso entre a expectativa do profissional e a real proposta mecânica do modelo.</p>
-            <p>O erro mais grave é comprar ferramentas da linha residencial ou versões compactas de 12V atraído pelo valor baixo e tentar colocá-las para misturar argamassa ou perfurar vigas com brocas chatas de 25 mm: o resultado é o motor torrado e dentes de engrenagem destruídos em semanas.</p>
-            <p>Outro equívoco comum é confiar em marcas genéricas de marketplace que estampam números fictícios como "baterias de 48V" ou "torque de 120 Nm" a preços irrisórios; são produtos sem controle de qualidade, com baterias que degradam rápido e peças internas frágeis.</p>
-            <p>Basear a decisão em dados técnicos comprovados em bancada é o que protege o seu dinheiro.</p>
-          </div>
-
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">Quando uma parafusadeira profissional não é a escolha certa</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>Investir em uma parafusadeira de impacto profissional pesada sem ter demanda que justifique a despesa imobiliza capital de trabalho desnecessariamente.</p>
-            <p>Se sua rotina se resume a reparos eventuais, pendurar quadros ou montar um móvel simples por semestre, uma parafusadeira compacta de 12V cumpre o papel com perfeição, pesando menos e custando uma fração do valor.</p>
-            <p>No canteiro de obras, o operador precisa entender o limite mecânico do equipamento: se o trabalho diário envolve furar vigas de concreto maciço usinado com brocas de 12 a 16 mm, nenhuma furadeira portátil — nem a DeWalt DCD996 ou a Bosch GSB 18V-50 — substitui a ação pneumática de um martelete eletropneumático SDS-Plus.</p>
-            <p>A parafusadeira profissional reina na versatilidade intermediária; forçá-la como perfurador pesado de concreto quebra mandris e queima o motor.</p>
-          </div>
-
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 mt-12">Dúvidas antes de escolher sua parafusadeira profissional</h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>Antes de emitir a nota fiscal, confirme se as variáveis práticas da máquina atendem às demandas reais da sua equipe.</p>
-            <p>Para te dar a segurança de quem analisa essas máquinas desmontadas sob carga extrema há mais de uma década, reuni respostas diretas para as dúvidas mais comuns do setor.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Qual a parafusadeira mais forte desta lista?</h3>
-            <p>A DeWalt DCD996 é a campeã incontestável de força bruta da seleção.</p>
-            <p>Seus 820 UWO de motor, caixa de 3 velocidades mecânicas e 38.250 impactos por minuto permitem realizar tarefas pesadas que fariam parafusadeiras intermediárias soltar fumaça.</p>
-            <p>Contudo, força máxima nem sempre é a escolha ideal para todo serviço: usar uma máquina de 2,1 kg para fixações leves causa estafa muscular precoce e quebra parafusos pequenos.</p>
-            <p>A melhor ferramenta para a bancada é aquela que entrega torque suficiente para o trabalho com folga, sem exigir esforço físico desnecessário do operador.</p>
-          </div>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mt-8">
-            <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Parafusadeira profissional precisa ser brushless?</h3>
-            <p>Sim.</p>
-            <p>Atualmente, escolher uma máquina profissional sem motor brushless é um erro técnico e financeiro.</p>
-            <p>Sem escovas de carvão, a ferramenta trabalha sem atrito interno, dissipa muito menos calor, rende até 50% mais furos por carga e elimina manutenções preventivas de troca de escovas.</p>
-            <p>No ambiente de trabalho pesado, onde produtividade e confiabilidade garantem o retorno do investimento, o motor brushless tornou-se o padrão obrigatório.</p>
-          </div>
-
-        
-          <div className="mt-12 p-8 bg-gray-50 border-t-4 border-[#FFD700] rounded-lg shadow-sm">
-            <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4">Conclusão: O Que Realmente Importa na Hora da Compra</h2>
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>Ao longo da nossa análise, ficou claro que investir em uma <strong>parafusadeira profissional</strong> não se trata de comprar a máquina com o maior número impresso na caixa, mas sim de encontrar o equilíbrio perfeito entre a exigência do seu serviço e o peso que o seu braço consegue sustentar.</p>
-              <p>O motor <strong>brushless</strong> já deixou de ser um artigo de luxo e se tornou o padrão absoluto da indústria para quem busca durabilidade térmica e autonomia.</p>
-              <p>Se a sua rotina exige fixações brutas em madeiramento pesado e perfuração constante em concreto usinado, modelos robustos como a DeWalt DCD996 vão garantir a tração. Por outro lado, para instalações de painéis, montagem de drywall e marcenaria contínua, uma ferramenta equilibrada como a Bosch GSB 18V-50 vai salvar suas articulações no fim do expediente.</p>
-              <p>Analise a sua demanda diária real, dimensione a ferramenta pela categoria de material que você mais enfrenta e faça um investimento definitivo para sua caixa de ferramentas.</p>
+        {/* Guia Técnico Profissional */}
+        <section className="space-y-12 text-gray-700 mb-16">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              O Que Muda em Uma Parafusadeira Profissional Para Obra
+            </h2>
+            <div className="my-6 flex justify-center bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/melhor-parafusadeira/parafusadeira-profissional-obra.webp"
+                alt="Parafusadeira de impacto profissional operando em canteiro de obra"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
+            </div>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Enquanto máquinas residenciais usam engrenagens plásticas sujeitas a superaquecimento em séries longas, modelos profissionais adotam caixas de redução em aço, rolamentos reforçados e placas eletrônicas resinadas contra poeira abrasiva.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Também vale separar dois mecanismos confundidos com frequência: o impacto axial da furadeira golpeia frontalmente para vencer alvenaria com vídea, enquanto o impacto tangencial das chaves de impacto aplica golpes rotacionais para cravar parafusos longos sem torcer o punho.
+            </p>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm mt-6">
+              <table className="w-full border-collapse text-sm text-left">
+                <thead className="bg-gray-50 text-gray-800 text-xs uppercase font-bold border-b border-gray-200">
+                  <tr>
+                    <th className="p-3.5">Tecnologia</th>
+                    <th className="p-3.5">Dinâmica</th>
+                    <th className="p-3.5">Aplicação Certa</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-100">
+                    <th className="p-3.5 font-bold text-[#1a1a1a]">Impacto Axial (Furadeira)</th>
+                    <td className="p-3.5">Percussão frontal no eixo</td>
+                    <td className="p-3.5">Alvenaria, tijolo e concreto com broca de vídea</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <th className="p-3.5 font-bold text-[#1a1a1a]">Impacto Tangencial (Chave)</th>
+                    <td className="p-3.5">Golpes rotacionais laterais</td>
+                    <td className="p-3.5">Parafusos longos e estruturais sem tranco no pulso</td>
+                  </tr>
+                  <tr>
+                    <th className="p-3.5 font-bold text-[#1a1a1a]">Rotação Direta (Embreagem)</th>
+                    <td className="p-3.5">Torque controlado sem golpe</td>
+                    <td className="p-3.5">Móveis, MDF, drywall e acabamentos delicados</td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              Motor Brushless, Mito 18V vs 20V MAX e Critérios de Compra
+            </h2>
+            <div className="my-6 flex justify-center bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/melhor-parafusadeira/motor-brushless-parafusadeira.webp"
+                alt="Arquitetura interna de motor brushless sem escovas em parafusadeira"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
+            </div>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Na prática elétrica, 18V nominal (Bosch/Makita) e 20V MAX no pico sem carga (DeWalt/Stanley) usam o mesmo banco de cinco células de íons de lítio em série, estabilizando em 18V sob esforço — o ganho real vem do motor brushless, das baterias de maior amperagem, de mandris metálicos de 13 mm e de pelo menos 20.000 IPM na alvenaria.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Sempre avalie se o anúncio traz o kit com duas baterias e carregador (siglas como D2) em vez do corpo nu (Tool Only), mire acima de 60 Nm para estruturas pesadas e regule a embreagem conforme orientamos em{' '}
+              <a href="/qual-o-melhor-torque-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                torque para parafusadeira
+              </a>
+              .
+            </p>
+          </div>
+
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              Bosch, DeWalt ou Makita: Qual Combina com Seu Estilo?
+            </h2>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              A Bosch se destaca pela eletrônica ECP/EMP e precisão em marcenaria fina, a DeWalt foca robustez mecânica de obra pesada e a Makita lidera em vedação XPT e ergonomia de jornada inteira — confira detalhes no comparativo{' '}
+              <a href="/qual-a-melhor-parafusadeira-bosch-ou-dewalt/" className="text-[#854d0e] font-semibold hover:underline">
+                Bosch ou DeWalt
+              </a>
+              .
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Evite apenas comprar máquina industrial pesada de 2,1 kg para montagens leves em casa ou forçar uma parafusadeira 20V tentando substituir um martelete SDS em concreto usinado contínuo.
+            </p>
+          </div>
+
+          {/* Dica do Especialista */}
+          <div className="bg-amber-50 border-l-4 border-[#FFD700] p-6 rounded-r-xl">
+            <h3 className="font-bold text-[#1a1a1a] text-lg mb-2 flex items-center gap-2">
+              <Info className="text-[#854d0e]" /> Dica do Especialista no Canteiro
+            </h3>
+            <p className="text-gray-800 text-sm sm:text-base leading-relaxed">
+              Antes de acionar o gatilho com força máxima na marcha 1, verifique se o colar do mandril metálico de 13 mm travou com um clique completo e use marcha baixa (1) para parafusos estruturais longos, preservando os rolamentos do eixo.
+            </p>
+          </div>
+        </section>
+
+        {/* FAQ Accordion */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 flex items-center gap-2">
+            <HelpCircle className="text-[#854d0e]" /> Perguntas Frequentes Sobre Parafusadeiras Profissionais
+          </h2>
+          <div className="space-y-3">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={item.question} className="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-5 text-left font-bold text-[#1a1a1a] flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <span>{item.question}</span>
+                    {isOpen ? <ChevronUp className="shrink-0 text-[#854d0e]" /> : <ChevronDown className="shrink-0 text-gray-500" />}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 text-gray-700 text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-3">
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Conclusão */}
+        <section className="bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#FFD700] mb-5">
+            Conclusão: Qual Parafusadeira de Impacto Comprar?
+          </h2>
+          <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+            <p className="leading-relaxed">
+              Para obra pesada, serralheria e furos exigentes, a DeWalt DCD996 domina com folga graças aos 820 UWO e duas baterias de 5,0 Ah.
+            </p>
+            <p className="leading-relaxed">
+              No uso profissional versátil equilibrando peso e produtividade, a Bosch GSB 18V-50 (70 Nm) e a DeWalt DCD7781D2 (1,3 kg com duas baterias) entregam o melhor retorno, enquanto a Makita DHP485 lidera em vedação XPT e recarga de 22 minutos.
+            </p>
+            <p className="leading-relaxed">
+              Se você está montando sua primeira maleta profissional buscando custo controlado, a Bosch GSB 185-LI (com 300 acessórios) e a Stanley SCD711C1K-BR oferecem base mecânica sólida sem inflar o orçamento.
+            </p>
+          </div>
         </section>
       </div>
-    </>
+      <ExitIntentPopup />
+    </article>
   );
 };

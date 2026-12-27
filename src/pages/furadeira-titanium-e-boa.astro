@@ -1,22 +1,11 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import { FuradeiraTitaniumEBoa } from '../components/FuradeiraTitaniumEBoa';
+
+const title = "Furadeira Titanium é Boa em 2026? Análise da 21V, 12V e 500W";
+const description = "Avaliamos a furadeira Titanium nos modelos Carbon 5657 21V, Platina 12V com 300 peças e Force Plus 500W, além de alternativas como Bosch GSB 450 e Black+Decker TM500.";
 ---
 
-<Layout 
-  title="Furadeira Titanium é Boa? Vale a Pena para Uso Doméstico?"
-  description="Analisamos a furadeira e parafusadeira Titanium: torque, bateria e durabilidade. Descubra se essa marca de baixo custo realmente entrega o que promete para pequenos reparos."
->
-  <main>
-    {/* client:load garante que componentes interativos do React funcionem no Astro */}
-    <FuradeiraTitaniumEBoa client:load />
-  </main>
+<Layout title={title} description={description}>
+  <FuradeiraTitaniumEBoa client:idle />
 </Layout>
-
-<style>
-  main {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-  }
-</style>

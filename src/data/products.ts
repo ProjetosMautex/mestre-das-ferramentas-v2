@@ -24,7 +24,7 @@ export const products: Record<string, Product> = {
   },
   "furadeira e parafusadeira Makita DHP485RF1J": {
     name: "furadeira e parafusadeira Makita DHP485RF1J",
-    link: "https://meli.la/13FuGVf",
+    link: "https://meli.la/1bYbrsZ",
     image: "/images/blog/1/Parafusadeira e Furadeira de Impacto Makita ｜ DHP485RF1J.webp"
   },
   "Parafusadeira Furadeira Bosch GSB 120-LI.": {
@@ -170,7 +170,7 @@ export const products: Record<string, Product> = {
   },
   "furadeira-bosch-gsb-550-re": {
     name: "Bosch GSB 550 RE",
-    link: "https://meli.la/2zNWbaK"
+    link: "https://meli.la/2wPdbAw"
   },
   "furadeira-impacto-skil-570w": {
     name: "Furadeira de Impacto 570W – Skil",
@@ -423,11 +423,13 @@ export const products: Record<string, Product> = {
   },
   "Furadeira Makita HP1640/1": {
     name: "Furadeira Makita HP1640",
-    link: "https://meli.la/1J4QzyX"
+    link: "https://meli.la/1J4QzyX",
+    image: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-Com-Impacto-12″-_HP16401-Makita.webp"
   },
   "Furadeira Makita HP1640KX": {
     name: "Furadeira Makita HP1640KX1 (Com Maleta e Kit de Brocas)",
-    link: "https://meli.la/2iMHXEZ"
+    link: "https://meli.la/2iMHXEZ",
+    image: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp"
   },
   "Parafusadeira e Furadeira Makita HP333": {
     name: "Parafusadeira e Furadeira Makita HP333",
@@ -493,11 +495,12 @@ export const products: Record<string, Product> = {
   },
   "Parafusadeira Titanium Carbon 5657": {
     name: "Parafusadeira Titanium Carbon 5657",
-    link: "https://amzn.to/4uXe4gy"
+    link: "https://link.amazon/B00KACCI8"
   },
   "Parafusadeira e Furadeira 12V com Maleta – Titanium": {
     name: "Parafusadeira e Furadeira 12V com Maleta – Titanium",
-    link: "https://amzn.to/4bWcqEd"
+    link: "https://meli.la/2igTztV",
+    image: "/images/blog/melhores-marcas-de-furadeira/Parafusadeira e Furadeira 12V com Maleta – Titanium.webp"
   },
   "Parafusadeira Titanium 21v Impacto Brushless 2 Baterias": {
     name: "Parafusadeira Titanium 21v Impacto Brushless 2 Baterias",
@@ -505,15 +508,15 @@ export const products: Record<string, Product> = {
   },
   "Furadeira de Impacto 500W 3/8” Platina – Titanium": {
     name: "Furadeira de Impacto 500W 3/8” Platina – Titanium",
-    link: "https://meli.la/1vCzmjC"
+    link: "https://meli.la/27C1ePN"
   },
   "Furadeira de Impacto Black & Decker 500W TM-500": {
     name: "Furadeira de Impacto Black & Decker 500W TM-500",
-    link: "https://amzn.to/4uJaUww"
+    link: "https://meli.la/2DCJADC"
   },
   "Furadeira Vonder 450W FSV-450": {
     name: "Furadeira Vonder 450W FSV-450",
-    link: "https://amzn.to/4rLpHnM"
+    link: "https://meli.la/1wwEHfK"
   },
   "Parafusadeira Dwt Pbd360": {
     name: "Parafusadeira Dwt Pbd360",
@@ -732,11 +735,11 @@ export const products: Record<string, Product> = {
   },
   "Furadeira Black+Decker 560W": {
     name: "Furadeira Black+Decker 560W",
-    link: "https://amzn.to/4rWtnDs"
+    link: "https://meli.la/2DCJADC"
   },
   "Parafusadeira Stanley 20V Brushless SBD710C2K": {
     name: "Parafusadeira Stanley 20V Brushless SBD710C2K",
-    link: "https://amzn.to/4dILd9i"
+    link: "https://meli.la/2Yme3iu"
   },
   "Parafusadeira Wesco WS2558K2 Brushless 12V": {
     name: "Parafusadeira Wesco WS2558K2 Brushless 12V",
@@ -886,7 +889,7 @@ export const products: Record<string, Product> = {
   },
   "Hanabi NW-6003": {
     name: "Hanabi NW-6003",
-    link: "https://meli.la/1Fn86dh",
+    link: "https://meli.la/2bsRNpi",
     image: "/images/blog/melhor-parafusadeira/Hanabi NW-6003.webp"
   },
   "Parafusadeira Furadeira Dcd996 20v": {

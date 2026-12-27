@@ -1376,7 +1376,11 @@ export const MelhoresMarcasFuradeira: React.FC = () => {
                 Se o objetivo é equilibrar força em reformas ocasionais sem pagar preço industrial, Skil e Vonder oferecem ótimo rendimento nessa faixa intermediária.
               </p>
               <p className="leading-relaxed">
-                Já para reparos eventuais em casa, Black &amp; Decker, Mondial e Tramontina resolvem instalações leves com kits completos e investimento enxuto.
+                Já para reparos eventuais em casa, Black &amp; Decker, Mondial e Tramontina resolvem instalações leves com kits completos e investimento enxuto — além de opções de entrada como a{' '}
+                <a href="/furadeira-titanium-e-boa/" className="text-[#FFD700] font-semibold hover:underline">
+                  furadeira Titanium
+                </a>
+                .
               </p>
             </div>
           </section>

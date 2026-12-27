@@ -1,500 +1,656 @@
-import React from 'react';
-
+import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
 import { BunnerDoMeio } from './BunnerDoMeio';
-import { AuthorSeverinoTorquato } from './AuthorSeverinoTorquato';
 import { ExitIntentPopup } from './ExitIntentPopup';
-import { products, type ProductId } from '../data/products';
-const Check = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="20 6 9 17 4 12"></polyline></svg>);
-const X = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>);
-const Info = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>);
-const ArrowRight = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>);
-const ChevronDown = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="6 9 12 15 18 9"></polyline></svg>);
-const ChevronUp = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><polyline points="18 15 12 9 6 15"></polyline></svg>);
-const HelpCircle = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>);
+
+interface ShowcaseItem {
+  id: string;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    id: 'gsr-1000-smart',
+    productId: 'parafusadeira-bosch-gsr-1000',
+    shortName: 'Bosch GSR 1000 Smart 12V',
+    category: 'Móveis e Reparos Domésticos (0,9 kg)',
+    score: '9.3',
+    thumbImage: '/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Bosch GSR 1000-thumb.webp',
+  },
+];
+
+const comparativeSpecs = [
+  { param: 'Alimentação Elétrica', detail: '12V (Bateria embutida de íons de lítio, 1,5 Ah)' },
+  { param: 'Força de Aperto', detail: '15 Nm (calibrada para materiais macios e MDF)' },
+  { param: 'Velocidade de Giro', detail: '0 – 700 RPM com controle eletrônico no gatilho' },
+  { param: 'Sistema de Encaixe', detail: 'Mandril de aperto rápido de 1/4" (6 mm)' },
+  { param: 'Massa Total', detail: 'Aproximadamente 0,9 kg' },
+  { param: 'Capacidade de Impacto', detail: 'Não possui (foco exclusivo em móveis, não alvenaria)' },
+  { param: 'Recarga e Extras', detail: 'Carregador bivolt (~60 min), LED integrado e indicador de carga' },
+];
+
+const crossSellProducts = {
+  kitBits25: {
+    name: 'Bosch Kit Mini X-Line 25 Pontas',
+    tag: 'Ideal Para Encaixe 6 mm',
+    description:
+      'Pontas curtas tratadas e extensor magnético perfeitos para o mandril de 1/4" da GSR 1000 Smart sem espanar fendas.',
+    link: products['BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400']?.link || '#',
+    image: '/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp',
+  },
+  kitTitanio103: {
+    name: 'Kit Maleta Titânio 103 Peças Bosch',
+    tag: 'Brocas Finas Até 6 mm',
+    description:
+      'Traz brocas de aço rápido e madeira nas bitolas compatíveis até 6 mm além de vários bits de reposição.',
+    link: products['bosch-kit-maleta-titanio-103-pecas']?.link || 'https://meli.la/2enDio3',
+    image: '/images/blog/1/kit brocas de titanio.webp',
+  },
+  kitEpi: {
+    name: 'Óculos de Proteção Antiembaçante',
+    tag: 'Segurança na Bancada',
+    description:
+      'Protege os olhos contra serragem fina de MDF e cavacos durante pré-furos e montagens acima dos ombros.',
+    link: products['Óculos de proteção']?.link || 'https://meli.la/1XUZWGd',
+    image: '/images/blog/1/Kit de Acessórios.webp',
+  },
+};
+
+const faqItems = [
+  {
+    question: 'A Bosch GSR 1000 Smart consegue furar parede de alvenaria ou concreto?',
+    answer:
+      'Não: ela não possui função impacto (martelete), portanto seu uso deve se restringir a madeira, MDF, drywall, plástico e metais finos de até 6 mm para não sobrecarregar o motor nem quebrar as engrenagens.',
+  },
+  {
+    question: 'A bateria de 12V da GSR 1000 Smart é removível?',
+    answer:
+      'Não, a bateria de íons de lítio de 1,5 Ah fica integrada na empunhadura para reduzir peso (0,9 kg) e tamanho; quando descarrega, basta plugar o carregador bivolt por cerca de 60 minutos.',
+  },
+  {
+    question: 'Qual é o tamanho máximo de broca aceito no mandril?',
+    answer:
+      'O mandril de aperto rápido tem capacidade de 1/4" (6 mm), aceitando bits hexagonais padrão e brocas com haste de até 6 mm (ou pontas para furo guia em madeira macia).',
+  },
+  {
+    question: 'Qual a diferença da GSR 1000 Smart para a Bosch GSR 12V-15?',
+    answer:
+      'A GSR 1000 Smart prioriza preço enxuto, kit doméstico completo e 0,9 kg com bateria fixa, enquanto a GSR 12V-15 dobra o torque (30 Nm), tem duas velocidades e baterias removíveis para marcenaria contínua.',
+  },
+];
+
+const Check = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const X = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const Info = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="16" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);
+
+const ArrowRight = ({ size = 18, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+const HelpCircle = ({ size = 22, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const ShoppingBag = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+);
 
 export const ParafusadeiraBoschGsr1000SmartEBoa: React.FC = () => {
-  const featuredIds: ProductId[] = [
-    "parafusadeira-bosch-gsr-1000"
-  ];
-
-  const [quizResult, setQuizResult] = React.useState<string | null>(null);
-  const [openFaq, setOpenFaq] = React.useState<number | null>(null);
-
-  const toggleFaq = (index: number) => {
-    setOpenFaq(openFaq === index ? null : index);
-  };
-
-  const faqData = [
-    {
-      question: "A GSR 1000 Smart serve para furar concreto?",
-      answer: [
-        "Não.",
-        "Ela não tem função martelete ou modo impacto.",
-        "Tentar usá-la para furar alvenaria, lajes ou concreto vai forçar o induzido do motor, causando superaquecimento e queima precoce do equipamento.",
-        "Para furações em paredes residenciais, invista em uma furadeira com impacto."
-      ]
-    },
-    {
-      question: "A bateria é removível?",
-      answer: [
-        "Não, a bateria é integrada à empunhadura para reduzir peso e volume.",
-        "Quando a carga acabar, basta plugar o carregador bivolt na base da ferramenta e aguardar cerca de 60 minutos para a recarga completa antes de retomar o trabalho."
-      ]
-    },
-    {
-      question: "Qual a diferença para a GSR 12V-15?",
-      answer: [
-        "A principal diferença está na potência e no sistema de alimentação.",
-        "A GSR 12V-15 tem o dobro de força (30 Nm contra 15 Nm), duas velocidades mecânicas e usa baterias removíveis que podem ser trocadas no meio do serviço, enquanto a GSR 1000 Smart prioriza leveza máxima, preço menor e praticidade com sua bateria fixa."
-      ]
-    }
-  ];
+  const [quizProfile, setQuizProfile] = useState<'moveis' | 'parede' | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <>
-        <ExitIntentPopup />
-        
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-             <img 
-              fetchpriority="high"
-              src="/images/blog/1/parafusadeira-bosch-gsr-1000-smart-e-boa.webp" 
-              alt="Parafusadeira Bosch GSR 1000 Smart é Boa? Veja Nosso Teste na Prática" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-3xl md:text-5xl font-bold mb-6 leading-tight">
-              Parafusadeira Bosch GSR 1000 Smart é Boa? <br/>
-              <span className="text-[#FFD700]">Veja Nosso Teste na Prática</span>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/severino-torquato-small.webp" 
-                    alt="Severino Torquato" 
-                    width={32}
-                    height={32}
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  />
-                  Severino Torquato
-                </a>
-              </div>
-            </div>
-          </div>
+    <article className="bg-white">
+      {/* Hero Section */}
+      <header className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/1/parafusadeira-bosch-gsr-1000-smart-e-boa.webp"
+            alt="Parafusadeira Bosch GSR 1000 Smart 12V na bancada"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-20 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-block bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Review Individual 12V
+          </span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+            Bosch GSR 1000 Smart é Boa em 2026?
+            <span className="text-[#FFD700] block mt-2">Análise de Torque, Bateria Fixa e Uso Real</span>
+          </h1>
 
+          <div className="flex flex-wrap items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
+            <a
+              href="/author/severino-torquato/"
+              className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold"
+            >
+              <img
+                src="/images/autores/severino-torquato-small.webp"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full border-2 border-[#FFD700] object-cover"
+              />
+              Por Severino Torquato
+            </a>
+          </div>
+        </div>
+      </header>
 
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p>Depois de mais de 20 anos entrando na casa das pessoas para fazer manutenção residencial e ajudando entusiastas a tirar projetos DIY do papel, aprendi uma verdade que economiza muito dinheiro: nem sempre a ferramenta mais cara ou mais pesada da loja é a que vai resolver sua vida.</p>
-            <p>Na maioria das vezes, quem compra aquelas parafusadeiras enormes e parrudas acaba descobrindo da pior forma que um equipamento desajeitado só serve para cansar o braço e espanar parafusos em locais apertados.</p>
-            <p>O segredo de uma boa caixa de ferramentas está no equilíbrio exato entre torque, ergonomia e praticidade para o dia a dia.</p>
-            <p>A parafusadeira Bosch GSR 1000 Smart vive aparecendo no topo das listas de mais vendidas justamente com a promessa de ser essa parceira compacta.</p>
-            <p>Fui testar o equipamento na prática para te mostrar o que ela entrega de verdade na bancada e se vale o investimento para a sua rotina.</p>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Introdução Direta */}
+        <section className="max-w-none text-gray-700 mb-12">
+          <p className="mb-5 leading-relaxed text-lg sm:text-xl font-medium text-gray-800">
+            Avaliar se a parafusadeira Bosch GSR 1000 Smart é boa exige partir de um ponto objetivo: ela pesa apenas 0,9 kg e entrega 15 Nm com bateria integrada para resolver montagens de móveis e pequenos reparos sem cansar o pulso.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Ao mesmo tempo, o mandril de 6 mm, a ausência de impacto e a bateria fixa de 1,5 Ah com carga de uma hora deixam claro que ela não foi feita para perfurar alvenaria nem trabalhar em escala pesada.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Abaixo detalhamos ficha técnica, testes em MDF e madeira, limites reais e quando compensa migrar para outras opções no guia de{' '}
+            <a href="/melhor-parafusadeira-12v/" className="text-[#854d0e] font-semibold hover:underline">
+              melhores parafusadeiras 12V
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* Simulador Rápido Compacto */}
+        <section className="my-10 p-6 bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white rounded-2xl shadow-xl border border-gray-800">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#FFD700] mb-2">
+            Simulador Rápido: O Que Você Mais Valoriza na Compra?
+          </h2>
+          <p className="text-gray-300 text-sm mb-5">
+            Selecione o seu objetivo principal para conferir se a GSR 1000 Smart atende você:
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setQuizProfile('moveis')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'moveis'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Leveza Para Móveis, Gavetas e Casa</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuizProfile('parede')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'parede'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Furar Parede ou Uso Contínuo em Obra</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
           </div>
 
-          {/* SIMULADOR RÁPIDO DE ENGAJAMENTO */}
-          <div className="my-8 p-6 bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-xl border border-slate-700">
-            <div className="flex items-center gap-3 mb-4">
-              <HelpCircle className="text-[#FFD700] w-6 h-6 animate-pulse" />
-              <h2 className="text-xl font-bold m-0">O que você mais valoriza em uma parafusadeira?</h2>
+          {quizProfile && (
+            <div className="mt-5 p-4 bg-gray-800/80 border border-gray-700 rounded-xl text-sm text-gray-200 leading-relaxed">
+              {quizProfile === 'moveis' ? (
+                <p>
+                  Recomendação direta: a{' '}
+                  <a href="#gsr-1000-smart" className="text-[#FFD700] font-bold underline">
+                    Bosch GSR 1000 Smart
+                  </a>{' '}
+                  encaixa exatamente nesse perfil com 0,9 kg, recarga rápida de 60 minutos, LED frontal e controle suave de gatilho até 700 RPM.
+                </p>
+              ) : (
+                <p>
+                  Recomendação direta: ela não tem função impacto nem bateria removível; para parede e alvenaria pesada, avalie opções em{' '}
+                  <a href="/melhor-parafusadeira-de-impacto/" className="text-[#FFD700] font-bold underline">
+                    melhores parafusadeiras de impacto
+                  </a>
+                  .
+                </p>
+              )}
             </div>
-            <p className="text-slate-300 text-sm mb-4">Escolha a opção que mais combina com seu estilo de trabalho:</p>
-            
-            <div className="grid sm:grid-cols-2 gap-3">
-              <button 
-                onClick={() => setQuizResult('leveza')}
-                className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${quizResult === 'leveza' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
-              >
-                <span>Leveza e ergonomia extrema</span>
-                <ArrowRight size={18} />
-              </button>
-              <button 
-                onClick={() => setQuizResult('forca')}
-                className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${quizResult === 'forca' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
-              >
-                <span>Força bruta para alvenaria</span>
-                <ArrowRight size={18} />
-              </button>
-            </div>
+          )}
+        </section>
 
-            {quizResult && (
-              <div className="mt-6 p-4 bg-slate-700/50 border border-slate-600 rounded-xl animate-fadeIn">
-                {quizResult === 'leveza' ? (
-                  <p className="text-sm leading-relaxed m-0">
-                    🎯 <strong>Excelente!</strong> A Bosch GSR 1000 Smart foi feita exatamente para você. Com menos de 1 kg, ela é a rainha da ergonomia e evita o cansaço no braço durante o uso contínuo.
-                  </p>
-                ) : (
-                  <p className="text-sm leading-relaxed m-0">
-                    🎯 <strong>Atenção!</strong> Se você precisa de força para furar paredes de concreto, a GSR 1000 Smart não é ideal (ela não tem impacto). Neste caso, recomendamos uma parafusadeira de impacto ou furadeira dedicada.
-                  </p>
-                )}
-              </div>
-            )}
+        {/* Vitrine / Tabela Resumo Mobile-First */}
+        <section id="vitrine" className="mb-16 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+            Modelo em Destaque
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table className="w-full border-collapse">
+              <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                <tr>
+                  <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                  <th className="p-3 text-left">Modelo / Opção</th>
+                  <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                  <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                  <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                </tr>
+              </thead>
+              <tbody>
+                {showcaseItems.map((item) => {
+                  const prod = products[item.productId];
+                  const displayName = prod?.name || item.shortName;
+                  const affiliateUrl = prod?.link || '#';
+                  return (
+                    <tr key={item.id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
+                      <td className="p-2 align-middle text-center">
+                        <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                          <img
+                            src={item.thumbImage}
+                            alt={displayName}
+                            title={displayName}
+                            width={60}
+                            height={60}
+                            className="max-w-full max-h-full block object-contain mix-blend-multiply"
+                            loading="lazy"
+                          />
+                        </div>
+                      </td>
+                      <td className="p-2 align-middle">
+                        <a
+                          href={`#${item.id}`}
+                          className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                        >
+                          {item.shortName}
+                        </a>
+                        <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                        <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">Nota: {item.score} / 10</div>
+                      </td>
+                      <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                        {item.category}
+                      </td>
+                      <td className="p-2 align-middle text-center hidden sm:table-cell">
+                        <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                          {item.score} / 10
+                        </span>
+                      </td>
+                      <td className="p-2 align-middle text-center">
+                        <a
+                          href={affiliateUrl}
+                          target="_blank"
+                          rel="noopener noreferrer sponsored nofollow"
+                          className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
+                        >
+                          Ver Preço
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Review Principal GSR 1000 Smart */}
+        <section id="gsr-1000-smart" className="scroll-mt-24 mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+            Bosch GSR 1000 Smart 12V: Compacta Para Cantos Estreitos
+          </h2>
+          <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+            <img
+              src="/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Bosch GSR 1000.webp"
+              alt="Parafusadeira Furadeira Bosch GSR 1000 Smart com maleta e acessórios"
+              width={800}
+              height={533}
+              loading="lazy"
+              className="max-h-80 w-auto object-contain mix-blend-multiply"
+            />
           </div>
 
-          {/* A Escolha em Destaque */}
-          <div className="mb-16 max-w-[850px] mx-auto bg-slate-50 p-2.5 rounded-2xl sm:p-5 border border-slate-200 shadow-sm mt-16">
-            <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">A Escolha em Destaque</h2>
-            
-            <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
-              <table className="w-full border-collapse">
-                <thead className="bg-slate-100 text-slate-700 text-xs uppercase font-bold border-b border-slate-200">
+          <div className="text-gray-700">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Uma das menores da categoria de 12V, a GSR 1000 Smart entra facilmente dentro de nichos de guarda-roupa e gavetas para instalar dobradiças ou corrediças sem bater a carcaça nas laterais.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Seu peso próximo de 0,9 kg combinado à empunhadura emborrachada evita fadiga muscular precoce em montagens longas, enquanto o gatilho eletrônico variável ajuda a assentar o parafuso sem danificar o MDF.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Nas versões de kit completo, a maleta rígida acompanha amplo conjunto de acessórios (chegando a combos com centenas de itens conforme a oferta escolhida), resolvendo furos guia e apertos residenciais logo após abrir a caixa.
+            </p>
+          </div>
+
+          <AffiliateCard id="parafusadeira-bosch-gsr-1000" />
+
+          {/* Ficha Técnica + Imagem */}
+          <div className="my-10">
+            <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <Info className="text-[#854d0e]" /> Ficha Técnica e Especificações da Bosch GSR 1000 Smart
+            </h3>
+            <div className="w-full flex justify-center mb-6 bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/1/Ficha técnica e especificações da Bosch GSR 1000 Smart - Nova.webp"
+                alt="Ficha técnica e especificações da Bosch GSR 1000 Smart"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
+            </div>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full border-collapse text-sm text-left">
+                <thead className="bg-[#1a1a1a] text-white text-xs uppercase font-bold">
                   <tr>
-                    <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
-                    <th className="p-3 text-left">Modelo</th>
-                    <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                    <th className="p-3.5 w-56">Parâmetro Técnico</th>
+                    <th className="p-3.5">Especificação Oficial</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {featuredIds.map((id) => {
-                    const product = products[id];
-                    return (
-                      <tr key={id} className="border-b border-slate-200 last:border-b-0 hover:bg-slate-50 transition-colors">
-                        <td className="p-2 align-middle text-center">
-                          <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-slate-100 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
-                            <img 
-                              src={`/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Bosch GSR 1000-thumb.webp`}
-                              alt="Design compacto e robusto da Parafusadeira Furadeira Bosch GSR 1000 Smart" 
-                              title="Design compacto e robusto da Parafusadeira Furadeira Bosch GSR 1000 Smart"
-                              width="60"
-                              height="60"
-                              className="max-w-full max-h-full block object-contain mix-blend-multiply"
-                              loading="lazy"
-                            />
-                          </div>
-                        </td>
-                        <td className="p-2 align-middle">
-                          <div className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
-                            {product.name}
-                          </div>
-                        </td>
-                        <td className="p-2 align-middle text-center">
-                          <a 
-                            href={product.link}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                            className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded whitespace-nowrap inline-block hover:opacity-90 transition-all sm:py-2.5 sm:px-5"
-                          >
-                            Ver Preço
-                          </a>
-                        </td>
-                      </tr>
-                    );
-                  })}
+                  {comparativeSpecs.map((row) => (
+                    <tr key={row.param} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50">
+                      <th className="p-3.5 font-bold text-[#1a1a1a]">{row.param}</th>
+                      <td className="p-3.5 text-gray-700">{row.detail}</td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>
           </div>
 
-
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Uma das menores parafusadeiras do mercado</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Bosch GSR 1000.webp" alt="Parafusadeira Furadeira Bosch GSR 1000 Smart em destaque demonstrando leveza" title="Parafusadeira Furadeira Bosch GSR 1000 Smart em destaque demonstrando leveza" width={800} height={533} className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
+          <div className="grid md:grid-cols-2 gap-6 mt-6">
+            <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+              <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                <Check size={18} /> Prós
+              </h4>
+              <ul className="space-y-2 text-green-800 text-sm">
+                <li>Corpo compacto e leve (0,9 kg) com ótima ergonomia</li>
+                <li>Carregamento rápido completo em cerca de 60 minutos</li>
+                <li>Luz LED no gatilho e indicador de nível de bateria</li>
+                <li>Opções de kit completas com maleta rígida Bosch</li>
+              </ul>
             </div>
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Quem já teve que parafusar a corrediça de uma gaveta funda ou fixar uma prateleira no fundo de um guarda-roupa escuro sabe o pesadelo que é tentar manobrar uma ferramenta volumosa.</p>
-              <p>Você fica sem ângulo, a ponta do bit escapa e o parafuso espana.</p>
-              <p>A GSR 1000 Smart brilha justamente aqui: com menos de 1 kg na mão, ela é tão compacta que parece uma extensão do seu próprio punho.</p>
-              <p>Esse formato reduzido não é apenas uma questão de estética, mas de ergonomia pura.</p>
-              <p>Você consegue trabalhar por horas seguidas fazendo pequenos consertos sem sentir aquela fisgada clássica no pulso e nos tendões.</p>
-              <p>É o fim da ginástica para alcançar cantos estreitos, oferecendo a agilidade que a manutenção doméstica realmente pede.</p>
-              <p>Não se engane achando que ela serve apenas para quem nunca pegou numa ferramenta antes.</p>
-              <p>Profissionais como eletricistas e instaladores também mantêm essa belezinha no cinto de utilidades devido a sua versatilidade.</p>
-              <p>O grande truque aqui é a divisão de trabalho: ninguém quer segurar uma máquina pesada de 18V o dia todo só para apertar parafusos de tomadas ou montar caixotes de móveis planejados.</p>
-              <p>Equipada com mandril de aperto rápido de 1/4 de polegada, ela permite alternar pontas com rapidez impressionante.</p>
-              <p>Além disso, o gatilho eletrônico progressivo dá o controle fino que você precisa: apertou devagar, ela gira suave; apertou tudo, entrega a rotação máxima, evitando que você rasgue a madeira ao dar o aperto final.</p>
+            <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+              <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                <X size={18} /> Contras
+              </h4>
+              <ul className="space-y-2 text-red-800 text-sm">
+                <li>Bateria integrada impede troca instantânea por reserva</li>
+                <li>Mandril limitado a 6 mm e sem impacto para alvenaria</li>
+              </ul>
             </div>
-          </section>
+          </div>
 
-          <BunnerDoMeio />
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Ficha técnica</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/1/Ficha técnica e especificações da Bosch GSR 1000 Smart - Nova.webp" alt="Ficha técnica e especificações da Bosch GSR 1000 Smart" title="Ficha técnica e especificações da Bosch GSR 1000 Smart" width={1024} height={1024} className="max-h-96 object-contain rounded-xl shadow-md" loading="lazy" />
+          <div className="grid md:grid-cols-2 gap-6 mt-6">
+            <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+              <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+              <p className="text-sm text-gray-800 leading-relaxed">
+                Para moradores, adeptos do faça você mesmo e técnicos em manutenção rápida que montam móveis em MDF ou ajustam instalações sem peso excessivo.
+              </p>
             </div>
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Analisar a ficha técnica com olhos de quem entende de bancada é fundamental para você não cair em promessas exageradas de propaganda.</p>
-              <p>A GSR 1000 Smart traz um motor convencional com escovas e uma bateria interna de íons de lítio de 12V com 1,5 Ah, entregando até 15 Nm de torque.</p>
-              <p>São especificações pensadas milimetricamente para serviços leves e montagens residenciais.</p>
+            <div className="bg-gray-100 p-5 rounded-xl border border-gray-200">
+              <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Se precisar furar parede de tijolo ou concreto, usar brocas de 8 mm a 10 mm ou trabalhar o dia inteiro sem pausa de 1 hora na tomada.
+              </p>
             </div>
-            
-            <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white mb-8">
-              <table className="min-w-full divide-y divide-slate-200">
-                <thead className="bg-slate-50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Especificação</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase tracking-wider">Detalhes</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-sm text-slate-700">
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Tensão da Bateria</td>
-                    <td className="px-4 py-3 text-slate-600">12V (Bateria embutida de íons de lítio, 1,5 Ah)</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Torque Máximo</td>
-                    <td className="px-4 py-3 text-slate-600">15 Nm (materiais macios)</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Rotação</td>
-                    <td className="px-4 py-3 text-slate-600">0 - 700 RPM</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Mandril</td>
-                    <td className="px-4 py-3 text-slate-600">Aperto rápido de 1/4" (6 mm)</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Peso</td>
-                    <td className="px-4 py-3 text-slate-600">Aproximadamente 0,9 kg</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Função de Impacto</td>
-                    <td className="px-4 py-3 text-slate-600">Não possui (ideal para marcenaria, não alvenaria)</td>
-                  </tr>
-                </tbody>
-              </table>
+          </div>
+        </section>
+
+        {/* Banner do Meio */}
+        <BunnerDoMeio />
+
+        {/* Cross-Sell Estratégico */}
+        <section className="my-16 p-6 md:p-8 bg-gradient-to-br from-yellow-50 to-orange-50/70 rounded-2xl border-2 border-[#FFD700]/50 shadow-sm">
+          <div className="flex items-center gap-3 mb-3">
+            <ShoppingBag className="text-[#854d0e]" />
+            <h2 className="text-2xl font-bold text-[#1a1a1a]">
+              Acessórios Compatíveis Com o Mandril 6 mm da GSR 1000 Smart
+            </h2>
+          </div>
+          <p className="text-gray-700 mb-6 text-sm sm:text-base">
+            Como o encaixe aceita hastes de até 6 mm, usar{' '}
+            <a href="/melhor-bits-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+              bits tratados de qualidade
+            </a>{' '}
+            preserva a cabeça dos parafusos em móveis e evita trocas frequentes.
+          </p>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            {Object.values(crossSellProducts).map((item) => (
+              <div key={item.name} className="bg-white p-4 rounded-xl border border-gray-200 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span className="inline-block bg-yellow-100 text-[#713f12] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3">
+                    {item.tag}
+                  </span>
+                  <div className="h-28 flex items-center justify-center bg-gray-50 rounded-lg mb-3 p-2">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={120}
+                      height={120}
+                      loading="lazy"
+                      className="max-h-full object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <h3 className="font-bold text-[#1a1a1a] text-sm mb-1.5">{item.name}</h3>
+                  <p className="text-xs text-gray-600 leading-relaxed mb-4">{item.description}</p>
+                </div>
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="block text-center bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-xs py-2.5 px-3 rounded-lg transition-colors"
+                >
+                  Ver Oferta
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Seções Técnicas de Uso Real */}
+        <section className="space-y-12 text-gray-700 mb-16">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              Capacidade de Perfuração e Limites da Bateria Integrada
+            </h2>
+            <div className="my-6 flex justify-center bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/1/Capacidade de perfuração e desempenho da Bosch GSR 1000 Smart em madeira.webp"
+                alt="Desempenho da Bosch GSR 1000 Smart perfurando madeira"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
             </div>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Em madeira macia, MDF e drywall ela abre furos limpos até cerca de 10 mm usando velocidade de 0 a 700 RPM, enquanto em alumínio e chapas finas metálicas o limite seguro fica perto de 6 mm aplicando pressão gradual.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              A bateria interna de 1,5 Ah garante autonomia suficiente para montar móveis de um cômodo inteiro, exigindo apenas cerca de 60 minutos conectada ao carregador bivolt quando a carga termina.
+            </p>
+          </div>
 
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>O que esses números significam na sua mão?</p>
-              <p>Significam que a ferramenta prioriza o controle e a precisão em vez de força destrutiva.</p>
-              <p>O torque de 15 Nm é mais do que suficiente para fixar parafusos de até 6 mm em chapas de madeira sem qualquer hesitação.</p>
-              <p>A ausência de função de impacto deixa cristalino o propósito do equipamento: ele foi feito para marcenaria, montagem de kits e fixações leves em materiais maleáveis, não para furar concreto ou vigas estruturais.</p>
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              Luz LED, Testes na Bancada e Ergonomia
+            </h2>
+            <div className="grid sm:grid-cols-2 gap-4 my-6">
+              <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 flex items-center justify-center">
+                <img
+                  src="/images/blog/1/Parafusadeira com luz LED integrada iluminando ambiente escuro de trabalho - Novo.webp"
+                  alt="Luz LED da Bosch GSR 1000 Smart iluminando área escura"
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  className="max-h-56 w-auto object-contain rounded-xl"
+                />
+              </div>
+              <div className="bg-gray-50 rounded-2xl p-4 border border-gray-100 flex items-center justify-center">
+                <img
+                  src="/images/blog/melhor-parafusadeira-custo-beneficio/Capacidade-de-Perfuracao-da-Bosch-GSR-1000-Smart.webp"
+                  alt="Teste prático de perfuração e fixação com a Bosch GSR 1000 Smart"
+                  width={800}
+                  height={533}
+                  loading="lazy"
+                  className="max-h-56 w-auto object-contain rounded-xl"
+                />
+              </div>
             </div>
-            
-            <div className="mt-12" id="bosch-gsr-1000-smart">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Parafusadeira Furadeira Bosch GSR 1000</h3>
-              <AffiliateCard id="parafusadeira-bosch-gsr-1000" />
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              O LED ativado pelo gatilho elimina sombras dentro de gabinetes e o indicador de carga na carcaça evita surpresas no meio do aperto, mantendo firmeza no mandril em furos-guia e assentamento preciso de parafusos.
+            </p>
+            <div className="my-6 flex justify-center bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/1/Destaques positivos e benefícios da ergonomia da Bosch GSR 1000 Smart.webp"
+                alt="Benefícios de ergonomia e maleta completa da Bosch GSR 1000 Smart"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
             </div>
-          </section>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Na hora da compra, exija nota fiscal para garantir os 12 meses de cobertura oficial Bosch, confira o lacre original da caixa e priorize versões com maleta rígida para proteger as células da bateria interna.
+            </p>
+          </div>
 
-
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Desempenho e Capacidade de Perfuração da Bosch GSR 1000 Smart</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/1/Capacidade de perfuração e desempenho da Bosch GSR 1000 Smart em madeira.webp" alt="Capacidade de perfuração e desempenho da Bosch GSR 1000 Smart em madeira" title="Capacidade de perfuração e desempenho da Bosch GSR 1000 Smart em madeira" width={1024} height={1024} className="max-h-96 object-contain rounded-xl shadow-md" loading="lazy" />
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              GSR 1000 Smart, GSR 12V-15 ou Black+Decker LD12S: Qual Escolher?
+            </h2>
+            <div className="my-6 flex justify-center bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/1/Comparativo entre modelos de entrada - Bosch GSR 1000 Smart, GSR 12V-15 e Black+Decker LD12S - Novo.webp"
+                alt="Comparativo entre Bosch GSR 1000 Smart, Bosch GSR 12V-15 e Black+Decker LD12S"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
             </div>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              A GSR 1000 Smart vence na conveniência doméstica com kit completo e 0,9 kg, enquanto a Bosch GSR 12V-15 dobra o torque (30 Nm) com baterias removíveis para marceneiros profissionais — veja também opções em{' '}
+              <a href="/melhor-parafusadeira-bosch/" className="text-[#854d0e] font-semibold hover:underline">
+                melhores parafusadeiras Bosch
+              </a>
+              .
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Já a Black+Decker LD12S entra como alternativa pelo menor preço inicial, entregando apertos básicos porém com menor precisão mecânica no mandril; caso queira comparar outros critérios antes de decidir, confira{' '}
+              <a href="/como-escolher-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                como escolher parafusadeira
+              </a>
+              .
+            </p>
+          </div>
 
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Quando falamos de furar materiais com a GSR 1000 Smart, o segredo de ouro é trabalhar dentro da capacidade real do projeto.</p>
-              <p>Ela alcança até 700 RPM, o que permite fazer furações limpas em madeiras macias com brocas de até 10 mm — ideal para quem quer aprender <a href="/como-furar-madeira-com-parafusadeira/" className="text-blue-600 hover:text-blue-800 underline font-semibold">como furar madeira com parafusadeira</a> sem estourar as bordas da peça — além de permitir perfurações pontuais em chapas finas de metal ou alumínio com brocas de até 6 mm.</p>
-              <p>O motor responde com suavidade, permitindo iniciar o furo com rotação baixa para a broca não "dançar" e arranhar a peça.</p>
-              <p>Contudo, é bom ter em mente: ela foi concebida primariamente como parafusadeira e como furadeira de apoio.</p>
-              <p>Para fazer pré-furos em MDF ou perfurar plásticos e perfis de drywall, o desempenho é impecável.</p>
-            </div>
-          </section>
+          {/* Dica do Especialista */}
+          <div className="bg-amber-50 border-l-4 border-[#FFD700] p-6 rounded-r-xl">
+            <h3 className="font-bold text-[#1a1a1a] text-lg mb-2 flex items-center gap-2">
+              <Info className="text-[#854d0e]" /> Dica do Especialista na Bancada
+            </h3>
+            <p className="text-gray-800 text-sm sm:text-base leading-relaxed">
+              Como a GSR 1000 Smart não possui anel numerado de embreagem mecânica, controle o aperto final soltando o gatilho progressivamente assim que a cabeça do parafuso encostar no MDF para nunca afundar o acabamento.
+            </p>
+          </div>
+        </section>
 
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Força, bateria e limites reais de uso</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Com seus 15 Nm de torque máximo, essa ferramenta encara sem pestanejar montagens completas de cômodas, estantes e mesas modulares.</p>
-              <p>Em nossos testes de oficina, a autonomia da bateria de 1,5 Ah surpreendeu: ela consegue aplicar cerca de 500 a 600 parafusos médios em madeira com apenas uma carga, volume suficiente para montar praticamente todos os móveis de uma sala de estar antes de precisar do carregador.</p>
-              <p>O ponto que você precisa conhecer a fundo antes de comprar é a bateria interna embutida.</p>
-              <p>Ao eliminar o engate de baterias removíveis, a Bosch conseguiu deixar a carcaça fininha e leve.</p>
-              <p>O outro lado da moeda é logístico: se a bateria descarregar no meio do projeto, você não pode simplesmente sacar uma bateria reserva e continuar trabalhando.</p>
-              <p>É obrigatório parar por cerca de 60 minutos para a recarga completa na tomada.</p>
-              <p>Para o uso doméstico e projetos DIY de fim de semana, isso raramente atrapalha; já para um trabalho contínuo em ritmo industrial, torna-se um gargalo evidente.</p>
-            </div>
-          </section>
-
-
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Praticidade e Conforto em Ambientes Escuros</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/1/Parafusadeira com luz LED integrada iluminando ambiente escuro de trabalho - Novo.webp" alt="Parafusadeira com luz LED integrada iluminando ambiente escuro de trabalho" title="Parafusadeira com luz LED integrada iluminando ambiente escuro de trabalho" width={1024} height={1024} className="max-h-96 object-contain rounded-xl shadow-md" loading="lazy" />
-            </div>
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Tente apertar uma dobradiça de armário com pouca luz e você verá a dor de cabeça que é acertar a fenda do parafuso sem escorregar a ponta e riscar o acabamento do móvel novo.</p>
-              <p>O LED de iluminação da GSR 1000 Smart foi instalado com a angulação exata para clarear o cabeçote do parafuso assim que você encosta o dedo no gatilho.</p>
-              <p>Aliado a isso, o corpo da parafusadeira conta com revestimento de borracha texturizada nas laterais e no dorso, garantindo uma pegada firme mesmo se sua mão estiver suada durante o trabalho.</p>
-              <p>Três luzes indicadoras na carcaça mostram o nível restante da carga, avisando com antecedência a hora de fazer uma pausa, sem deixar você na mão de surpresa no meio de uma tarefa.</p>
-            </div>
-          </section>
-
-          <BunnerDoMeio />
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Nossos testes</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/melhor-parafusadeira-custo-beneficio/Capacidade-de-Perfuracao-da-Bosch-GSR-1000-Smart.webp" alt="Testes práticos de perfuração e parafusamento com a Bosch GSR 1000 Smart" title="Testes práticos de perfuração e parafusamento com a Bosch GSR 1000 Smart" width={1024} height={1024} className="max-h-96 object-contain rounded-xl shadow-md" loading="lazy" />
-            </div>
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Colocamos a GSR 1000 Smart na lida prática da manutenção residencial: desmontamos móveis antigos de MDF, montamos gabinetes novos de compensado naval e instalamos suportes metálicos de cortina.</p>
-              <p>A sensação ao operar é de controle absoluto.</p>
-              <p>O gatilho responde de forma suave, permitindo ajustar a rotação com precisão cirúrgica para que o parafuso assente no nível exato da madeira, sem afundar demais e estourar a borda.</p>
-              <p>Na hora de abrir furos-guia em madeira macia, a broca entrou limpa, sem vibrações no mandril.</p>
-              <p>A autonomia sustentou dois dias inteiros de reparos domésticos intercalados sem exigir nenhuma visita à tomada, provando que para a rotina DIY o projeto foi desenhado sob medida.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">O que mais gostamos</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/1/Destaques positivos e benefícios da ergonomia da Bosch GSR 1000 Smart.webp" alt="Destaques positivos e benefícios da ergonomia da Bosch GSR 1000 Smart" title="Destaques positivos e benefícios da ergonomia da Bosch GSR 1000 Smart" width={1024} height={1024} className="max-h-96 object-contain rounded-xl shadow-md" loading="lazy" />
-            </div>
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>O grande trunfo desta parafusadeira é o conjunto da obra: ela é extremamente leve, cabe em qualquer cantinho da gaveta e não cansa o operador.</p>
-              <p>O carregador bivolt rápido é outro alívio, recuperando a carga total em apenas uma hora, o que é um feito e tanto para a categoria de entrada.</p>
-              <p>Além disso, a presença da maleta plástica rígida acompanhada por um kit de bits de boa qualidade resolve a vida do usuário imediatamente, sem exigir corridas de última hora até a loja de materiais para comprar ponteiras avulsas.</p>
-              <p>É comprar, abrir e trabalhar com a confiança de um produto bem projetado.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Pontos de atenção</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Como técnico, meu papel é ser sincero: toda ferramenta tem limites claros, e ignorá-los é o caminho mais rápido para quebrar seu equipamento.</p>
-              <p>A GSR 1000 Smart não possui martelete (função de impacto), logo, você não deve usá-la para tentar furar paredes de tijolo ou lajes de concreto.</p>
-              <p>Forçar a máquina nesse tipo de serviço causa superaquecimento imediato e estraga as engrenagens internas.</p>
-              <p>Outro detalhe é o mandril, limitado a brocas de até 6 mm de haste; hastes maiores simplesmente não vão entrar.</p>
-              <p>E, claro, lembre-se sempre da bateria interna: ela atende com perfeição o uso doméstico pausado, mas não foi feita para jornadas comerciais contínuas de 8 horas sem descanso.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Opinião de quem comprou</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Conversando com proprietários e acompanhando fóruns de bricolagem, o sentimento geral sobre este modelo é amplamente positivo.</p>
-              <p>Quem trocou as velhas chaves manuais pela GSR 1000 costuma dizer que não sabe como viveu tanto tempo sem ela.</p>
-              <p>A frase mais comum que escuto no balcão é: "parece pequena, mas resolveu tudo o que eu precisava em casa".</p>
-              <p>O receio inicial sobre a bateria fixa costuma sumir logo na primeira semana, já que a autonomia para pequenos ajustes supera as expectativas de quem faz manutenções esporádicas.</p>
-              <p>A confiabilidade do motor Bosch é o ponto alto citado pelos compradores satisfeitos.</p>
-            </div>
-          </section>
-
-
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Para quem vale a pena?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A Bosch GSR 1000 Smart vale cada centavo se você procura uma ferramenta prática para manter sua casa em ordem, montar móveis comprados na internet, trocar fechaduras e realizar reparos caseiros rápidos.</p>
-              <p>Ela é a pedida perfeita para marceneiros amadores, hobbistas do "faça você mesmo" e técnicos de manutenção que precisam de uma ferramenta secundária ultraleve para instalações elétricas e ajustes finos.</p>
-              <p>Se a sua prioridade é o conforto, a facilidade de manuseio e a durabilidade de uma marca tradicional sem estourar o orçamento, ela cumpre o papel com louvor.</p>
-            </div>
-          </section>
-
-
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Quando a GSR 1000 Smart não é a escolha certa</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Não compre este modelo se a sua rotina exigir furar paredes de tijolo, colunas de concreto ou vigas estruturais; para essas tarefas, uma furadeira de impacto dedicada (com fio ou de 18V) é indispensável.</p>
-              <p>Ela também não é a escolha correta para montadores profissionais de grande escala que passam o dia inteiro parafusando decks de madeira dura (como ipê ou cumaru), onde a demanda por torque elevado é constante e a exigência de baterias intercambiáveis não permite pausas para recarga.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">O que conferir antes de comprar</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Antes de fechar a compra na internet, confirme com atenção o conteúdo da embalagem.</p>
-              <p>Certifique-se de que a oferta inclui a maleta plástica original, o extensor magnético e o conjunto de bits, itens indispensáveis para o custo-benefício valer a pena.</p>
-              <p>Como a bateria é interna, adquira sempre produtos novos com nota fiscal para garantir a cobertura total da garantia de 12 meses oferecida pela Bosch.</p>
-              <p>Por fim, verifique se a voltagem do carregador bivolt atende às tomadas da sua residência para evitar surpresas na primeira carga.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">GSR 1000 Smart, GSR 12V-15 ou LD12S: qual escolher</h2>
-            
-            <div className="w-full flex justify-center mb-8 mt-6">
-                 <img src="/images/blog/1/Comparativo entre modelos de entrada - Bosch GSR 1000 Smart, GSR 12V-15 e Black+Decker LD12S - Novo.webp" alt="Comparativo entre modelos de entrada: Bosch GSR 1000 Smart, GSR 12V-15 e Black+Decker LD12S" title="Comparativo entre modelos de entrada: Bosch GSR 1000 Smart, GSR 12V-15 e Black+Decker LD12S" width={1024} height={1024} className="max-h-96 object-contain rounded-xl shadow-md" loading="lazy" />
-            </div>
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Para não errar na escolha, comparei a GSR 1000 Smart diretamente com suas duas concorrentes mais comuns de mercado:</p>
-              <p><strong>Bosch GSR 1000 Smart:</strong> A campeã da ergonomia e do custo-benefício para reparos residenciais pontuais. Pesa apenas 0,9 kg, tem bateria interna e entrega 15 Nm de torque. Perfeita para quem quer simplicidade e conforto em montagens leves.</p>
-              <p><strong>Bosch GSR 12V-15:</strong> Um degrau acima na linha profissional leve. Traz torque de 30 Nm (o dobro da força), controle de duas velocidades mecânicas e baterias removíveis intercambiáveis. É a escolha indicada para quem faz manutenções frequentes e pesadas no dia a dia.</p>
-              <p><strong>Black+Decker LD12S:</strong> Modelo de entrada focado no preço baixo. É funcional para pequenos apertos ocasionais, mas fica atrás dos modelos da Bosch em termos de precisão do mandril, durabilidade dos componentes internos e acabamento ergonômico.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-8">Perguntas frequentes sobre a GSR 1000 Smart</h2>
-            <div className="space-y-4">
-              {faqData.map((faq, index) => (
-                <div key={index} className="border border-slate-200 rounded-lg bg-white overflow-hidden shadow-sm">
+        {/* FAQ Accordion */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 flex items-center gap-2">
+            <HelpCircle className="text-[#854d0e]" /> Perguntas Frequentes Sobre a Bosch GSR 1000 Smart
+          </h2>
+          <div className="space-y-3">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={item.question} className="border border-gray-200 rounded-xl overflow-hidden bg-white">
                   <button
-                    onClick={() => toggleFaq(index)}
-                    className="w-full flex items-center justify-between p-4 sm:p-5 bg-white hover:bg-slate-50 transition-colors text-left"
-                    aria-expanded={openFaq === index}
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-5 text-left font-bold text-[#1a1a1a] flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                    aria-expanded={isOpen}
                   >
-                    <span className="font-bold text-lg text-slate-800 pr-8">{faq.question}</span>
-                    {openFaq === index ? (
-                      <ChevronUp className="text-[#FFD700] flex-shrink-0" size={24} />
-                    ) : (
-                      <ChevronDown className="text-slate-400 flex-shrink-0" size={24} />
-                    )}
+                    <span>{item.question}</span>
+                    {isOpen ? <ChevronUp className="shrink-0 text-[#854d0e]" /> : <ChevronDown className="shrink-0 text-gray-500" />}
                   </button>
-                  
-                  {openFaq === index && (
-                    <div className="p-4 sm:p-5 pt-0 bg-white border-t border-slate-100">
-                      <div className="space-y-3 prose text-slate-600 max-w-none">
-                        {faq.answer.map((paragraph, pIndex) => (
-                          <p key={pIndex} className="leading-relaxed">{paragraph}</p>
-                        ))}
-                      </div>
+                  {isOpen && (
+                    <div className="px-5 pb-5 text-gray-700 text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-3">
+                      {item.answer}
                     </div>
                   )}
                 </div>
-              ))}
-            </div>
-          </section>
+              );
+            })}
+          </div>
+        </section>
 
-          <BunnerDoMeio />
-
-          <section className="mt-16 text-center">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6">Vale a pena investir na Parafusadeira Bosch GSR 1000?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto mb-8 text-left">
-              <p>Com base em anos avaliando ferramentas de montagem, afirmo que a Bosch GSR 1000 Smart é uma das escolhas mais sensatas do mercado para o ambiente doméstico.</p>
-              <p>Ela entrega o equilíbrio que todo hobbista procura: não cansa os braços, cabe em qualquer gaveta e conta com a confiabilidade de um motor que não vai te deixar na mão no meio de um aperto de dobradiça.</p>
-              <p>Se o seu foco são reparos rápidos, regulagens de portas e montagem de móveis de madeira leve, o retorno sobre o investimento é garantido em conforto e tempo economizado.</p>
-            </div>
-          </section>
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-extrabold text-slate-900 border-b-4 border-[#FFD700] pb-2 mb-6 text-center">Conclusão</h2>
-            
-
-
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>No fim das contas, escolher uma boa ferramenta para casa não significa comprar a que tem mais botões ou números gigantescos na caixa, mas sim aquela que você realmente tem vontade de usar quando surge um conserto.</p>
-              <p>A Bosch GSR 1000 Smart cumpre exatamente esse papel: descomplicar a manutenção do lar e dar asas aos seus projetos de faça você mesmo sem provocar dores no corpo nem rombos no bolso.</p>
-              <p>Ao entender os limites de força do modelo e planejar o uso da bateria embutida, você ganha uma parceira incansável para montar móveis com alinhamento perfeito e manter tudo firme na sua casa.</p>
-              <p>Deixe de brigar com chaves de fenda manuais e pare de carregar peso desnecessário; com a ferramenta certa na mão, até os reparos mais trabalhosos tornam-se prazerosos e rápidos de resolver.</p>
-            </div>
-            
-
-          </section>
-
-        </div>
-    </>
+        {/* Conclusão */}
+        <section className="bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#FFD700] mb-5">
+            Conclusão: Vale a Pena Comprar a Bosch GSR 1000 Smart?
+          </h2>
+          <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+            <p className="leading-relaxed">
+              Sim: para montagem de móveis, ajuste de dobradiças e reparos residenciais sem parede de alvenaria, a Bosch GSR 1000 Smart entrega ótimo controle eletrônico, LED útil e ergonomia de 0,9 kg com carga rápida em 1 hora.
+            </p>
+            <p className="leading-relaxed">
+              Seu custo se justifica pela durabilidade do mandril e pela praticidade da maleta completa para uso doméstico regular sem precisar investir em máquinas maiores de 18V.
+            </p>
+            <p className="leading-relaxed">
+              Apenas evite comprá-la esperando furar concreto ou trabalhar em marcenaria pesada contínua — nesses casos, máquinas com bateria removível de 30 Nm ou função impacto são a escolha certa.
+            </p>
+          </div>
+        </section>
+      </div>
+      <ExitIntentPopup />
+    </article>
   );
 };

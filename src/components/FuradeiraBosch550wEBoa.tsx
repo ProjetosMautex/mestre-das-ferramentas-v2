@@ -1,104 +1,329 @@
-import React from 'react';
-
+import React, { useState } from 'react';
+import { products } from '../data/products';
 import { AffiliateCard } from './AffiliateCard';
 import { BunnerDoMeio } from './BunnerDoMeio';
-import { products, type ProductId } from '../data/products';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface ShowcaseItem {
+  id: string;
+  productId: keyof typeof products;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    id: 'bosch-gsb-550-re',
+    productId: 'furadeira-bosch-gsb-550-re',
+    shortName: 'Bosch GSB 550 RE (550W Impacto)',
+    category: 'Reformas Domésticas e Mandril 13 mm',
+    score: '9.3',
+    thumbImage: '/images/blog/melhor-parafusadeira/Bosch GSB 550 RE.webp',
+  },
+];
+
+const comparativeSpecs = [
+  { param: 'Potência Nominal', detail: '550W com alimentação elétrica (127V ou 220V — conferir antes da compra)' },
+  { param: 'Rotação Sem Carga', detail: 'Até 2.800 rpm com controle de velocidade no gatilho e reversão' },
+  { param: 'Impactos por Minuto', detail: 'Até 49.600 ipm com chave seletora para alternar com/sem impacto' },
+  { param: 'Mandril', detail: '1/2 polegada (13 mm) robusto com chave e limitador de profundidade' },
+  { param: 'Peso Aproximado', detail: '1,7 kg com trava de uso contínuo no punho' },
+  { param: 'Indicação Principal', detail: 'Madeira, MDF, alvenaria comum, prateleiras e suportes domésticos' },
+];
+
+const crossSellProducts = {
+  brocasCyl1: {
+    name: 'Jogo de Brocas para Concreto Bosch CYL-1',
+    tag: 'Furação em Alvenaria',
+    description:
+      'Espiral em "U" desenhada para expulsar pó rápido ao aproveitar os 49.600 IPM da GSB 550 RE em tijolo e reboco.',
+    link: products['Jogo de Broca para Concreto – Bosch']?.link || 'https://meli.la/19bjqfn',
+    image: '/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Broca-para-Concreto-Bosch.webp',
+  },
+  kitTitanio103: {
+    name: 'Kit Maleta Titânio 103 Peças Bosch',
+    tag: 'Brocas e Pontas Extras',
+    description:
+      'Amplia a utilidade do modo reversível em madeira e metal com grande variedade de brocas de aço rápido e pontas.',
+    link: products['bosch-kit-maleta-titanio-103-pecas']?.link || 'https://meli.la/2enDio3',
+    image: '/images/blog/1/kit brocas de titanio.webp',
+  },
+  kitEpi: {
+    name: 'Óculos de Proteção Antiembaçante',
+    tag: 'EPI Indispensável',
+    description:
+      'Protege os olhos contra fragmentos e poeira fina durante perfurações em teto, alvenaria e madeiras densas.',
+    link: products['Óculos de proteção']?.link || 'https://meli.la/1XUZWGd',
+    image: '/images/blog/1/Kit de Acessórios.webp',
+  },
+};
+
+const faqItems = [
+  {
+    question: 'A Bosch GSB 550 RE fura concreto armado pesado?',
+    answer:
+      'Ela atende muito bem alvenaria comum, tijolo e reboco com até 49.600 ipm para buchas de parede, mas em vigas de concreto armado denso o motor de 550W trabalha lento e pede intervalos para não superaquecer.',
+  },
+  {
+    question: 'Qual o diferencial da GSB 550 RE frente à GSB 450 RE?',
+    answer:
+      'A GSB 550 RE sobe para 550W de potência e traz mandril de 1/2" (13 mm) além de limitador de profundidade, aceitando brocas um pouco mais largas em serviços residenciais e reformas.',
+  },
+  {
+    question: 'Dá para usar a GSB 550 RE para montar móveis em MDF?',
+    answer:
+      'Sim, desativando o impacto e usando a função reversível para apertar ou soltar parafusos; como o controle fino no gatilho exige mão sensível, comece devagar para não afundar o parafuso no MDF.',
+  },
+  {
+    question: 'Preciso conferir a voltagem antes de comprar a GSB 550 RE?',
+    answer:
+      'Sim: por ser ferramenta elétrica ligada direto na tomada sem fonte bivolt, confirme se o anúncio escolhido corresponde exatamente à rede de 127V ou 220V da sua casa.',
+  },
+];
+
+const Check = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const X = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="18" y1="6" x2="6" y2="18" />
+    <line x1="6" y1="6" x2="18" y2="18" />
+  </svg>
+);
+
+const Info = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <line x1="12" y1="16" x2="12" y2="12" />
+    <line x1="12" y1="8" x2="12.01" y2="8" />
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);
+
+const ArrowRight = ({ size = 18, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <line x1="5" y1="12" x2="19" y2="12" />
+    <polyline points="12 5 19 12 12 19" />
+  </svg>
+);
+
+const HelpCircle = ({ size = 22, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <circle cx="12" cy="12" r="10" />
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const ShoppingBag = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+    <line x1="3" y1="6" x2="21" y2="6" />
+    <path d="M16 10a4 4 0 0 1-8 0" />
+  </svg>
+);
 
 export const FuradeiraBosch550wEBoa: React.FC = () => {
-  const featuredProducts = [
-    {
-      id: "furadeira-bosch-gsb-550-re" as ProductId,
-      image: "/images/blog/melhor-parafusadeira-custo-beneficio/Furadeira Bosch 550W é Boa.webp"
-    }
-  ];
+  const [quizProfile, setQuizProfile] = useState<'casa' | 'concreto' | null>(null);
+  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   return (
-    <>
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-             <img 
-              src="/images/blog/melhor-parafusadeira-custo-beneficio/Furadeira Bosch 550W é Boa.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
-          </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Furadeira Bosch GSB 550 RE é boa? <br/>
-              <span className="text-[#FFD700]">Testei e te conto se vale a pena</span>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/severino-torquato.webp" 
-                    alt="Severino Torquato" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  />
-                  Severino Torquato
-                </a>
-              </div>
-            </div>
-          </div>
+    <article className="bg-white">
+      {/* Hero Section */}
+      <header className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/melhor-parafusadeira-custo-beneficio/Furadeira Bosch 550W é Boa.webp"
+            alt="Furadeira de impacto Bosch GSB 550 RE 550W na bancada"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-20 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Você está em busca de uma furadeira que não comprometa a qualidade e ainda ofereça um bom custo-benefício?
-            </p>
-            <p>
-              A Furadeira Bosch GSB 550 RE pode ser uma opção a considerar.
-            </p>
-            <p>
-              Neste artigo, vou compartilhar minha experiência ao testar esse modelo, analisando suas funcionalidades e se realmente vale a pena o investimento. Vamos descobrir se esta furadeira cumpre o que promete!
-            </p>
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-block bg-[#FFD700]/20 text-[#FFD700] border border-[#FFD700]/40 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">
+            Review Furadeira de Impacto
+          </span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold mb-6 leading-tight">
+            Furadeira Bosch GSB 550 RE é Boa em 2026?
+            <span className="text-[#FFD700] block mt-2">Análise de 550W, Mandril 13 mm e Prós/Contras</span>
+          </h1>
+
+          <div className="flex flex-wrap items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
+            <a
+              href="/author/severino-torquato/"
+              className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold"
+            >
+              <img
+                src="/images/autores/severino-torquato-small.webp"
+                alt=""
+                aria-hidden="true"
+                width={32}
+                height={32}
+                className="w-8 h-8 rounded-full border-2 border-[#FFD700] object-cover"
+              />
+              Por Severino Torquato
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* Introdução Direta */}
+        <section className="max-w-none text-gray-700 mb-12">
+          <p className="mb-5 leading-relaxed text-lg sm:text-xl font-medium text-gray-800">
+            Avaliar se a furadeira Bosch GSB 550 RE é boa começa por olhar seu equilíbrio na oficina doméstica: motor de 550W com até 49.600 impactos por minuto, mandril de 1/2&quot; (13 mm) e peso contido de 1,7 kg.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Por trazer botão de reversão, trava para trabalho contínuo e limitador de profundidade, ela atende muito bem instalações de painéis de TV, prateleiras na alvenaria comum, madeira densa e ajustes rápidos em casa.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Se quiser comparar esse modelo intermediário diretamente com a versão de entrada da mesma marca, confira também nossa análise sobre a{' '}
+            <a href="/furadeira-bosch-450w-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+              furadeira Bosch 450W GSB 450 RE
+            </a>
+            .
+          </p>
+        </section>
+
+        {/* Simulador Rápido Compacto */}
+        <section className="my-10 p-6 bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white rounded-2xl shadow-xl border border-gray-800">
+          <h2 className="text-xl sm:text-2xl font-bold text-[#FFD700] mb-2">
+            Simulador Rápido: A GSB 550 RE Atende Seu Projeto?
+          </h2>
+          <p className="text-gray-300 text-sm mb-5">
+            Selecione o seu cenário principal para ver a recomendação direta:
+          </p>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setQuizProfile('casa')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'casa'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Reformas em Casa, TV e Prateleiras</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setQuizProfile('concreto')}
+              className={`py-3.5 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center cursor-pointer ${
+                quizProfile === 'concreto'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Vigas de Concreto Armado Todos os Dias</span>
+              <ArrowRight size={16} className="shrink-0" />
+            </button>
           </div>
 
-          {/* Vitrine / Showcase Table */}
-          <div className="mb-16 max-w-[800px] mx-auto bg-slate-50 p-2.5 rounded-lg sm:p-5">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">A Escolha em Destaque</h2>
-            
-            <table className="w-full border-collapse bg-white rounded-lg shadow-sm overflow-hidden">
+          {quizProfile && (
+            <div className="mt-5 p-4 bg-gray-800/80 border border-gray-700 rounded-xl text-sm text-gray-200 leading-relaxed">
+              {quizProfile === 'casa' ? (
+                <p>
+                  Recomendação direta: a{' '}
+                  <a href="#bosch-gsb-550-re" className="text-[#FFD700] font-bold underline">
+                    Bosch GSB 550 RE (550W)
+                  </a>{' '}
+                  entrega folga para alvenaria comum, madeira e metal fino com mandril de 13 mm e boa ergonomia de 1,7 kg.
+                </p>
+              ) : (
+                <p>
+                  Recomendação direta: em concreto estrutural pesado contínuo o motor de 550W perde ritmo; compare opções de 750W a 870W no guia de{' '}
+                  <a href="/melhor-furadeira-bosch/" className="text-[#FFD700] font-bold underline">
+                    melhores furadeiras Bosch
+                  </a>
+                  .
+                </p>
+              )}
+            </div>
+          )}
+        </section>
+
+        {/* Vitrine / Tabela Resumo Mobile-First */}
+        <section id="vitrine" className="mb-16 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
+          <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
+            A Escolha em Destaque
+          </h2>
+          <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
+            <table className="w-full border-collapse">
+              <thead className="bg-gray-50 text-gray-700 text-xs uppercase font-bold border-b border-gray-200">
+                <tr>
+                  <th className="p-3 text-center w-[70px] sm:w-[90px]">Foto</th>
+                  <th className="p-3 text-left">Modelo / Opção</th>
+                  <th className="p-3 text-left hidden md:table-cell">Perfil Indicado</th>
+                  <th className="p-3 text-center hidden sm:table-cell">Nota</th>
+                  <th className="p-3 text-center w-[100px] sm:w-[150px]">Ação</th>
+                </tr>
+              </thead>
               <tbody>
-                {featuredProducts.map((item) => {
-                  const product = products[item.id];
-                  if (!product) return null;
+                {showcaseItems.map((item) => {
+                  const prod = products[item.productId];
+                  const displayName = prod?.name || item.shortName;
+                  const affiliateUrl = prod?.link || '#';
                   return (
-                    <tr key={item.id} className="border-b border-slate-200 last:border-b-0">
-                      <td className="w-[65px] p-2 align-middle text-center sm:w-[80px] sm:p-3">
-                        <div className="w-[40px] h-[40px] border border-slate-100 rounded flex items-center justify-center p-0.5 sm:w-[60px] sm:h-[60px] mx-auto">
-                          <img 
-                            src={item.image}
-                            alt={product.name} 
-                            width="60"
-                            height="60"
+                    <tr key={item.id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
+                      <td className="p-2 align-middle text-center">
+                        <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
+                          <img
+                            src={item.thumbImage}
+                            alt={displayName}
+                            title={displayName}
+                            width={60}
+                            height={60}
                             className="max-w-full max-h-full block object-contain mix-blend-multiply"
                             loading="lazy"
-                            onError={(e) => { 
-                              e.currentTarget.style.display = 'none'; 
-                            }}
                           />
                         </div>
                       </td>
-                      <td className="p-2 align-middle sm:p-4">
-                        <div className="text-[14px] font-bold leading-tight line-clamp-3 text-slate-700 m-0 sm:text-[16px]">
-                          {product.name}
-                        </div>
+                      <td className="p-2 align-middle">
+                        <a
+                          href={`#${item.id}`}
+                          className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block"
+                        >
+                          {item.shortName}
+                        </a>
+                        <div className="text-[11px] text-gray-600 mt-1 md:hidden">{item.category}</div>
+                        <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">Nota: {item.score} / 10</div>
                       </td>
-                      <td className="w-[90px] p-2 align-middle text-right sm:w-[140px] sm:p-4">
-                        <a 
-                          href={product.link}
+                      <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
+                        {item.category}
+                      </td>
+                      <td className="p-2 align-middle text-center hidden sm:table-cell">
+                        <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
+                          {item.score} / 10
+                        </span>
+                      </td>
+                      <td className="p-2 align-middle text-center">
+                        <a
+                          href={affiliateUrl}
                           target="_blank"
                           rel="noopener noreferrer sponsored nofollow"
-                          className="bg-[#FFD700] text-[#1a1a1a] font-bold no-underline text-[11px] py-1.5 px-2.5 rounded whitespace-nowrap inline-block hover:opacity-90 sm:py-2.5 sm:px-5 sm:text-[14px]"
+                          className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
                         >
                           Ver Preço
                         </a>
@@ -109,124 +334,252 @@ export const FuradeiraBosch550wEBoa: React.FC = () => {
               </tbody>
             </table>
           </div>
+        </section>
 
-          {/* Detailed Product Content */}
-          <div className="space-y-16">
-            <section id="bosch-gsb-550-re">
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                Praticidade para trabalhos variados
-              </h2>
-              <div className="w-full flex justify-center mb-8">
-                 <img src="/images/blog/melhor-parafusadeira-custo-beneficio/Furadeira Bosch 550W é Boa.webp" alt="Furadeira Bosch GSB 550 RE" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
-              </div>
-              <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira Bosch GSB 550 RE destaca-se pela praticidade e versatilidade em trabalhos domésticos e reparos.</p>
-                <p>Seu motor de 550 W garante desempenho eficiente em madeira, metal e alvenaria, e a função com/sem impacto facilita a adaptação a diferentes superfícies — o modo com impacto é ideal para paredes de concreto.</p>
-                <p>O mandril de 1/2 polegada permite troca rápida de brocas, reduzindo tempo entre tarefas.</p>
-                <p>O baixo peso proporciona manuseio confortável e menos fadiga em usos prolongados.</p>
-                <p>As velocidades variáveis oferecem controle preciso, adequando-se tanto a serviços delicados quanto a aplicações exigentes.</p>
-                <p>Essa combinação de potência, leveza e facilidade de operação torna a GSB 550 RE uma escolha prática para profissionais e entusiastas do faça você mesmo que buscam eficiência e adaptabilidade em uma única ferramenta.</p>
-              </div>
-
-              <AffiliateCard id="furadeira-bosch-gsb-550-re" />
-            </section>
+        {/* Review Completo GSB 550 RE */}
+        <section id="bosch-gsb-550-re" className="scroll-mt-24 mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+            Bosch GSB 550 RE: Leveza de 1,7 kg e Mandril 1/2&quot; Para Reformas
+          </h2>
+          <div className="w-full flex justify-center mb-8 bg-gray-50 rounded-2xl p-6 border border-gray-100">
+            <img
+              src="/images/blog/melhor-parafusadeira/Bosch GSB 550 RE.webp"
+              alt="Furadeira de impacto Bosch GSB 550 RE com maleta de transporte"
+              width={800}
+              height={533}
+              loading="lazy"
+              className="max-h-80 w-auto object-contain mix-blend-multiply"
+            />
           </div>
 
-          {/* Text Sections */}
-          <section className="mt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Leveza e versatilidade com a Furadeira Bosch GSB 550 RE</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A leveza da Furadeira Bosch GSB 550 RE facilita o transporte e permite manuseio ágil em trabalhos de precisão.</p>
-                <p>Projetada ergonomicamente para ajustar-se à mão, oferece controle adequado em perfurações, sendo ideal para ângulos variados e espaços apertados.</p>
-                <p>Pesando apenas 1,7 kg, é compacta e fácil de usar em locais de difícil acesso ou posições complicadas.</p>
-                <p>A função reversível transforma-a em parafusadeira, ampliando sua versatilidade e economizando tempo em montagens de móveis, onde é preciso furar e parafusar.</p>
-                <p>O ajuste de velocidade permite adaptar a operação ao material: velocidades baixas para madeira e plástico mais delicados e maiores para metais mais duros, garantindo acabamento preciso e evitando danos.</p>
-                <p>Sua combinação de leveza, adaptabilidade e controle torna a GSB 550 RE indicada para profissionais e iniciantes no bricolage.</p>
+          <div className="text-gray-700">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Com 550W de potência, até 2.800 rotações por minuto e 49.600 impactos por minuto, a Bosch GSB 550 RE dá folga adicional sobre modelos básicos para furar paredes de tijolo, madeira densa e perfis metálicos leves.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              O corpo compacto de 1,7 kg facilita trabalhar em ângulos elevados sem fadiga precoce, somando mandril de 1/2&quot; (13 mm), botão trava para uso contínuo, limitador de profundidade e função reversível.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Fique atento apenas ao comportamento do gatilho em partidas milimétricas sobre metais finos ou azulejos, onde é preciso dosar o dedo com suavidade para não acelerar rápido demais no início do furo.
+            </p>
+          </div>
+
+          <AffiliateCard id="furadeira-bosch-gsb-550-re" />
+
+          {/* Tabela Ficha Técnica */}
+          <div className="bg-gray-50 rounded-xl p-6 md:p-7 border border-gray-200 mt-8">
+            <h3 className="text-xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2">
+              <Info className="text-[#854d0e]" /> Especificações Técnicas da Bosch GSB 550 RE
+            </h3>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm text-left">
+                <tbody>
+                  {comparativeSpecs.map((row) => (
+                    <tr key={row.param} className="border-b border-gray-200 last:border-b-0">
+                      <th className="py-2.5 pr-4 font-bold text-[#1a1a1a] w-48">{row.param}</th>
+                      <td className="py-2.5 text-gray-700">{row.detail}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-          </section>
+          </div>
 
-          <BunnerDoMeio />
-
-          <section className="mt-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Praticidade e organização com a furadeira Bosch 550w</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira Bosch GSB 550 RE oferece praticidade e organização, com compartimentos para brocas e pontas que facilitam trocas rápidas durante projetos.</p>
-                <p>Possui cabo elétrico de comprimento adequado para maior liberdade de movimento e menor risco de emaranhados, como também botão-trava que permite uso contínuo confortável em tarefas longas.</p>
-                <p>No entanto, por ser um modelo com fio e alta potência, é preciso atenção redobrada à rede elétrica da residência ou da obra.</p>
-                <p>Antes de conectar o equipamento na tomada, vale a pena conferir e <a href="/como-saber-se-a-furadeira-e-110-ou-220/" className="text-blue-600 hover:underline font-medium">identificar se a furadeira é 110 ou 220</a>, garantindo que você não queime o motor da sua Bosch por um descuido de voltagem durante a correria do trabalho.</p>
-                <p>Vem acompanhada de maleta de transporte para proteger e manter a ferramenta e acessórios organizados, útil para deslocamentos.</p>
-                <p>Seu design prioriza a usabilidade, simplificando manutenção e acesso aos componentes. Versátil, atende bem trabalhos domésticos como instalar prateleiras e pendurar quadros e serviços que não exigem alta potência, sendo uma escolha eficiente para quem busca funcionalidade e praticidade no dia a dia.</p>
+          <div className="grid md:grid-cols-2 gap-6 mt-6">
+            <div className="bg-green-50 p-6 rounded-xl border border-green-100">
+              <h4 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+                <Check size={18} /> Prós
+              </h4>
+              <ul className="space-y-2 text-green-800 text-sm">
+                <li>550W com até 49.600 IPM agiliza furos em alvenaria comum</li>
+                <li>Mandril de 1/2&quot; (13 mm) aceita ampla faixa de brocas</li>
+                <li>Leve (1,7 kg), reversível e com limitador de profundidade</li>
+                <li>Botão trava contínua e ótima reputação da marca</li>
+              </ul>
             </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Versatilidade para reformas e manutenção</h2>
-            <div className="w-full flex justify-center mb-8 mt-6">
-                <img src="/images/blog/melhor-parafusadeira-custo-beneficio/furadeira-Bosch-550-RE-para-reformas-e-manutencao.webp" alt="Furadeira Bosch GSB 550 RE para reformas e manutenção" className="max-h-80 object-contain mix-blend-multiply" loading="lazy" />
+            <div className="bg-red-50 p-6 rounded-xl border border-red-100">
+              <h4 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+                <X size={18} /> Contras
+              </h4>
+              <ul className="space-y-2 text-red-800 text-sm">
+                <li>Perde ritmo em vigas de concreto armado muito antigas</li>
+                <li>Partida no gatilho exige controle manual cuidadoso no metal</li>
+              </ul>
             </div>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira Bosch GSB 550 RE une potência e versatilidade, servindo para reformas e manutenção em diversos materiais.</p>
-                <p>Permite instalar prateleiras, montar painéis de TV e consertar móveis, substituindo a necessidade de outras ferramentas.</p>
-                <p>Perfurar paredes e ajustar parafusos é feito com facilidade; o controle de velocidade protege superfícies delicadas, enquanto a construção robusta garante desempenho em tarefas exigentes.</p>
-                <p>Seu peso reduzido melhora o controle e reduz a fadiga em trabalhos prolongados.</p>
-                <p>Assim, reparos e melhorias domésticas tornam-se mais ágeis e confortáveis, oferecendo excelente custo-benefício.</p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mt-6">
+            <div className="bg-yellow-50 p-5 rounded-xl border border-[#FFD700]/40">
+              <h4 className="font-bold text-[#713f12] mb-2 text-sm uppercase">Quando vale a pena</h4>
+              <p className="text-sm text-gray-800 leading-relaxed">
+                Para moradores, adeptos do faça você mesmo e técnicos em manutenção leve que querem uma furadeira elétrica versátil para móveis, TVs e alvenaria comum.
+              </p>
             </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Em Quais Ocasiões a Furadeira Bosch 550W Foi Útil?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira Bosch GSB 550 RE mostrou-se indispensável em várias tarefas domésticas.</p>
-                <p>É eficaz na montagem de móveis e em perfurações em madeira espessa, graças à função de impacto, que permite furos profundos e precisos.</p>
-                <p>Também facilita a instalação de suportes e prateleiras e trabalhos de manutenção, como fixar objetos na parede, com eficiência e rapidez.</p>
-                <p>Seu motor potente e o ajuste de velocidade contribuem para bom desempenho.</p>
-                <p>Com rotação de 2800 RPM e mandril de 13 mm, a troca de brocas é prática e segura.</p>
-                <p>Leve e fácil de manusear, é adequada para reparos menores e projetos DIY, oferecendo praticidade e versatilidade em madeira e alvenaria.</p>
+            <div className="bg-gray-100 p-5 rounded-xl border border-gray-200">
+              <h4 className="font-bold text-gray-800 mb-2 text-sm uppercase">Quando evitar</h4>
+              <p className="text-sm text-gray-700 leading-relaxed">
+                Se a sua rotina envolve perfuração diária em concreto estrutural duro ou exige liberdade total sem fio longe da tomada.
+              </p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Onde a Furadeira Não Saiu Tão Bem?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Embora a Furadeira Bosch GSB 550 RE renda bem em várias tarefas, tem limitações.</p>
-                <p>Para trabalhos pesados e concreto denso, o motor de 550 W pode ser insuficiente, levando a perfurações mais lentas.</p>
-                <p>A ausência de um sistema de impacto robusto reduz a eficácia em materiais muito resistentes.</p>
-                <p>Em usos prolongados, o design, apesar de leve, pode causar desconforto sem pausas.</p>
-                <p>Também observei que o controle de velocidade, embora variável, nem sempre permite precisão fina; ao perfurar metal delicado, é fácil ultrapassar a profundidade desejada e danificar a peça.</p>
+        {/* Banner do Meio */}
+        <BunnerDoMeio />
+
+        {/* Cross-Sell Estratégico */}
+        <section className="my-16 p-6 md:p-8 bg-gradient-to-br from-yellow-50 to-orange-50/70 rounded-2xl border-2 border-[#FFD700]/50 shadow-sm">
+          <div className="flex items-center gap-3 mb-3">
+            <ShoppingBag className="text-[#854d0e]" />
+            <h2 className="text-2xl font-bold text-[#1a1a1a]">
+              Acessórios Que Aproveitam o Mandril 13 mm da GSB 550 RE
+            </h2>
+          </div>
+          <p className="text-gray-700 mb-6 text-sm sm:text-base">
+            Para evitar desgaste precoce em paredes rígidas e aproveitar o modo reversível da máquina, escolha boas{' '}
+            <a href="/melhor-broca-para-concreto/" className="text-[#854d0e] font-semibold hover:underline">
+              brocas para concreto
+            </a>{' '}
+            e equipamentos de proteção.
+          </p>
+
+          <div className="grid sm:grid-cols-3 gap-4">
+            {Object.values(crossSellProducts).map((item) => (
+              <div key={item.name} className="bg-white p-4 rounded-xl border border-gray-200 flex flex-col justify-between shadow-sm">
+                <div>
+                  <span className="inline-block bg-yellow-100 text-[#713f12] text-[11px] font-bold px-2.5 py-0.5 rounded-full mb-3">
+                    {item.tag}
+                  </span>
+                  <div className="h-28 flex items-center justify-center bg-gray-50 rounded-lg mb-3 p-2">
+                    <img
+                      src={item.image}
+                      alt={item.name}
+                      width={120}
+                      height={120}
+                      loading="lazy"
+                      className="max-h-full object-contain mix-blend-multiply"
+                    />
+                  </div>
+                  <h3 className="font-bold text-[#1a1a1a] text-sm mb-1.5">{item.name}</h3>
+                  <p className="text-xs text-gray-600 leading-relaxed mb-4">{item.description}</p>
+                </div>
+                <a
+                  href={item.link}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored nofollow"
+                  className="block text-center bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold text-xs py-2.5 px-3 rounded-lg transition-colors"
+                >
+                  Ver Oferta
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Análise de Uso Prático e Segurança */}
+        <section className="space-y-10 text-gray-700 mb-16">
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              Versatilidade Para Reformas, Móveis e Onde Ela Se Destaca
+            </h2>
+            <div className="my-6 flex justify-center bg-gray-50 rounded-2xl p-4 border border-gray-100">
+              <img
+                src="/images/blog/melhor-parafusadeira-custo-beneficio/furadeira-Bosch-550-RE-para-reformas-e-manutencao.webp"
+                alt="Furadeira Bosch GSB 550 RE usada em reformas e manutenção doméstica"
+                width={800}
+                height={533}
+                loading="lazy"
+                className="max-h-72 w-auto object-contain rounded-xl"
+              />
             </div>
-          </section>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Em casa, a combinação entre modo com impacto para fixar suportes de TV/prateleiras e modo sem impacto reversível permite resolver ajustes em MDF, madeiras médias e alvenaria sem precisar trocar de máquina.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Quando a demanda sobe para concreto estrutural muito antigo ou aço espesso em sequência contínua, respeite pausas para resfriamento ou avalie máquinas mais fortes no ranking de{' '}
+              <a href="/melhor-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                melhores furadeiras
+              </a>
+              .
+            </p>
+          </div>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Ficha Técnica</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>Furadeira Bosch GSB 550 RE: 550 W, até 2.800 rpm, mandril 1/2, leve (1,5 kg), reversão, guia de profundidade e trava de segurança.</p>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mt-8 mb-4">1. Características do Produto</h3>
-                <p>Furadeira Bosch GSB 550 RE: 550 W, até 2.800 rpm, leve 1,5 kg, mandril 1/2″, reversível, guia de profundidade e trava.</p>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mt-8 mb-4">2. Recomendações para Utilização e Segurança</h3>
-                <p>Use EPI (óculos, luvas, máscara), leia o manual, verifique certificação Inmetro, desconecte antes de trocar brocas, mantenha estabilizado e fora do alcance de crianças.</p>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mt-8 mb-4">3. Especificações Técnicas</h3>
-                <p>Furadeira Bosch GSB.</p>
-            </div>
-          </section>
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-5 border-l-4 border-[#FFD700] pl-4">
+              Segurança Elétrica, Voltagem e Recomendações do Manual
+            </h2>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Sempre desconecte o plugue da tomada antes de apertar ou soltar o mandril com a chave, use óculos de proteção e evite roupas largas próximas ao eixo rotativo.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Antes de conectar à rede elétrica, confirme se a versão escolhida corresponde a 127V ou 220V conforme explicamos em{' '}
+              <a href="/como-saber-se-a-furadeira-e-110-ou-220/" className="text-[#854d0e] font-semibold hover:underline">
+                como identificar se a furadeira é 110V ou 220V
+              </a>
+              , e guarde o equipamento limpo e longe do alcance de crianças.
+            </p>
+          </div>
 
-           <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Vale a pena comprá-la?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-                <p>A Furadeira Bosch GSB 550 RE é uma excelente opção custo-benefício.</p>
-                <p>Seu motor de 550 W oferece potência e eficiência para pequenos reparos domésticos e projetos maiores.</p>
-                <p>Conta com função reversível e velocidade variável, garantindo versatilidade para iniciantes e profissionais.</p>
-                <p>A troca rápida de brocas e o peso reduzido facilitam o manuseio em posições diversas, diminuindo o esforço do usuário.</p>
-                <p>Construída de forma robusta, apresenta boa confiabilidade e desempenho em tarefas simples e mais exigentes.</p>
-                <p>Seu design compacto e leve torna-a prática para o dia a dia e para quem busca uma furadeira eficiente e fácil de usar.</p>
-            </div>
-          </section>
+          {/* Dica do Especialista */}
+          <div className="bg-amber-50 border-l-4 border-[#FFD700] p-6 rounded-r-xl">
+            <h3 className="font-bold text-[#1a1a1a] text-lg mb-2 flex items-center gap-2">
+              <Info className="text-[#854d0e]" /> Dica do Especialista na Bancada
+            </h3>
+            <p className="text-gray-800 text-sm sm:text-base leading-relaxed">
+              Use o limitador de profundidade da GSB 550 RE ajustado exatamente ao comprimento da bucha antes de furar a parede da sala ou cozinha, evitando atravessar o tijolo ou atingir tubulações ocultas atrás do reboco.
+            </p>
+          </div>
+        </section>
 
-          {/* Conclusion / Final CTA */}
-          <section className="mt-16 text-center">
-            <AffiliateCard id="furadeira-bosch-gsb-550-re" />
-          </section>
+        {/* FAQ Accordion */}
+        <section className="mb-16">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#1a1a1a] mb-6 flex items-center gap-2">
+            <HelpCircle className="text-[#854d0e]" /> Perguntas Frequentes Sobre a Bosch GSB 550 RE
+          </h2>
+          <div className="space-y-3">
+            {faqItems.map((item, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <div key={item.question} className="border border-gray-200 rounded-xl overflow-hidden bg-white">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                    className="w-full p-5 text-left font-bold text-[#1a1a1a] flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors cursor-pointer"
+                    aria-expanded={isOpen}
+                  >
+                    <span>{item.question}</span>
+                    {isOpen ? <ChevronUp className="shrink-0 text-[#854d0e]" /> : <ChevronDown className="shrink-0 text-gray-500" />}
+                  </button>
+                  {isOpen && (
+                    <div className="px-5 pb-5 text-gray-700 text-sm sm:text-base leading-relaxed border-t border-gray-100 pt-3">
+                      {item.answer}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
 
-        </div>
-    </>
+        {/* Conclusão */}
+        <section className="bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-xl">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#FFD700] mb-5">
+            Conclusão: Vale a Pena Comprar a Furadeira Bosch GSB 550 RE?
+          </h2>
+          <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+            <p className="leading-relaxed">
+              Sim: para quem quer equipar a casa ou fazer manutenções leves com mais reserva de força que os modelos de 450W, a Bosch GSB 550 RE entrega excelente custo-benefício com 550W, mandril de 13 mm e até 49.600 ipm.
+            </p>
+            <p className="leading-relaxed">
+              Leve (1,7 kg), com trava contínua, reversão e limitador de profundidade, ela resolve instalações cotidianas sem depender de baterias descarregadas na maleta.
+            </p>
+            <p className="leading-relaxed">
+              Apenas lembre de conferir a voltagem correta antes da compra e optar por máquinas de maior potência caso enfrente concreto armado pesado diariamente.
+            </p>
+          </div>
+        </section>
+      </div>
+      <ExitIntentPopup />
+    </article>
   );
 };

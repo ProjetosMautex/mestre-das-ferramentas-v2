@@ -2,12 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { FuradeiraMakitaHp1640EBoa } from '../components/FuradeiraMakitaHp1640EBoa';
 
-// Aqui você define o SEO da página
-const title = "Furadeira Makita HP1640 é boa? Testei e te conto se vale a pena";
-const description = "Investir em ferramentas de qualidade é crucial para qualquer profissional ou entusiasta. Confira nossa análise da furadeira Makita HP1640 e descubra se vale a pena.";
+const title = "Furadeira Makita HP1640 é Boa em 2026? HP1640 vs HP1640KX1";
+const description = "Analisamos a furadeira de impacto Makita HP1640 (e kit HP1640KX1) de 760W: até 16 mm em concreto, peso de 2 kg, mandril 1/2\", manutenção de carvão e prós e contras.";
 ---
 
 <Layout title={title} description={description}>
-  {/* O client:load é necessário para que os ícones do Lucide e interações funcionem */}
-  <FuradeiraMakitaHp1640EBoa client:load />
+  <FuradeiraMakitaHp1640EBoa client:idle />
 </Layout>
