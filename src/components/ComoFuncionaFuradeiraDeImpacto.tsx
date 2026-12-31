@@ -1,292 +1,603 @@
-import React from 'react';
-import { BunnerDoMeio } from './BunnerDoMeio';
+import React, { useState } from 'react';
+import { BunnerDoMeio as BannerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+const Check = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+);
+
+const AlertTriangle = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+    <line x1="12" y1="9" x2="12" y2="13"></line>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+);
+
+const Wrench = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+);
+
+const ShieldAlert = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <line x1="12" y1="8" x2="12" y2="12"></line>
+    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+  </svg>
+);
+
+const Lightbulb = ({ size = 28, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+    <path d="M9 18h6"></path>
+    <path d="M10 22h4"></path>
+  </svg>
+);
 
 export const ComoFuncionaFuradeiraDeImpacto: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const drillComparisonRows = [
+    {
+      tool: "Furadeira Comum (Sem Impacto)",
+      mechanism: "Apenas giro contínuo do mandril",
+      bestFor: "Madeira, MDF, plástico, chapas metálicas e cerâmica",
+      limitation: "Patina e superaquece a broca ao tentar furar tijolo ou concreto"
+    },
+    {
+      tool: "Furadeira de Impacto",
+      mechanism: "Rotação combinada a catracas axiais (liga/desliga)",
+      bestFor: "Alvenaria, concreto leve e madeira/metal com impacto desligado",
+      limitation: "Menos precisa em aperto fino de móveis por não ter embreagem dedicada"
+    },
+    {
+      tool: "Parafusadeira de Impacto",
+      mechanism: "Golpes rotativos tangenciais no eixo sextavado",
+      bestFor: "Parafusos longos, decks de madeira dura e porcas travadas",
+      limitation: "Não foi feita para abrir furos grandes com impacto axial em alvenaria"
+    }
+  ];
+
+  const faqData: { question: string; answer: React.ReactNode[] }[] = [
+    {
+      question: "Qual a potência mínima recomendada para furar concreto com furadeira de impacto?",
+      answer: [
+        "Para uso residencial ocasional em paredes comuns, motores a partir de 650W dão conta de buchas médias com tranquilidade.",
+        "Se a tarefa envolver lajes rígidas ou furos mais frequentes em concreto denso, modelos entre 750W e 850W trabalham com muito mais folga térmica sem forçar as engrenagens."
+      ]
+    },
+    {
+      question: "Posso usar a furadeira de impacto no lugar da parafusadeira?",
+      answer: [
+        "Em apertos pontuais até quebra um galho usando rotação bem baixa no gatilho e o modo impacto desligado, desde que o modelo tenha função reversível.",
+        "Porém, sem embreagem numerada de torque, fica fácil espanar parafusos ou afundar o MDF em montagens repetitivas de móveis."
+      ]
+    },
+    {
+      question: "Existe furadeira de impacto a bateria e ela funciona bem?",
+      answer: [
+        "Sim, modelos a bateria com função impacto entregam mobilidade total para trabalhar longe de tomadas e resolvem quase toda demanda doméstica.",
+        "Para manter força constante em paredes firmes, priorize plataformas de 18V ou 20V acompanhadas de duas baterias de boa capacidade."
+      ]
+    },
+    {
+      question: "Qual é a diferença prática entre furadeira de impacto e martelete?",
+      answer: [
+        "A furadeira de impacto usa duas engrenagens dentadas que geram microgolpes leves na ponta da broca, suficientes para tijolo, reboco e concreto moderado.",
+        <>
+          O martelete emprega sistema eletropneumático com muito mais energia por batida para vigas maciças e demolição leve — veja quando cada um vence em{' '}
+          <a href="/como-furar-parede-de-concreto-com-furadeira/" className="text-[#854d0e] hover:underline font-semibold">
+            como furar parede de concreto
+          </a>
+          .
+        </>
+      ]
+    },
+    {
+      question: "Furadeira de impacto consegue furar cerâmica e azulejo sem quebrar?",
+      answer: [
+        "Sim, desde que você coloque a chave seletora na posição sem impacto antes de encostar na peça.",
+        "Cole um pedaço de fita crepe sobre a marcação, use broca própria para cerâmica ou vidro e comece em rotação bem baixa com pressão suave."
+      ]
+    }
+  ];
+
   return (
-    <>
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-parafusadeira-custo-beneficio/como-funciona-furadeira-de-impacto_.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
+    <div className="font-sans bg-white text-[#1a1a1a]">
+      {/* 1. HERO SECTION */}
+      <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/melhor-parafusadeira-custo-beneficio/como-funciona-furadeira-de-impacto_.webp"
+            alt="Furadeira de impacto em ação perfurando parede de alvenaria com controle firme"
+            title="Como Funciona a Furadeira de Impacto na Prática"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-25 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight uppercase tracking-tighter">
+            Mecanismo e Aplicação na Prática:
+            <span className="block text-[#FFD700]">Como Funciona a Furadeira de Impacto e Quando Usar</span>
+          </h1>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-300 text-sm">
+            <div className="flex items-center gap-2">
+              <span>Por</span>
+              <a
+                href="/author/andre-carvalho/"
+                className="flex items-center gap-3 hover:text-[#FFD700] transition-colors font-bold group bg-white/5 pr-4 rounded-full border border-white/10"
+              >
+                <img
+                  src="/images/autores/andre-carvalho-small.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-105 transition-transform"
+                />
+                <span>André Carvalho</span>
+              </a>
+            </div>
+            <span className="hidden sm:inline text-gray-500">•</span>
+            <span className="text-gray-400">Especialista em Ferramentas</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Conteúdo Centralizado */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* 2. INTRODUÇÃO DIDÁTICA */}
+        <section className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
+          <p className="lead text-xl md:text-2xl font-medium text-gray-800 border-l-4 border-[#FFD700] pl-6 py-2">
+            Quando uma furadeira gira no máximo contra a parede de alvenaria, faz barulho agudo e sai fumaça da broca sem entrar nem dois milímetros, o que falta não é força no braço — é o mecanismo de percussão.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            A furadeira de impacto combina a rotação contínua do mandril com pequenas batidas axiais para frente acionadas por duas engrenagens dentadas internas.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Esses golpes rápidos fragmentam o reboco, o tijolo e o concreto na ponta da broca de vídea enquanto o giro expulsa o pó pelo canal helicoidal.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Quando você desliga a chave seletora no topo da carcaça, o conjunto desacopla a catraca e a máquina passa a funcionar como furadeira convencional para madeira, plástico e chapas metálicas.
+          </p>
+
+          <div className="w-full flex justify-center my-8">
+            <img
+              src="/images/blog/melhor-parafusadeira-custo-beneficio/como-funciona-furadeira-de-impacto_.webp"
+              alt="Visão prática de furadeira de impacto com chave seletora de modo percussivo"
+              title="Funcionamento interno e seletor da furadeira de impacto"
+              width={800}
+              height={533}
+              className="rounded-2xl shadow-md border border-gray-100 max-w-full h-auto object-cover"
+              loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
           </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              O que é e como funciona a furadeira de impacto?<br/>
-              <span className="text-[#FFD700]">Explicação simples e prática</span>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/andre-carvalho/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/andre-carvalho.webp" 
-                    alt="Andre carvalho" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => { e.currentTarget.src = "/images/autores/default.webp"; }}
-                  />
-                  Andre carvalho
-                </a>
+        </section>
+
+        {/* 3. DIAGNÓSTICO E COMPARATIVO DE FERRAMENTAS */}
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Diferença entre Furadeira Normal, de Impacto e Parafusadeira
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mb-8">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Confundir ferramentas com nomes parecidos é muito comum, mas cada mecanismo aplica energia de um jeito bem diferente na ponta do acessório.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Enquanto a furadeira comum apenas gira e a de impacto golpeia para frente contra a alvenaria, a{' '}
+              <a href="/o-que-e-parafusadeira-de-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                parafusadeira de impacto
+              </a>{' '}
+              aplica batidas laterais no sentido do giro para cravar parafusos longos sem torcer o punho.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Para aprofundar o contraste entre modelos sem percussão e máquinas com seletor de martelo, veja também o guia{' '}
+              <a href="/furadeira-com-ou-sem-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                furadeira com ou sem impacto
+              </a>
+              .
+            </p>
+          </div>
+
+          <div className="w-full flex justify-center my-8">
+            <img
+              src="/images/blog/melhor-parafusadeira-custo-beneficio/parafusadeira-de-impacto.webp"
+              alt="Comparativo entre parafusadeira e furadeira de impacto para diferentes materiais"
+              title="Parafusadeira e furadeira de impacto: aplicações distintas"
+              width={800}
+              height={533}
+              className="rounded-2xl shadow-md border border-gray-100 max-w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#1a1a1a] text-white">
+                  <th className="p-4 font-bold">Equipamento</th>
+                  <th className="p-4 font-bold">Mecanismo de Força</th>
+                  <th className="p-4 font-bold">Melhor Aplicação</th>
+                  <th className="p-4 font-bold">Ponto de Limite</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 bg-white">
+                {drillComparisonRows.map((row, index) => (
+                  <tr key={index} className="hover:bg-yellow-50/40 transition-colors">
+                    <td className="p-4 font-bold text-[#1a1a1a]">{row.tool}</td>
+                    <td className="p-4 text-gray-700">{row.mechanism}</td>
+                    <td className="p-4 text-gray-700">{row.bestFor}</td>
+                    <td className="p-4 text-gray-700">{row.limitation}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 4. CRITÉRIOS PARA ESCOLHER E FAIXA DE VALOR */}
+        <section className="mb-12 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-[#FFD700] text-[#1a1a1a] p-2.5 rounded-xl">
+              <Wrench size={24} />
+            </div>
+            <div>
+              <h2 className="text-2xl font-black text-[#1a1a1a] uppercase tracking-tight">
+                O Que Avaliar Antes de Escolher Sua Furadeira de Impacto
+              </h2>
+              <p className="text-sm text-gray-600 mt-1">
+                Para uso doméstico equilibrado (faixa de 200 a 500 reais na entrada e de 600 a 1.200 reais nas linhas robustas), observe estes quatro pontos:
+              </p>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Potência na Medida (500W a 700W+)</span>
+                <span className="text-xs text-gray-600">Entre 500W e 700W resolve bem em casa; acima de 700W trabalha com mais folga em concreto duro.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Gatilho Variável (RPM) e Reversão</span>
+                <span className="text-xs text-gray-600">
+                  Começa furos devagar e ajuda a soltar broca presa conforme mostramos em{' '}
+                  <a href="/o-que-e-furadeira-reversivel/" className="text-[#854d0e] hover:underline font-semibold">
+                    furadeira reversível
+                  </a>
+                  .
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Ergonomia, Peso e Empunhadura Auxiliar</span>
+                <span className="text-xs text-gray-600">Cabo emborrachado e punho lateral distribuem melhor a força em furos altos ou no teto.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Acessórios, Garantia e Assistência</span>
+                <span className="text-xs text-gray-600">Marcas consolidadas garantem reposição fácil de mandril, escovas e limitador de profundidade.</span>
               </div>
             </div>
           </div>
+        </section>
+
+        {/* 5. BANNER DO MEIO */}
+        <div className="my-12 flex justify-center">
+          <BannerDoMeio />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              A furadeira de impacto é uma ferramenta essencial para quem busca praticidade e eficiência em projetos de construção e reforma.
-            </p>
-            <p>
-              Com um funcionamento que combina rotação e batidas, ela permite perfurações em materiais duros com facilidade.
-            </p>
-            <p>
-              Neste artigo, vamos simplificar o conceito e o funcionamento dessa poderosa aliada no seu dia a dia, ajudando você a entender como utilizá-la da melhor forma.
-            </p>
-          </div>
+        {/* 6. PASSO A PASSO PARA USAR NA PRÁTICA */}
+        <div className="space-y-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Como Usar a Furadeira de Impacto em 5 Etapas
+          </h2>
 
-          <BunnerDoMeio />
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">O que é furadeira de impacto?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A furadeira de impacto é ferramenta elétrica que combina rotação e martelamento para perfurar materiais duros como concreto e alvenaria, oferecendo modos com ou sem impacto para uso manual ou em suporte.</p>
+          {/* ETAPA 1 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                1
+              </span>
+              Escolha a Broca Compatível e Confira o Mandril
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Alvenaria e tijolo exigem broca de vídea com ponta de metal duro, madeira pede broca de três pontas e metais pedem broca de aço rápido (HSS).
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Consulte o guia de{' '}
+                <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  qual broca usar na furadeira
+                </a>{' '}
+                e verifique se a haste está presa com firmeza nas três castanhas antes de religar a energia.
+              </p>
             </div>
           </section>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Como funciona esse tipo de furadeira?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A furadeira de impacto combina rotação da broca com impactos rápidos.</p>
-              <p>O motor gira o mandril enquanto engrenagens acionam um pistão que provoca golpes perpendiculares à superfície, auxiliando na perfuração de materiais duros como concreto.</p>
-              <p>É possível alternar entre modos com ou sem impacto, tornando a ferramenta versátil e útil para profissionais e entusiastas de DIY.</p>
+          {/* ETAPA 2 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                2
+              </span>
+              Ajuste o Seletor de Impacto e a Velocidade no Gatilho
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em paredes de reboco, tijolo ou concreto, deixe a chave superior no símbolo de martelo e evite disparar no giro máximo logo na partida.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em madeira, plástico, metal ou revestimento cerâmico, deslize o seletor obrigatoriamente para o modo liso de apenas perfuração rotativa.
+              </p>
             </div>
           </section>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Qual a diferença entre furadeira de impacto e normal?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A furadeira de impacto difere da furadeira comum por incorporar uma ação de impacto como também da rotação, permitindo perfurar materiais mais resistentes como concreto e madeiras densas.</p>
-              <p>A furadeira normal usa apenas rotação e é adequada para madeira e metal.</p>
-              <p>Modelos com impacto costumam ter modo alternável entre perfuração e impacto, tornando-os mais versáteis para trabalhos exigentes.</p>
+          {/* ETAPA 3 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                3
+              </span>
+              Marque o Ponto Exato e Fixe Peças Soltas
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Use trena e lápis para definir o local, cole fita crepe em superfícies escorregadias como azulejos e prenda tábuas ou chapas soltas com grampos na bancada.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Regule o limitador de profundidade da empunhadura auxiliar com o comprimento exato da bucha para não abrir um buraco fundo além do necessário.
+              </p>
             </div>
           </section>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Parafusadeira e furadeira de impacto: qual a melhor</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Para escolher entre parafusadeira e furadeira de impacto, considere o trabalho.</p>
-              <p>A parafusadeira acelera e automatiza apertos e remoções de parafusos, sendo ideal para montagem e pequenas reformas.</p>
-              <p>A furadeira de impacto combina rotação e impacto para perfurar materiais duros como tijolo e concreto, imprescindível em construções.</p>
-              <p>Alguns modelos fazem ambos e parafusamentos também, elas são conhecidas como <a href="/melhor-parafusadeira-de-impacto/" className="text-blue-600 hover:underline font-medium">parafusadeiras de impacto</a>, mas para perfurações em materiais resistentes a furadeira de impacto é a escolha.</p>
-            </div>
-
-            <div className="w-full mt-8 mb-8">
-               <img src="/images/blog/melhor-parafusadeira-custo-beneficio/parafusadeira-de-impacto.webp" alt="Parafusadeira de impacto" className="w-full h-auto rounded-lg shadow-md" loading="lazy" />
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Onde usar a furadeira de impacto?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Para perfurar concreto, alvenaria, tijolos; como também útil em madeira e metal.</p>
+          {/* ETAPA 4 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                4
+              </span>
+              Posicione em 90 Graus com Postura Equilibrada
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Afaste os pés na largura dos ombros e apoie as duas mãos na máquina mantendo o eixo da broca perpendicular à parede ou bancada.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Inclinar a furadeira entorta o furo, alarga a entrada da bucha e aumenta o risco de tranco caso a ponta prenda em uma pedra interna.
+              </p>
             </div>
           </section>
 
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Como usar esta ferramenta?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A seguir, veja cada etapa essencial do processo — desde a escolha da broca até o posicionamento correto da furadeira.</p>
-              
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Escolha da broca</h3>
-              <p>Escolher a broca correta garante eficiência e segurança.</p>
-              <p>Use brocas específicas para cada material: ponta de massa para concreto e brocas para madeira, metal ou plástico; verifique o diâmetro.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Ajuste da velocidade</h3>
-              <p>Ajustar a velocidade da furadeira de impacto otimiza o desempenho: velocidades menores para materiais duros (concreto) e maiores para madeira ou metal.</p>
-              <p>Controle variável evita superaquecimento e aumenta a vida útil da broca.</p>
-              <p>Alguns modelos têm modo de impacto ajustável para perfurações profundas.</p>
-              <p>Velocidade adequada melhora eficácia, precisão e segurança.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Marcação e fixação</h3>
-              <p>Marcação precisa e fixação segura são essenciais antes de perfurar com furadeira de impacto.</p>
-              <p>Use fita métrica e lápis, prenda a peça com grampos e, se preciso, guias de perfuração.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Posicionamento da furadeira</h3>
-              <p>Alinhe a broca perpendicularmente à marcação, mantenha firmeza e postura estável, use ambas as mãos e ajuste a profundidade.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Perfuração</h3>
-              <p>Selecione a broca adequada (vídea para concreto/alvenaria).</p>
-              <p>Acione o gatilho gradualmente e use a função de impacto em materiais duros.</p>
-              <p>Mantenha pressão constante e moderada para evitar superaquecimento.</p>
-              <p>Retire a broca periodicamente para remover detritos.</p>
-              <p>Essas práticas aumentam eficiência, precisão, vida útil da ferramenta e segurança na perfuração.</p>
+          {/* ETAPA 5 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                5
+              </span>
+              Perfure com Pressão Moderada e Recue para Limpar o Pó
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Comece devagar para abrir o sulco inicial e só então acelere gradualmente mantendo pressão constante para que o próprio impacto faça o trabalho.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Recue a broca girando a cada poucos centímetros para expulsar o pó acumulado e interrompa imediatamente se bater em ferro ou vergalhão para não cegar a ponta.
+              </p>
             </div>
           </section>
+        </div>
 
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Quais os cuidados devo tomar?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Ao usar uma furadeira de impacto, adote cuidados: use EPIs (óculos de segurança, protetores auriculares).</p>
-              <p>Verifique condições da ferramenta, cabos, mandril e brocas.</p>
-              <p>Ajuste a velocidade conforme o material (materiais duros exigem menor velocidade).</p>
-              <p>Mantenha o local livre de obstruções e boa postura.</p>
-              <p>Não force a furadeira — se houver resistência, troque a broca ou mude a técnica.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Limpeza da área</h3>
-              <p>Remova objetos soltos, poeira e detritos; mantenha boa iluminação.</p>
-              <p>Proteja móveis e piso ao perfurar.</p>
-              <p>Limpe após o uso para evitar acidentes e conservar a furadeira.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Manutenção da furadeira</h3>
-              <p>Manutenção regular da furadeira de impacto garante desempenho e vida útil: troque brocas gastas, limpe poeira e ventilação, lubrifique partes móveis, verifique correia, cabo e tomada; faça inspeção detalhada a cada seis meses para prevenir falhas e aumentar segurança.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Armazenamento adequado</h3>
-              <p>O armazenamento adequado preserva a furadeira: após limpeza, guarde-a em local seco e protegido, preferivelmente em caixa ou suporte específico.</p>
-              <p>Armazene-a na vertical, com a broca removida, longe de produtos corrosivos e sem empilhar equipamentos pesados.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Como consertar?</h3>
-              <p>Consertar uma furadeira de impacto é possível com ferramentas e informação.</p>
-              <p>Primeiro, desligue da energia.</p>
-              <p>Inspecione broca, mandril e cabos por desgaste ou danos; substitua peças quebradas por originais ou compatíveis.</p>
-              <p>Lubrifique regularmente mecanismos internos com lubrificante adequado para evitar desgaste.</p>
-              <p>Se a furadeira não funcionar, pode ser problema de motor, que exige atenção especializada.</p>
-              <p>Para reparos complexos ou eletrônicos, consulte profissionais certificados ou autorizados pelo fabricante para evitar danos e prolongar a vida útil.</p>
+        {/* 7. BOX DE ALERTA DE SEGURANÇA */}
+        <section className="mt-14 bg-amber-50 border-l-4 border-amber-500 p-6 sm:p-8 rounded-r-2xl shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="text-amber-600 shrink-0 mt-1">
+              <ShieldAlert size={32} />
             </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Dicas de segurança para usar furadeira de impacto</h2>
-            <div className="w-full mb-8">
-               <img src="/images/blog/melhor-parafusadeira-custo-beneficio/Dicas-de-seguranca-para-usar-furadeira-de-impacto.webp" alt="Dicas de segurança para usar furadeira de impacto" className="w-full h-auto rounded-lg shadow-md" loading="lazy" />
-            </div>
-            
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Equipamentos de proteção</h3>
-              <p>Use sempre EPIs: luvas, calçados fechados e antiderrapantes, óculos de segurança, protetores auriculares e avental; manuseie a furadeira corretamente para prevenir lesões e garantir segurança.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Escolha da broca adequada</h3>
-              <p>Escolha broca apropriada ao material: aço rápido para madeira; vídea para concreto/alvenaria.</p>
-              <p>Verifique diâmetro correto para encaixe, desempenho, durabilidade e segurança na perfuração.</p>
-
-              <div className="my-8">
-                <BunnerDoMeio />
+            <div>
+              <h3 className="text-xl font-bold text-amber-900 mb-2 uppercase tracking-wide">
+                Alerta de Segurança na Operação e Revisão
+              </h3>
+              <div className="space-y-3 text-sm text-amber-950 font-medium">
+                <p className="leading-relaxed">
+                  Opere sempre com óculos de proteção, protetor auricular e calçado fechado antiderrapante, evitando luvas folgadas que possam enroscar no mandril girando.
+                </p>
+                <p className="leading-relaxed">
+                  Desconecte o cabo ou a bateria antes de trocar brocas, ajustar a empunhadura lateral ou inspecionar falhas simples, seguindo os protocolos de{' '}
+                  <a href="/seguranca-com-furadeira/" className="text-[#854d0e] hover:underline font-semibold">
+                    segurança com furadeira
+                  </a>
+                  .
+                </p>
+                <p className="leading-relaxed">
+                  Se o motor apresentar faíscas fortes no coletor, ruído metálico anormal ou perda brusca de força, não desmonte o induzido sem experiência; encaminhe para assistência autorizada.
+                </p>
               </div>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Verificação da ferramenta</h3>
-              <p>Antes de iniciar, faça checagem completa da furadeira de impacto: inspecione cabo por danos, teste o interruptor, verifique visualmente todas as partes, confirme mandril firme e limpo para evitar deslize da broca, e lubrifique partes móveis para segurança e maior durabilidade.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Fixação adequada</h3>
-              <p>Fixe a peça firmemente, aperte o mandril, use broca adequada, ajuste profundidade, inicie em baixa rotação e aumente gradualmente para segurança e precisão.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Postura correta</h3>
-              <p>Postura firme: pés na largura dos ombros, corpo inclinado, braços estendidos; mão na empunhadura e outra na frente.</p>
-              <p>Não pressione demais; use óculos e luvas.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Controle de velocidade</h3>
-              <p>O controle de velocidade permite ajustar a rotação conforme o material: lento em superfícies delicadas e rápido em concreto.</p>
-              <p>Melhora eficiência, acabamento, segurança e vida útil da broca; em modo impacto otimiza o martelamento.</p>
             </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Como escolher uma boa furadeira de impacto?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Escolher uma boa furadeira de impacto envolve entender quais características realmente influenciam o desempenho e a experiência de uso.</p>
-              <p>A seguir, você verá os principais pontos que ajudam a definir o modelo ideal para cada necessidade.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Potência</h3>
-              <p>A potência, medida em watts ou volts, define a capacidade da furadeira.</p>
-              <p>Para uso doméstico, 600–800 W bastam para madeira e alvenaria.</p>
-              <p>Para concreto e pedra, recomenda-se pelo menos 900 W.</p>
-              <p>Maior potência facilita trabalhos intensivos, reduz esforço e aumenta durabilidade; para uso profissional prefira acima de 800 W.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">RPM (rotações por minuto)</h3>
-              <p>RPM indica rotações por minuto; maior RPM permite perfurações mais rápidas em materiais menos densos.</p>
-              <p>Velocidade variável e potência combinadas garantem controle, precisão e eficiência na perfuração.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Função de reversão</h3>
-              <p>Permite inverter rotação para desparafusar, soltar brocas presas e trabalhar em espaços apertados com maior controle.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Ergonomia e peso</h3>
-              <p>Ergonomia e peso influenciam conforto, controle e eficiência da furadeira de impacto.</p>
-              <p>Preferir modelos leves e com empunhadura ergonômica reduz fadiga, melhora equilíbrio, precisão e estabilidade em trabalhos prolongados ou em diferentes ângulos.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Acessórios</h3>
-              <p>Os acessórios ampliam versatilidade da furadeira de impacto: brocas para madeira, metal e concreto, ponteiras, acessórios angulares, limitador de profundidade e kits.</p>
-              <p>Escolher os acessórios certos aumenta produtividade, precisão e qualidade do trabalho.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Marcas e garantias</h3>
-              <p>Escolher marcas renomadas, como a DEWALT® (com 100 anos de mercado), e avaliar suporte técnico e avaliações de usuários assegura maior confiança e durabilidade.</p>
-              <p>Garantias variam; coberturas amplas oferecem reparos e substituições, trazendo tranquilidade.</p>
-              <p>Pesquisar marcas, assistência e políticas de garantia é decisivo na compra de uma furadeira de impacto.</p>
-            </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Qual o melhor modelo para uso doméstico?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Na escolha da furadeira de impacto ideal para uso doméstico, considere potência, peso e praticidade.</p>
-              <p>Para tarefas comuns, modelos de 600 a 800 W são suficientes para madeira e alvenaria leve.</p>
-              <p>Priorize ergonomia: furadeiras leves e com punho confortável facilitam o manuseio.</p>
-              <p>Busque bom equilíbrio entre custo, durabilidade e resistência.</p>
-              <p>Recursos como velocidade variável e reversão aumentam a versatilidade.</p>
-              <p>Evite funcionalidades industriais desnecessárias; opte por um modelo acessível que combine leveza, potência e características práticas para atender às necessidades do dia a dia.</p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Qual o valor de uma furadeira de impacto?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Os preços de furadeiras de impacto variam conforme marca, potência e recursos.</p>
-              <p>Modelos básicos para uso doméstico custam cerca de R$200 a R$500; modelos mais robustos, com controle eletrônico e mandril sem chave, vão de R$500 a R$1.200.</p>
-              <p>Invista em qualidade, pesquise marcas certificadas e compare opções para melhor custo-benefício.</p>
-            </div>
-          </section>
-
-          <div className="my-12">
-            <BunnerDoMeio />
           </div>
+        </section>
 
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Dúvidas frequentes sobre como usar furadeira de impacto</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">1. Qual a potência mínima para perfurar concreto?</h3>
-              <p>Potência mínima recomendada: 800W; modelos a partir de 650W podem funcionar, dependendo da broca.</p>
+        {/* 8. ERROS COMUNS E COMO EVITÁ-LOS */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Erros Frequentes vs. Prática Recomendada
+          </h2>
 
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">2. Posso usar furadeira de impacto como parafusadeira?</h3>
-              <p>Sim. Pode, ajustando para baixa velocidade, usando pontas apropriadas ou adaptador; para uso frequente, prefira modelo 2 em 1.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">3. Existe furadeira de impacto à bateria?</h3>
-              <p>Sim. Há furadeiras de impacto à bateria, portáteis, com íon-lítio, embora com torque inferior.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">4. Qual a diferença para o martelete?</h3>
-              <p>A furadeira de impacto combina rotação com impactos e é versátil; o martelete tem percussão mais forte, ideal para demolições e furos profundos.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">5. Furadeira de impacto fura cerâmica?</h3>
-              <p>Sim, desde que use broca adequada (vídea para cerâmica), desligue o impacto e perfure com pressão leve e baixa velocidade.</p>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-red-50 p-6 rounded-2xl border border-red-200">
+              <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                <AlertTriangle size={20} className="text-red-600" /> O que NÃO Fazer
+              </h4>
+              <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
+                <li>Deixar o modo impacto ligado para furar azulejo, madeira ou chapa metálica.</li>
+                <li>Insistir no gatilho máximo contra concreto com broca cega até queimar o corte.</li>
+                <li>Guardar a furadeira no chão úmido ainda com a broca travada no mandril.</li>
+                <li>Tentar quebrar vigas estruturais pesadas forçando furadeira doméstica como martelete.</li>
+              </ul>
             </div>
-          </section>
 
-          <section className="mt-16 text-center border-t border-gray-200 pt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left md:text-center">
-              <p>A furadeira de impacto se destaca pela combinação de força, precisão e versatilidade, atendendo desde pequenos reparos até tarefas mais exigentes.</p>
-              <p>Compreender seu funcionamento, diferenças para outros modelos e cuidados essenciais garante uso mais seguro, eficiente e duradouro.</p>
-              <p>Ao aplicar técnicas corretas, escolher a broca adequada e manter uma manutenção regular, o usuário obtém melhor desempenho e prolonga a vida útil da ferramenta.</p>
-              <p>Assim, conhecer bem a furadeira de impacto é o caminho para resultados profissionais mesmo em atividades domésticas, evitando erros e ampliando as possibilidades de uso.</p>
+            <div className="bg-green-50 p-6 rounded-2xl border border-green-200">
+              <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                <Check size={20} className="text-green-700" /> Prática Recomendada
+              </h4>
+              <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
+                <li>Usar impacto apenas em alvenaria e com broca de vídea bem afiada.</li>
+                <li>Iniciar em baixa velocidade sobre marcação com fita crepe e limitador regulado.</li>
+                <li>Soprar o pó das entradas de ventilação após o furo e retirar a broca ao guardar.</li>
+                <li>Manter a ferramenta limpa dentro da maleta original em local seco e arejado.</li>
+              </ul>
             </div>
-          </section>
+          </div>
+        </section>
 
+        {/* 9. LIMPEZA, ARMAZENAMENTO E MANUTENÇÃO */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Cuidados, Armazenamento e Manutenção Preventiva
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Após cada serviço, aspire o ambiente, passe pano seco na carcaça e desobstrua as saídas de refrigeração para que o pó fino de cimento não aqueça o motor na próxima obra.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Retire a broca do mandril, inspecione o cabo elétrico contra dobras ou cortes e guarde o conjunto na maleta original em prateleira seca sem objetos pesados por cima.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Substituir brocas gastas na hora certa preserva as engrenagens de impacto e evita que você faça força exagerada para vencer a parede.
+            </p>
+          </div>
+        </section>
+
+        {/* 10. PERGUNTAS FREQUENTES */}
+        <section className="mt-16 pt-8 border-t border-gray-200">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight">
+            Perguntas Frequentes sobre Furadeira de Impacto
+          </h2>
+
+          <div className="space-y-4">
+            {faqData.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div
+                  key={index}
+                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm transition-all"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    className="w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-base sm:text-lg">{faq.question}</span>
+                    <span className="text-[#854d0e] shrink-0">
+                      {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                    </span>
+                  </button>
+
+                  {openFaq === index && (
+                    <div className="px-6 pb-6 pt-2 text-gray-700 text-sm leading-relaxed border-t border-gray-100 bg-gray-50/50 space-y-3">
+                      {faq.answer.map((p, pIndex) => (
+                        <p key={pIndex} className="leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 11. CONSIDERAÇÕES FINAIS */}
+        <section className="mt-16 pt-12 border-t-4 border-[#FFD700]">
+          <div className="bg-[#1a1a1a] p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-300 via-[#FFD700] to-amber-500"></div>
+
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-6 uppercase tracking-tight">
+              A Versatilidade Certa Entre Alvenaria e Bancada
+            </h2>
+
+            <div className="prose prose-lg text-gray-300 max-w-none mx-auto font-medium space-y-4 text-sm sm:text-base">
+              <p className="leading-relaxed">
+                Entender como o mecanismo de catracas da furadeira de impacto atua muda completamente a precisão com que você fura paredes, madeira e metal.
+              </p>
+              <p className="leading-relaxed">
+                Alternando o seletor conforme a dureza do material, usando a broca correta e mantendo ventilação e mandril limpos, a máquina entrega anos de uso confiável.
+              </p>
+              <p className="leading-relaxed">
+                Respeite o ritmo de perfuração sem forçar contra concreto armado ou ferro e garanta furos alinhados e fixações firmes em casa.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. DICA DE OURO DA OFICINA */}
+        <div className="mt-12 bg-yellow-50 border-l-4 border-[#FFD700] p-6 sm:p-8 rounded-r-2xl shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+          <div className="bg-yellow-100 p-3 rounded-full text-[#854d0e] shrink-0 hidden sm:block">
+            <Lightbulb size={32} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-[#713f12] mb-2">
+              Dica de Ouro da Oficina
+            </h3>
+            <div className="space-y-3 text-gray-800 text-sm leading-relaxed">
+              <p className="leading-relaxed">
+                Ao furar parede revestida com azulejo ou porcelanato, deixe o modo impacto desligado no começo e cole um X de fita crepe sobre a marca para vencer primeiro o esmalte liso sem trincar a peça.
+              </p>
+              <p className="leading-relaxed">
+                Somente depois de atravessar toda a espessura da cerâmica e alcançar o reboco por trás é que você liga a função impacto para avançar com rapidez na alvenaria.
+              </p>
+            </div>
+          </div>
         </div>
-    </>
+      </div>
+
+      <ExitIntentPopup />
+    </div>
   );
 };
+
+export default ComoFuncionaFuradeiraDeImpacto;

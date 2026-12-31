@@ -7,28 +7,16 @@ export interface Article {
 
 export const articles: Article[] = [
   {
-    title: "9 Melhores Parafusadeiras 2026: Bosch, DeWalt ou Outra?",
+    title: "Melhor Parafusadeira e Furadeira: Top 9 Custo-Benefício (2026)",
     url: "/melhor-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira/melhor-parafusadeira.webp",
-    excerpt: "Está em dúvida sobre qual parafusadeira comprar? Descubra como escolher a ferramenta ideal para seus projetos e evite prejuízos. Confira agora!"
+    excerpt: "Reunimos os 9 modelos com o melhor custo-benefício divididos por nível de exigência, desde pequenos reparos em casa até a entrada no uso profissional."
   },
   {
     title: "9 Melhores Furadeiras de 2026: Bosch, Makita, DeWalt ou Outra?",
     url: "/melhor-furadeira/",
     image: "/images/blog/melhor-furadeira/melhor-furadeira.webp",
     excerpt: "Está em dúvida sobre qual furadeira comprar? Conheça os critérios técnicos que separam o equipamento profissional da opção ideal para pequenos reparos."
-  },
-  {
-    title: "8 Melhores Parafusadeira Custo-Benefício 2026: Bosch, WAP ou Outra?",
-    url: "/melhor-parafusadeira-custo-beneficio/",
-    image: "/images/blog/melhor-parafusadeira-custo-beneficio/melhor-parafusadeira-custo-beneficio.webp",
-    excerpt: "Não compre no escuro. Analisamos as parafusadeiras que realmente entregam potência sem cobrar uma fortuna."
-  },
-  {
-    title: "Qual a Melhor Furadeira e Parafusadeira de 2026? Top 10 da Bancada",
-    url: "/melhor-furadeira-e-parafusadeira/",
-    image: "/images/blog/melhor-furadeira-e-parafusadeira/melhor-furadeira-e-parafusadeira.webp",
-    excerpt: "Comparamos 10 modelos de Bosch, DeWalt, Makita, WAP e Vonder por torque, mandril e impacto para você escolher sem erro para casa ou obra."
   },
   {
     title: "As 8 Melhores Marcas de Furadeira em 2026: Da Obra Pesada ao Uso em Casa",
@@ -409,106 +397,106 @@ export const articles: Article[] = [
     excerpt: "Entenda o que observar entre células de íon-lítio, voltagem, capacidade em Ah, encaixe físico e cuidados na bancada para prolongar a vida útil da bateria."
   },
   {
-    title: "Vale a pena comprar parafusadeira? Quando escolher furadeira ou parafusadeira",
+    title: "Vale a Pena Comprar Parafusadeira? Furadeira vs Kit",
     url: "/vale-a-pena-comprar-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/Vale-a-pena-comprar-parafusadeira.webp",
-    excerpt: "Se você gosta de colocar a mão na massa e fazer pequenos reparos, as ferramentas certas fazem a diferença. Entenda se vale a pena."
+    excerpt: "Entenda quando vale investir em uma parafusadeira dedicada, quando a furadeira de impacto resolve melhor e como avaliar kits combinados para sua rotina."
   },
   {
-    title: "Como tirar a broca da parafusadeira: passo a passo simples e rápido",
+    title: "Como Tirar a Broca da Parafusadeira Sem Forçar o Mandril",
     url: "/como-tirar-a-broca-da-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/Como-tirar-a-broca-da-parafusadeira.webp",
-    excerpt: "Trocar a broca da parafusadeira pode parecer uma tarefa simples, mas muitos ainda ficam inseguros na hora de fazer isso. Descubra aqui."
+    excerpt: "Passo a passo de bancada para soltar brocas normais ou presas no mandril de aperto rápido e com chave, limpar castanhas e remover pontas quebradas com segurança."
   },
   {
-    title: "Parafusadeira de Impacto O que é e para que serve na prática?",
+    title: "O Que É Parafusadeira de Impacto e Como Usar",
     url: "/o-que-e-parafusadeira-de-impacto/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/o-que-e-parafusadeira-de-impacto.webp",
-    excerpt: "Se você já se perguntou como alguns profissionais conseguem fixar parafusos com tanta rapidez, descubra tudo sobre parafusadeiras de impacto."
+    excerpt: "Entenda o funcionamento por golpes rotacionais da parafusadeira de impacto, quais pontas Cr-Mo suportam o tranco e quando ela supera a máquina comum."
   },
   {
-    title: "Bits de Parafusadeira: o que são, para que servem e quais usar",
+    title: "Bits de Parafusadeira: Tipos, Encaixes e Como Usar",
     url: "/o-que-e-bits-de-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/o-que-e-bits-de-parafusadeira.webp",
-    excerpt: "Esses pequenos acessórios são essenciais para transformar a sua ferramenta em um verdadeiro canivete suíço para montagem e reparos."
+    excerpt: "Entenda o papel dos bits na transferência de torque, as diferenças entre bits curtos e ponteiras longas, os padrões de encaixe C e E e o uso de modelos com ímã."
   },
   {
-    title: "Para que serve o carvão da furadeira? Entenda de forma simples e rápida",
+    title: "Carvão da Furadeira: Para Que Serve e Quando Trocar",
     url: "/para-que-serve-o-carvao-da-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/Para-que-serve-o-carvao-da-furadeira.webp",
-    excerpt: "O carvão da furadeira é um componente muitas vezes ignorado, mas essencial para o funcionamento do equipamento. Entenda sua lógica."
+    excerpt: "Entenda a função das escovas de carvão no motor da furadeira, reconheça faíscas e quedas de giro na hora certa e saiba como substituir com segurança."
   },
   {
-    title: "O que significa L e R na furadeira? Guia simples e direto com exemplos",
+    title: "Significado de L e R na Furadeira: Como Usar",
     url: "/o-que-significa-l-e-r-na-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/o-que-significa-l-e-r-na-furadeira_.webp",
-    excerpt: "Você pode ter notado letras como “L” e “R” nos botões da ferramenta. Entenda essas siglas e o funcionamento das direções de rotação."
+    excerpt: "Entenda o que indicam as letras L (Left) e R (Right) no seletor da furadeira, confira exemplos reais de aperto, soltura e retirada de brocas travadas."
   },
   {
-    title: "Como trocar o carvão da furadeira: passo a passo simples e rápido",
+    title: "Como Trocar o Carvão da Furadeira Sem Errar",
     url: "/como-trocar-o-carvao-da-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/como-trocar-o-carvao-da-furadeira_.webp",
-    excerpt: "Trocar o carvão da furadeira pode parecer um desafio, mas na verdade é uma tarefa simples e rápida. Aprenda a fazê-lo e proteja sua ferramenta."
+    excerpt: "Guia prático de bancada para abrir o compartimento das escovas, substituir o par de carvão sem engordurar o grafite, inspecionar cabos e remontar com segurança."
   },
   {
-    title: "Função percutor na parafusadeira: o que é e para que serve?",
+    title: "Função Percutor na Parafusadeira: O Que Muda na Prática",
     url: "/o-que-e-funcao-percutor-na-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/o-que-e-funcao-percutor-na-parafusadeira_-2.webp",
-    excerpt: "Você já se perguntou o que faz a função percutor ser tão especial? Aprenda o que é essa função e veja como ela pode facilitar o seu dia a dia."
+    excerpt: "Entenda o mecanismo axial de impacto das parafusadeiras percussoras, quando ativar em alvenaria ou desligar em madeira e como escolher modelos duráveis."
   },
   {
-    title: "Parafusadeiras: qual a ideal para cada trabalho?",
+    title: "Tipos de Parafusadeira: Qual Modelo Escolher para Cada Tarefa",
     url: "/tipos-de-parafusadeira-qual-a-ideal-para-cada-trabalho/",
     image: "/images/blog/1/tipos-de-parafusadeira-qual-a-ideal-para-cada-trabalho.webp",
-    excerpt: "Qual a parafusadeira ideal para cada trabalho? Entenda as diferenças entre as manuais, a bateria, com fio e pneumáticas e escolha o equipamento certo."
+    excerpt: "Compare parafusadeira com fio, a bateria, de impacto, angular, pneumática e de precisão para escolher a ferramenta certa para oficina, obra ou eletrônicos."
   },
   {
-    title: "Como polir carro com parafusadeira (Guia completo e simples)",
+    title: "Polimento em Casa: Como Polir Carro com Parafusadeira sem Danificar o Verniz",
     url: "/como-polir-carro-com-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/Como-polir-carro-com-parafusadeira.webp",
-    excerpt: "O polimento automotivo recupera o brilho da pintura. Descubra como polir seu carro em casa utilizando apenas a parafusadeira."
+    excerpt: "Veja quais boinas, suportes e rotações usar para polir áreas localizadas do carro com parafusadeira em casa sem superaquecer ou riscar o verniz."
   },
   {
-    title: "Como Trocar o Mandril da Furadeira (Passo a Passo Simples)",
+    title: "Substituição de Mandril: Como Trocar o Mandril da Furadeira com Segurança",
     url: "/como-trocar-o-mandril-da-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/como-trocar-o-mandril-da-furadeira_.webp",
-    excerpt: "Trocar o mandril da furadeira pode parecer uma tarefa complexa, mas entenda neste guia como realizar este processo rapidamente sem dor de cabeça."
+    excerpt: "Veja quando substituir o mandril gasto, como destravar o eixo sem abrir a furadeira e quando acessar a carcaça sem empenar engrenagens."
   },
   {
-    title: "Segurança com Furadeira: Cuidados Essenciais para Evitar Acidentes",
+    title: "Operação Segura: Cuidados Essenciais com Furadeira para Evitar Acidentes",
     url: "/seguranca-com-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/seguranca-com-furadeira_.webp",
-    excerpt: "Quando se trata de usar uma furadeira, a segurança deve ser a prioridade número um. Leia nossos protocolos e dicas essenciais."
+    excerpt: "Veja os principais riscos de choque, contragolpe e danos à parede ao usar furadeira, os EPIs obrigatórios e as 10 medidas práticas para trabalhar seguro."
   },
   {
-    title: "Como diminuir o barulho da furadeira: Soluções simples que realmente funcionam",
+    title: "Controle Acústico: Como Diminuir o Barulho da Furadeira na Prática",
     url: "/como-diminuir-o-barulho-da-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/como-diminuir-o-barulho-da-furadeira_.webp",
-    excerpt: "O barulho da furadeira é um desafio. Neste artigo, apresentamos soluções práticas de redução sonora."
+    excerpt: "Entenda a origem do ruído na perfuração e aplique ajustes práticos de brocas, vibração, manutenção e isolamento para trabalhar com menos barulho."
   },
   {
-    title: "O que é e como funciona a furadeira de impacto? Explicação simples e prática",
+    title: "Mecanismo na Prática: Como Funciona a Furadeira de Impacto e Quando Usar",
     url: "/como-funciona-furadeira-de-impacto/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/como-funciona-furadeira-de-impacto_.webp",
-    excerpt: "A furadeira de impacto combina rotação e batidas, permitindo perfurações em materiais duros com extrema facilidade."
+    excerpt: "Veja como a percussão axial vence concreto e alvenaria, quando desligar o impacto em madeira e cerâmica, e os critérios técnicos de potência e rotação."
   },
   {
-    title: "Como saber qual broca usar na furadeira: guia simples e direto",
+    title: "Identificação por Material: Como Saber Qual Broca Usar na Furadeira",
     url: "/como-saber-qual-broca-usar-na-furadeira/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/como-saber-qual-broca-usar-na-furadeira.webp",
-    excerpt: "Simplifique a sua escolha de brocas usando os diâmetros e materiais corretos para o tipo de operação que você deseja alcançar."
+    excerpt: "Veja como reconhecer brocas de vídea, três pontas, aço rápido HSS, ponta diamante e serra copo pela geometria para furar cada superfície sem errar."
   },
   {
-    title: "Furadeira com ou sem impacto? A diferença REAL que ninguém explica",
+    title: "Impacto vs. Rotação Pura: Furadeira Com ou Sem Impacto",
     url: "/furadeira-com-ou-sem-impacto/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/furadeira-com-ou-sem-impacto_.webp",
-    excerpt: "Qual é a real diferença na usabilidade de furadeiras de impacto contra variantes rotacionais limpas? Entenda neste artigo."
+    excerpt: "Compare furadeira com impacto e modelo rotativo simples em mecânica, peso, controle e manutenção para decidir qual atende sua bancada ou reforma."
   },
   {
-    title: "Qual a diferença entre furadeira de impacto e martelete? Explicado de forma simples",
+    title: "Catraca vs. Pistão: Diferença Entre Furadeira de Impacto e Martelete",
     url: "/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/",
     image: "/images/blog/melhor-parafusadeira-custo-beneficio/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete_.webp",
-    excerpt: "Saiba definitivamente como distinguir e quando exatamente usar marteletes complexos vs furadeiras de impacto diárias."
+    excerpt: "Compare furadeira de impacto e martelete em energia de golpe, encaixe SDS-plus, aplicações em concreto armado e critérios para não forçar a ferramenta."
   },
   {
     title: "Mandril 1/2 ou 3/8: qual é o melhor? Veja a diferença real na prática",

@@ -1,301 +1,716 @@
 import React, { useState } from 'react';
-import { BunnerDoMeio } from './BunnerDoMeio';
+import { BunnerDoMeio as BannerDoMeio } from './BunnerDoMeio';
 import { ExitIntentPopup } from './ExitIntentPopup';
 
-const HelpCircle = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>);
-const ArrowRight = ({ size = 24, className = "" }) => (<svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>);
+const Check = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+);
+
+const AlertTriangle = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+    <line x1="12" y1="9" x2="12" y2="13"></line>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+);
+
+const Wrench = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+);
+
+const ShieldAlert = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <line x1="12" y1="8" x2="12" y2="12"></line>
+    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+  </svg>
+);
+
+const Lightbulb = ({ size = 28, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+    <path d="M9 18h6"></path>
+    <path d="M10 22h4"></path>
+  </svg>
+);
 
 export const TiposDeParafusadeiraQualAIdealParaCadaTrabalho: React.FC = () => {
-  const [quizResult, setQuizResult] = useState<string | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const categoryComparisonRows = [
+    {
+      type: "Com Fio (Elétrica)",
+      power: "Rede 127V ou 220V",
+      idealUse: "Bancadas fixas, drywall e marcenaria contínua perto de tomadas",
+      watchOut: "Alcance limitado pelo comprimento do cabo e dependência de extensão"
+    },
+    {
+      type: "A Bateria (12V a 20V)",
+      power: "Bateria de íons de lítio",
+      idealUse: "Montagem de móveis, obras externas, telhados e locais sem energia",
+      watchOut: "Modelos de baixa amperagem (1,5 Ah) pedem bateria reserva em uso intenso"
+    },
+    {
+      type: "De Impacto",
+      power: "Bateria ou cabo com golpes tangenciais",
+      idealUse: "Madeira maciça, chapas metálicas e parafusos longos ou oxidados",
+      watchOut: "Exige bits de impacto e não possui embreagem fina para peças frágeis"
+    },
+    {
+      type: "Angular",
+      power: "Bateria ou ar comprimido em L",
+      idealUse: "Cantos estreitos de armários, painéis elétricos e cofres de motor",
+      watchOut: "Ergonomia específica para espaços fechados e menor velocidade em vãos livres"
+    },
+    {
+      type: "Pneumática",
+      power: "Ar comprimido via compressor",
+      idealUse: "Linhas industriais, oficinas mecânicas e produção repetitiva por turno",
+      watchOut: "Depende de compressor, mangueira e lubrificação diária na linha de ar"
+    },
+    {
+      type: "De Precisão",
+      power: "Microbateria recarregável ou USB",
+      idealUse: "Celulares, notebooks, placas eletrônicas, óculos e pequenos reparos",
+      watchOut: "Torque baixo por segurança; não serve para madeira nem buchas na parede"
+    }
+  ];
+
+  const faqData: { question: string; answer: React.ReactNode[] }[] = [
+    {
+      question: "Posso usar uma furadeira comum como parafusadeira?",
+      answer: [
+        "Embora gire no sentido horário e anti-horário em alguns modelos, usar uma furadeira comum sem embreagem de torque gera alto risco de espanar cabeças de parafusos e afundar ou rachar o MDF.",
+        "Enquanto a furadeira prioriza rotação elevada para abrir furos, a parafusadeira entrega controle progressivo no gatilho e parada automática da catraca no torque ajustado.",
+        <>
+          Veja cada detalhe mecânico no comparativo completo sobre <a href="/qual-a-diferenca-entre-parafusadeira-e-furadeira/" className="text-[#854d0e] hover:underline font-semibold">diferença entre parafusadeira e furadeira</a> antes de improvisar na bancada.
+        </>
+      ]
+    },
+    {
+      question: "Parafusadeiras a bateria dão conta de trabalho profissional?",
+      answer: [
+        "Sim, especialmente nas plataformas de 18V e 20V com motores sem escovas e baterias de íons de lítio a partir de 4,0 Ah.",
+        "Esse conjunto entrega torque real suficiente para vigas de madeira, estruturas metálicas e instalações em série sem depender de tomadas pela obra.",
+        "O único cuidado profissional é trabalhar com duas baterias no kit e carregador rápido para manter uma sempre em ciclo de carga."
+      ]
+    },
+    {
+      question: "Os bits e brocas são universais entre todos os tipos de parafusadeira?",
+      answer: [
+        "O encaixe sextavado de 1/4 polegada é o padrão mais adotado em porta-bits e parafusadeiras de impacto, porém a resistência do aço muda bastante entre linhas.",
+        "Pontas comuns de aço cromo-vanádio costumam quebrar rápido quando usadas em parafusadeiras de impacto por causa dos golpes tangenciais repetidos.",
+        <>
+          Para não perder pontas na primeira tarefa pesada, confira nosso guia técnico sobre <a href="/o-que-e-bits-de-parafusadeira/" className="text-[#854d0e] hover:underline font-semibold">bits de parafusadeira</a> e verifique qual liga suporta alto torque.
+        </>
+      ]
+    },
+    {
+      question: "Como funciona a manutenção preventiva de cada modelo?",
+      answer: [
+        "Em modelos elétricos com fio ou a bateria, mantenha as aberturas de ventilação do motor livres de serragem e pó de gesso para evitar aquecimento interno.",
+        "Baterias de íons de lítio devem ser guardadas em local seco e fresco, evitando armazenamento prolongado com carga totalmente zerada.",
+        "Nas parafusadeiras pneumáticas, a drenagem da umidade do compressor e a lubrificação diária na entrada de ar preservam o conjunto de impacto e as palhetas."
+      ]
+    }
+  ];
+
   return (
-    <>
-      <ExitIntentPopup />
-      {/* Hero Section */}
+    <div className="font-sans bg-white text-[#1a1a1a]">
+      {/* 1. HERO SECTION */}
       <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <img 
-            src="/images/blog/1/tipos-de-parafusadeira-qual-a-ideal-para-cada-trabalho.webp" 
-            alt="Diferença entre os tipos de parafusadeira: manual, com fio, a bateria e pneumática" 
-            title="Diferença entre os tipos de parafusadeira: manual, com fio, a bateria e pneumática"
-            className="w-full h-full object-cover opacity-20 blur-sm"
-            width={994}
-            height={848}
-            fetchpriority="high"
+          <img
+            src="/images/blog/1/tipos-de-parafusadeira-qual-a-ideal-para-cada-trabalho.webp"
+            alt="Diferentes tipos de parafusadeira organizados para marcenaria, oficina e manutenção"
+            title="Tipos de Parafusadeira para Cada Trabalho"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-25 blur-sm"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
         </div>
-        
+
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            Parafusadeiras:<br/>
-            <span className="text-[#FFD700]">qual a ideal para cada trabalho?</span>
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight uppercase tracking-tighter">
+            Tipos de Parafusadeira:
+            <span className="block text-[#FFD700]">Qual Modelo Escolher para Cada Tarefa</span>
           </h1>
-          
-          <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-300 text-sm">
             <div className="flex items-center gap-2">
               <span>Por</span>
-              <a href="/author/andre-carvalho/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                <img 
-                  src="/images/autores/andre-carvalho.webp" 
-                  alt="André Carvalho" 
-                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                  onError={(e) => { e.currentTarget.src = "/images/autores/default.webp"; }}
-                  width={500}
-                  height={680}
-                  loading="lazy"
+              <a
+                href="/author/andre-carvalho/"
+                className="flex items-center gap-3 hover:text-[#FFD700] transition-colors font-bold group bg-white/5 pr-4 rounded-full border border-white/10"
+              >
+                <img
+                  src="/images/autores/andre-carvalho-small.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-105 transition-transform"
                 />
-                André Carvalho
+                <span>André Carvalho</span>
               </a>
             </div>
+            <span className="hidden sm:inline text-gray-500">•</span>
+            <span className="text-gray-400">Especialista em Ferramentas</span>
           </div>
         </div>
       </div>
 
+      {/* Conteúdo Centralizado */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        
-        {/* SIMULADOR RÁPIDO DE ENGAJAMENTO */}
-        <div className="my-8 p-6 bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl shadow-xl border border-slate-700">
-          <div className="flex items-center gap-3 mb-4">
-            <HelpCircle className="text-[#FFD700] w-6 h-6 animate-pulse" />
-            <h2 className="text-xl font-bold">Descubra sua Parafusadeira Ideal</h2>
+        {/* 2. INTRODUÇÃO DIDÁTICA */}
+        <section className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
+          <p className="lead text-xl md:text-2xl font-medium text-gray-800 border-l-4 border-[#FFD700] pl-6 py-2">
+            Escolher uma parafusadeira olhando apenas para o preço ou para a potência estampada na caixa costuma colocar uma máquina errada na bancada: pesada demais para móveis leves ou fraca para madeira maciça.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Cada família de parafusadeira foi projetada com engenharia própria para resolver um tipo de torque, acesso físico ou ritmo de trabalho.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Quem trabalha em bancada fixa com montagens em série precisa de alimentação contínua, enquanto quem circula entre cômodos e telhados depende de mobilidade sem cabo.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Já fixações em estruturas densas exigem golpes tangenciais de impacto, ao passo que placas eletrônicas pedem controle mínimo para não rachar componentes sensíveis.
+          </p>
+
+          <div className="w-full flex justify-center my-8">
+            <img
+              src="/images/blog/1/diferenca-entre-os-tipos-de-parafusadeira.webp"
+              alt="Comparativo visual entre parafusadeira manual, com fio, a bateria e pneumática na bancada"
+              title="Diferença entre os tipos de parafusadeira"
+              width={800}
+              height={533}
+              className="rounded-2xl shadow-md border border-gray-100 max-w-full h-auto object-cover"
+              loading="lazy"
+            />
           </div>
-          <p className="text-slate-300 text-sm mb-4">Qual o seu ambiente de trabalho principal?</p>
-          
-          <div className="grid sm:grid-cols-2 gap-3">
-            <button 
-              onClick={() => setQuizResult('oficina')}
-              className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${quizResult === 'oficina' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
-            >
-              <span>Oficina / Bancada</span>
-              <ArrowRight size={18} />
-            </button>
-            <button 
-              onClick={() => setQuizResult('obras')}
-              className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${quizResult === 'obras' ? 'bg-[#FFD700] text-slate-900 border-[#FFD700]' : 'bg-slate-800 border-slate-600 hover:border-[#FFD700]'}`}
-            >
-              <span>Obras e Áreas Externas</span>
-              <ArrowRight size={18} />
-            </button>
+        </section>
+
+        {/* 3. DIAGNÓSTICO E TABELA COMPARATIVA */}
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            O Que Diferencia Cada Categoria na Prática
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mb-8">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              O ambiente de trabalho e o material predominante funcionam como o filtro principal antes da compra de qualquer equipamento.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Para artesanato, pequenos reparos em casa ou montagem de armários em MDF, versões leves reduzem o cansaço no punho e entregam mais sensibilidade no gatilho.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Em canteiros de obra, serralherias ou carpintaria estrutural, torque elevado e autonomia energética deixam de ser extras e passam a sustentar a produtividade do dia inteiro.
+            </p>
           </div>
 
-          {quizResult && (
-            <div className="mt-6 p-4 bg-slate-700/50 border border-slate-600 rounded-xl animate-fadeIn">
-              {quizResult === 'oficina' ? (
-                <p className="text-sm leading-relaxed">
-                  🎯 <strong>Recomendação:</strong> Para <strong>Oficina/Bancada</strong>, modelos com fio ou pneumáticos garantem força contínua!
-                </p>
-              ) : (
-                <p className="text-sm leading-relaxed">
-                  🎯 <strong>Recomendação:</strong> Para <strong>Obras e áreas externas</strong>, modelos a bateria (18V/20V) são essenciais pela mobilidade!
-                </p>
-              )}
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#1a1a1a] text-white">
+                  <th className="p-4 font-bold">Tipo de Parafusadeira</th>
+                  <th className="p-4 font-bold">Alimentação</th>
+                  <th className="p-4 font-bold">Onde Entrega Mais Resultado</th>
+                  <th className="p-4 font-bold">Limitação Principal</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 bg-white">
+                {categoryComparisonRows.map((row, index) => (
+                  <tr key={index} className="hover:bg-yellow-50/40 transition-colors">
+                    <td className="p-4 font-bold text-[#1a1a1a]">{row.type}</td>
+                    <td className="p-4 text-gray-700">{row.power}</td>
+                    <td className="p-4 text-gray-700">{row.idealUse}</td>
+                    <td className="p-4 text-gray-700">{row.watchOut}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 4. CHECKLIST TÉCNICO ANTES DA COMPRA */}
+        <section className="mb-12 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-[#FFD700] text-[#1a1a1a] p-2.5 rounded-xl">
+              <Wrench size={24} />
             </div>
-          )}
+            <div>
+              <h2 className="text-2xl font-black text-[#1a1a1a] uppercase tracking-tight">
+                O Que Conferir na Ficha Técnica Antes de Escolher
+              </h2>
+              <p className="text-sm text-gray-600 mt-1">
+                Avalie esses quatro critérios objetivos para não errar na capacidade da máquina:
+              </p>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Voltagem Conforme o Esforço</span>
+                <span className="text-xs text-gray-600">Modelos de 12V garantem leveza em móveis; linhas de 18V ou 20V encaram madeira maciça e reformas.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Controle de Torque por Embreagem</span>
+                <span className="text-xs text-gray-600">Anel regulador com posições numéricas impede que o parafuso afunde ou espane a peça.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Amperagem da Bateria (Ah)</span>
+                <span className="text-xs text-gray-600">Para rotinas contínuas longe da tomada, prefira baterias de 4,0 Ah ou kits com duas unidades.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Empunhadura e Tipo de Mandril</span>
+                <span className="text-xs text-gray-600">Grip emborrachado e mandril de aperto rápido bem balanceado reduzem fadiga e vibração no punho.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. BANNER DO MEIO */}
+        <div className="my-12 flex justify-center">
+          <BannerDoMeio />
         </div>
 
-        <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-          <p>No universo da construção civil e das manutenções de alta exigência, a parafusadeira não é apenas um luxo, é o motor da sua produtividade.</p>
-          <p>Em mais de 12 anos vivenciando o dia a dia de obras pesadas e montagens industriais, aprendi da pior forma que escolher a ferramenta errada significa perder tempo, danificar material e, no fim do dia, perder dinheiro.</p>
-          <p>Com dezenas de tipos e especificações disponíveis no mercado hoje, é crucial separar os equipamentos que realmente aguentam a rotina pesada daqueles que abrem o bico na primeira semana.</p>
-          <p>Seja para cravar parafusos estruturais em madeira maciça ou para trabalhos de repetição em drywall, a escolha da máquina dita o ritmo do seu trabalho.</p>
-          <p>Vamos destrinchar as opções e entender qual equipamento é o verdadeiro parceiro para cada cenário operacional.</p>
+        {/* 6. OS 6 TIPOS DE PARAFUSADEIRA EM DETALHES */}
+        <div className="space-y-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Quando Usar Cada Tipo de Parafusadeira
+          </h2>
+
+          {/* TIPO 1 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                1
+              </span>
+              Parafusadeira Com Fio: Força Constante em Bancadas
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A parafusadeira elétrica com cabo é a alternativa mais estável quando o serviço acontece perto de tomadas e não admite pausas para recarga.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Por receber energia direta da rede em 127V ou 220V, ela mantém entrega constante de torque do primeiro ao último parafuso do turno.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                É muito usada em marcenarias estacionárias, instalação contínua de chapas de drywall e oficinas onde o operador permanece no mesmo posto.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Se você ainda está em dúvida entre depender de extensão elétrica ou migrar para o sistema portátil, confira também nosso comparativo entre{' '}
+                <a href="/qual-melhor-compra-parafusadeira-a-bateria-ou-a-eletrica/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira a bateria ou elétrica
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center my-6">
+              <img
+                src="/images/blog/1/uso-profissional-da-parafusadeira-com-fio.webp"
+                alt="Parafusadeira elétrica com fio operando em bancada fixa de marcenaria"
+                title="Uso profissional da parafusadeira com fio"
+                width={800}
+                height={533}
+                className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </section>
+
+          {/* TIPO 2 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                2
+              </span>
+              Parafusadeira a Bateria: Mobilidade em Obras e Montagens
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A liberdade de movimento é a maior vantagem da parafusadeira a bateria, principalmente quando você sobe em escadas ou monta móveis em cômodos diferentes.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Sem cabos no caminho, o risco de enroscar extensões ou derrubar ferramentas cai drasticamente em serviços externos e instalações de gesso.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Modelos modernos de 18V ou 20V equipados com{' '}
+                <a href="/o-que-e-uma-parafusadeira-brushless/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira brushless
+                </a>{' '}
+                entregam potência comparável à de máquinas com fio e aquecem menos sob uso repetitivo.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para manter o ritmo sem paradas no meio do dia, vale escolher um conjunto com duas baterias intercambiáveis e conferir como escolher a{' '}
+                <a href="/melhor-bateria-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  melhor bateria para parafusadeira
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center my-6">
+              <img
+                src="/images/blog/1/praticidade-e-mobilidade-da-parafusadeira-a-bateria.webp"
+                alt="Marceneiro utilizando parafusadeira a bateria sem fio durante instalação de móveis"
+                title="Praticidade e mobilidade da parafusadeira a bateria"
+                width={800}
+                height={533}
+                className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </section>
+
+          {/* TIPO 3 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                3
+              </span>
+              Parafusadeira de Impacto: Alto Torque em Materiais Densos
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A parafusadeira de impacto entra em cena quando o aperto exige força elevada que torceria o punho em uma máquina convencional.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Durante a resistência do material, um martelo interno aplica golpes rotativos rápidos no eixo, mantendo a ponta firme na fenda do parafuso.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela se destaca na fixação de parafusos longos em madeira maciça, montagem de decks, estruturas metálicas e remoção de roscas oxidadas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Se você quer entender em detalhes o mecanismo interno e os limites dessa categoria, leia também o guia sobre{' '}
+                <a href="/o-que-e-parafusadeira-de-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                  o que é parafusadeira de impacto
+                </a>
+                .
+              </p>
+            </div>
+          </section>
+
+          {/* TIPO 4 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                4
+              </span>
+              Parafusadeira Angular: Acesso em Cantos e Nichos Fechados
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A parafusadeira angular resolve situações em que o corpo alongado de uma máquina reta simplesmente não cabe no espaço disponível.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com cabeça compacta em formato de L, ela leva o encaixe do bit exatamente aos cantos internos de armários, gavetas montadas e painéis elétricos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Também aparece bastante em oficinas automotivas para soltar parafusos escondidos próximos a carenagens, chicotes e longarinas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Usar o equipamento angular certo evita improvisos tortos com chaves curtas que costumam riscar a superfície ou espanar o fixador.
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center my-6">
+              <img
+                src="/images/blog/1/uso-de-parafusadeira-angular.webp"
+                alt="Parafusadeira angular em formato de L alcançando parafuso em espaço estreito"
+                title="Uso de parafusadeira angular em locais apertados"
+                width={800}
+                height={533}
+                className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </section>
+
+          {/* TIPO 5 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                5
+              </span>
+              Parafusadeira Pneumática: Produção Industrial Contínua
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Movida a ar comprimido em vez de motor elétrico ou bateria, a parafusadeira pneumática foi pensada para repetição intensa em ambiente industrial.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em linhas de montagem e grandes marcenarias onde o gatilho trabalha centenas de vezes por turno, ela suporta uso contínuo sem superaquecimento de bobinas.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O ponto de atenção está na infraestrutura necessária, pois o desempenho depende de compressor bem dimensionado, filtro regulador e mangueiras sem vazamentos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para ver a pressão de trabalho ideal e os cuidados com a rede de ar, acesse o artigo sobre{' '}
+                <a href="/como-funciona-parafusadeira-pneumatica/" className="text-[#854d0e] font-semibold hover:underline">
+                  como funciona a parafusadeira pneumática
+                </a>
+                .
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center my-6">
+              <img
+                src="/images/blog/1/como-funciona-parafusadeira-pneumatica.webp"
+                alt="Parafusadeira pneumática conectada à linha de ar comprimido em bancada industrial"
+                title="Parafusadeira pneumática em linha de produção"
+                width={800}
+                height={533}
+                className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </section>
+
+          {/* TIPO 6 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                6
+              </span>
+              Parafusadeira de Precisão: Eletrônicos e Microparafusos
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Quando o trabalho envolve placas de circuito, notebooks, consoles ou celulares, aplicar força bruta quebra travas plásticas e arranca trilhas em segundos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A parafusadeira de precisão tem formato leve semelhante ao de uma caneta grossa, rotação suave e torque reduzido para microparafusos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela acompanha microbits magnéticos específicos como Torx, Pentalobe e Phillips minúsculos, garantindo agilidade sem espanar cabeças delicadas.
+              </p>
+            </div>
+
+            <div className="w-full flex justify-center my-6">
+              <img
+                src="/images/blog/1/parafusadeira-de-precisao.webp"
+                alt="Parafusadeira de precisão elétrica trabalhando em placa eletrônica e componentes pequenos"
+                title="Parafusadeira de precisão para eletrônicos"
+                width={800}
+                height={533}
+                className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto object-cover"
+                loading="lazy"
+              />
+            </div>
+          </section>
         </div>
 
-        <BunnerDoMeio />
-
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Qual a diferença entre os tipos de parafusadeira?</h2>
-          <img src="/images/blog/1/diferenca-entre-os-tipos-de-parafusadeira.webp" alt="Diferença entre os tipos de parafusadeira: manual, com fio, a bateria e pneumática" title="Diferença entre os tipos de parafusadeira: manual, com fio, a bateria e pneumática" className="w-full rounded-lg mb-6 shadow-md" width={1264} height={848} loading="lazy" />
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>As parafusadeiras apresentam variações brutais de engenharia entre si, e entender essa mecânica é o que separa um amador de um profissional produtivo.</p>
-            <p>Cada categoria foi projetada para resolver um gargalo específico no canteiro de obras ou na oficina, e os próximos tópicos vão mapear o uso de cada uma com foco em resultado real.</p>
-            <p>Comparativo direto do campo de batalha:</p>
-            <p>Parafusadeiras manuais (chaves catraca): Para ajustes finos, calibrações e pequenos reparos onde você precisa sentir o torque exato na mão.</p>
-            <p>Elétricas com fio: Fornecem potência inesgotável e estabilidade de torque para projetos estacionários onde você vai bater centenas de parafusos no mesmo metro quadrado.</p>
-            <p>A bateria (sem fio): A rainha da mobilidade.</p>
-            <p>Essencial para quem trabalha em andaimes, telhados ou canteiros sem infraestrutura elétrica pronta.</p>
-            <p>Pneumáticas: Máquinas violentas em velocidade, movidas a ar comprimido, feitas para não parar nunca em linhas de montagem e oficinas de alto fluxo.</p>
-            <p>Avalie sempre a agressividade do material e o ambiente da obra antes de alocar seu orçamento em uma dessas categorias.</p>
+        {/* 7. BOX DE ALERTA DE SEGURANÇA */}
+        <section className="mt-14 bg-amber-50 border-l-4 border-amber-500 p-6 sm:p-8 rounded-r-2xl shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="text-amber-600 shrink-0 mt-1">
+              <ShieldAlert size={32} />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-amber-900 mb-2 uppercase tracking-wide">
+                Alerta de Segurança na Escolha e no Uso
+              </h3>
+              <div className="space-y-3 text-sm text-amber-950 font-medium">
+                <p className="leading-relaxed">
+                  Nunca encaixe bits comuns em uma parafusadeira de impacto, pois os golpes de torção podem estilhaçar a ponta metálica em direção ao rosto ou às mãos.
+                </p>
+                <p className="leading-relaxed">
+                  Sempre desconecte a bateria, o plugue da tomada ou a mangueira de ar comprimido antes de trocar acessórios, limpar cavacos ou ajustar o mandril.
+                </p>
+                <p className="leading-relaxed">
+                  Use óculos de proteção em qualquer aperto de alto torque e firme peças soltas com grampos de marceneiro em vez de segurá-las com a mão livre.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando usar parafusadeira com fio?</h2>
-          <img src="/images/blog/1/uso-profissional-da-parafusadeira-com-fio.webp" alt="Uso profissional da parafusadeira com fio em instalações e montagens estacionárias" title="Uso profissional da parafusadeira com fio em instalações e montagens estacionárias" className="w-full rounded-lg mb-6 shadow-md" width={1264} height={848} loading="lazy" />
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>A parafusadeira elétrica com fio é o trator das montagens estacionárias.</p>
-            <p>Eu indico essa ferramenta quando você precisa de potência bruta e contínua, sem a dor de cabeça de gerenciar ciclos de recarga.</p>
-            <p>No campo, ela brilha em instalações elétricas e hidráulicas de grande porte, fixação de guias de drywall em escala industrial e reformas pesadas onde a ferramenta vai ficar ligada horas a fio.</p>
-            <p>O motor alimentado diretamente pela rede entrega um torque agressivo e constante, minimizando o superaquecimento mesmo sob estresse severo.</p>
-            <p>O único pedágio que você paga é logístico: o cabo limita sua movimentação e exige extensões parrudas, mas em compensação, o serviço não para nunca por falta de carga.</p>
+        {/* 8. ERROS COMUNS E COMO EVITÁ-LOS */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Erros Frequentes na Escolha da Parafusadeira
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-red-50 p-6 rounded-2xl border border-red-200">
+              <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                <AlertTriangle size={20} className="text-red-600" /> O que NÃO Fazer
+              </h4>
+              <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
+                <li>Usar furadeira comum ou máquina de impacto sem controle fino para apertar MDF e plásticos.</li>
+                <li>Comprar kit a bateria de baixa amperagem esperando trabalhar o dia inteiro sem reserva.</li>
+                <li>Escolher modelo com fio para telhados, andaimes ou obras externas sem tomada próxima.</li>
+                <li>Misturar microbits ou pontas comuns de chave manual no mandril de impacto pesado.</li>
+              </ul>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-2xl border border-green-200">
+              <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                <Check size={20} className="text-green-700" /> Prática Recomendada
+              </h4>
+              <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
+                <li>Usar parafusadeira 12V com embreagem numerada para móveis planejados e acabamentos.</li>
+                <li>Optar por plataformas 18V ou 20V com motor sem escovas e duas baterias em obras.</li>
+                <li>Reservar a linha com fio ou pneumática para bancadas fixas com alto volume diário.</li>
+                <li>Usar pontas próprias para impacto quando operar com golpe tangencial em madeira dura.</li>
+              </ul>
+            </div>
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando usar parafusadeira a bateria?</h2>
-          <img src="/images/blog/1/praticidade-e-mobilidade-da-parafusadeira-a-bateria.webp" alt="Praticidade e mobilidade da parafusadeira a bateria em canteiros de obra e telhados" title="Praticidade e mobilidade da parafusadeira a bateria em canteiros de obra e telhados" className="w-full rounded-lg mb-6 shadow-md" width={1264} height={848} loading="lazy" />
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>A parafusadeira a bateria é a espinha dorsal de qualquer profissional moderno.</p>
-            <p>Você precisa dela quando o cenário exige mobilidade extrema e acesso a locais onde puxar uma extensão é inviável ou perigoso.</p>
-            <p>Livre de fios, ela é a melhor amiga de quem trabalha pendurado em andaimes, montando estruturas de telhado ou transitando por todos os cômodos em montagens de móveis planejados e instalações de esquadrias.</p>
-            <p>A regra de ouro aqui é ficar de olho na autonomia: para uso profissional pesado, esqueça baterias de baixa amperagem.</p>
-            <p>Hoje, ferramentas a bateria de marcas consagradas (como linhas de 18V ou 20V Max de fabricantes como DeWalt, Makita ou Bosch) entregam a mesma força que as ferramentas com fio.</p>
-            <p>Para quem vive de produtividade, ter uma máquina leve com motores sem escovas de carvão (Brushless) e baterias extras no carregador é o investimento mais rentável da caixa de ferramentas.</p>
-          </div>
-        </section>
-        
-        <BunnerDoMeio />
-
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando usar parafusadeira de impacto?</h2>
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>Se você trabalha com construção civil e precisa furar alvenaria e concreto, a <a href="/melhor-parafusadeira-de-impacto/" className="text-blue-600 hover:underline">parafusadeira de impacto</a> (ou furadeira/parafusadeira) é a máquina que salva o seu dia.</p>
-            <p>Diferente das parafusadeiras comuns que apenas giram, a função de impacto aplica sucessivos golpes para frente e para trás (movimento percutor) enquanto a broca gira.</p>
-            <p>Essa brutalidade controlada é indicada para perfurar tijolos, blocos e vigas de concreto, permitindo a instalação rápida de buchas e chumbadores.</p>
-            <p>Ao quebrar a resistência do material com os golpes, ela reduz a fadiga física e acelera o trabalho onde uma parafusadeira comum simplesmente travaria.</p>
-            <p>É o equipamento definitivo para quem faz instalações estruturais e não quer carregar duas ferramentas separadas na mala.</p>
+        {/* 9. COM OU SEM FIO E MANUTENÇÃO PREVENTIVA */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Com ou Sem Fio e Cuidados para Durar Mais
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Se a rotina fica concentrada em uma única bancada com tomada ao lado e repetição alta, o modelo com fio entrega potência contínua sem exigir gestão de baterias.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Para quem monta móveis na casa de clientes ou circula pela obra, os sistemas sem fio economizam tempo ao eliminar extensões e adaptadores.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Independentemente da categoria escolhida, limpe as entradas de ventilação ao final do serviço para que o pó fino de madeira ou gesso não aqueça o motor.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Em máquinas pneumáticas, aplique algumas gotas de óleo específico na entrada de ar diariamente para preservar o mecanismo interno por anos.
+            </p>
           </div>
         </section>
 
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando usar parafusadeira angular?</h2>
-          <img src="/images/blog/1/uso-de-parafusadeira-angular.webp" alt="Uso de parafusadeira angular para acessar cantos e espaços estreitos na marcenaria" title="Uso de parafusadeira angular para acessar cantos e espaços estreitos na marcenaria" className="w-full rounded-lg mb-6 shadow-md" width={1264} height={848} loading="lazy" />
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>A parafusadeira angular é a ferramenta tática do montador.</p>
-            <p>Ela não é feita para ser sua máquina principal, mas é absolutamente insubstituível quando o espaço físico se torna um inimigo.</p>
-            <p>Seu formato em "L" ou sua cabeça articulada permite que o mandril alcance cantos mortos, vãos estreitos de armários embutidos, painéis elétricos congestionados ou reparos automotivos complexos.</p>
-            <p>Em marcenaria de alto padrão e instalações complexas, você frequentemente se depara com ângulos onde uma parafusadeira reta simplesmente não entra.</p>
-            <p>Nesses momentos, a angular garante um trabalho ergonômico e profissional, sem que você precise fazer gambiarras ou danificar o material do cliente.</p>
-          </div>
-        </section>
+        {/* 10. PERGUNTAS FREQUENTES */}
+        <section className="mt-16 pt-8 border-t border-gray-200">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight">
+            Perguntas Frequentes sobre os Tipos de Parafusadeira
+          </h2>
 
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando usar parafusadeira pneumática?</h2>
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>Movida a ar comprimido, a parafusadeira pneumática é um monstro da produtividade em ambientes industriais e linhas de produção.</p>
-            <p>Se você está em uma oficina de grande fluxo ou numa indústria onde a ferramenta opera ininterruptamente em turnos de 8 a 12 horas, essa é a escolha certa.</p>
-            <p>Ela entrega um torque altíssimo e uma durabilidade mecânica invejável, já que não possui motores elétricos complexos que queimam sob estresse.</p>
-            <p>No entanto, ela exige infraestrutura: você precisará de compressores de alta capacidade, redes de ar bem dimensionadas e lubrificação constante.</p>
-            <p>É uma máquina que proporciona um custo-benefício imbatível em montagens em série, garantindo rapidez e zero fadiga de componentes elétricos.</p>
-          </div>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando usar parafusadeira de precisão?</h2>
-          <img src="/images/blog/1/parafusadeira-de-precisao.webp" alt="Parafusadeira de precisão para manutenção de eletrônicos e componentes delicados" title="Parafusadeira de precisão para manutenção de eletrônicos e componentes delicados" className="w-full rounded-lg mb-6 shadow-md" width={1264} height={848} loading="lazy" />
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>A força bruta não serve para tudo.</p>
-            <p>A parafusadeira de precisão é o bisturi do profissional que lida com eletrônicos, placas de circuito, manutenção de celulares, tablets e pequenos componentes mecânicos.</p>
-            <p>Trabalhos minuciosos exigem baixíssima rotação e controle milimétrico de torque para não espanar cabeças de parafusos microscópicas ou rachar placas caríssimas de clientes.</p>
-            <p>Esses modelos são extremamente leves, ergonômicos (muitos parecem uma caneta mais robusta) e permitem uso prolongado sem cansar os dedos.</p>
-            <p>Seja um modelo de baixa voltagem ou recarregável via USB, ela é a proteção que o seu serviço delicado precisa contra o excesso de força.</p>
-          </div>
-        </section>
-        
-        <BunnerDoMeio />
-
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Fique de Olho nestas Características</h2>
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>Para quem vive de obra, não basta olhar o preço; é preciso ler a ficha técnica com olhar clínico.</p>
-            <p>As especificações determinam se a ferramenta vai ser um ativo ou um passivo na sua mão.</p>
-            <p>Primeiramente, a voltagem define a agressividade da máquina: modelos de 12V são excelentes para montagem de móveis e trabalhos médios pela leveza, mas se o serviço for pesado (telhados, alvenaria, metais), pule direto para as plataformas de 18V ou 20V.</p>
-            <p>A regulagem de velocidade e os níveis de torque no anel (embreagem) são inegociáveis para ter precisão e não atravessar o parafuso no material.</p>
-            <p>Outro aspecto crítico na linha sem fio é a bateria, medida em Ampere-hora (Ah).</p>
-            <p>Uma bateria de 1.5Ah ou 2.0Ah te deixa na mão no meio do expediente; para uso intenso, procure conjuntos de 4.0Ah ou 5.0Ah.</p>
-            <p>Por fim, exija mandris robustos (preferencialmente de metal em máquinas de impacto) e preste muita atenção à ergonomia do cabo emborrachado, pois ele vai morar na sua mão por horas a fio.</p>
-          </div>
-        </section>
-
-        <section className="mt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Ferramenta com ou sem fio: qual escolher?</h2>
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-            <p>A resposta de um profissional com anos de estrada é pragmática: escolha com base no raio de ação do seu serviço.</p>
-            <p>A máquina com fio entrega torque brutal e contínuo por um custo inicial menor, sendo perfeita se você trabalha fixo em uma bancada ou numa obra estática.</p>
-            <p>No entanto, para 90% dos profissionais de campo modernos (empreiteiros, montadores, instaladores), a parafusadeira a bateria é a vencedora absoluta.</p>
-            <p>O tempo que você ganha não precisando puxar e enrolar cabos, ou caçar tomadas pela obra, paga o custo extra das baterias rapidamente.</p>
-          </div>
-        </section>
-
-        <section className="mt-16 pt-12 border-t border-gray-200">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Perguntas frequentes (FAQ)</h2>
           <div className="space-y-4">
-            <details className="group border border-gray-200 rounded-lg bg-gray-50 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-gray-900">
-                <h3 className="font-bold text-lg">Posso usar uma furadeira comum como parafusadeira?</h3>
-                <span className="shrink-0 transition duration-300 group-open:-rotate-180">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="px-4 pb-4 prose prose-lg text-gray-700">
-                <p>Poder, você pode, mas não deve.</p>
-                <p>Furadeiras sem controle de torque (embreagem) giram rápido demais e continuam forçando quando o parafuso chega ao fim.</p>
-                <p>O resultado? Cabeças de parafuso espanadas e madeira rachada.</p>
-                <p>Use ferramentas com ajuste de torque para um serviço limpo.</p>
-              </div>
-            </details>
+            {faqData.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div
+                  key={index}
+                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm transition-all"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    className="w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-base sm:text-lg">{faq.question}</span>
+                    <span className="text-[#854d0e] shrink-0">
+                      {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                    </span>
+                  </button>
 
-            <details className="group border border-gray-200 rounded-lg bg-gray-50 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-gray-900">
-                <h3 className="font-bold text-lg">Parafusadeiras a bateria dão conta de trabalho profissional?</h3>
-                <span className="shrink-0 transition duration-300 group-open:-rotate-180">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="px-4 pb-4 prose prose-lg text-gray-700">
-                <p>Absolutamente.</p>
-                <p>A tecnologia atual de motores sem escovas e baterias de lítio de alta amperagem (linhas de 18V/20V) entrega força suficiente para substituir ferramentas com fio na grande maioria dos canteiros de obra.</p>
-                <p>O segredo é investir em marcas consolidadas e ter sempre baterias de reserva.</p>
-              </div>
-            </details>
-
-            <details className="group border border-gray-200 rounded-lg bg-gray-50 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-gray-900">
-                <h3 className="font-bold text-lg">Os bits e brocas são universais?</h3>
-                <span className="shrink-0 transition duration-300 group-open:-rotate-180">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="px-4 pb-4 prose prose-lg text-gray-700">
-                <p>A maioria dos bits sextavados de 1/4" encaixa no padrão do mercado, mas a durabilidade varia muito.</p>
-                <p>Em máquinas de impacto, você é obrigado a usar bits específicos para impacto (geralmente escurecidos), caso contrário, o bit de aço comum vai estourar na primeira pancada forte.</p>
-              </div>
-            </details>
-
-            <details className="group border border-gray-200 rounded-lg bg-gray-50 [&_summary::-webkit-details-marker]:hidden">
-              <summary className="flex cursor-pointer items-center justify-between gap-1.5 p-4 text-gray-900">
-                <h3 className="font-bold text-lg">Como funciona a manutenção?</h3>
-                <span className="shrink-0 transition duration-300 group-open:-rotate-180">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                    <path fillRule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" />
-                  </svg>
-                </span>
-              </summary>
-              <div className="px-4 pb-4 prose prose-lg text-gray-700">
-                <p>Em ferramentas elétricas e a bateria, mantenha as saídas de ar limpas (sopre o pó de gesso e serragem) e armazene as baterias de lítio carregadas em local fresco.</p>
-                <p>Ferramentas pneumáticas exigem lubrificação diária na linha de ar.</p>
-              </div>
-            </details>
+                  {openFaq === index && (
+                    <div className="px-6 pb-6 pt-2 text-gray-700 text-sm leading-relaxed border-t border-gray-100 bg-gray-50/50 space-y-3">
+                      {faq.answer.map((p, pIndex) => (
+                        <p key={pIndex} className="leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </section>
 
-        <section className="mt-16 text-center border-t border-gray-200 pt-12">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão</h2>
-          <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left md:text-center">
-            <p>No alto nível profissional, escolher a parafusadeira ideal não é um luxo, mas uma decisão matemática que afeta sua rentabilidade e sua saúde física no fim do mês.</p>
-            <p>A ferramenta certa elimina a frustração de parafusos espanados, motores fumegando e pausas forçadas para achar uma extensão.</p>
-            <p>Avalie rigorosamente a potência necessária, o material predominante que você fura ou fixa, a necessidade real de autonomia sem fio e, principalmente, a ergonomia do equipamento.</p>
-            <p>Quando você cruza essas variáveis com clareza, fica simples investir na máquina que não apenas sobrevive ao rigoroso ambiente de obras e oficinas, mas que se paga rapidamente elevando o nível e a velocidade das suas entregas.</p>
+        {/* 11. CONSIDERAÇÕES FINAIS */}
+        <section className="mt-16 pt-12 border-t-4 border-[#FFD700]">
+          <div className="bg-[#1a1a1a] p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-300 via-[#FFD700] to-amber-500"></div>
+
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-6 uppercase tracking-tight">
+              A Máquina Certa para Cada Ritmo de Trabalho
+            </h2>
+
+            <div className="prose prose-lg text-gray-300 max-w-none mx-auto font-medium space-y-4 text-sm sm:text-base">
+              <p className="leading-relaxed">
+                Acertar na escolha da parafusadeira significa cruzar o tipo de material, o espaço disponível ao redor do parafuso e a fonte de energia do seu local de trabalho.
+              </p>
+              <p className="leading-relaxed">
+                Modelos a bateria dominam em mobilidade e versatilidade, versões com fio e pneumáticas lideram em bancadas fixas, enquanto impacto, angular e precisão resolvem demandas específicas.
+              </p>
+              <p className="leading-relaxed">
+                Respeitando o torque indicado e usando bits compatíveis com cada mecanismo, o serviço rende mais e o equipamento dura por vários projetos.
+              </p>
+            </div>
           </div>
         </section>
 
+        {/* 12. BOX DICA DE OURO DA OFICINA */}
+        <div className="mt-12 bg-yellow-50 border-l-4 border-[#FFD700] p-6 sm:p-8 rounded-r-2xl shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+          <div className="bg-yellow-100 p-3 rounded-full text-[#854d0e] shrink-0 hidden sm:block">
+            <Lightbulb size={32} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-[#713f12] mb-2">
+              Dica de Ouro da Oficina
+            </h3>
+            <div className="space-y-3 text-gray-800 text-sm leading-relaxed">
+              <p className="leading-relaxed">
+                Antes de iniciar uma série de fixações em móveis de MDF ou madeira macia, teste o anel de torque em uma sobra do mesmo material começando por um número baixo.
+              </p>
+              <p className="leading-relaxed">
+                Suba a graduação aos poucos até a cabeça do parafuso facear a peça sem afundar, garantindo acabamento uniforme em todo o projeto.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
-    </>
+
+      <ExitIntentPopup />
+    </div>
   );
 };
+
+export default TiposDeParafusadeiraQualAIdealParaCadaTrabalho;

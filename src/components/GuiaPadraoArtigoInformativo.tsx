@@ -147,37 +147,19 @@
  *      (use classes como `mb-5 leading-relaxed text-base sm:text-lg` ou `mb-4 leading-relaxed`).
  *      NUNCA use `m-0` em parágrafos de texto corrido para não grudar as frases.
  *
- * 7. REDAÇÃO HUMANA, ANTI-ROBOTIZAÇÃO, ANTI-STUFFING E ZERO VÍDEOS (INDEXAÇÃO NO GOOGLE):
- *    - INTRODUÇÃO DIRETA DE OFICINA / BANCADA (PROIBIDO CLICHÊS DE IA):
- *      • JAMAIS inicie tutoriais com aberturas robóticas ou genéricas como "pode gerar frustração na obra",
- *        "quem nunca passou pela frustração...", "usar uma ferramenta nova pode ser desafiador",
- *        "evite falhas e desgaste" ou "preparamos este guia completo".
- *      • Vá direto ao sintoma real, à causa mecânica ou à resposta prática logo na primeira frase,
- *        como um técnico ou marceneiro explicando o conserto na bancada.
- *    - ZERO KEYWORD STUFFING, ZERO SUMÁRIOS REPETITIVOS E ZERO ANO FIXO NO TEXTO/CARD:
- *      • ⚠️ REGRA OBRIGATÓRIA DE H1 E TITLE ÚNICOS (SEMPRE REESCREVER O H1 DO RASCUNHO):
- *        Sempre crie um Título Principal (`<h1>`, `<title>` da página Astro e `title` do card em `src/data/articles.ts`)
- *        100% original e diferente do H1 enviado no rascunho (mantendo a palavra-chave principal de SEO), pois o H1 do rascunho
- *        muitas vezes vem idêntico ao título de algum concorrente. (Esta regra vale apenas para o título H1/title, não impede
- *        aproveitar os tópicos e informações da introdução e do rascunho).
- *      • NÃO empilhe variações exatas da mesma palavra-chave na introdução (ex.: repetir "como destravar parafusadeira..."
- *        4 vezes seguidas entre parênteses) nem crie blocos de "Navegação Rápida" repetindo a mesma palavra-chave
- *        em cada item da lista.
- *      • O ano atual (ex.: "em 2026") PODE ser colocado apenas no Título Principal (H1 / title) quando necessário,
- *        mas NÃO deve ser colocado no resumo/excerpt do card de `src/data/articles.ts` nem
- *        espalhado nos parágrafos e subtítulos (H2/H3) do texto para não precisar editar manualmente na virada do ano.
- *    - ZERO DUPLICAÇÃO DE PASSOS (INTERNA OU ENTRE ARTIGOS):
- *      • NÃO repita o mesmo passo a passo várias vezes mudando apenas o nome da marca (ex.: bloco geral + bloco
- *        Bosch + bloco DeWalt repetindo os mesmos 6 passos). Faça UM passo a passo claro e UMA tabela enxuta
- *        mostrando apenas as diferenças reais de ferramenta ou medida por marca!
- *      • NÃO reescreva tutoriais completos de temas que já têm página própria no site (como afiação de brocas,
- *        destravamento de mandril, escolha de bits ou furação de concreto): dê o lembrete em 1 linha
- *        e envie link interno para o tutorial dedicado.
- *    - GANHO REAL DE INFORMAÇÃO (INFORMATION GAIN) E ZERO VÍDEOS (PAGESPEED 100):
- *      • Diferencie cada tutorial com elementos originais de alto valor prático que concorrentes genéricos não têm:
- *        tabela "Sintoma ➔ Causa / Ação", tabela de medidas/velocidades por material (Madeira, Metal, Concreto, Azulejo),
- *        diagnóstico "Mandril Travado vs. Gatilho Sem Resposta", teste prático de torque, quadro "O que Evitar vs.
- *        Prática Recomendada", etc.
+ * 7. PRESERVAÇÃO INTEGRAL DO TEXTO ENVIADO E ZERO VÍDEOS (INDEXAÇÃO NO GOOGLE):
+ *    - ZERO REESCRITA E ZERO ALTERAÇÃO DE PALAVRAS DO ARTIGO ENVIADO:
+ *      • O usuário envia o texto final já revisado e corrigido.
+ *      • Preserve fielmente 100% do texto enviado — incluindo o título (`<h1>`), os subtítulos (`<h2>`/`<h3>`),
+ *        a introdução, os parágrafos, as etapas e a conclusão.
+ *      • ⚠️ PROIBIDO reescrever frases, trocar palavras por sinônimos, cortar supostas redundâncias/duplicações
+ *        ou modificar qualquer palavra enviada no texto pronto.
+ *    - ELEMENTOS ESTRUTURAIS DO PADRÃO (SEM ALTERAR O TEXTO ENVIADO):
+ *      • Mantenha integralmente a estrutura visual do guia informacional: Hero, Introdução, Diagnóstico/Tabelas,
+ *        Checklist de Materiais, `<BannerDoMeio />`, Passos Numerados, Box de Alerta de Segurança,
+ *        Quadro de Erros/Boas Práticas, FAQ em Acordeão, Considerações Finais e Box "Dica de Ouro da Oficina",
+ *        sem modificar a redação enviada pelo usuário.
+ *    - ZERO VÍDEOS EMBUTIDOS (PAGESPEED 100):
  *      • ⚠️ NUNCA incorpore `<video>` nem iframes do YouTube diretamente nas páginas do site, pois isso
  *        derruba a performance e o PageSpeed 100.
  *

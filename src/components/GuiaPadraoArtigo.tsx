@@ -238,35 +238,18 @@
  *      </div>
  *      ```
  *
- * 9. REDAÇÃO HUMANA, INFORMATION GAIN, ANTI-STUFFING E ZERO VÍDEOS (INDEXAÇÃO NO GOOGLE):
- *    - INTRODUÇÃO DIRETA DE OFICINA / OBRA (PROIBIDO CLICHÊS DE IA):
- *      • JAMAIS comece artigos com frases genéricas e robóticas como "gerar frustração e atrasos na obra",
- *        "projetos impecáveis", "quem nunca passou pela frustração...", "no mundo atual" ou "este guia definitivo".
- *      • Vá direto ao ponto na primeira frase como um técnico/marceneiro experiente falando na bancada
- *        (citando o problema real, o critério técnico decisivo ou a medida/causa prática).
- *    - GANHO REAL DE INFORMAÇÃO (INFORMATION GAIN):
- *      • Todo artigo comercial DEVE entregar utilidade prática original que concorrentes genéricos não entregam:
- *        tabelas comparativas de especificações reais (torque em Nm, voltagem/Ah, RPM, IPM, mandril 3/8" vs 1/2"),
- *        quadros "Quando Vale a Pena vs. Quando Evitar", critérios mecânicos de bancada e dicas reais de oficina.
- *    - ZERO KEYWORD STUFFING E REGRA DO ANO (ANO APENAS NO TÍTULO QUANDO NECESSÁRIO):
- *      • ⚠️ REGRA OBRIGATÓRIA DE H1 E TITLE ÚNICOS (SEMPRE REESCREVER O H1 DO RASCUNHO):
- *        Sempre crie um Título Principal (`<h1>`, `<title>` da página Astro e `title` do card em `src/data/articles.ts`)
- *        100% original e diferente do H1 enviado no rascunho (mantendo a palavra-chave principal de SEO), pois o H1 do rascunho
- *        muitas vezes vem idêntico ao título de algum concorrente. (Esta regra aplica-se apenas ao título H1/title, não ao
- *        aproveitamento informativo da introdução e do corpo do rascunho).
- *      • NUNCA empilhe variações exatas da mesma palavra-chave entre parênteses na introdução
- *        nem crie caixas de "Navegação Rápida" ou H2s repetindo a mesma palavra-chave 5 ou 6 vezes.
- *      • O ano atual (ex.: "em 2026") PODE ser colocado no Título Principal (H1 / title), se necessário,
- *        mas NÃO deve ser espalhado em outras partes do artigo (subtítulos H2/H3, parágrafos do texto ou
- *        resumo/excerpt do card em `src/data/articles.ts`) para não precisar caçar e editar
- *        dezenas de trechos no meio do texto na virada do ano.
- *      • Use linguagem natural, sinônimos técnicos e títulos de seções variados.
- *    - ZERO REPETIÇÃO DE BLOCOS INTERNOS E ANTI-CANIBALIZAÇÃO ENTRE ARTIGOS:
- *      • NÃO repita o mesmo bloco/passo a passo várias vezes dentro do artigo só mudando o nome da marca/modelo;
- *        em vez disso, crie UMA tabela comparativa de particularidades por marca/modelo.
- *      • NÃO reescreva tutoriais longos que já possuem artigo dedicado no site (ex.: destravar mandril,
- *        afiar brocas, escolher bit certo, furar concreto ou azulejo). Faça um resumo breve e envie link interno!
- *      • NÃO crie páginas novas que canibalizem uma página pilar já indexada que cobre o mesmo assunto.
+ * 9. PRESERVAÇÃO INTEGRAL DO TEXTO ENVIADO E ZERO VÍDEOS (INDEXAÇÃO NO GOOGLE):
+ *    - ZERO REESCRITA E ZERO ALTERAÇÃO DE PALAVRAS DO ARTIGO ENVIADO:
+ *      • O usuário envia o texto final já revisado e corrigido.
+ *      • Preserve fielmente 100% do texto enviado — incluindo o título (`<h1>`), os subtítulos (`<h2>`/`<h3>`),
+ *        a introdução, os parágrafos, as análises e a conclusão.
+ *      • ⚠️ PROIBIDO reescrever frases, trocar palavras por sinônimos, cortar supostas redundâncias/repetições
+ *        ou modificar qualquer palavra enviada no texto pronto.
+ *    - ELEMENTOS ESTRUTURAIS DO PADRÃO (SEM ALTERAR O TEXTO ENVIADO):
+ *      • Mantenha integralmente a estrutura visual do guia: Simulador Rápido antes da Vitrine,
+ *        Vitrine/Tabela Resumo do início, Cards de Afiliado (`<AffiliateCard />`), Banners do Meio,
+ *        Banner de Cross-Sell, Prós/Contras, Tabelas Técnicas, Box "Dica do Especialista", FAQ e Conclusão,
+ *        preenchidos com os dados do artigo sem alterar a redação fornecida pelo usuário.
  *    - ZERO VÍDEOS EMBUTIDOS (PAGESPEED 100):
  *      • ⚠️ NUNCA incorpore `<video>` nem iframes do YouTube diretamente nas páginas do site para não
  *        derrubar a nota 100 do Google PageSpeed / LCP / TBT.

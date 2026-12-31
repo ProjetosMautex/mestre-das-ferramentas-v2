@@ -1,306 +1,615 @@
-import React from 'react';
-import { BunnerDoMeio } from './BunnerDoMeio';
+import React, { useState } from 'react';
+import { BunnerDoMeio as BannerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+const Check = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="20 6 9 17 4 12"></polyline>
+  </svg>
+);
+
+const AlertTriangle = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+    <line x1="12" y1="9" x2="12" y2="13"></line>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+);
+
+const Wrench = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="6 9 12 15 18 9"></polyline>
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <polyline points="18 15 12 9 6 15"></polyline>
+  </svg>
+);
+
+const ShieldAlert = ({ size = 24, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+    <line x1="12" y1="8" x2="12" y2="12"></line>
+    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+  </svg>
+);
+
+const Lightbulb = ({ size = 28, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"></path>
+    <path d="M9 18h6"></path>
+    <path d="M10 22h4"></path>
+  </svg>
+);
 
 export const SegurancaComFuradeira: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
+  const drillRisksRows = [
+    {
+      risk: "Choque Elétrico",
+      cause: "Cabo rachado, tomada sem aterramento ou piso úmido",
+      prevention: "Inspecionar fio e plugue antes de ligar e nunca operar com mãos molhadas"
+    },
+    {
+      risk: "Objetos Projetados",
+      cause: "Lascas, pó e estilhaços lançados ou broca torta mal apertada",
+      prevention: "Usar óculos de proteção fechados e centralizar bem a haste no mandril"
+    },
+    {
+      risk: "Cortes e Contragolpe",
+      cause: "Peça pequena solta girando junto ou travamento brusco do eixo",
+      prevention: "Prender a peça em morsa ou grampo e segurar a máquina com duas mãos"
+    },
+    {
+      risk: "Superaquecimento e Faísca",
+      cause: "Broca cega forçada sem pausa e serragem tapando a ventilação",
+      prevention: "Fazer pausas térmicas, manter frestas limpas e afastar solventes próximos"
+    },
+    {
+      risk: "Danos à Parede",
+      cause: "Furar direto sem checar conduítes elétricos ou canos hidráulicos",
+      prevention: "Usar detector de fios/metais e observar o alinhamento de tomadas e registros"
+    }
+  ];
+
+  const faqData: { question: string; answer: React.ReactNode[] }[] = [
+    {
+      question: "Qual a melhor escolha de brocas e técnicas para não forçar a furadeira?",
+      answer: [
+        "Para madeira use brocas de três pontas em rotação controlada; em metais prefira aço rápido HSS com lubrificação leve; e em concreto ou alvenaria escolha pontas de vídea com modo impacto ativado.",
+        <>
+          Se ficar na dúvida diante do material, consulte antes o guia de <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] hover:underline font-semibold">qual broca usar na furadeira</a> e evite forçar uma ponta inadequada.
+        </>
+      ]
+    },
+    {
+      question: "Posso usar qualquer tipo de luva ao operar a furadeira?",
+      answer: [
+        "Luvas muito largas ou de pano folgado podem enroscar na broca girando e puxar a mão contra o mandril.",
+        "Se optar por proteção nas mãos contra rebarbas e vibração, use modelos bem justos ao punho ou prenda primeiro a peça em morsa para manter as mãos no corpo e empunhadura da máquina."
+      ]
+    },
+    {
+      question: "O que fazer imediatamente se a broca travar dentro da parede ou do metal?",
+      answer: [
+        "Solte o gatilho no mesmo instante sem torcer a furadeira lateralmente para não quebrar a broca dentro do furo nem torcer seu punho.",
+        <>
+          Desligue o modo impacto se estiver ativo, acione o sentido contrário conforme explicamos em <a href="/o-que-e-furadeira-reversivel/" className="text-[#854d0e] hover:underline font-semibold">furadeira reversível</a> e recue a broca devagar em baixa rotação.
+        </>
+      ]
+    },
+    {
+      question: "Como evitar acertar um cano ou fio elétrico ao furar a parede?",
+      answer: [
+        "Evite furar exatamente na vertical ou na horizontal alinhado a caixas de tomada, interruptores e registros de água.",
+        "Use um detector eletrônico de metais e tensão alternada antes de marcar o ponto e faça uma sondagem inicial com broca fina de menor diâmetro."
+      ]
+    }
+  ];
+
   return (
-    <>
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-parafusadeira-custo-beneficio/seguranca-com-furadeira_.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
+    <div className="font-sans bg-white text-[#1a1a1a]">
+      {/* 1. HERO SECTION */}
+      <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/melhor-parafusadeira-custo-beneficio/seguranca-com-furadeira_.webp"
+            alt="Operador utilizando óculos, protetor auricular e postura segura ao manusear furadeira"
+            title="Operação Segura com Furadeira"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-25 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight uppercase tracking-tighter">
+            Operação Segura na Bancada:
+            <span className="block text-[#FFD700]">Segurança com Furadeira para Evitar Acidentes e Danos</span>
+          </h1>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-300 text-sm">
+            <div className="flex items-center gap-2">
+              <span>Por</span>
+              <a
+                href="/author/severino-torquato/"
+                className="flex items-center gap-3 hover:text-[#FFD700] transition-colors font-bold group bg-white/5 pr-4 rounded-full border border-white/10"
+              >
+                <img
+                  src="/images/autores/severino-torquato-small.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-105 transition-transform"
+                />
+                <span>Severino Torquato</span>
+              </a>
+            </div>
+            <span className="hidden sm:inline text-gray-500">•</span>
+            <span className="text-gray-400">Técnico em Manutenção</span>
           </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              Segurança com Furadeira:<br/>
-              <span className="text-[#FFD700]">Cuidados Essenciais para Evitar Acidentes</span>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/severino-torquato.webp" 
-                    alt="Severino Torquato" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => { e.currentTarget.src = "/images/autores/default.webp"; }}
-                  />
-                  Severino Torquato
-                </a>
+        </div>
+      </div>
+
+      {/* Conteúdo Centralizado */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* 2. INTRODUÇÃO DIDÁTICA */}
+        <section className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
+          <p className="lead text-xl md:text-2xl font-medium text-gray-800 border-l-4 border-[#FFD700] pl-6 py-2">
+            Pular o uso de óculos de proteção em um furo rápido ou apoiar a peça pequena com a própria mão aberta é o atalho mais comum para estilhaços nos olhos, cortes e torções no punho.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Cada tipo de furadeira exige cuidados próprios conforme a fonte de energia, a potência e a superfície trabalhada, sejam modelos portáteis com fio ou a bateria, furadeiras de impacto ou furadeiras de coluna.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Antes mesmo de comprar ou ligar uma máquina nova, entender os recursos descritos em{' '}
+            <a href="/como-escolher-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+              como escolher furadeira
+            </a>{' '}
+            evita forçar um equipamento doméstico em concreto duro ou usar impacto exagerado em materiais delicados.
+          </p>
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Aplicando protocolos simples de conferência elétrica, postura e fixação da peça, você mantém controle total sobre o giro da broca do início ao fim da tarefa.
+          </p>
+
+          <div className="w-full flex justify-center my-8">
+            <img
+              src="/images/blog/melhor-parafusadeira-custo-beneficio/seguranca-com-furadeira_.webp"
+              alt="Cuidados essenciais e equipamentos de proteção individual ao operar uma furadeira"
+              title="Equipamentos de proteção e uso seguro de furadeira"
+              width={800}
+              height={533}
+              className="rounded-2xl shadow-md border border-gray-100 max-w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+        </section>
+
+        {/* 3. DIAGNÓSTICO DOS 5 PRINCIPAIS RISCOS */}
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Principais Riscos no Uso de Furadeiras e Como Prevenir
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mb-8">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Na bancada ou na reforma doméstica, os acidentes com furadeira costumam se concentrar em cinco frentes bem conhecidas pelos técnicos.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Choque elétrico por fio descascado ou piso molhado, partículas lançadas nos olhos, cortes por peça solta, faíscas por superaquecimento e rompimento de canos ou conduítes respondem pela maior parte dos incidentes.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Identificar a origem de cada risco antes de apertar o gatilho permite bloquear o problema com medidas rápidas e baratas.
+            </p>
+          </div>
+
+          <div className="w-full flex justify-center my-8">
+            <img
+              src="/images/blog/melhor-parafusadeira-custo-beneficio/Principais-riscos-no-uso-de-furadeiras.webp"
+              alt="Ilustração técnica dos principais riscos mecânicos e elétricos ao manusear furadeiras"
+              title="Principais riscos no uso de furadeiras"
+              width={800}
+              height={533}
+              className="rounded-2xl shadow-md border border-gray-100 max-w-full h-auto object-cover"
+              loading="lazy"
+            />
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 shadow-sm">
+            <table className="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr className="bg-[#1a1a1a] text-white">
+                  <th className="p-4 font-bold">Risco Principal</th>
+                  <th className="p-4 font-bold">Causa Mais Comum</th>
+                  <th className="p-4 font-bold">Medida Imediata de Prevenção</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 bg-white">
+                {drillRisksRows.map((row, index) => (
+                  <tr key={index} className="hover:bg-yellow-50/40 transition-colors">
+                    <td className="p-4 font-bold text-[#1a1a1a]">{row.risk}</td>
+                    <td className="p-4 text-gray-700">{row.cause}</td>
+                    <td className="p-4 text-gray-700">{row.prevention}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 4. CHECKLIST DE EPIS E PREPARO */}
+        <section className="mb-12 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-[#FFD700] text-[#1a1a1a] p-2.5 rounded-xl">
+              <Wrench size={24} />
+            </div>
+            <div>
+              <h2 className="text-2xl font-black text-[#1a1a1a] uppercase tracking-tight">
+                Checklist de EPIs e Conferência Pré-Uso
+              </h2>
+              <p className="text-sm text-gray-600 mt-1">
+                Confirme esses quatro pontos essenciais antes de conectar a ferramenta ou acionar o gatilho:
+              </p>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Óculos de Segurança e Protetor Auricular</span>
+                <span className="text-xs text-gray-600">Bloqueiam estilhaços em alta rotação e reduzem fadiga auditiva em modo impacto.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Roupa Justa, Cabelo Preso e Sem Adornos</span>
+                <span className="text-xs text-gray-600">Mangas largas, correntes e fios soltos podem enroscar instantaneamente no mandril girando.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Inspeção de Cabo, Carcaça e Ventilação</span>
+                <span className="text-xs text-gray-600">Confira se o fio não está ressecado e se as saídas de ar do motor estão desobstruídas.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Morsa, Grampos e Detector de Parede</span>
+                <span className="text-xs text-gray-600">Fixam peças pequenas na bancada e mapeiam canos ou fiação oculta sob o reboco.</span>
               </div>
             </div>
           </div>
+        </section>
+
+        {/* 5. BANNER DO MEIO */}
+        <div className="my-12 flex justify-center">
+          <BannerDoMeio />
         </div>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Quando se trata de usar uma furadeira, a segurança deve ser a prioridade número um.
-            </p>
-            <p>
-              Esse equipamento é fundamental em diversos projetos, mas sua utilização inadequada pode resultar em acidentes graves.
-            </p>
-            <p>
-              Neste artigo, vamos apresentar cuidados essenciais que você pode adotar para garantir uma experiência segura e produtiva. Vamos explorar dicas práticas que ajudam a minimizar riscos e a tornar o seu trabalho mais eficiente.
-            </p>
-          </div>
+        {/* 6. AS 10 MEDIDAS E TÉCNICAS DE OPERAÇÃO SEGURA EM 5 ETAPAS */}
+        <div className="space-y-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Protocolo Completo de Segurança em 5 Etapas
+          </h2>
 
-          <BunnerDoMeio />
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Tipos de Furadeiras: Uma Visão Detalhada</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>As furadeiras são ferramentas versáteis usadas em muitos projetos e classificam-se em vários tipos conforme potência e aplicação.</p>
-              <p>As furadeiras elétricas são as mais comuns, eficientes para perfurar madeira, metal e, com modelos adequados, concreto.</p>
-              <p>As manuais são indicadas para trabalhos pequenos e delicados, pese embora menor potência.</p>
-              <p>A furadeira de impacto combina rotação e mecanismo de impacto para perfurar materiais duros como concreto e alvenaria, sendo ideal na construção civil.</p>
-              <p>As portáteis, com fio ou a bateria, oferecem mobilidade e são excelentes para bricolagem e reparos domésticos.</p>
-              <p>As furadeiras de coluna, fixadas em bancada, garantem maior precisão e estabilidade, sendo usadas em carpintaria e usinagem.</p>
-              <p>Já as industriais são robustas e projetadas para operações pesadas e contínuas, com alta durabilidade e desempenho em ambientes industriais.</p>
-              <p>Conhecer as características de cada tipo — potência, mobilidade, precisão e aplicação — ajuda a escolher a ferramenta adequada para cada tarefa, aumentando eficiência e segurança no uso.</p>
+          {/* ETAPA 1 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                1
+              </span>
+              Leia o Manual, Escolha a Máquina Certa e Revise o Mandril
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Consulte o manual de instruções do equipamento para confirmar limites de diâmetro de broca, rotações indicadas e voltagem correta na rede elétrica.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Antes de apertar o gatilho, inspecione cabos, plugue, gatilho, carcaça e mandril para garantir que nenhuma parte esteja trincada ou com folga mecânica.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Use sempre a máquina compatível com a tarefa, reservando a furadeira com impacto para alvenaria e modelos rotativos leves para madeira ou drywall conforme detalhado em{' '}
+                <a href="/como-usar-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  como usar furadeira
+                </a>
+                .
+              </p>
             </div>
           </section>
 
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Principais riscos no uso de furadeiras</h2>
-            <div className="w-full mb-8">
-               <img src="/images/blog/melhor-parafusadeira-custo-beneficio/Principais-riscos-no-uso-de-furadeiras.webp" alt="Principais riscos no uso de furadeiras" className="w-full h-auto rounded-lg shadow-md" loading="lazy" />
-            </div>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>O uso de furadeiras exige atenção para garantir um trabalho seguro.</p>
-              <p>A seguir, você verá os principais riscos envolvidos e como cada um deles pode ser prevenido.</p>
-              
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Risco de choque elétrico</h3>
-              <p>O risco de choque elétrico é uma preocupação significativa ao utilizar furadeiras elétricas, uma ferramenta essencial para perfurar materiais como madeira, metal e concreto.</p>
-              <p>Esse tipo de ferramenta, ao ser alimentado por uma fonte de energia elétrica, pode representar perigo caso não sejam observadas as medidas de segurança adequadas.</p>
-              <p>É fundamental desconectar a furadeira da tomada antes de realizar qualquer manutenção, pois isso ajuda a prevenir acidentes.</p>
-              <p>Da mesma forma, a utilização de extensões ou adaptadores danificados, a exposição à umidade e a falta de aterramento adequado podem aumentar a probabilidade de um choque.</p>
-              <p>O manuseio da furadeira com as mãos molhadas ou roupas úmidas pode intensificar esse risco, já que a água aumenta a condutividade elétrica.</p>
-              <p>Portanto, recomenda-se sempre inspecionar a ferramenta antes do uso e evitar ligações improvisadas ou em locais inadequados.</p>
-              <p>Também é essencial utilizar equipamentos de proteção individual, como luvas isolantes, que podem fornecer uma camada adicional de segurança.</p>
-              <p>É importante estar atento aos sinais de alerta de um possível choque elétrico, como formigamento nas mãos ou qualquer sensação de choque ao tocar na ferramenta.</p>
-              <p>Caso isso ocorra, recomenda-se desligar imediatamente a furadeira da tomada e buscar assistência médica.</p>
-              <p>Para minimizar a chance de acidentes, mantenha a área de trabalho seca e bem iluminada, e sempre use ferramentas e equipamentos com proteção elétrica adequada.</p>
-              <p>Em resumo, seguir medidas de segurança e estar ciente dos riscos ajudará a garantir um trabalho seguro e eficiente.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Risco de lesões por objetos projetados</h3>
-              <p>Durante o uso de furadeiras, um dos principais riscos são lesões causadas por objetos projetados: brocas podem se soltar e sair disparadas, e aparas de madeira, fragmentos de metal ou pedaços de concreto podem ser expelidos.</p>
-              <p>Esses projéteis podem atingir os olhos e causar ferimentos graves.</p>
-              <p>Para reduzir o risco, utilize sempre óculos de proteção adequados e, quando possível, barreiras de segurança.</p>
-              <p>Garanta que a broca esteja corretamente instalada, bem presa, reta e alinhada antes de ligar a ferramenta.</p>
-              <p>Mantenha a área de trabalho organizada e livre de obstruções e escolha a broca adequada ao material, seguindo o manual do fabricante.</p>
+          {/* ETAPA 2 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                2
+              </span>
+              Organize o Ambiente, Prenda a Peça e Firme Sua Postura
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Retire ferramentas soltas, trapos e extensões enroladas do chão para evitar tropeços durante a perfuração.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em superfícies altas ou instáveis, confirme antes se a escada ou plataforma está travada em piso plano e use calçados com solado antiderrapante.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Prenda peças soltas com grampos ou morsa em bancada na altura do peito, mantenha os pés afastados na largura dos ombros e segure a furadeira com as duas mãos alinhada ao tronco.
+              </p>
             </div>
           </section>
 
-          <div className="my-12">
-            <BunnerDoMeio />
-          </div>
-
-          <section>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Risco de cortes e ferimentos</h3>
-              <p>O uso de furadeiras envolve risco real de cortes e ferimentos.</p>
-              <p>Brocas são muito afiadas e, se manuseadas incorretamente, podem causar lesões graves nas mãos e em outras partes do corpo.</p>
-              <p>Use luvas adequadas que não prejudicuem a mobilidade e mantenha sempre a concentração ao perfurar.</p>
-              <p>Garanta que a peça a ser trabalhada esteja firme — utilize morsa ou grampos — para evitar deslocamentos que provoquem movimentos bruscos.</p>
-              <p>Posições instáveis e perda de controle da ferramenta aumentam o risco de cortes e ferimentos severos.</p>
-              <p>Segure a furadeira com firmeza, mantenha uma postura segura e evite distrações.</p>
-              <p>Da mesma forma, não ignore riscos elétricos: fios danificados, tomadas defeituosas ou componentes internos comprometidos podem causar choques ou curtos.</p>
-              <p>Verifique cabos, plugues e isolamentos antes do uso.</p>
-              <p>Desligue a furadeira da tomada antes de trocar brocas ou realizar manutenção.</p>
-              <p>Escolha a broca adequada ao material para evitar quebra ou travamento.</p>
-              <p>Use equipamentos de proteção individual — óculos de segurança, proteção auricular e, conforme necessário, máscara e avental — e siga as instruções do fabricante.</p>
-              <p>Com cuidados e procedimentos corretos, o uso da furadeira pode ser seguro e eficiente.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Risco de incêndio</h3>
-              <p>Furadeiras elétricas podem provocar incêndio se usadas ou mantidas inadequadamente.</p>
-              <p>O superaquecimento do motor por uso contínuo ou sobrecarga pode gerar faíscas.</p>
-              <p>Do mesmo modo, o atrito da broca com o material eleva a temperatura e pode iniciar combustão.</p>
-              <p>Escolha a broca adequada e mantenha-a afiada para reduzir atrito.</p>
-              <p>Poeira e detritos inflamáveis na área de trabalho ou dentro da ferramenta aumentam o risco; mantenha o local limpo e evite acúmulo de resíduos.</p>
-              <p>Inspecione a fiação e conexões elétricas antes de usar: fios danificados ou ligações ruins podem causar curtos e faíscas.</p>
-              <p>Siga as instruções do fabricante quanto a tempos de uso e intervalos para resfriamento e realize manutenção preventiva regularmente.</p>
-              <p>Tenha um extintor próximo durante trabalhos que ofereçam risco.</p>
-              <p>Com uso correto, manutenção e ambiente limpo, o risco de incêndio ao operar uma furadeira é significativamente reduzido.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Risco de danos à propriedade</h3>
-              <p>O uso inadequado da furadeira pode causar danos significativos à propriedade.</p>
-              <p>Perfurações mal executadas comprometem estruturas, causam fissuras em paredes e podem danificar tubulações e fiações ocultas.</p>
-              <p>Perfurar acidentalmente canos ou cabos elétricos provoca vazamentos e curtos-circuitos, com riscos altos e custos elevados.</p>
-              <p>Para evitar isso, identifique claramente o local da perfuração e utilize localizadores de tubulação e fiação.</p>
-              <p>Planeje o trabalho, escolha a broca adequada e ajuste a velocidade conforme a superfície.</p>
-              <p>Use equipamentos de proteção — óculos, luvas e, se necessário, máscara — e mantenha a furadeira firme, aplicando pressão constante e evitando movimentos bruscos.</p>
-              <p>Ao perfurar azulejos, vidros ou superfícies delicadas, proceda com cuidado para não provocar rachaduras ou buracos indesejados.</p>
-              <p>Se ocorrer dano, interrompa o trabalho imediatamente, avalie a extensão e chame um profissional em casos graves, como perfurações em canos ou fios.</p>
-              <p>Essas precauções reduzem riscos, protegem a propriedade e garantem um resultado mais seguro e eficaz.</p>
+          {/* ETAPA 3 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                3
+              </span>
+              Desconecte a Energia ao Trocar Brocas e Faça Furo de Sondagem
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Espere o mandril parar por completo e tire o plugue da tomada ou desconecte a bateria antes de colocar ou retirar qualquer broca.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Marque o ponto exato com um punção ou prego guia para evitar que a ponta escorregue e risque o revestimento logo na partida.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em paredes ou materiais cuja densidade interna gera dúvida, faça uma sondagem inicial com broca fina para conferir a resistência e seguir técnicas seguras como as vistas em{' '}
+                <a href="/como-furar-parede-de-concreto-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  como furar parede de concreto
+                </a>
+                .
+              </p>
             </div>
           </section>
 
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">10 medidas de segurança no uso da furadeira</h2>
-            <div className="w-full mb-8">
-               <img src="/images/blog/melhor-parafusadeira-custo-beneficio/medidas-de-seguranca.webp" alt="10 medidas de segurança no uso da furadeira" className="w-full h-auto rounded-lg shadow-md" loading="lazy" />
-            </div>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A segurança no uso da furadeira exige atenção constante e começa pela compreensão das práticas básicas que garantem um trabalho mais protegido.</p>
-              <p>Nos tópicos a seguir, você encontrará medidas essenciais que ajudam a evitar acidentes e a manter o equipamento em boas condições.</p>
-              <p>Cada recomendação detalhada contribui para um uso mais consciente e eficiente da ferramenta, servindo como guia para operar com tranquilidade e responsabilidade.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">1. Use Equipamentos de Proteção Individual (EPIs)</h3>
-              <p>Use sempre EPIs adequados ao tipo de furadeira e material: óculos, protetores auriculares e luvas.</p>
-              <p>Eles reduzem riscos, protegem olhos, ouvidos e mãos.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">2. Leia o Manual de Instruções</h3>
-              <p>Antes de usar a furadeira, leia atentamente o manual do fabricante.</p>
-              <p>Ele traz instruções essenciais sobre funcionamento, modos de uso, velocidades, brocas recomendadas e cuidados específicos para evitar acidentes.</p>
-              <p>Também orienta sobre troca de acessórios, manutenção e limpeza, garantindo durabilidade e operação segura.</p>
-              <p>Conhecer essas recomendações aumenta eficiência e reduz riscos; a leitura do manual é indispensável.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">3. Verifique a Condição da Ferramenta Antes do Uso</h3>
-              <p>Antes de usar, inspecione visualmente a furadeira: verifique fios, brocas, encaixes, mandril apertado, funcionamento dos mecanismos e mantenha-a limpa segundo o manual.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">4. Escolha a Ferramenta Certa para a Tarefa</h3>
-              <p>Escolher a ferramenta certa garante segurança e eficiência.</p>
-              <p>Em algumas situações, uma parafusadeira pode ser mais adequada que a furadeira, especialmente em trabalhos de fixação pois as parafusadeiras podem furar e parafusar tudo no mesmo equipamento — <a href="/como-usar-parafusadeira/" className="text-blue-600 hover:underline font-medium">veja como usar uma parafusadeira corretamente</a>.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">5. Mantenha a Área de Trabalho Organizada</h3>
-              <p>Mantenha a área de trabalho limpa e sem objetos soltos.</p>
-              <p>Organize ferramentas e cabos fora do caminho, use tapetes antiderrapantes e guarde a furadeira após o uso, protegendo crianças e melhorando a produtividade.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">6. Adote uma Postura Adequada</h3>
-              <p>Adote postura estável ao usar a furadeira: pés firmes, corpo alinhado à linha de trabalho, evite torções e movimentos bruscos.</p>
-              <p>Use ambas as mãos, mantenha foco para reduzir fadiga, aumentar precisão e prevenir lesões.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">7. Desconecte as Ferramentas ao Trocar Acessórios</h3>
-              <p>Desligue e desconecte a furadeira — ou remova a bateria — antes de trocar brocas ou lâminas.</p>
-              <p>Aguarde a parada completa do equipamento.</p>
-              <p>Essa prática evita acidentes e prolonga a vida útil da ferramenta.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">8. Evite Roupas Largas e Cabelos Soltos</h3>
-              <p>Use roupas justas e prenda cabelos longos ao manusear furadeiras.</p>
-              <p>Evite acessórios soltos (joias, colares, pulseiras) que podem enroscar.</p>
-              <p>Utilize óculos, luvas e, se necessário, capacete para reduzir riscos e garantir segurança.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">9. Não Forçar a Ferramenta</h3>
-              <p>Não force uma furadeira ou ferramenta: pare e avalie se não responde.</p>
-              <p>Forçar causa superaquecimento, desgaste e perda de controle, podendo levar a escorregões e acidentes.</p>
-              <p>Use conforme especificações e técnica adequada; se a broca travar, reveja o ângulo ou ajuste a velocidade para operação segura e eficiente.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">10. Faça Manutenções Regulares</h3>
-              <p>Realize manutenções periódicas: afie e limpe brocas, verifique cabos e conectores, siga as recomendações do fabricante e troque peças para garantir segurança e desempenho.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Dicas para perfurar diferentes superfícies e usar a furadeira com segurança e precisão:</h3>
-              <p>Antes de perfurar, identifique a superfície e escolha a broca adequada: madeira (velocidade baixa), drywall (broca de ponta, força moderada), concreto/tijolo (brocas de impacto, modo apropriado).</p>
-              <p>Use óculos, protetores auditivos se necessário, gabaritos, marcações e postura correta para precisão e segurança.</p>
+          {/* ETAPA 4 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                4
+              </span>
+              Respeite o Limite do Motor e Monitore Calor ou Vibração
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Aplique pressão firme e constante sem jogar o peso do corpo sobre a máquina quando a broca encontrar resistência maior.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Se surgir calor excessivo na carcaça, cheiro de verniz queimado, faísca anormal no coletor ou ruído metálico agudo, solte o gatilho na hora para deixar o motor resfriar.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em máquinas com escovas apresentando perda de força e faiscamento forte, confira se já é hora de revisar o componente conforme explicamos em{' '}
+                <a href="/como-trocar-o-carvao-da-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  como trocar o carvão da furadeira
+                </a>
+                .
+              </p>
             </div>
           </section>
 
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Técnicas para Evitar Acidentes em Superfícies Instáveis</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Antes de perfurar, verifique se a área tem suporte adequado e está livre de obstruções.</p>
-              <p>Use calçados antiderrapantes, evite superfícies molhadas ou dias chuvosos, mantenha postura firme e suporte adicional.</p>
-              <p>Se a superfície ceder, pare e reavalie.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">1. Certifique-se da estabilidade da superfície</h3>
-              <p>Antes de perfurar ou trabalhar em superfícies, verifique se o local está estável: piso firme e nivelado, sem desgaste, pedras soltas ou desníveis; remova obstáculos.</p>
-              <p>Em escadas, confirme bom estado e posicionamento em piso nivelado; em andaimes, trave e evite sobrecarga.</p>
-              <p>Para pisos irregulares, use suportes adequados e confirme alinhamento com nível.</p>
-              <p>Garantir a estabilidade protege você e os outros, tornando o trabalho mais seguro e eficiente.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">2. Utilize apoios adicionais</h3>
-              <p>Utilize apoios adicionais (tábuas, calços, suportes, cintos) para estabilizar superfícies e equipamentos pesados.</p>
-              <p>Distribua-os uniformemente, fixe-os adequadamente e use guias quando necessário para evitar deslizamentos, tombamentos e danos.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">3. Ajuste sua posição</h3>
-              <p>Antes de usar a furadeira, posicione-se com os pés na largura dos ombros e o peso equilibrado, em postura estável; mantenha a peça a uma altura confortável e a vista desobstruída, evitando superfícies irregulares ou escorregadias para maior controle e segurança.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">4. Teste a superfície antes de perfurar</h3>
-              <p>Teste a superfície com broca menor; verifique material e possíveis canos ou fiações para evitar danos, acidentes e quebra de brocas.</p>
+          {/* ETAPA 5 */}
+          <section className="space-y-4">
+            <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+              <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                5
+              </span>
+              Limpe, Inspecione e Armazene em Local Seco Após o Serviço
+            </h3>
+            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ao terminar o projeto, desconecte da tomada e retire o pó de gesso, alvenaria e serragem das entradas de ar com pano seco ou pincel sem usar solventes agressivos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Limpe também o mandril para evitar que partículas sequem dentro das castanhas e guarde as brocas separadas em estojo próprio.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Acondicione a furadeira seca dentro da maleta longe de umidade e fora do alcance de crianças para preservar o isolamento elétrico até o próximo uso.
+              </p>
             </div>
           </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Cuidados durante o uso</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Durante o uso da furadeira, é fundamental adotar alguns cuidados para garantir a segurança do operador e a eficácia do trabalho.</p>
-              <p>Sempre utilize equipamentos de proteção individual, como óculos de segurança e luvas, para prevenir acidentes.</p>
-              <p>Mantenha a área de trabalho limpa e organizada, evitando a presença de materiais que possam causar quedas ou obstruções.</p>
-              <p>Ao manusear a broca, certifique-se de que ela esteja fixada corretamente na furadeira para evitar deslizamentos e possíveis ferimentos.</p>
-              <p>Da mesma forma, opere a ferramenta em uma velocidade adequada para o material em questão, evitando o superaquecimento da broca, pois isso pode comprometer seu desempenho e causar problemas como perda de potência.</p>
-              <p>Em caso de aquecimento excessivo, interrompa o uso e permita que a furadeira esfrie antes de retomar o trabalho.</p>
-              <p>Outra situação que pode ocorrer é a vibração excessiva, que pode indicar uma broca desgastada ou desalinhada.</p>
-              <p>Verifique sempre a broca para danos e substitua-a se necessário.</p>
-              <p>Caso você perceba barulhos anormais, desligue a furadeira e examine a presença de detritos ou danos no mandril.</p>
-              <p>Da mesma forma, é importante estar atento ao aperto do mandril; se ele não prender a broca corretamente, limpe a área removendo sujeira acumulada.</p>
-              <p>Se a broca ficar presa durante a perfuração, não force, mas sim pare a furadeira e inverta a rotação para removê-la com cautela.</p>
-              <p>Por fim, realize pausas regulares para evitar fadiga e garantir que a precisão na perfuração seja mantida ao longo de todo o processo.</p>
-            </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Manutenção e cuidados com a ferramenta</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Manutenção correta da ferramenta é fundamental para garantir bom desempenho e segurança.</p>
-              <p>Este tópico apresenta os principais cuidados que você deve adotar no uso diário da ferramenta.</p>
-              <p>A seguir, você encontrará orientações práticas divididas por etapas essenciais de manutenção e uso.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">1. Limpeza após o uso</h3>
-              <p>A limpeza após o uso preserva desempenho e vida útil: use pano macio e produto adequado para remover resíduos da broca e da furadeira.</p>
-              <p>Limpe interior da broca, aberturas de ventilação e evite produtos abrasivos.</p>
-              <p>Realize limpeza regular para prevenir danos.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">2. Armazenamento adequado</h3>
-              <p>Guarde a furadeira limpa em local seco e ventilado, evitando umidade.</p>
-              <p>Use caixa ou suportes para proteção contra impactos e poeira.</p>
-              <p>Mantenha brocas organizadas e identificadas por tipo e tamanho para facilitar acesso e evitar danos.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">3. Inspeção regular</h3>
-              <p>A inspeção regular das ferramentas de perfuração é essencial: verifique desgaste nas brocas, integridade de cabos e conectores, funcionamento do motor e ruídos.</p>
-              <p>Corrija imediatamente anomalias, trocando peças ou realizando reparos, para segurança e eficiência.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">4. Lubrificação e ajustes</h3>
-              <p>Lubrifique rolamentos e partes móveis conforme manual, garantindo funcionamento suave e menos desgaste.</p>
-              <p>Faça ajustes periódicos: verifique alinhamento da broca, calibre profundidade e mantenha mandril em bom estado para qualidade do furo, segurança e maior vida útil.</p>
-
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">5. Use corretamente</h3>
-              <p>Use corretamente as ferramentas de perfuração: siga as instruções do fabricante, respeite limites de material e profundidade, não force o equipamento, mantenha-o limpo, desligue antes de ajustar, use EPIs e garanta treinamento adequado.</p>
-            </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Perguntas e respostas</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mt-8 mb-4">Qual a melhor escolha de brocas e técnicas?</h3>
-              <p>Em geral, brocas de aço são indicadas para madeira, enquanto brocas de carvão costumam ser mais eficazes em metal.</p>
-              <p>Verifique sempre o estado e o fio das ferramentas, evite sobrecarga e danos.</p>
-              <p>Use equipamentos de proteção individual (EPIs) independentemente da experiência.</p>
-              <p>Mantenha a furadeira conservada, desligue-a antes de trocar a broca e não a utilize em locais molhados.</p>
-              <p>Esses cuidados ajudam a prevenir acidentes graves, como cortes e fraturas.</p>
-              <p>Treinamento contínuo melhora habilidades e segurança nas operações.</p>
-              <p>Em caso de acidente, procure ajuda médica imediatamente e siga as orientações do profissional de saúde.</p>
-            </div>
-          </section>
-
-          <section className="mt-16 text-center border-t border-gray-200 pt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left md:text-center">
-              <p>Adotar cuidados essenciais ao usar uma furadeira é a melhor forma de evitar acidentes e garantir resultados seguros.</p>
-              <p>A atenção aos riscos, o uso de EPIs e a escolha correta da ferramenta fazem diferença em qualquer tipo de trabalho.</p>
-              <p>Manter postura adequada, seguir técnicas de perfuração e conhecer limitações do equipamento reduz falhas e imprevistos.</p>
-              <p>Com manutenção regular e boas práticas, o uso da furadeira se torna mais eficiente, preciso e confiável.</p>
-              <p>A segurança deve ser sempre prioridade, pois é ela que garante tranquilidade e qualidade em cada perfuração.</p>
-            </div>
-          </section>
-
         </div>
-    </>
+
+        {/* 7. BOX DE ALERTA DE SEGURANÇA */}
+        <section className="mt-14 bg-amber-50 border-l-4 border-amber-500 p-6 sm:p-8 rounded-r-2xl shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="text-amber-600 shrink-0 mt-1">
+              <ShieldAlert size={32} />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-amber-900 mb-2 uppercase tracking-wide">
+                Alerta Crítico de Choque e Enrosco
+              </h3>
+              <div className="space-y-3 text-sm text-amber-950 font-medium">
+                <p className="leading-relaxed">
+                  Se você sentir qualquer formigamento no gatilho, cheiro de plástico derretido ou notar faiscamento intenso pelas frestas de ventilação, pare imediatamente e não religue a máquina sem revisão técnica.
+                </p>
+                <p className="leading-relaxed">
+                  Jamais opere furadeiras com fio sobre piso encharcado, sob chuva ou com extensões remendadas com fita comum sem proteção contra umidade.
+                </p>
+                <p className="leading-relaxed">
+                  Nunca apoie uma peça pequena na palma da mão para furar, pois se a broca agarrar na saída do furo a chapa gira rápido e causa laceração profunda nos dedos.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 8. ERROS COMUNS E COMO EVITÁ-LOS */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Erros Frequentes vs. Prática Segura na Oficina
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-red-50 p-6 rounded-2xl border border-red-200">
+              <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                <AlertTriangle size={20} className="text-red-600" /> O que NÃO Fazer
+              </h4>
+              <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
+                <li>Trocar broca ou limpar o mandril com a furadeira ainda plugada na tomada.</li>
+                <li>Segurar chapas metálicas ou blocos de madeira pequenos com a mão livre.</li>
+                <li>Trabalhar de camisa larga, correntes pendentes ou cabelo longo solto.</li>
+                <li>Forçar broca cega no máximo até o motor cheirar queimado ou travar no furo.</li>
+              </ul>
+            </div>
+
+            <div className="bg-green-50 p-6 rounded-2xl border border-green-200">
+              <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                <Check size={20} className="text-green-700" /> Prática Recomendada
+              </h4>
+              <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
+                <li>Usar óculos de proteção e protetor auricular em qualquer furo, mesmo rápido.</li>
+                <li>Prender peças soltas em morsa ou grampos e testar paredes com detector antes.</li>
+                <li>Escolher broca afiada compatível com madeira, aço ou concreto e respeitar pausas.</li>
+                <li>Limpar as entradas de ar e guardar a ferramenta em maleta seca ao encerrar.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. DICAS RÁPIDAS DE PERFURAÇÃO POR MATERIAL */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Broca Certa para Cada Material Evita Quebra e Superaquecimento
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Em madeira, utilize brocas de três pontas em rotação moderada para guiar o centro sem queimar as fibras nem lascar a saída.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              No drywall, aplique pressão leve com broca fina para não esfarelar o gesso por trás da placa e nunca ative a função impacto.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Em concreto e alvenaria, ligue o impacto apenas com broca de vídea afiada e recue a ponta periodicamente para expulsar o pó do furo.
+            </p>
+            <p className="mb-5 leading-relaxed text-base sm:text-lg">
+              Para reduzir a fadiga auditiva em ambientes fechados ou condomínios, confira também estratégias práticas de como{' '}
+              <a href="/como-diminuir-o-barulho-da-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                diminuir o barulho da furadeira
+              </a>{' '}
+              sem prejudicar o resfriamento do motor.
+            </p>
+          </div>
+        </section>
+
+        {/* 10. PERGUNTAS FREQUENTES */}
+        <section className="mt-16 pt-8 border-t border-gray-200">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight">
+            Perguntas Frequentes sobre Segurança com Furadeira
+          </h2>
+
+          <div className="space-y-4">
+            {faqData.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div
+                  key={index}
+                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm transition-all"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    className="w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-base sm:text-lg">{faq.question}</span>
+                    <span className="text-[#854d0e] shrink-0">
+                      {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                    </span>
+                  </button>
+
+                  {openFaq === index && (
+                    <div className="px-6 pb-6 pt-2 text-gray-700 text-sm leading-relaxed border-t border-gray-100 bg-gray-50/50 space-y-3">
+                      {faq.answer.map((p, pIndex) => (
+                        <p key={pIndex} className="leading-relaxed">
+                          {p}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 11. CONSIDERAÇÕES FINAIS */}
+        <section className="mt-16 pt-12 border-t-4 border-[#FFD700]">
+          <div className="bg-[#1a1a1a] p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-300 via-[#FFD700] to-amber-500"></div>
+
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-6 uppercase tracking-tight">
+              Furos Precisos Começam no Controle e na Prevenção
+            </h2>
+
+            <div className="prose prose-lg text-gray-300 max-w-none mx-auto font-medium space-y-4 text-sm sm:text-base">
+              <p className="leading-relaxed">
+                Segurança ao operar furadeira não atrasa o serviço; pelo contrário, evita retrabalho em paredes danificadas, quebras de broca e afastamentos por acidente doméstico.
+              </p>
+              <p className="leading-relaxed">
+                Equipado com óculos, peça travada na bancada, cabo revisado e energia desligada na troca de acessórios, você executa qualquer perfuração com tranquilidade.
+              </p>
+              <p className="leading-relaxed">
+                Mantenha suas brocas afiadas e o sistema de ventilação limpo para garantir desempenho estável por muitos anos.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* 12. DICA DE OURO DA OFICINA */}
+        <div className="mt-12 bg-yellow-50 border-l-4 border-[#FFD700] p-6 sm:p-8 rounded-r-2xl shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+          <div className="bg-yellow-100 p-3 rounded-full text-[#854d0e] shrink-0 hidden sm:block">
+            <Lightbulb size={32} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-[#713f12] mb-2">
+              Dica de Ouro da Oficina
+            </h3>
+            <div className="space-y-3 text-gray-800 text-sm leading-relaxed">
+              <p className="leading-relaxed">
+                Crie o reflexo automático de puxar o plugue da tomada ou sacar a bateria antes de segurar o mandril para trocar uma broca, mesmo quando for só um furo rápido.
+              </p>
+              <p className="leading-relaxed">
+                Um esbarrão involuntário no gatilho com a mão envolvendo a ponta metálica é a causa mais frequente de ferimentos sérios em oficinas domésticas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ExitIntentPopup />
+    </div>
   );
 };
+
+export default SegurancaComFuradeira;

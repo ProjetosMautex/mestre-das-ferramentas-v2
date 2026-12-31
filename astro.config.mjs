@@ -23,10 +23,21 @@ export default defineConfig({
     '/category/melhor-parafusadeira/page/4/': '/melhor-parafusadeira/',
     '/como-furar-azulejo-com-furadeira/feed/': '/como-furar-azulejo-com-furadeira/',
     '/parafusadeira-deko-e-boa/feed/': '/parafusadeira-deko-e-boa/',
-    '/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/feed/': '/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/'
+    '/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/feed/': '/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/',
+    '/melhor-parafusadeira-custo-beneficio/': {
+      status: 301,
+      destination: '/melhor-parafusadeira/'
+    },
+    '/melhor-furadeira-e-parafusadeira/': {
+      status: 301,
+      destination: '/melhor-parafusadeira/'
+    }
   },
 
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    resolve: {
+      dedupe: ['react', 'react-dom']
+    }
   }
 });

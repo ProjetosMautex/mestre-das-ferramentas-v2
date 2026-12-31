@@ -1,271 +1,666 @@
-import React from 'react';
-import { BunnerDoMeio } from './BunnerDoMeio';
+import React, { useState } from 'react';
+import { BunnerDoMeio as BannerDoMeio } from './BunnerDoMeio';
+import { ExitIntentPopup } from './ExitIntentPopup';
+
+interface MaintenanceCheckRow {
+  stage: string;
+  whatToCheck: string;
+  correctAction: string;
+}
+
+const maintenanceCheckRows: MaintenanceCheckRow[] = [
+  {
+    stage: 'Abertura da carcaça',
+    whatToCheck: 'Tampas laterais individuais vs. carcaça inteira bipartida',
+    correctAction: 'Fotografar os fios antes de soltar qualquer terminal interno',
+  },
+  {
+    stage: 'Comparação do carvão',
+    whatToCheck: 'Comprimento abaixo de 50% do novo ou face lascada',
+    correctAction: 'Substituir sempre o par completo respeitando a medida original',
+  },
+  {
+    stage: 'Cabo e plugue',
+    whatToCheck: 'Dobras ressecadas, cortes na capa ou fios partidos na entrada',
+    correctAction: 'Substituir o cabo inteiro em vez de remendar com fita isolante',
+  },
+  {
+    stage: 'Teste após remontar',
+    whatToCheck: 'Giro livre da ventoinha à mão antes de apertar os parafusos',
+    correctAction: 'Acionar em velocidade baixa sem carga para assentar o grafite',
+  },
+];
+
+const replacementSteps = [
+  {
+    number: 1,
+    title: 'Desconecte da tomada e faça a desmontagem com método',
+    paragraphs: [
+      'Retire o cabo da tomada antes de encostar na chave de fenda e verifique se a furadeira possui tampas externas diretas para o porta-escovas ou se exige abrir toda a carcaça bipartida.',
+      'Ao retirar os parafusos externos, guarde-os em uma bandeja magnética na ordem exata de tamanho e separe as duas metades da carcaça sem forçar molas ou travas plásticas.',
+      'Antes de desconectar qualquer fio interno, tire uma foto nítida do roteamento elétrico para garantir a remontagem correta sem prensar cabos.',
+    ],
+    image: {
+      src: '/images/blog/melhor-parafusadeira-custo-beneficio/Desmontagem-–-Furadeira.webp',
+      alt: 'Desmontagem organizada da carcaça da furadeira sobre bancada para acessar as escovas de carvão',
+      title: 'Desmontagem cuidadosa da furadeira na bancada',
+    },
+  },
+  {
+    number: 2,
+    title: 'Substitua o par de carvão sem tocar o grafite com os dedos',
+    paragraphs: [
+      'Solte a trava ou levante a mola de pressão usando o alicate de bico fino, desconecte o terminal metálico com delicadeza e retire os dois carvões usados comparando o desgaste em relação às peças novas.',
+      'Use luvas limpas ou pinça isolada ao segurar o carvão novo, evitando passar a oleosidade natural da pele na face de contato para não gerar faíscas prematuras.',
+      'Insira cada bloco no trilho conferindo se ele desliza livre até encostar no coletor de cobre e recoloque a mola exercendo pressão firme na traseira do carvão.',
+    ],
+  },
+  {
+    number: 3,
+    title: 'Inspecione o cabo elétrico, limpe a poeira e lubrifique engrenagens',
+    paragraphs: [
+      'Com a carcaça aberta, passe um pincel macio seco nas entradas de ar, na ventoinha e ao redor do porta-escovas para expulsar o pó de sílica e fuligem abrasiva acumulada.',
+      'Verifique toda a extensão do cabo de alimentação junto ao prensa-cabos e ao plugue: se houver trincas ou fios expostos, troque o cabo inteiro em vez de improvisar fita isolante.',
+      'Aplique graxa específica para ferramentas elétricas apenas nos dentes da caixa de engrenagens dianteira, mantendo rotor, coletor e porta-escovas completamente secos.',
+    ],
+  },
+  {
+    number: 4,
+    title: 'Remonte a furadeira, gire a ventoinha e teste sem carga',
+    paragraphs: [
+      'Acomode o motor e guie cada fio exatamente dentro dos canais plásticos originais antes de fechar a tampa para evitar esmagamentos ou curtos ao apertar os parafusos.',
+      'Gire a ventoinha manualmente antes de fechar por completo para confirmar que o rotor roda macio sem atrito metálico em nenhum ponto.',
+      'Após apertar os parafusos sem exagero para não trincar o plástico, ligue na tomada correta e acione o gatilho em baixa rotação por trinta segundos sem broca para assentar as escovas.',
+    ],
+  },
+  {
+    number: 5,
+    title: 'Hábitos para aumentar a durabilidade do novo carvão',
+    paragraphs: [
+      'Evite forçar o avanço da máquina contra concreto duro até fazer o motor perder rotação, pois a sobrecarga eleva a corrente e carboniza rapidamente o grafite.',
+      'Faça pequenas pausas em furos repetitivos mantendo sempre as frestas de ventilação limpas e desobstruídas para o motor trabalhar sempre ventilado.',
+      'Utilize somente escovas originais ou equivalentes certificadas para o modelo exato, pois peças genéricas macias demais esfarelam e riscam o coletor.',
+    ],
+    linkNote: {
+      href: '/como-usar-furadeira/',
+      prefix: 'Quer revisar a postura correta e o controle de velocidade para poupar o motor? Veja ',
+      anchor: 'como usar furadeira',
+      suffix: '.',
+    },
+  },
+  {
+    number: 6,
+    title: 'Quando aproveitar a revisão para trocar um mandril com folga',
+    paragraphs: [
+      'Se além da perda de potência você notou que a broca gira bamba ou escorrega entre as garras ao furar, aproveite a manutenção para inspecionar também o mandril dianteiro.',
+      'Após soltar o parafuso trava interno (rosca esquerda) e desenroscar a peça antiga no sentido anti-horário, limpe bem os filetes do eixo antes de rosquear o mandril novo no sentido horário.',
+      'Esse cuidado rápido elimina vibrações excessivas e restaura a firmeza original da ponta de corte.',
+    ],
+    linkNote: {
+      href: '/como-trocar-o-mandril-da-furadeira/',
+      prefix: 'Precisa substituir o bico completo com folga? Siga o guia de ',
+      anchor: 'como trocar o mandril da furadeira',
+      suffix: '.',
+    },
+  },
+];
+
+const faqItems: { question: string; paragraphs: React.ReactNode[] }[] = [
+  {
+    question: 'O que é e por que o carvão da furadeira se desgasta com o uso?',
+    paragraphs: [
+      'São dois blocos de grafite prensado que conduzem eletricidade da parte fixa para o induzido giratório do motor, desgastando naturalmente pelo atrito e calor ao longo das horas de trabalho.',
+      'Para entender em detalhe o papel de cada peça no circuito interno, veja ',
+    ],
+  },
+  {
+    question: 'Quais sinais indicam que chegou a hora de trocar o carvão?',
+    paragraphs: [
+      'Faiscamento intenso pelas entradas de ar, cheiro forte de queimado, ruídos agudos e queda súbita ou intermitente de rotação indicam desgaste avançado.',
+      'Na inspeção visual, troque imediatamente o par assim que os blocos estiverem menores que a metade do tamanho original ou com cantos esfarelando.',
+    ],
+  },
+  {
+    question: 'É perigoso trocar o carvão da furadeira em casa sem assistência?',
+    paragraphs: [
+      'O procedimento é simples e seguro desde que a máquina fique desconectada da tomada o tempo todo e você fotografe os fios antes de abrir a carcaça.',
+      'Se encontrar fios derretidos, coletor muito riscado ou rolamentos travados, leve o equipamento a uma assistência autorizada antes de ligar novamente.',
+    ],
+  },
+  {
+    question: 'Qual a frequência ideal para inspecionar as escovas e prolongar sua vida útil?',
+    paragraphs: [
+      'Em uso profissional diário, verifique a cada 20 a 30 horas de trabalho (ou mensalmente); em reparos domésticos ocasionais, uma checagem a cada seis meses costuma bastar.',
+      'Manter as saídas de ar desobstruídas, guardar em local seco e evitar sobrecarga constante garantem o maior ciclo de vida útil possível.',
+    ],
+  },
+];
+
+const Check = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="20 6 9 17 4 12" />
+  </svg>
+);
+
+const AlertTriangle = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+    <line x1="12" y1="9" x2="12" y2="13" />
+    <line x1="12" y1="17" x2="12.01" y2="17" />
+  </svg>
+);
+
+const Wrench = ({ size = 24, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+  </svg>
+);
+
+const ShieldAlert = ({ size = 32, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    <line x1="12" y1="8" x2="12" y2="12" />
+    <line x1="12" y1="16" x2="12.01" y2="16" />
+  </svg>
+);
+
+const Lightbulb = ({ size = 32, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" />
+    <path d="M9 18h6" />
+    <path d="M10 22h4" />
+  </svg>
+);
+
+const ChevronDown = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="6 9 12 15 18 9" />
+  </svg>
+);
+
+const ChevronUp = ({ size = 20, className = '' }: { size?: number; className?: string }) => (
+  <svg
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg"
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+  >
+    <polyline points="18 15 12 9 6 15" />
+  </svg>
+);
 
 export const ComoTrocarOCarvaoDaFuradeira: React.FC = () => {
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  const toggleFaq = (index: number) => {
+    setOpenFaq(openFaq === index ? null : index);
+  };
+
   return (
-    <>
-        {/* Hero Section */}
-        <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <img 
-              src="/images/blog/melhor-parafusadeira-custo-beneficio/como-trocar-o-carvao-da-furadeira_.webp" 
-              alt="Background" 
-              className="w-full h-full object-cover opacity-20 blur-sm"
+    <div className="font-sans bg-white text-[#1a1a1a]">
+      {/* 1. HERO ESCURO */}
+      <div className="relative bg-[#1a1a1a] text-white py-20 md:py-32 overflow-hidden">
+        <div className="absolute inset-0 z-0">
+          <img
+            src="/images/blog/melhor-parafusadeira-custo-beneficio/como-trocar-o-carvao-da-furadeira_.webp"
+            alt="Substituição das escovas de carvão no motor de furadeira elétrica sobre bancada"
+            title="Como Trocar o Carvão da Furadeira Sem Errar"
+            width={800}
+            height={533}
+            fetchPriority="high"
+            className="w-full h-full object-cover opacity-25 blur-sm"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]" />
+        </div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-3xl sm:text-5xl md:text-6xl font-black mb-6 leading-tight uppercase tracking-tighter">
+            Como Trocar o Carvão da Furadeira:
+            <span className="block text-[#FFD700] mt-1">Desmontagem, Limpeza e Encaixe Seguro</span>
+          </h1>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 text-gray-300 text-sm">
+            <div className="flex items-center gap-2">
+              <span>Por</span>
+              <a
+                href="/author/severino-torquato/"
+                className="flex items-center gap-3 hover:text-[#FFD700] transition-colors font-bold group bg-white/5 pr-4 rounded-full border border-white/10"
+              >
+                <img
+                  src="/images/autores/severino-torquato-small.webp"
+                  alt=""
+                  aria-hidden="true"
+                  width={32}
+                  height={32}
+                  className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-105 transition-transform"
+                />
+                <span>Severino Torquato</span>
+              </a>
+            </div>
+            <span className="hidden sm:inline text-gray-500">•</span>
+            <span className="text-gray-400">Técnico em Manutenção</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Conteúdo Centralizado */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {/* 2. INTRODUÇÃO DIDÁTICA */}
+        <section className="space-y-4 prose prose-lg max-w-none text-gray-700 mb-12">
+          <p className="lead text-xl md:text-2xl font-medium text-gray-800 border-l-4 border-[#FFD700] pl-6 py-2 mb-5 leading-relaxed">
+            Quando a furadeira começa a falhar no gatilho, perde força sob carga ou solta faíscas intensas atrás do motor, trocar o par de escovas de carvão costuma resolver sem precisar de assistência cara.
+          </p>
+          <p className="mb-5 leading-relaxed">
+            Saber como trocar o carvão da furadeira evita que o bloco gasto até a mola risque o coletor de cobre e condene o induzido inteiro.
+          </p>
+          <p className="mb-5 leading-relaxed">
+            Com atenção ao desligar da tomada, cuidados simples ao abrir a carcaça e limpeza rápida dos trilhos, a ferramenta volta à rotação original em poucos minutos.
+          </p>
+
+          <div className="w-full flex justify-center my-8">
+            <img
+              src="/images/blog/melhor-parafusadeira-custo-beneficio/como-trocar-o-carvao-da-furadeira_.webp"
+              alt="Troca de escovas de carvão na carcaça aberta de uma furadeira elétrica"
+              title="Substituição de escova de carvão em furadeira"
+              width={800}
+              height={533}
+              className="rounded-2xl shadow-md border border-gray-100 max-w-full h-auto object-cover"
+              loading="lazy"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/80 to-[#1a1a1a]"></div>
           </div>
-          
-          <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-              Como trocar o carvão da furadeira:<br/>
-              <span className="text-[#FFD700]">passo a passo simples e rápido</span>
-            </h1>
-            
-            <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
-              <div className="flex items-center gap-2">
-                <span>Por</span>
-                <a href="/author/severino-torquato/" className="flex items-center gap-2 hover:text-[#FFD700] transition-colors font-semibold group">
-                  <img 
-                    src="/images/autores/severino-torquato.webp" 
-                    alt="Severino Torquato" 
-                    className="w-8 h-8 rounded-full border-2 border-[#FFD700] group-hover:scale-110 transition-transform"
-                    onError={(e) => { e.currentTarget.src = "/images/autores/default.webp"; }}
+        </section>
+
+        {/* 3. POR QUE TROCAR, QUANDO TROCAR + QUADRO DE CONTROLE */}
+        <section className="mb-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Por Que e Quando Trocar o Carvão da Furadeira
+          </h2>
+          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none mb-8">
+            <p className="mb-4 leading-relaxed">
+              Por conduzirem energia elétrica em contato físico constante com o rotor giratório, as escovas sofrem desgaste natural contínuo e devem ser substituídas antes de chegar ao pino ou à mola interna.
+            </p>
+            <p className="mb-4 leading-relaxed">
+              Intervir ao notar faiscamento exagerado, odor de queimado ou queda súbita de força preserva o induzido contra superaquecimento e danos permanentes.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+            <table className="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead className="bg-[#1a1a1a] text-white">
+                <tr>
+                  <th className="p-3.5 font-bold">Etapa da Troca</th>
+                  <th className="p-3.5 font-bold">O Que Verificar</th>
+                  <th className="p-3.5 font-bold">Procedimento Seguro</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-200 text-gray-700">
+                {maintenanceCheckRows.map((row) => (
+                  <tr key={row.stage} className="hover:bg-gray-50 transition-colors">
+                    <td className="p-3.5 font-semibold text-[#1a1a1a]">{row.stage}</td>
+                    <td className="p-3.5">{row.whatToCheck}</td>
+                    <td className="p-3.5 text-[#713f12] font-medium">{row.correctAction}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* 4. CHECKLIST DE FERRAMENTAS */}
+        <section className="mb-12 bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="bg-[#FFD700] text-[#1a1a1a] p-2.5 rounded-xl shrink-0">
+              <Wrench size={24} />
+            </div>
+            <div>
+              <h2 className="text-2xl font-black text-[#1a1a1a] uppercase tracking-tight">
+                Ferramentas Que Você Vai Precisar na Bancada
+              </h2>
+              <p className="text-sm text-gray-600 mt-1 mb-1">
+                Separe os itens abaixo antes de abrir a máquina para trabalhar sem perder molas ou parafusos:
+              </p>
+            </div>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Chaves de Fenda, Phillips ou Torx</span>
+                <span className="text-xs text-gray-600">Compatíveis com os parafusos da carcaça ou tampas laterais sem espanar fendas.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Alicate de Bico Fino e Luvas Limpas</span>
+                <span className="text-xs text-gray-600">Soltam molas de pressão com firmeza sem engordurar o grafite das peças novas.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Pincel Macio, Pano Seco e Bandeja</span>
+                <span className="text-xs text-gray-600">Removem pó de grafite interno e organizam os parafusos sem extraviar nenhum.</span>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 bg-white p-4 rounded-xl border border-gray-200 shadow-sm">
+              <span className="text-[#854d0e] mt-0.5 shrink-0">
+                <Check size={20} />
+              </span>
+              <div>
+                <span className="font-bold text-gray-900 block text-sm">Par Novo de Escovas Compatíveis</span>
+                <span className="text-xs text-gray-600">Sempre originais para o modelo exato da furadeira (mais graxa própria para engrenagens).</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 5. BANNER DO MEIO */}
+        <div className="my-12 flex justify-center">
+          <BannerDoMeio />
+        </div>
+
+        {/* 6. PASSO A PASSO COMPLETO NUMERADO */}
+        <div className="space-y-12">
+          <h2 className="text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            Passo a Passo Completo: Da Desmontagem ao Teste Final
+          </h2>
+
+          {replacementSteps.map((step) => (
+            <section key={step.number} className="space-y-4">
+              <h3 className="text-2xl font-bold text-[#1a1a1a] flex items-center gap-3">
+                <span className="bg-[#FFD700] text-[#1a1a1a] w-8 h-8 rounded-full flex items-center justify-center text-base font-black shrink-0">
+                  {step.number}
+                </span>
+                {step.title}
+              </h3>
+              <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
+                {step.paragraphs.map((paragraph, index) => (
+                  <p key={index} className="mb-4 leading-relaxed">
+                    {paragraph}
+                  </p>
+                ))}
+                {step.linkNote && (
+                  <p className="mb-4 leading-relaxed">
+                    {step.linkNote.prefix}
+                    <a
+                      href={step.linkNote.href}
+                      className="text-[#854d0e] font-semibold hover:underline"
+                    >
+                      {step.linkNote.anchor}
+                    </a>
+                    {step.linkNote.suffix}
+                  </p>
+                )}
+              </div>
+
+              {step.image && (
+                <div className="w-full flex justify-center my-6">
+                  <img
+                    src={step.image.src}
+                    alt={step.image.alt}
+                    title={step.image.title}
+                    width={800}
+                    height={533}
+                    className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto object-cover"
+                    loading="lazy"
                   />
-                  Severino Torquato
-                </a>
+                </div>
+              )}
+            </section>
+          ))}
+        </div>
+
+        {/* 7. BOX DE ALERTA DE MANUSEIO E CABOS */}
+        <section className="mt-14 bg-amber-50 border-l-4 border-amber-500 p-6 sm:p-8 rounded-r-2xl shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="text-amber-600 shrink-0 mt-1">
+              <ShieldAlert size={32} />
+            </div>
+            <div>
+              <h3 className="text-xl font-bold text-amber-900 mb-3 uppercase tracking-wide">
+                Cuidados Críticos Com Fios, Oleosidade e Carcaça Aberta
+              </h3>
+              <div className="space-y-3 text-sm text-amber-950 font-medium">
+                <p className="mb-3 leading-relaxed">
+                  Jamais encoste os dedos nus na ponta de contato das escovas novas, pois a gordura da pele cria película isolante e provoca faíscas logo nos primeiros giros.
+                </p>
+                <p className="mb-3 leading-relaxed">
+                  Nunca tente remendar um cabo de alimentação cortado ou desencapado apenas com fita isolante; substitua o cabo completo para evitar choques e curtos.
+                </p>
+                <p className="leading-relaxed">
+                  Não passe óleo lubrificante ou desengripante no coletor nem dentro do suporte de grafite, mantendo toda a parte elétrica limpa e seca.
+                </p>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          {/* Introduction */}
-          <div className="space-y-6 prose prose-lg max-w-none text-gray-700 mb-12">
-            <p className="lead text-xl md:text-2xl font-medium text-gray-800 mb-8">
-              Trocar o carvão da furadeira pode parecer um desafio, mas na verdade é uma tarefa simples e rápida.
-            </p>
-            <p>
-              Manter os carbonos em bom estado é essencial para garantir que sua ferramenta funcione de maneira eficiente.
-            </p>
-            <p>
-              Com um pouco de conhecimento e algumas dicas práticas, você pode realizar esse procedimento sem dificuldade. Neste artigo, vamos ensinar o passo a passo para que você possa cuidar da sua furadeira com facilidade.
-            </p>
+        {/* 8. ERROS COMUNS VS PRÁTICA RECOMENDADA */}
+        <section className="mt-14">
+          <h2 className="text-2xl font-black text-[#1a1a1a] mb-6 uppercase tracking-tight border-b-2 border-gray-100 pb-3">
+            O Que Evitar vs. Prática Recomendada na Troca
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="bg-red-50 p-6 rounded-2xl border border-red-200">
+              <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                <AlertTriangle size={20} className="text-red-600" /> O que NÃO Fazer
+              </h4>
+              <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
+                <li>Abrir a carcaça sem conferir antes se o plugue foi retirado da tomada.</li>
+                <li>Forçar o encaixe de carvão que ficou preso torto ou de medida diferente.</li>
+                <li>Fechar as duas metades da furadeira prendendo cabos internos na borda plástica.</li>
+                <li>Trocar apenas um lado mantendo a outra escova antiga já desgastada.</li>
+              </ul>
+            </div>
+
+            <div className="bg-yellow-50 p-6 rounded-2xl border border-[#FFD700]/50">
+              <h4 className="font-bold text-[#713f12] mb-3 flex items-center gap-2 text-base">
+                <Check size={20} className="text-[#854d0e]" /> Prática Recomendada
+              </h4>
+              <ul className="space-y-2 text-gray-800 text-sm list-disc list-inside">
+                <li>Fotografar toda a fiação interna antes de soltar os porta-escovas.</li>
+                <li>Substituir sempre o par completo usando luvas limpas ou pinça isolada.</li>
+                <li>Girar a ventoinha manualmente antes de fechar os parafusos para testar folga.</li>
+                <li>Rodar 30 segundos em rotação baixa sem carga antes de voltar a furar.</li>
+              </ul>
+            </div>
           </div>
+        </section>
 
-          <BunnerDoMeio />
+        {/* 9. PERGUNTAS FREQUENTES */}
+        <section className="mt-16 pt-8 border-t border-gray-200">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#1a1a1a] mb-8 uppercase tracking-tight">
+            Perguntas Frequentes Sobre a Troca do Carvão
+          </h2>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Por que trocar o carvão da furadeira</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A troca das escovas de carvão é essencial para manter a eficiência e prolongar a vida útil da furadeira.</p>
-              <p>Como condutor elétrico do motor, o carvão se desgasta com o uso, reduzindo potência e podendo provocar falhas ou superaquecimento.</p>
-              <p>Substituí-lo a tempo evita danos maiores, melhora desempenho e preserva a ferramenta.</p>
+          <div className="space-y-4">
+            {faqItems.map((faq, index) => {
+              const isOpen = openFaq === index;
+              return (
+                <div
+                  key={index}
+                  className="border border-gray-200 rounded-2xl overflow-hidden bg-white shadow-sm transition-all"
+                >
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    className="w-full px-6 py-5 text-left font-bold text-gray-900 flex justify-between items-center gap-4 hover:bg-gray-50 transition-colors"
+                  >
+                    <span className="text-base sm:text-lg">{faq.question}</span>
+                    <span className="text-[#854d0e] shrink-0">
+                      {isOpen ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
+                    </span>
+                  </button>
+
+                  {openFaq === index && (
+                    <div className="px-6 pb-6 pt-2 text-gray-700 text-sm leading-relaxed border-t border-gray-100 bg-gray-50/50 space-y-3">
+                      {faq.paragraphs.map((p, pIndex) => {
+                        if (index === 0 && pIndex === 1) {
+                          return (
+                            <p key={pIndex} className="mb-3 leading-relaxed">
+                              Para entender em detalhe o papel de cada peça no circuito interno, veja{' '}
+                              <a
+                                href="/para-que-serve-o-carvao-da-furadeira/"
+                                className="text-[#854d0e] font-semibold hover:underline"
+                              >
+                                para que serve o carvão da furadeira
+                              </a>
+                              .
+                            </p>
+                          );
+                        }
+                        return (
+                          <p key={pIndex} className="mb-3 leading-relaxed">
+                            {p}
+                          </p>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 10. CONSIDERAÇÕES FINAIS */}
+        <section className="mt-16 pt-12 border-t-4 border-[#FFD700]">
+          <div className="bg-[#1a1a1a] p-8 sm:p-12 rounded-3xl text-center relative overflow-hidden shadow-2xl">
+            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-yellow-300 via-[#FFD700] to-amber-500" />
+
+            <h2 className="text-2xl sm:text-3xl font-black text-white mb-6 uppercase tracking-tight">
+              Manutenção Simples Que Salva o Motor
+            </h2>
+
+            <div className="prose prose-lg text-gray-300 max-w-none mx-auto font-medium space-y-4 text-sm sm:text-base">
+              <p className="mb-4 leading-relaxed">
+                Substituir o carvão da furadeira no momento certo devolve o torque perdido, reduz faíscas perigosas e evita gastos altos com enrolamento novo ou descarte da máquina.
+              </p>
+              <p className="mb-4 leading-relaxed">
+                Trabalhando com a ferramenta desligada da tomada, mantendo o grafite limpo sem oleosidade e guiando os fios no lugar exato antes de fechar, o serviço fica seguro e rápido.
+              </p>
+              <p className="leading-relaxed">
+                Crie o hábito de checar o comprimento das escovas periodicamente e garanta uma furadeira confiável para qualquer reparo ou obra.
+              </p>
             </div>
-          </section>
+          </div>
+        </section>
 
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Quando o carvão precisa ser trocado?</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>O carvão da furadeira deve ser trocado ao apresentar desgaste visível (redução ou afinamento das escovas), perda de potência, aquecimento excessivo, ruídos estranhos ou faíscas no motor.</p>
-              <p>Faça verificações regulares a cada poucos meses ou sempre que notar queda de desempenho.</p>
-              <p>Em uso intensivo, substitua com mais frequência.</p>
-              <p>Antecipe a troca para evitar falhas que comprometam o motor.</p>
+        {/* 11. DICA DE OURO DA OFICINA */}
+        <div className="mt-12 bg-yellow-50 border-l-4 border-[#FFD700] p-6 sm:p-8 rounded-r-2xl shadow-sm flex flex-col sm:flex-row gap-5 items-start">
+          <div className="bg-yellow-100 p-3 rounded-full text-[#854d0e] shrink-0 hidden sm:block">
+            <Lightbulb size={32} />
+          </div>
+          <div>
+            <h3 className="text-xl font-bold text-[#713f12] mb-2">
+              Dica de Ouro da Oficina
+            </h3>
+            <div className="space-y-3 text-gray-800 text-sm leading-relaxed">
+              <p className="mb-3 leading-relaxed">
+                Depois de montar os parafusos e confirmar que a ventoinha gira livre, deixe um par de carvões originais extra guardado junto da chave de mandril dentro da maleta.
+              </p>
+              <p className="leading-relaxed">
+                Quando notar perda repentina de potência no meio de uma instalação em obra, você resolve a troca em dez minutos sem perder o dia atrás de loja de peças.
+              </p>
             </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Ferramentas que você vai precisar</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Chaves de fenda e Allen para abrir a carcaça, pinça para remover e posicionar as escovas, um novo par de carvões compatíveis, um pano limpo para remover sujeira e um destornillador para ajustes finais.</p>
-            </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Passo a Passo: Como trocar o carvão da furadeira</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <ol className="list-decimal pl-6 space-y-2">
-                <li>Desconecte a furadeira da energia.</li>
-                <li>Localize e remova as tampas do compartimento de carvão com chave de fenda ou Allen.</li>
-                <li>Use pinça para retirar as escovas desgastadas sem danificar conexões.</li>
-                <li>Limpe a sujeira com pano limpo.</li>
-                <li>Insira as novas escovas no suporte garantindo posicionamento correto.</li>
-                <li>Recoloque as tampas e ajuste se necessário.</li>
-                <li>Ligue a furadeira brevemente para verificar o funcionamento.</li>
-              </ol>
-            </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Desmontagem – Furadeira</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A desmontagem da furadeira é um passo crítico antes da troca do carvão.</p>
-              <p>Primeiro, confirme que a ferramenta está totalmente desconectada da fonte de energia.</p>
-              <p>Solte os parafusos que prendem a carcaça com chave de fenda ou Allen, removendo-os com cuidado — a disposição e a quantidade variam entre modelos; fotografá-los antes ajuda na remontagem.</p>
-              <p>Separe delicadamente as partes da carcaça, sem forçar as conexões internas, para acessar as escovas de carvão sem causar danos.</p>
-              <p>Retire as peças internas começando pelo conjunto do mandril.</p>
-              <p>Desconecte o cabo das escovas do motor e remova o porta-carvão para trabalho mais ágil.</p>
-              <p>Com a carcaça aberta, terá acesso ao rotor; ele gira sobre o estator, que deve ser levantado levemente para retirada.</p>
-              <p>Isso facilita identificar peças e substituir escovas desgastadas.</p>
-              <p>Remova o mancal do rotor — semelhante a uma engrenagem — e, por fim, desencaixe o estator e o conjunto de acionamento (botão e cabos conectados ao estator).</p>
-              <p>Assim, você estará pronto para realizar a substituição e garantir o funcionamento adequado da furadeira.</p>
-            </div>
-            
-            <div className="w-full mt-8 mb-8">
-               <img src="/images/blog/melhor-parafusadeira-custo-beneficio/Desmontagem-–-Furadeira.webp" alt="Desmontagem – Furadeira" className="w-full h-auto rounded-lg shadow-md" loading="lazy" />
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Troca de Carvão</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Desconecte a furadeira da energia e remova a tampa dos carbonos, usando uma chave de fenda se necessário.</p>
-              <p>Retire os carbonos desgastados com cuidado para não danificar os suportes.</p>
-              <p>Compare o desgaste: um carvão novo é visivelmente maior que um usado.</p>
-              <p>Encaixe os novos carbonos, alinhando-os corretamente e fixando-os firmemente; o cabo de contato deve ficar do lado de fora do porta-carbono para facilitar a conexão.</p>
-              <p>Recoloque a tampa e reconecte a ferramenta à energia.</p>
-              <p>Trocar os carbonos regularmente mantém o rendimento do motor e previne danos, garantindo uma furadeira mais confiável e duradoura.</p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Cuidados ao manusear o carvão e a furadeira</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Ao trocar o carvão da furadeira, desligue-a da energia.</p>
-              <p>Use ferramentas adequadas, retire a tampa com cuidado e evite cortes.</p>
-              <p>Não toque os carbonos com as mãos; a gordura reduz condutividade.</p>
-              <p>Insira-os corretamente nos suportes e teste o funcionamento antes de usar.</p>
-            </div>
-          </section>
-
-          <BunnerDoMeio />
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Manutenção – Cabos</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A manutenção dos cabos da furadeira é essencial para o funcionamento e segurança do equipamento.</p>
-              <p>Inspecione-os regularmente por desgaste, cortes, emaranhados ou rompimentos na área do plugue.</p>
-              <p>Substitua imediatamente cabos danificados.</p>
-              <p>Evite puxar, torcer ou prender os cabos durante uso e montagem.</p>
-              <p>Ao guardar, enrole-os ordenadamente, sem nós nem tensão excessiva.</p>
-              <p>Verifique também o estado da conexão com a furadeira.</p>
-              <p>Esses cuidados prolongam a vida útil dos cabos e reduzem riscos elétricos.</p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Limpeza e lubrificação</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A limpeza e lubrificação da furadeira devem ser feitas regularmente para manter o desempenho e prolongar a vida útil.</p>
-              <p>Após trocar o carvão, remova poeira e sujeira do motor e das ventoinhas com pano macio e seco e um pincel para detritos e graxa antiga.</p>
-              <p>A carcaça plástica pode ser lavada com água e sabão; thinner remove graxa mais resistente.</p>
-              <p>Lubrifique as partes móveis com lubrificante adequado, seguindo o fabricante; óleos dielétricos são recomendados para motor, rotor e estator.</p>
-              <p>Lubrificação reduz atrito e desgaste, evita superaquecimento e falhas inesperadas.</p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Remontagem da Furadeira</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Após a troca do carvão, remonte a furadeira com atenção.</p>
-              <p>Coloque o estator com os cabos e o botão, verificando o posicionamento dos cabos para evitar que sejam prensados pela carcaça plástica.</p>
-              <p>Insira o conjunto do motor no corpo, alinhando os conectores e posicionando o mancal do rolamento.</p>
-              <p>Introduza o rotor no estator e encaixe-o no mancal, aplicando graxa na ponta que se conecta ao mandril; passe também graxa no conjunto do mandril.</p>
-              <p>Certifique-se de que cada porta-carvão esteja corretamente engatada aos cabos, evitando folgas que comprometam funcionamento e segurança.</p>
-              <p>Ajuste a tampa de proteção e verifique se as ventoinhas giram livres.</p>
-              <p>Por fim, ligue a furadeira e confira se não há ruídos estranhos ou vibrações excessivas.</p>
-              <p>Manutenção adequada prolonga a vida útil; se tiver dúvidas, comente.</p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Dicas para aumentar a durabilidade do carvão</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>Para prolongar a vida útil das escovas de carvão, evite sobrecarga, faça pausas para resfriamento, trabalhe em área limpa e ventilada, mantenha manutenção regular, limpe contatos elétricos e interior da furadeira, evite curtos por resíduos e use carvões de qualidade e compatíveis.</p>
-              <p>No geral, <a href="/como-usar-parafusadeira/" className="text-blue-600 hover:underline font-medium">usar a parafusadeira</a> de maneira adequada vai fazer os carvões durarem mais.</p>
-            </div>
-          </section>
-
-          <section className="mt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">Troca de Mandril</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none">
-              <p>A troca do mandril da furadeira é essencial para manter precisão e segurança.</p>
-              <p>O mandril segura as brocas e pode desgastar com o tempo; ao removê-lo, cuide para não perder a esfera de rolamento situada na parte traseira.</p>
-              <p>Desenrosque o mandril atual no sentido anti-horário, usando chave específica se necessário; óleo desengripante ajuda quando estiver preso.</p>
-              <p>Limpe a base onde o mandril se conecta ao motor antes de instalar o novo.</p>
-              <p>Enrosque o mandril novo no sentido horário até ficar firme e, se possível, lubrifique as peças.</p>
-              <p>Verifique o aperto, especialmente em furadeiras com reversão; com o uso o mandril se ajusta, mas um bom aperto aumenta eficiência e segurança.</p>
-            </div>
-          </section>
-
-          <section className="mt-16 pt-12 border-t border-gray-200">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Perguntas frequentes</h2>
-            <div className="space-y-8 prose prose-lg text-gray-700 max-w-none">
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">O que é o carvão de uma furadeira?</h3>
-                <p>O carvão de uma furadeira é peça essencial do motor elétrico, conduzindo corrente da parte fixa à móvel.</p>
-                <p>Feito de grafite e presente em pares, desgasta-se com o uso e deve ser trocado periodicamente para manter desempenho e prolongar a vida útil da ferramenta.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Por que o carvão da furadeira se desgasta?</h3>
-                <p>O desgaste dos carvões ocorre pela fricção com o comutador, que gera calor.</p>
-                <p>Uso excessivo sem resfriamento, carvões de baixa qualidade e sujeira no motor aumentam o atrito e aceleram o desgaste.</p>
-                <p>Manutenção e uso correto prolongam a vida útil.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Quais são os sinais de que o carvão precisa ser trocado?</h3>
-                <p>Sinais de que o carvão da furadeira precisa ser trocado incluem perda de potência, aumento de faíscas no comutador, ruídos anormais (estalos ou zumbidos) e cheiro de queimado.</p>
-                <p>Troque imediatamente para evitar danos ao motor e preservar a eficiência da ferramenta.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Quais ferramentas são necessárias para trocar o carvão da furadeira?</h3>
-                <p>Para trocar o carvão da furadeira você precisará de um conjunto de chaves de fenda para abrir o motor, pano limpo para limpar poeira, pinça para manusear o carvão, multímetro para testar continuidade e escova pequena para limpar contatos.</p>
-                <p>Desligue a furadeira da energia.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Como posso prolongar a vida útil do carvão da minha furadeira?</h3>
-                <p>Evite sobrecarregar a furadeira com pressão excessiva e longas sessões; use velocidade adequada.</p>
-                <p>Mantenha a máquina limpa, inspecione periodicamente as escovas de carvão e armazene-a em local seco e fresco para prolongar a vida útil do carvão.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">É perigoso trocar o carvão da furadeira sem ajuda profissional?</h3>
-                <p>Trocar o carvão da furadeira pode ser feito por amadores, mas envolve riscos: danos ao motor e ferimentos se mal executado.</p>
-                <p>Desligue e desconecte a ferramenta, siga o fabricante e use equipamento de proteção.</p>
-                <p>Profissional é recomendado.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Qual é a frequência ideal para verificar o estado do carvão?</h3>
-                <p>Verifique as escovas de carvão a cada 20 horas de uso contínuo.</p>
-                <p>Em uso profissional, inspecione semanalmente; em uso leve, a cada seis meses.</p>
-                <p>Observe perda de potência ou aquecimento do motor.</p>
-                <p>Fiscalizações regulares evitam falhas e prolongam a vida útil.</p>
-              </div>
-
-              <div>
-                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">Por que é importante cuidar bem do carvão da furadeira?</h3>
-                <p>O cuidado adequado com as escovas de carvão é essencial para o funcionamento eficiente da furadeira.</p>
-                <p>Escovas desgastadas prejudicam a condução elétrica ao rotor, causando falhas, danos permanentes ao motor e riscos ao usuário.</p>
-                <p>Manutenção regular identifica fissuras e previne reparos caros.</p>
-              </div>
-            </div>
-          </section>
-
-          <section className="mt-16 text-center border-t border-gray-200 pt-12">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Conclusão</h2>
-            <div className="space-y-6 prose prose-lg text-gray-700 max-w-none mx-auto text-left md:text-center">
-              <p>Trocar o carvão da furadeira é um processo simples quando feito com atenção e seguindo cada etapa corretamente.</p>
-              <p>Esse cuidado evita falhas, melhora o desempenho e prolonga a vida útil da ferramenta.</p>
-              <p>Com manutenção regular, inspeções periódicas e uso adequado, a furadeira se mantém segura e eficiente por muito mais tempo.</p>
-              <p>Ao conhecer os sinais de desgaste e agir rapidamente, você reduz riscos e garante um funcionamento confiável no dia a dia.</p>
-            </div>
-          </section>
-
+          </div>
         </div>
-    </>
+      </div>
+
+      <ExitIntentPopup />
+    </div>
   );
 };
+
+export default ComoTrocarOCarvaoDaFuradeira;

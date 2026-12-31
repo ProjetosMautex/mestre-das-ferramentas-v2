@@ -194,6 +194,13 @@ export const ComoEscolherParafusadeira: React.FC = () => {
               Entender como escolher parafusadeira significa cruzar frequência de uso, tipo de material, controle de torque, voltagem e capacidade da bateria para acertar no equipamento sem pagar por recursos que vão sobrar parados na maleta.
             </p>
             <p className="leading-relaxed">
+              Se ainda está avaliando se realmente precisa da máquina na bancada, veja também quando{' '}
+              <a href="/vale-a-pena-comprar-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                vale a pena comprar parafusadeira
+              </a>{' '}
+              ou quando uma furadeira já resolve.
+            </p>
+            <p className="leading-relaxed">
               Depois de mapear os critérios técnicos abaixo, você também pode comparar os modelos já avaliados no ranking de{' '}
               <a href="/melhor-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
                 melhor parafusadeira
@@ -215,6 +222,13 @@ export const ComoEscolherParafusadeira: React.FC = () => {
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                 <p className="leading-relaxed">
                   Antes de comparar marcas, defina se a ferramenta vai ficar guardada para reparos pontuais no apartamento ou se enfrentará turnos diários em marcenaria, serralheria ou reformas.
+                </p>
+                <p className="leading-relaxed">
+                  Se você ainda tem dúvida entre modelo padrão, de impacto, angular, pneumático ou de precisão, confira também nosso guia sobre os{' '}
+                  <a href="/tipos-de-parafusadeira-qual-a-ideal-para-cada-trabalho/" className="text-[#854d0e] font-semibold hover:underline">
+                    tipos de parafusadeira para cada trabalho
+                  </a>
+                  .
                 </p>
                 <p className="leading-relaxed">
                   Avalie também a alimentação: versões sem fio a bateria dominam em mobilidade e conforto, enquanto modelos com fio entregam força constante perto da tomada — veja detalhes no comparativo entre{' '}

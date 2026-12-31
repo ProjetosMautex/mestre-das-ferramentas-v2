@@ -57,7 +57,7 @@ export const OQueEFuradeiraReversivel: React.FC = () => {
           <section className="mb-12 mt-12">
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">O que é o botão de reversão?</h2>
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>O botão de reversão consiste em um dispositivo inteligente embutido na ferramenta que inverte a polaridade do motor elétrico, permitindo que o mandril gire livremente tanto no sentido horário quanto no anti-horário.</p>
+              <p>O botão de reversão consiste em um dispositivo inteligente embutido na ferramenta que inverte a polaridade do motor elétrico, permitindo que o mandril gire livremente tanto no sentido horário quanto no anti-horário — recurso identificado na maioria das máquinas pelas letras <a href="/o-que-significa-l-e-r-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">L e R na furadeira</a>.</p>
               <p>Em vez de ficar totalmente restrito a uma única direção de perfuração, você adquire o poder instantâneo de alternar entre o aperto e a soltura de fixadores com um simples e rápido toque.</p>
               <p>Essa funcionalidade engenhosa é exatamente o que separa uma furadeira básica de uma ferramenta de alta performance, sendo perfeitamente capaz de salvar o seu projeto de situações críticas e imprevistos incômodos.</p>
               <p>Dominar a utilização desse comando converte a frustração comum de um erro de montagem em uma correção extraordinariamente rápida, concedendo autonomia total para administrar qualquer adversidade técnica que surgir.</p>

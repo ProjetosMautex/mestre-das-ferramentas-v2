@@ -213,6 +213,13 @@ export const ComoUsarParafusadeira: React.FC = () => {
                   A parafusadeira é uma máquina rotativa equipada com seletor de sentido e controle de torque para apertar e soltar parafusos com precisão, além de perfurar madeira e metais leves nos modelos combinados.
                 </p>
                 <p className="leading-relaxed">
+                  Com adaptadores de velocidade variável e boinas macias, ela também quebra um galho em tarefas pontuais como{' '}
+                  <a href="/como-polir-carro-com-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    polir carro com parafusadeira
+                  </a>{' '}
+                  na garagem.
+                </p>
+                <p className="leading-relaxed">
                   Diferente das chaves manuais, o anel de embreagem mecânica desacopla o giro assim que o parafuso atinge a resistência regulada, protegendo superfícies delicadas e evitando aperto em excesso.
                 </p>
               </div>

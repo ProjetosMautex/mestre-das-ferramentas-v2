@@ -251,7 +251,11 @@ export const ComoEscolherFuradeira: React.FC = () => {
               </h2>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                 <p className="leading-relaxed">
-                  Cada categoria nasceu para um nível diferente de esforço: furadeiras manuais e modelos elétricos simples sem percussão funcionam bem em madeira, drywall e plásticos, enquanto a furadeira de impacto soma golpes rápidos ao giro para vencer alvenaria e tijolo.
+                  Cada categoria nasceu para um nível diferente de esforço: furadeiras manuais e modelos elétricos simples sem percussão funcionam bem em madeira, drywall e plásticos, enquanto a{' '}
+                  <a href="/como-funciona-furadeira-de-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                    furadeira de impacto
+                  </a>{' '}
+                  soma golpes rápidos ao giro para vencer alvenaria e tijolo.
                 </p>
                 <p className="leading-relaxed">
                   Em oficinas de marcenaria ou serralheria que exigem furos perfeitamente perpendiculares em série, a furadeira de coluna mantém o eixo rígido sem depender do pulso do operador.

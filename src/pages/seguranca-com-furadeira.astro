@@ -2,10 +2,10 @@
 import Layout from '../layouts/Layout.astro';
 import { SegurancaComFuradeira } from '../components/SegurancaComFuradeira';
 
-const title = "Segurança com Furadeira: Cuidados Essenciais para Evitar Acidentes";
-const description = "Descubra como operar sua furadeira e parafusadeira de forma altamente segura, com os 10 cuidados essenciais recomendados por nossos mestres.";
+const title = "Operação Segura: Guia de Segurança com Furadeira | Mestre das Ferramentas";
+const description = "Conheça os principais riscos elétricos, mecânicos e estruturais no uso da furadeira, além das 10 medidas essenciais, EPIs, postura e manutenção preventiva.";
 ---
 
 <Layout title={title} description={description}>
-  <SegurancaComFuradeira client:load />
+  <SegurancaComFuradeira client:idle />
 </Layout>

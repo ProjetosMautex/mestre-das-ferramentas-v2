@@ -405,6 +405,13 @@ export const ComoFurarParedeDeConcretoComFuradeira: React.FC = () => {
                 </p>
               </div>
             </div>
+            <p className="text-gray-700 text-sm sm:text-base leading-relaxed">
+              Se quiser comparar em detalhes a energia de golpe, os encaixes e os limites de cada máquina, confira também o guia sobre{' '}
+              <a href="/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/" className="text-[#854d0e] font-semibold hover:underline">
+                diferença entre furadeira de impacto e martelete
+              </a>
+              .
+            </p>
           </section>
 
           {/* Dicas de mestre para segurança */}

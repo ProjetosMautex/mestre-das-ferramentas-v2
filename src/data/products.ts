@@ -62,7 +62,7 @@ export const products: Record<string, Product> = {
   },
   "parafusadeira-dewalt-dcd7781d2": {
     name: "Parafusadeira DeWalt DCD7781D2",
-    link: "https://meli.la/33NJbJp",
+    link: "https://meli.la/2L7ZXWk",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp"
   },
   "DeWalt DCD700LC1": {
@@ -865,7 +865,7 @@ export const products: Record<string, Product> = {
   },
   "Óculos de proteção": {
     name: "Óculos de proteção",
-    link: "https://meli.la/1XUZWGd"
+    link: "https://meli.la/21zGu7F"
   },
   "Esmerilhadeira-The-Black-Tools": {
     name: "Esmerilhadeira The Black Tools",
