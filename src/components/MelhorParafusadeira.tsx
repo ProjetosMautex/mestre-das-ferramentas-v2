@@ -225,7 +225,7 @@ export const MelhorParafusadeira: React.FC = () => {
             srcSet="/images/blog/melhor-parafusadeira/melhor-parafusadeira-small.webp 490w, /images/blog/melhor-parafusadeira/melhor-parafusadeira.webp 667w"
             sizes="(max-width: 768px) 490px, 667px"
             alt="Seleção das melhores parafusadeiras e furadeiras custo-benefício"
-            title="Melhor Parafusadeira e Furadeira: Top 9 Custo-Benefício (2026)"
+            title="Melhor Parafusadeira e Furadeira: Top 9 Custo-Benefício (2027)"
             width={800}
             height={533}
             className="w-full h-full object-cover opacity-20 blur-sm"
@@ -236,7 +236,7 @@ export const MelhorParafusadeira: React.FC = () => {
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-5xl font-black mb-6 leading-tight text-white tracking-tight">
             Melhor Parafusadeira e Furadeira:
-            <span className="block text-[#FFD700]">Top 9 Custo-Benefício (2026)</span>
+            <span className="block text-[#FFD700]">Top 9 Custo-Benefício (2027)</span>
           </h1>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">

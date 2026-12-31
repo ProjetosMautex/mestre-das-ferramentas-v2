@@ -32,15 +32,6 @@ const ChevronUp = ({ size = 24, className = "" }) => (
     <polyline points="18 15 12 9 6 15"></polyline>
   </svg>
 );
-const Sparkles = ({ size = 24, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"></path>
-    <path d="M20 3v4"></path>
-    <path d="M22 5h-4"></path>
-    <path d="M4 17v2"></path>
-    <path d="M5 18H3"></path>
-  </svg>
-);
 const HelpCircle = ({ size = 24, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
     <circle cx="12" cy="12" r="10"></circle>
@@ -55,23 +46,16 @@ const ShoppingBag = ({ size = 24, className = "" }) => (
     <path d="M16 10a4 4 0 0 1-8 0"></path>
   </svg>
 );
-const ShieldAlert = ({ size = 24, className = "" }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-    <line x1="12" y1="8" x2="12" y2="12"></line>
-    <line x1="12" y1="16" x2="12.01" y2="16"></line>
-  </svg>
-);
 
 const crossSellProducts = {
   "brocas-mistas-bosch": {
     name: "Jogo de Brocas Mistas 15 Peças – Bosch",
-    link: products["Jogo de Brocas mistas 15 peças – Bosch"]?.link || "https://meli.la/1E3Yzex",
+    link: products["Jogo de Brocas mistas 15 peças – Bosch"]?.link || "https://meli.la/1PVHQ68",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Jogo-de-Brocas-mistas-15-psecas-Bosch.webp"
   },
   "kit-makita-34": {
     name: "Conjunto de Brocas e Bits 34 Peças – Makita",
-    link: products["Conjunto de Brocas e Bits Makita – 34 Peças"]?.link || "https://meli.la/2jcLSKS",
+    link: products["Conjunto de Brocas e Bits Makita – 34 Peças"]?.link || "https://meli.la/1U1EHdb",
     image: "/images/blog/melhor-furadeira-e-parafusadeira/Conjunto de Brocas e Bits Makita – 34 Peças.webp"
   },
   "kit-tramontina-110": {
@@ -81,155 +65,145 @@ const crossSellProducts = {
   }
 };
 
+interface ShowcaseItem {
+  anchorId: string;
+  productId: ProductId;
+  shortName: string;
+  category: string;
+  score: string;
+  thumbImage: string;
+}
+
+const showcaseItems: ShowcaseItem[] = [
+  {
+    anchorId: "skil-6555",
+    productId: "Furadeira De Impacto 570W Skil 6555",
+    shortName: "Skil 6555 (570W)",
+    category: "Doméstico Exigente / Autônomos",
+    score: "9.4 / 10",
+    thumbImage: "/images/blog/melhor-parafusadeira/Furadeira De Impacto 570w 220v - Skil 6555.webp"
+  },
+  {
+    anchorId: "mondial-ffi-05",
+    productId: "Furadeira Elétrica de Impacto 13mm 750W Mondial FFI-05",
+    shortName: "Mondial FFI-05 (750W)",
+    category: "Uso Doméstico / Pequenas Reformas",
+    score: "9.1 / 10",
+    thumbImage: "/images/blog/melhor-parafusadeira/Furadeira Elétrica de impacto 13mm 750w Mondial FFI-05.webp"
+  },
+  {
+    anchorId: "bosch-gsb-120-li",
+    productId: "Bosch ｜ Parafusadeira Furadeira 12 V ｜ GSB 120-LI",
+    shortName: "Bosch GSB 120-LI (12V)",
+    category: "Montagem / Serviços Leves Sem Fio",
+    score: "9.3 / 10",
+    thumbImage: "/images/blog/melhor-parafusadeira/Parafusadeira-Furadeira-12-V-｜-GSB-120-LI.webp"
+  },
+  {
+    anchorId: "bosch-gsb-13-re",
+    productId: "Furadeira de Impacto GSB 13 RE-M",
+    shortName: "Bosch GSB 13 RE (750W)",
+    category: "Melhor Custo-Benefício Geral",
+    score: "9.7 / 10",
+    thumbImage: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-750-W-em-Maleta-127-V-｜-GSB-13-RE-M.webp"
+  },
+  {
+    anchorId: "dewalt-dcd7781d2br",
+    productId: "parafusadeira-dewalt-dcd7781d2",
+    shortName: "DeWalt DCD7781D2BR (20V)",
+    category: "Melhor Furadeira Sem Fio",
+    score: "9.8 / 10",
+    thumbImage: "/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2-thumb.webp"
+  },
+  {
+    anchorId: "makita-hp1640",
+    productId: "Furadeira Makita HP1640",
+    shortName: "Makita HP1640 (760W)",
+    category: "A Escolha dos Profissionais",
+    score: "9.8 / 10",
+    thumbImage: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp"
+  },
+  {
+    anchorId: "bosch-gsb-450",
+    productId: "Bosch ｜ Furadeira de Impacto Profissional ｜ GSB 450",
+    shortName: "Bosch GSB 450 RE (450W)",
+    category: "Para Quem Usa Pouco (Kit 41 Peças)",
+    score: "9.0 / 10",
+    thumbImage: "/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-Profissional-｜-GSB-450.webp"
+  }
+];
+
 export const MelhorFuradeira: React.FC = () => {
-  const [quizResult, setQuizResult] = useState<'professional' | 'hobby' | null>(null);
+  const [quizResult, setQuizResult] = useState<'domestic' | 'professional' | 'value' | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
   };
 
-  const featuredIds: ProductId[] = [
-    "furadeira-impacto-bosch-850w",
-    "furadeira-impacto-makita-760w",
-    "furadeira-dewalt-dwd502",
-    "furadeira-impacto-mondial-650w",
-    "parafusadeira-bosch-gsb-185-li",
-    "furadeira-bosch-gsb-550-re",
-    "bosch-gsr-7-14-e-400w",
-    "parafusadeira-vonder-pfv-012i",
-    "furadeira Mondial FFI-09"
-  ];
-
-  const productMetadata: Record<string, { shortName: string; category: string; score: string; anchorId: string; thumbSrc: string }> = {
-    "furadeira-impacto-bosch-850w": {
-      shortName: "Bosch GSB 16 RE (850W)",
-      category: "Profissional (Concreto / Obra)",
-      score: "9.8 / 10",
-      anchorId: "furadeira-impacto-bosch-850w",
-      thumbSrc: "/images/blog/melhor-parafusadeira/Furadeira de Impacto 850W – Bosch.webp"
-    },
-    "furadeira-impacto-makita-760w": {
-      shortName: "Makita HP1640K (760W)",
-      category: "Profissional (Uso Severo)",
-      score: "9.7 / 10",
-      anchorId: "furadeira-impacto-makita-760w",
-      thumbSrc: "/images/blog/melhor-parafusadeira/Furadeira Impacto 760W – Makita.webp"
-    },
-    "furadeira-dewalt-dwd502": {
-      shortName: "DeWalt DWD502 (750W)",
-      category: "Profissional (Compacta / Obra)",
-      score: "9.6 / 10",
-      anchorId: "furadeira-dewalt-dwd502",
-      thumbSrc: "/images/blog/melhor-parafusadeira/DeWalt DWD502.webp"
-    },
-    "furadeira-impacto-mondial-650w": {
-      shortName: "Mondial NFFI-07M (650W)",
-      category: "Custo-Benefício (Com Maleta)",
-      score: "9.0 / 10",
-      anchorId: "furadeira-impacto-mondial-650w",
-      thumbSrc: "/images/blog/melhor-parafusadeira/Furadeira de Impacto com Maleta 650W – Mondial.webp"
-    },
-    "parafusadeira-bosch-gsb-185-li": {
-      shortName: "Bosch GSB 185-LI (18V)",
-      category: "Sem Fio (Brushless / Impacto)",
-      score: "9.5 / 10",
-      anchorId: "parafusadeira-bosch-gsb-185-li",
-      thumbSrc: "/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas-thumb.webp"
-    },
-    "furadeira-bosch-gsb-550-re": {
-      shortName: "Bosch GSB 550 RE (550W)",
-      category: "Doméstico / Manutenção Leve",
-      score: "9.3 / 10",
-      anchorId: "furadeira-bosch-gsb-550-re",
-      thumbSrc: "/images/blog/melhor-parafusadeira/Bosch GSB 550 RE.webp"
-    },
-    "bosch-gsr-7-14-e-400w": {
-      shortName: "Bosch GSR 7-14 E (400W)",
-      category: "Marcenaria / Montagem (Cabo)",
-      score: "9.4 / 10",
-      anchorId: "bosch-gsr-7-14-e-400w",
-      thumbSrc: "/images/blog/melhor-parafusadeira/Bosch GSR 7-14 E 400W-thumb.webp"
-    },
-    "parafusadeira-vonder-pfv-012i": {
-      shortName: "Vonder PFV 012 (12V)",
-      category: "Compacta Sem Fio / Reparos",
-      score: "9.1 / 10",
-      anchorId: "parafusadeira-vonder-pfv-012i",
-      thumbSrc: "/images/blog/melhor-furadeira/ParafusadeiraFuradeira-de-Impacto-a-Bateria-12-V-PFV-120I-thumb.webp"
-    },
-    "furadeira Mondial FFI-09": {
-      shortName: "Mondial FFI-09 (550W)",
-      category: "Entrada / Uso Ocasional",
-      score: "8.8 / 10",
-      anchorId: "furadeira-mondial-ffi-09",
-      thumbSrc: "/images/blog/melhor-parafusadeira/furadeira Mondial FFI-09.webp"
-    }
-  };
-
-  const comparativeSpecs = [
-    { model: "Bosch GSB 16 RE", power: "850W", impact: "Sim (47.600 ipm)", chuck: '1/2" (13 mm)', feed: "Cabo", weight: "2,2 kg" },
-    { model: "Makita HP1640K", power: "760W", impact: "Sim (44.800 ipm)", chuck: '1/2" (13 mm)', feed: "Cabo", weight: "2,0 kg" },
-    { model: "DeWalt DWD502", power: "750W", impact: "Sim (47.600 ipm)", chuck: '1/2" (13 mm)', feed: "Cabo", weight: "1,9 kg" },
-    { model: "Mondial NFFI-07M", power: "650W", impact: "Sim", chuck: '3/8" (10 mm)', feed: "Cabo", weight: "1,6 kg" },
-    { model: "Bosch GSB 185-LI", power: "18V (60 Nm)", impact: "Sim (27.000 ipm)", chuck: '1/2" (13 mm)', feed: "Bateria", weight: "1,3 kg" },
-    { model: "Bosch GSB 550 RE", power: "550W", impact: "Sim (41.600 ipm)", chuck: '1/2" (13 mm)', feed: "Cabo", weight: "1,3 kg" },
-    { model: "Bosch GSR 7-14 E", power: "400W", impact: "Não", chuck: '3/8" (10 mm)', feed: "Cabo (4 m)", weight: "1,6 kg" },
-    { model: "Vonder PFV 012", power: "12V (23 Nm)", impact: "Sim", chuck: '3/8" (10 mm)', feed: "Bateria", weight: "1,09 kg" },
-    { model: "Mondial FFI-09", power: "550W", impact: "Sim", chuck: '3/8" (10 mm)', feed: "Cabo", weight: "1,5 kg" }
-  ];
-
-  const faqData: { question: string; answer: React.ReactNode[] }[] = [
+  const faqData: { question: string; answer: string[] }[] = [
     {
-      question: "Qual a melhor furadeira para furar concreto duro?",
+      question: "Furadeira de 450 W é suficiente para uso doméstico?",
       answer: [
-        "Para furar vigas, pilares e concreto estrutural com frequência, dê preferência a modelos com alta potência e alto índice de impactos por minuto (IPM).",
-        "A Bosch GSB 16 RE (850W), a Makita HP1640K (760W) e a DeWalt DWD502 (750W) entregam mandril de meia polegada e resistência mecânica para não superaquecer sob pressão.",
-        <>
-          Veja também o passo a passo técnico para evitar desgaste da broca no artigo sobre <a href="/como-furar-parede-de-concreto-com-furadeira/" className="text-[#854d0e] hover:underline font-semibold">como furar parede de concreto com furadeira</a>.
-        </>
+        "Sim, 450 W são suficientes para tarefas domésticas comuns, como instalar quadros, prateleiras e cortinas em tijolo ou madeira.",
+        "Porém, se você pretende furar concreto duro com frequência ou usar brocas maiores que 10 mm, prefira modelos de 570 W ou mais."
       ]
     },
     {
-      question: "Furadeira Mondial é boa para uso diário em obra?",
+      question: "Furadeira doméstica fura parede?",
       answer: [
-        "Não para rotina pesada de canteiro de obras.",
-        "Modelos como a Mondial NFFI-07M (650W) e a FFI-09 (550W) entregam ótimo custo-benefício para instalações pontuais em casa, como colocar cortinas, quadros e suportes de TV.",
-        "Para uso contínuo em concreto fechado todo dia, marcas profissionais como Bosch, Makita ou DeWalt têm engrenagens e isolamento térmico superiores."
+        "Sim, desde que o modelo tenha função de impacto e você utilize brocas de vídea próprias para alvenaria.",
+        "Ela fura paredes de tijolo, reboco e blocos sem dificuldade.",
+        "Em concreto muito duro, porém, exige mais paciência ou potência maior."
       ]
     },
     {
-      question: "Posso usar a furadeira para parafusar móveis?",
+      question: "Qual furadeira comprar para instalar prateleiras e televisão?",
       answer: [
-        "Apenas se o equipamento contar com rotação reversível e controle sensível de velocidade no gatilho.",
-        "Furadeiras de impacto com fio sem embreagem de torque giram muito rápido e podem espanar a fenda ou rachar chapas de MDF facilmente.",
-        "Para montagens recorrentes, prefira um modelo com ajuste de torque por níveis, como a Bosch GSR 7-14 E ou a Bosch GSB 185-LI."
+        "Para instalar prateleiras e suportes de TV, escolha uma furadeira de impacto a partir de 550 W com mandril de 10 mm ou 13 mm.",
+        "Modelos como a Skil 6555 ou Bosch GSB 13 RE garantem furos seguros."
       ]
     },
     {
-      question: "Qual tamanho de mandril devo escolher: 3/8\" ou 1/2\"?",
+      question: "Quanto tempo dura uma furadeira de qualidade?",
       answer: [
-        "O mandril de 3/8 de polegada (10 mm) atende reparos residenciais comuns com brocas mais finas.",
-        "Já o mandril de 1/2 polegada (13 mm) aceita brocas mais grossas para alvenaria pesada e serras copo maiores, oferecendo melhor trava em obras.",
-        <>
-          Compare todas as diferenças práticas no nosso guia sobre <a href="/qual-o-melhor-mandril-1-2-ou-3-8/" className="text-[#854d0e] hover:underline font-semibold">mandril 1/2 ou 3/8: qual é o melhor</a>.
-        </>
+        "Uma furadeira de qualidade dura mais de 10 anos no uso doméstico.",
+        "Na rotina profissional intensa, entrega de 3 a 5 anos, exigindo apenas manutenção simples nas escovas de carvão."
+      ]
+    },
+    {
+      question: "Quantos Nm de torque são suficientes para uso doméstico?",
+      answer: [
+        "Para uso doméstico, entre 20 e 30 Nm de torque bastam para montar móveis e fazer pequenos reparos.",
+        "Se quiser furar madeiras duras ou alvenaria com folga, escolha um modelo acima de 40 Nm."
+      ]
+    },
+    {
+      question: "Vale a pena investir em bateria extra para modelos sem fio?",
+      answer: [
+        "Sim, especialmente para trabalhos longos ou uso profissional, pois evita pausas forçadas durante a recarga.",
+        "Para uso doméstico esporádico, porém, uma bateria de boa capacidade costuma ser suficiente."
+      ]
+    },
+    {
+      question: "Existe diferença significativa entre marcas?",
+      answer: [
+        "Sim, marcas como Bosch, Makita e DeWalt entregam motores duráveis, engrenagens resistentes e boa assistência técnica.",
+        "Já modelos genéricos costumam aquecer rápido, apresentar folga no mandril e dificultar a reposição."
       ]
     }
   ];
 
   return (
     <div className="font-sans bg-gray-50 text-[#1a1a1a]">
-      {/* =====================================================================
-          1. HERO SECTION (LCP Otimizado + Título H1 + Assinatura do Autor)
-          ===================================================================== */}
+      {/* 1. HERO SECTION */}
       <div className="relative bg-[#1a1a1a] text-white py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             fetchPriority="high"
             src="/images/blog/melhor-parafusadeira/melhor-furadeira-hero.webp"
-            alt="Furadeiras de impacto profissionais e residenciais organizadas para teste em bancada"
-            title="Comparativo técnico das melhores furadeiras"
+            alt="Seleção das melhores furadeiras de impacto para uso doméstico e profissional"
+            title="Melhor Furadeira em 2027: Top 7 Modelos (Doméstica e Profissional)"
             width={800}
             height={533}
             className="w-full h-full object-cover opacity-20 blur-sm"
@@ -239,8 +213,8 @@ export const MelhorFuradeira: React.FC = () => {
 
         <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-3xl md:text-5xl font-black mb-6 leading-tight text-white tracking-tight">
-            9 Melhores Furadeiras de 2026: <br />
-            <span className="text-[#FFD700]">Bosch, Makita, DeWalt ou Outra?</span>
+            Melhor Furadeira em 2027:
+            <span className="block text-[#FFD700]">Top 7 Modelos (Doméstica e Profissional)</span>
           </h1>
 
           <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-gray-300 text-sm md:text-base">
@@ -267,45 +241,47 @@ export const MelhorFuradeira: React.FC = () => {
         </div>
       </div>
 
-      {/* Container Central de Leitura Confortável */}
+      {/* Container Central */}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <ExitIntentPopup />
 
-        {/* ===================================================================
-            2. INTRODUÇÃO CURTA (Direta de oficina, 1 frase por parágrafo)
-            =================================================================== */}
+        {/* 2. INTRODUÇÃO */}
         <div className="space-y-4 prose prose-lg max-w-none text-gray-700 mb-10">
-          <p>
-            Encostar uma furadeira fraca numa viga de concreto faz a broca patinar, aquece o induzido e transforma a instalação de uma simples prateleira em dor de cabeça.
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Escolher a furadeira ideal faz toda a diferença entre um serviço impecável e uma grande dor de cabeça.
           </p>
-          <p>
-            Por outro lado, carregar uma máquina de quase três quilos com cabo rígido apenas para furos leves em madeira e parede de tijolo cansa o braço sem necessidade.
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Como especialista no uso diário de furadeiras e parafusadeiras, testei e analisei diversos modelos do mercado para montar este guia definitivo.
           </p>
-          <p>
-            Acertar na escolha exige cruzar a potência real do motor, a presença de mecanismo de impacto e a firmeza do mandril com o tipo de superfície que você enfrenta.
-          </p>
-          <p>
-            Se a sua rotina envolve também apertar muitos parafusos em móveis planejados, vale olhar em paralelo nosso comparativo com as{' '}
-            <a href="/melhor-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-              melhores parafusadeiras
-            </a>{' '}
-            testadas na bancada.
+          <p className="mb-5 leading-relaxed text-base sm:text-lg">
+            Aqui, reuni as melhores opções domésticas e profissionais para você acertar na compra, economizar dinheiro e garantir precisão em cada furo.
           </p>
         </div>
 
-        {/* ===================================================================
-            3. SIMULADOR RÁPIDO DE ENGAJAMENTO / ESCOLHA (1 Clique)
-            =================================================================== */}
+        {/* 3. SIMULADOR RÁPIDO (Guia de Compra Rápido: Qual Escolher?) */}
         <div className="my-8 p-6 bg-gradient-to-br from-[#1a1a1a] to-gray-900 text-white rounded-2xl shadow-xl border border-gray-800">
           <div className="flex items-center gap-3 mb-4">
             <HelpCircle className="text-[#FFD700] w-6 h-6 animate-pulse shrink-0" />
-            <h2 className="text-xl font-bold">Simulador Rápido: Qual será o seu nível de exigência?</h2>
+            <h2 className="text-xl font-bold">Guia de Compra Rápido: Qual Escolher?</h2>
           </div>
           <p className="text-gray-300 text-sm mb-4">
-            Selecione abaixo a sua demanda principal para ir direto à indicação certa:
+            Selecione o seu perfil de uso abaixo para ir direto à recomendação ideal desta lista:
           </p>
 
-          <div className="grid sm:grid-cols-2 gap-3">
+          <div className="grid sm:grid-cols-3 gap-3">
+            <button
+              type="button"
+              onClick={() => setQuizResult('domestic')}
+              className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${
+                quizResult === 'domestic'
+                  ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
+                  : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
+              }`}
+            >
+              <span>Para Uso Doméstico</span>
+              <ArrowRight size={18} className="shrink-0 ml-2" />
+            </button>
+
             <button
               type="button"
               onClick={() => setQuizResult('professional')}
@@ -315,65 +291,88 @@ export const MelhorFuradeira: React.FC = () => {
                   : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
               }`}
             >
-              <span>Obras e Concreto Armado</span>
-              <ArrowRight size={18} />
+              <span>Para Profissionais</span>
+              <ArrowRight size={18} className="shrink-0 ml-2" />
             </button>
 
             <button
               type="button"
-              onClick={() => setQuizResult('hobby')}
+              onClick={() => setQuizResult('value')}
               className={`py-3 px-4 rounded-xl font-semibold border-2 transition-all text-left flex justify-between items-center ${
-                quizResult === 'hobby'
+                quizResult === 'value'
                   ? 'bg-[#FFD700] text-[#1a1a1a] border-[#FFD700]'
                   : 'bg-gray-800 border-gray-700 hover:border-[#FFD700]'
               }`}
             >
-              <span>Reformas, Casa e Madeira</span>
-              <ArrowRight size={18} />
+              <span>Melhor Custo-Benefício Geral</span>
+              <ArrowRight size={18} className="shrink-0 ml-2" />
             </button>
           </div>
 
           {quizResult && (
             <div className="mt-6 p-4 bg-gray-800/80 border border-gray-700 rounded-xl">
-              {quizResult === 'professional' ? (
-                <p className="text-sm leading-relaxed text-gray-200">
-                  🎯 Recomendação Direta: Priorize o Top 3 da linha profissional pesada com mandril de 13 mm, como a{' '}
-                  <a href="#furadeira-impacto-bosch-850w" className="text-[#FFD700] underline font-bold">
-                    Bosch GSB 16 RE (850W)
-                  </a>
-                  , a{' '}
-                  <a href="#furadeira-impacto-makita-760w" className="text-[#FFD700] underline font-bold">
-                    Makita HP1640K (760W)
-                  </a>{' '}
-                  ou a{' '}
-                  <a href="#furadeira-dewalt-dwd502" className="text-[#FFD700] underline font-bold">
-                    DeWalt DWD502 (750W)
-                  </a>
-                  .
-                </p>
-              ) : (
-                <p className="text-sm leading-relaxed text-gray-200">
-                  🎯 Recomendação Direta: A{' '}
-                  <a href="#furadeira-impacto-mondial-650w" className="text-[#FFD700] underline font-bold">
-                    Mondial NFFI-07M (650W)
-                  </a>{' '}
-                  já vem com maleta de acessórios, enquanto a{' '}
-                  <a href="#furadeira-bosch-gsb-550-re" className="text-[#FFD700] underline font-bold">
-                    Bosch GSB 550 RE
-                  </a>{' '}
-                  oferece maior precisão no gatilho em reparos residenciais.
-                </p>
+              {quizResult === 'domestic' && (
+                <div>
+                  <h3 className="text-base font-bold text-[#FFD700] mb-2">Para Uso Doméstico</h3>
+                  <p className="text-sm leading-relaxed text-gray-200">
+                    🎯 Indicação direta: Para reparos em casa, móveis e pequenas reformas, veja a{' '}
+                    <a href="#mondial-ffi-05" className="text-[#FFD700] underline font-bold">
+                      Mondial FFI-05 (750W)
+                    </a>
+                    , a leve e sem fio{' '}
+                    <a href="#bosch-gsb-120-li" className="text-[#FFD700] underline font-bold">
+                      Bosch GSB 120-LI
+                    </a>{' '}
+                    ou a{' '}
+                    <a href="#bosch-gsb-450" className="text-[#FFD700] underline font-bold">
+                      Bosch GSB 450 RE (com kit V-Line de 41 peças)
+                    </a>
+                    .
+                  </p>
+                </div>
+              )}
+
+              {quizResult === 'professional' && (
+                <div>
+                  <h3 className="text-base font-bold text-[#FFD700] mb-2">Para Profissionais</h3>
+                  <p className="text-sm leading-relaxed text-gray-200">
+                    🎯 Indicação direta: Para rotina intensa, alvenaria pesada e durabilidade em obra, escolha a{' '}
+                    <a href="#makita-hp1640" className="text-[#FFD700] underline font-bold">
+                      Makita HP1640 (760W)
+                    </a>{' '}
+                    com fio ou a{' '}
+                    <a href="#dewalt-dcd7781d2br" className="text-[#FFD700] underline font-bold">
+                      DeWalt DCD7781D2BR (20V Brushless)
+                    </a>{' '}
+                    se precisar de força sem fio.
+                  </p>
+                </div>
+              )}
+
+              {quizResult === 'value' && (
+                <div>
+                  <h3 className="text-base font-bold text-[#FFD700] mb-2">Melhor Custo-Benefício Geral</h3>
+                  <p className="text-sm leading-relaxed text-gray-200">
+                    🎯 Indicação direta: O melhor equilíbrio entre potência, precisão e preço fica entre a{' '}
+                    <a href="#bosch-gsb-13-re" className="text-[#FFD700] underline font-bold">
+                      Bosch GSB 13 RE (750W com maleta)
+                    </a>{' '}
+                    e a robusta{' '}
+                    <a href="#skil-6555" className="text-[#FFD700] underline font-bold">
+                      Skil 6555 (570W com mandril metálico de 13 mm)
+                    </a>
+                    .
+                  </p>
+                </div>
               )}
             </div>
           )}
         </div>
 
-        {/* ===================================================================
-            4. VITRINE MISTA COM TABELA RESUMO (3 colunas no mobile, sem scroll)
-            =================================================================== */}
+        {/* 4. VITRINE / TABELA COMPARATIVA COMPLETA */}
         <div className="mb-16 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
           <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
-            Melhores Furadeiras para Comprar Online
+            Tabela Comparativa Completa
           </h2>
 
           <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
@@ -388,18 +387,19 @@ export const MelhorFuradeira: React.FC = () => {
                 </tr>
               </thead>
               <tbody>
-                {featuredIds.map((id) => {
-                  const product = products[id];
-                  const meta = productMetadata[id];
+                {showcaseItems.map((item) => {
+                  const prod = products[item.productId];
+                  const displayName = prod?.name || item.shortName;
+                  const affiliateUrl = prod?.link || '#';
 
                   return (
-                    <tr key={id} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
+                    <tr key={item.anchorId} className="border-b border-gray-100 last:border-b-0 hover:bg-gray-50/80 transition-colors">
                       <td className="p-2 align-middle text-center">
                         <div className="w-[45px] h-[45px] sm:w-[60px] sm:h-[60px] border border-gray-200 rounded flex items-center justify-center p-0.5 bg-white mx-auto">
                           <img
-                            src={meta.thumbSrc}
-                            alt={meta.shortName}
-                            title={meta.shortName}
+                            src={item.thumbImage}
+                            alt={displayName}
+                            title={displayName}
                             width={60}
                             height={60}
                             className="max-w-full max-h-full block object-contain mix-blend-multiply"
@@ -408,30 +408,30 @@ export const MelhorFuradeira: React.FC = () => {
                         </div>
                       </td>
                       <td className="p-2 align-middle">
-                        <a href={`#${meta.anchorId}`} className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block">
-                          {meta.shortName}
+                        <a href={`#${item.anchorId}`} className="text-sm sm:text-base font-bold text-[#1a1a1a] hover:text-[#854d0e] hover:underline leading-tight block">
+                          {item.shortName}
                         </a>
-                        <div className="text-[11px] text-gray-500 mt-1 md:hidden">
-                          {meta.category}
+                        <div className="text-[11px] text-gray-600 mt-1 md:hidden">
+                          {item.category}
                         </div>
                         <div className="text-[11px] font-bold text-[#854d0e] mt-0.5 sm:hidden">
-                          Nota: {meta.score}
+                          Nota: {item.score}
                         </div>
                       </td>
                       <td className="p-2 align-middle text-gray-600 text-xs sm:text-sm hidden md:table-cell">
-                        {meta.category}
+                        {item.category}
                       </td>
                       <td className="p-2 align-middle text-center hidden sm:table-cell">
                         <span className="bg-yellow-100 text-[#713f12] border border-[#FFD700]/50 text-xs font-bold px-2.5 py-0.5 rounded-full whitespace-nowrap">
-                          {meta.score}
+                          {item.score}
                         </span>
                       </td>
                       <td className="p-2 align-middle text-center">
                         <a
-                          href={product.link}
+                          href={affiliateUrl}
                           target="_blank"
                           rel="noopener noreferrer sponsored nofollow"
-                          aria-label={`Ver preço de ${meta.shortName}`}
+                          aria-label={`Ver preço de ${item.shortName}`}
                           className="bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-bold no-underline text-xs py-2 px-3 rounded-lg whitespace-nowrap inline-block transition-all sm:py-2.5 sm:px-5 shadow-sm active:scale-95"
                         >
                           Ver Preço
@@ -445,82 +445,23 @@ export const MelhorFuradeira: React.FC = () => {
           </div>
         </div>
 
-        {/* ===================================================================
-            5. CONTEXTO + TABELA COMPARATIVA DE ESPECIFICAÇÕES REAIS
-            =================================================================== */}
-        <section className="mb-14">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">
-            Como Comparamos Cada Modelo na Prática
-          </h2>
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>
-              Avaliar apenas a potência anunciada na caixa não mostra se o mandril segura firme uma broca de 12 mm ou se o gatilho permite furar azulejo sem escorregar.
-            </p>
-            <p>
-              Nesta seleção, cruzamos durabilidade mecânica, suporte de assistência no Brasil e comportamento real em madeira, chapa metálica e alvenaria.
-            </p>
-            <p>
-              Na tabela abaixo, você confere rapidamente os números principais que separam a linha profissional pesada dos modelos voltados para reparos domésticos.
-            </p>
-          </div>
-
-          {/* Tabela Comparativa Completa (Information Gain) */}
-          <div className="mt-8 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase tracking-wider">Modelo</th>
-                  <th className="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Potência</th>
-                  <th className="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Impacto</th>
-                  <th className="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Mandril</th>
-                  <th className="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Alimentação</th>
-                  <th className="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase tracking-wider">Peso</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
-                {comparativeSpecs.map((row) => (
-                  <tr key={row.model} className="hover:bg-gray-50/70">
-                    <td className="px-4 py-3 font-semibold text-[#1a1a1a] whitespace-nowrap">{row.model}</td>
-                    <td className="px-4 py-3 text-center font-semibold text-[#854d0e] whitespace-nowrap">{row.power}</td>
-                    <td className="px-4 py-3 text-center whitespace-nowrap">{row.impact}</td>
-                    <td className="px-4 py-3 text-center whitespace-nowrap">{row.chuck}</td>
-                    <td className="px-4 py-3 text-center whitespace-nowrap">{row.feed}</td>
-                    <td className="px-4 py-3 text-center whitespace-nowrap">{row.weight}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            6. ANÁLISE INDIVIDUAL DOS 9 MODELOS
-            =================================================================== */}
-        <div className="space-y-16">
-          <h2 className="text-3xl font-extrabold text-[#1a1a1a] border-b-4 border-[#FFD700] pb-2 mt-16 flex items-center gap-2">
-            🏆 O Top 3: Linha Profissional Pesada
+        {/* 5. AS 7 MELHORES FURADEIRAS */}
+        <section className="space-y-14">
+          <h2 className="text-3xl font-extrabold text-[#1a1a1a] border-b-4 border-[#FFD700] pb-2">
+            As 7 Melhores Furadeiras
           </h2>
 
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>
-              Quando o serviço exige furos diários em concreto armado e metais espessos, ferramentas de entrada perdem força e aquecem rápido.
-            </p>
-            <p>
-              Os três modelos abaixo foram projetados com engrenagens reforçadas, boa refrigeração interna e mandril de 13 mm para suportar rotina pesada de obra.
-            </p>
-          </div>
-
-          {/* 1. Furadeira de Impacto 850W – Bosch */}
-          <section id="furadeira-impacto-bosch-850w" className="scroll-mt-24 pt-6">
+          {/* 1. Skil 6555 */}
+          <section id="skil-6555" className="scroll-mt-24 pt-4">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Furadeira de Impacto 850W – Bosch
+              1. Skil 6555
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Furadeira de Impacto 850W – Bosch.webp"
-                alt="Furadeira de impacto profissional Bosch GSB 16 RE de 850W com mandril metálico"
-                title="Furadeira de Impacto 850W – Bosch"
+                src="/images/blog/melhor-parafusadeira/Furadeira De Impacto 570w 220v - Skil 6555.webp"
+                alt="Furadeira De Impacto 570W Skil 6555 com mandril metálico"
+                title="Furadeira De Impacto 570W Skil 6555"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -529,21 +470,27 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Bosch GSB 16 RE é a escolha certa para quem encara concreto duro diariamente e precisa de rendimento constante sem perda de giro.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Skil 6555 é uma furadeira de impacto robusta que entrega muito mais do que o seu preço sugere.
               </p>
-              <p>
-                Com motor de 850W, ela traz controle eletrônico sensível no gatilho que facilita iniciar furos em superfícies lisas como azulejos sem deixar a ponta escorregar.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com motor de 570W 100% rolamentado, ela alcança até 3.000 rpm e impressionantes 44.800 impactos por minuto.
               </p>
-              <p>
-                O mandril metálico robusto mantém a broca travada no centro do eixo mesmo sob pressão elevada na alvenaria.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu grande diferencial na categoria é o mandril metálico de 1/2&quot; (13 mm), que garante firmeza para furar até 13 mm em concreto, 10 mm em metal e 25 mm em madeira.
               </p>
-              <p>
-                Em contrapartida, toda essa estrutura reforçada cobra seu preço no peso, exigindo mais fôlego do braço em furações verticais acima dos ombros.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Além disso, traz velocidade variável com controle eletrônico, função reversível para parafusar e desparafusar, além de 2 anos de garantia de fábrica.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: é a escolha certa para uso doméstico exigente e profissionais autônomos — como eletricistas, instaladores e marceneiros — que buscam durabilidade e desempenho consistente em alvenaria, madeira e metal.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: não recomendo se você precisa de liberdade longe das tomadas, já que o cabo elétrico tem apenas 1 metro, ou se o objetivo for perfuração pesada e contínua em concreto estrutural.
               </p>
             </div>
 
-            <AffiliateCard id="furadeira-impacto-bosch-850w" />
+            <AffiliateCard id="Furadeira De Impacto 570W Skil 6555" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -551,10 +498,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Potência de 850W com sobra para materiais densos.</li>
-                  <li>Precisão eletrônica no acionamento do gatilho.</li>
-                  <li>Mandril de metal resistente de 13 mm sem folgas.</li>
-                  <li>Sistema de rotação reversível para soltar brocas presas.</li>
+                  <li>Motor 100% rolamentado de alta durabilidade.</li>
+                  <li>Mandril metálico resistente de 1/2&quot; (13 mm).</li>
+                  <li>Velocidade variável e função reversível.</li>
+                  <li>2 anos de garantia de fábrica.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -562,53 +509,24 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Peso elevado em jornadas contínuas acima da cabeça.</li>
-                  <li>Dependência de tomada por ser modelo com cabo.</li>
+                  <li>Cabo de alimentação curto (apenas 1 metro).</li>
+                  <li>Peso de 1,9 kg pode cansar em furos acima da cabeça.</li>
                 </ul>
               </div>
             </div>
-
-            <div className="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Critério avaliado</th>
-                    <th className="px-4 py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider w-[100px]">Nota</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">O que percebemos</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Desempenho em Concreto e Alvenaria</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.9 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Fura vigas e concreto fechado com rapidez sem queda brusca de rotação.</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Controle Eletrônico e Qualidade do Mandril</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.8 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Gatilho progressivo muito preciso e mandril metálico firme de 1/2 polegada.</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Durabilidade e Custo-Benefício Profissional</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.6 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Construção robusta preparada para anos de serviço intenso em obras.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </section>
 
-          {/* 2. Furadeira Impacto 760W – Makita */}
-          <section id="furadeira-impacto-makita-760w" className="scroll-mt-24 pt-8 border-t border-gray-100">
+          {/* 2. Mondial FFI-05 */}
+          <section id="mondial-ffi-05" className="scroll-mt-24 pt-8 border-t border-gray-200">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Furadeira Impacto 760W – Makita
+              2. Mondial FFI-05
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Furadeira Impacto 760W – Makita.webp"
-                alt="Furadeira de impacto Makita HP1640K de 760W com maleta e limitador"
-                title="Furadeira Impacto 760W – Makita"
+                src="/images/blog/melhor-parafusadeira/Furadeira Elétrica de impacto 13mm 750w Mondial FFI-05.webp"
+                alt="Furadeira Elétrica de Impacto 13mm 750W Mondial FFI-05 com empunhadura lateral"
+                title="Furadeira Elétrica de Impacto 13mm 750W Mondial FFI-05"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -617,21 +535,27 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Makita HP1640K foi projetada para aguentar o desgaste pesado de canteiros de obras com poeira constante, quedas eventuais e furos em sequência.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Mondial FFI-05 chama atenção por entregar 750W de potência em um corpo leve de aproximadamente 1,7 kg.
               </p>
-              <p>
-                Com motor de 760W e cadência de até 44.800 impactos por minuto, ela rompe concreto e aço com facilidade mantendo boa estabilidade nas mãos.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com estrutura 100% rolamentada, ela atinge até 2.800 rpm e 44.800 impactos por minuto, encarando alvenaria e pequenas reformas com facilidade.
               </p>
-              <p>
-                O corpo bem balanceado com empunhadura emborrachada ajuda a manter o controle em perfurações mais demoradas sem escorregar.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril de 13 mm (1/2&quot;) com chave fura até 25,4 mm em madeira, 10 mm em metal e 13 mm em concreto.
               </p>
-              <p>
-                Por focar em resistência bruta, o gatilho é menos sensível para partidas suaves em materiais frágeis, mas a maleta e o limitador incluídos tornam o pacote muito sólido.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela ainda traz velocidade variável e reversível, cabo de 2 metros, empunhadura lateral multiposição e limitador de profundidade para dar mais firmeza e precisão aos furos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: excelente para uso doméstico e pequenas reformas, entregando boa potência, alcance confortável de cabo e acessórios úteis de controle sem complicação.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: não recomendo para rotina profissional pesada em obras nem para quem faz questão de mobilidade sem fio.
               </p>
             </div>
 
-            <AffiliateCard id="furadeira-impacto-makita-760w" />
+            <AffiliateCard id="Furadeira Elétrica de Impacto 13mm 750W Mondial FFI-05" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -639,10 +563,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Resistência mecânica superior para uso diário contínuo.</li>
-                  <li>Alta cadência de impactos por minuto no concreto.</li>
-                  <li>Ergonomia equilibrada com empunhadura emborrachada.</li>
-                  <li>Kit prático acompanhado de maleta e limitador.</li>
+                  <li>Motor potente de 750W e estrutura 100% rolamentada.</li>
+                  <li>Cabo elétrico longo de 2 metros.</li>
+                  <li>Leve (1,7 kg) e acompanha empunhadura lateral e limitador.</li>
+                  <li>Velocidade variável e função reversível.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -650,53 +574,24 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Gatilho com menor sensibilidade eletrônica no início do furo.</li>
-                  <li>Menos indicada para acabamentos delicados e materiais frágeis.</li>
+                  <li>Mandril exige chave para trocar as brocas.</li>
+                  <li>Voltada ao uso doméstico, não para trabalho pesado contínuo.</li>
                 </ul>
               </div>
             </div>
-
-            <div className="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Critério avaliado</th>
-                    <th className="px-4 py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider w-[100px]">Nota</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">O que percebemos</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Desempenho em Concreto e Alvenaria</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.8 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Excelente ritmo de avanço em blocos e concreto armado com 44.800 ipm.</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Ergonomia e Robustez do Mandril</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.6 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Pegada confortável e mandril resistente de 13 mm com ótimo alinhamento.</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Durabilidade e Custo-Benefício Profissional</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.7 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Referência de obra pela longa vida útil e facilidade de reposição de peças.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </section>
 
-          {/* 3. DeWalt DWD502 */}
-          <section id="furadeira-dewalt-dwd502" className="scroll-mt-24 pt-8 border-t border-gray-100">
+          {/* 3. Bosch GSB 120-LI */}
+          <section id="bosch-gsb-120-li" className="scroll-mt-24 pt-8 border-t border-gray-200">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              DeWalt DWD502
+              3. Bosch GSB 120-LI
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/DeWalt DWD502.webp"
-                alt="Furadeira de impacto profissional DeWalt DWD502 de 750W com haste limitadora"
-                title="DeWalt DWD502"
+                src="/images/blog/melhor-parafusadeira/Parafusadeira-Furadeira-12-V-｜-GSB-120-LI.webp"
+                alt="Furadeira e Parafusadeira de Impacto Bosch GSB 120-LI 12V com bateria e carregador"
+                title="Bosch GSB 120-LI 12V"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -705,21 +600,27 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A DeWalt DWD502 atende profissionais que exigem força de obra aliada a um corpo mais compacto e fácil de posicionar em cantos apertados.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Bosch GSB 120-LI é uma furadeira e parafusadeira de impacto 12V compacta, pesando apenas 900 g sem bateria.
               </p>
-              <p>
-                Com motor de 750W e peso na casa de 1,9 kg, ela reduz o cansaço em instalações sobre escadas ou paredes altas onde máquinas pesadas atrapalham.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com torque máximo de 30 Nm, entrega duas velocidades (0 a 400 rpm e 0 a 1.500 rpm), até 22.500 impactos por minuto e 20 posições de ajuste de torque.
               </p>
-              <p>
-                O sistema de ventilação eficiente controla bem a temperatura durante furos repetidos, enquanto a haste limitadora ajuda a acertar a profundidade exata das buchas.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril de aperto rápido de 10 mm fura até 20 mm em madeira, 10 mm em aço e 8 mm em alvenaria.
               </p>
-              <p>
-                Vale apenas prever uma extensão elétrica em ambientes amplos, já que o cabo de alimentação próximo de 2 metros limita o alcance direto na tomada.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Ela ainda conta com sistema de reversão, luz LED, indicador de carga, empunhadura Soft Grip, uma bateria de 2,0Ah e carregador.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: ideal para montagem de móveis, instalações rápidas e serviços domésticos onde mobilidade, leveza e precisão no parafusamento fazem diferença.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: não recomendo para furos frequentes em concreto duro ou buchas acima de 8 mm, pois seu foco é versatilidade leve.
               </p>
             </div>
 
-            <AffiliateCard id="furadeira-dewalt-dwd502" />
+            <AffiliateCard id="Bosch ｜ Parafusadeira Furadeira 12 V ｜ GSB 120-LI" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -727,10 +628,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Bom equilíbrio entre força profissional e leveza (1,9 kg).</li>
-                  <li>Ventilação eficiente contra superaquecimento.</li>
-                  <li>Haste limitadora de profundidade precisa para buchas.</li>
-                  <li>Empunhadura lateral e acabamento Soft Grip firme.</li>
+                  <li>Muito leve (900 g) e ergonômica com empunhadura Soft Grip.</li>
+                  <li>20 ajustes de torque e duas velocidades para parafusar com precisão.</li>
+                  <li>Mandril de aperto rápido de 10 mm e iluminação LED.</li>
+                  <li>Bateria 12V de 2,0Ah com indicador de carga e carregador inclusos.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -738,69 +639,26 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Cabo elétrico curto de cerca de 2 metros.</li>
-                  <li>Exige uso de extensão em cômodos maiores.</li>
+                  <li>Acompanha apenas uma bateria no kit.</li>
+                  <li>Perfuração limitada a 8 mm em alvenaria.</li>
                 </ul>
               </div>
             </div>
-
-            <div className="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-white">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
-                  <tr>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">Critério avaliado</th>
-                    <th className="px-4 py-3 text-center text-xs font-bold text-gray-500 uppercase tracking-wider w-[100px]">Nota</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold text-gray-500 uppercase tracking-wider">O que percebemos</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200 text-sm text-gray-700">
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Desempenho em Concreto e Alvenaria</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.6 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Encara concreto e madeira espessa sem aquecimento excessivo.</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Ergonomia e Qualidade do Mandril</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.5 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Mais ágil em locais altos que concorrentes maiores e mandril de 13 mm firme.</td>
-                  </tr>
-                  <tr>
-                    <td className="px-4 py-3 font-semibold">Custo-Benefício Profissional</td>
-                    <td className="px-4 py-3 text-center font-bold text-[#854d0e]">9.5 / 10</td>
-                    <td className="px-4 py-3 text-gray-600">Excelente durabilidade com foco em instalações técnicas e obras.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
           </section>
 
-          {/* Ponto Estratégico 1 do Banner do Meio (Após o Top 3) */}
           <BunnerDoMeio />
 
-          <h2 className="text-3xl font-extrabold text-[#1a1a1a] border-b-4 border-[#FFD700] pb-2 mt-16 flex items-center gap-2">
-            💰 Custo-Benefício e Uso Doméstico
-          </h2>
-
-          <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-            <p>
-              Para manutenção residencial, instalação de prateleiras e montagem de móveis, praticidade e peso baixo valem mais do que força bruta de canteiro de obras.
-            </p>
-            <p>
-              Os modelos desta categoria equilibram o preço com kits úteis de acessórios para você resolver quase qualquer reparo em casa com autonomia.
-            </p>
-          </div>
-
-          {/* 4. Furadeira de Impacto com Maleta 650W – Mondial */}
-          <section id="furadeira-impacto-mondial-650w" className="scroll-mt-24 pt-6">
+          {/* 4. Bosch GSB 13 RE */}
+          <section id="bosch-gsb-13-re" className="scroll-mt-24 pt-8 border-t border-gray-200">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Furadeira de Impacto com Maleta 650W – Mondial
+              4. Bosch GSB 13 RE — Melhor Custo-Benefício
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Furadeira de Impacto com Maleta 650W – Mondial.webp"
-                alt="Furadeira de impacto Mondial NFFI-07M 650W com maleta e 11 acessórios"
-                title="Furadeira de Impacto com Maleta 650W – Mondial"
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-750-W-em-Maleta-127-V-｜-GSB-13-RE-M.webp"
+                alt="Furadeira de Impacto Bosch GSB 13 RE 750W com maleta e limitador"
+                title="Furadeira de Impacto Bosch GSB 13 RE-M"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -809,21 +667,24 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Mondial Power Tools NFFI-07M é uma opção direta e econômica para resolver furos domésticos sem precisar montar um kit do zero.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Bosch GSB 13 RE entrega 750W em um corpo compacto de 1,8 kg.
               </p>
-              <p>
-                Com motor de 650W 100% rolamentado e função impacto, ela perfura paredes de tijolo comuns, madeira e chapas leves com boa desenvoltura.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com velocidade variável de até 3.800 rpm, reversão e 57.000 impactos por minuto, seu mandril de 13 mm fura até 13 mm em concreto, 25 mm em madeira e 10 mm em aço.
               </p>
-              <p>
-                A maleta acompanha 11 acessórios prontos para uso junto da empunhadura lateral multiposição, garantindo apoio firme mesmo para iniciantes.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Conta com botão trava para uso contínuo e acompanha maleta, empunhadura auxiliar emborrachada e limitador de profundidade.
               </p>
-              <p>
-                Por ser voltada para reparos residenciais eventuais, o cabo de 1 metro pede extensão e ela não deve ser forçada em concreto estrutural denso.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: quem busca potência, precisão e ótimo custo-benefício em reformas domésticas ou uso profissional.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: quem precisa de mobilidade sem fio ou ferramenta bivolt.
               </p>
             </div>
 
-            <AffiliateCard id="furadeira-impacto-mondial-650w" />
+            <AffiliateCard id="Furadeira de Impacto GSB 13 RE-M" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -831,10 +692,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Maleta completa com 11 acessórios incluída.</li>
-                  <li>Motor 100% rolamentado com função impacto.</li>
-                  <li>Empunhadura lateral multiposição para maior firmeza.</li>
-                  <li>Excelente custo-benefício para reparos no lar.</li>
+                  <li>Motor potente de 750W e até 57.000 ipm.</li>
+                  <li>Compacta (1,8 kg) e com botão trava.</li>
+                  <li>Acompanha maleta, empunhadura emborrachada e limitador.</li>
+                  <li>Velocidade variável e função reversível.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -842,26 +703,24 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Cabo de alimentação curto de 1 metro.</li>
-                  <li>Limitada para furos contínuos em concreto armado.</li>
+                  <li>Não é bivolt (127V ou 220V).</li>
+                  <li>Mandril exige chave para aperto.</li>
                 </ul>
               </div>
             </div>
           </section>
 
-          {/* 5. Bosch GSB 185-LI e Kit 300 Pecas */}
-          <section id="parafusadeira-bosch-gsb-185-li" className="scroll-mt-24 pt-8 border-t border-gray-100">
+          {/* 5. DeWalt DCD7781D2BR */}
+          <section id="dewalt-dcd7781d2br" className="scroll-mt-24 pt-8 border-t border-gray-200">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Bosch GSB 185-LI e Kit 300 Pecas
+              5. DeWalt DCD7781D2BR — Melhor Furadeira Sem Fio
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas.webp"
-                srcSet="/images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas-small.webp 400w, /images/blog/melhor-parafusadeira/Bosch GSB 185-LI e Kit 300 Pecas.webp 800w"
-                sizes="(max-width: 768px) 100vw, 400px"
-                alt="Furadeira e parafusadeira de impacto a bateria Bosch GSB 185-LI 18V com kit 300 peças"
-                title="Bosch GSB 185-LI e Kit 300 Pecas"
+                src="/images/blog/melhor-parafusadeira/Parafusadeira DeWalt DCD7781D2.webp"
+                alt="Furadeira e Parafusadeira de Impacto DeWalt DCD7781D2BR 20V MAX Brushless com maleta e duas baterias"
+                title="DeWalt DCD7781D2BR 20V MAX Brushless"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -870,21 +729,24 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                Para quem trabalha longe de tomadas ou detesta desenrolar extensões durante montagens, a Bosch GSB 185-LI entrega autonomia sem fio com fôlego real.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A DeWalt DCD7781D2BR é uma furadeira e parafusadeira de impacto 20V MAX com motor Brushless de apenas 1,5 kg.
               </p>
-              <p>
-                Seu motor brushless elimina a troca de escovas de carvão, aproveita melhor a carga da bateria de 18V e alcança até 60 Nm de torque máximo com impacto para alvenaria.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Entrega 65 Nm de torque, 15 ajustes, duas velocidades (500 a 1.750 rpm) e até 29.750 impactos por minuto.
               </p>
-              <p>
-                O pacote já acompanha um kit de 300 peças The Black Tools com buchas, brocas e pontas variadas na maleta.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril de aperto rápido de 13 mm fura 38 mm em madeira e 13 mm em metal ou concreto, trazendo LED, maleta, carregador bivolt e duas baterias 2Ah.
               </p>
-              <p>
-                O valor de entrada é mais alto que o das máquinas com cabo, mas a liberdade de movimento e a durabilidade compensam para montadores e instaladores.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: profissionais e usuários exigentes que querem força e mobilidade sem fio.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: quem faz uso esporádico e busca uma opção mais barata.
               </p>
             </div>
 
-            <AffiliateCard id="parafusadeira-bosch-gsb-185-li" />
+            <AffiliateCard id="parafusadeira-dewalt-dcd7781d2" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -892,10 +754,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Mobilidade total sem fios com bateria de 18V.</li>
-                  <li>Motor brushless econômico e de longa durabilidade.</li>
-                  <li>Alto torque e função impacto para alvenaria leve e média.</li>
-                  <li>Kit completo com 300 acessórios na maleta.</li>
+                  <li>Motor Brushless de alta eficiência e 65 Nm de torque.</li>
+                  <li>Mandril de aperto rápido de 13 mm e iluminação LED.</li>
+                  <li>Kit completo com duas baterias 2Ah, carregador bivolt e maleta.</li>
+                  <li>Leve (1,5 kg), empunhadura emborrachada e recarga em 1 hora.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -903,24 +765,24 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Preço superior ao de furadeiras elétricas com fio.</li>
-                  <li>Inclui apenas uma bateria no conjunto padrão.</li>
+                  <li>Investimento mais alto que modelos com fio.</li>
+                  <li>Baterias de 2Ah pedem recargas mais frequentes em uso pesado contínuo.</li>
                 </ul>
               </div>
             </div>
           </section>
 
-          {/* 6. Bosch GSB 550 RE */}
-          <section id="furadeira-bosch-gsb-550-re" className="scroll-mt-24 pt-8 border-t border-gray-100">
+          {/* 6. Makita HP1640 */}
+          <section id="makita-hp1640" className="scroll-mt-24 pt-8 border-t border-gray-200">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Bosch GSB 550 RE
+              6. Makita HP1640: A Escolha dos Profissionais
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Bosch GSB 550 RE.webp"
-                alt="Furadeira de impacto Bosch GSB 550 RE de 550W para uso doméstico e manutenção"
-                title="Bosch GSB 550 RE"
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira Makita HP1640KX.webp"
+                alt="Furadeira de Impacto Makita HP1640KX1 760W com maleta e nove brocas"
+                title="Furadeira Makita HP1640KX1"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -929,21 +791,24 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Bosch GSB 550 RE combina a confiabilidade construtiva da linha azul com o peso baixo de 1,3 kg pensado para reparos residenciais.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Makita HP1640KX1 é uma furadeira de impacto de 760W feita para aguentar rotina pesada.
               </p>
-              <p>
-                Com motor de 550W e gatilho progressivo bem macio, ela permite furar madeira, metal e parede de alvenaria comum com controle firme desde o primeiro toque.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com mandril de 13 mm, entrega até 2.800 rpm, 44.800 impactos por minuto e capacidade superior: 30 mm em madeira, 13 mm em aço e 16 mm em concreto.
               </p>
-              <p>
-                A pegada emborrachada reduz o cansaço e a chave de reversão torna o retorno da broca simples quando houver travamento.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Traz reversão, botão trava, dupla isolação, empunhadura emborrachada, cabo de 2 metros, maleta e nove brocas.
               </p>
-              <p>
-                Não é uma máquina dimensionada para concreto estrutural pesado, mas entrega o melhor equilíbrio para quem quer uma Bosch confiável em casa.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: profissionais e usuários exigentes que furam concreto, pedra e metal buscando durabilidade.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: quem prefere ferramentas leves, já que pesa 2 kg, ou precisa de mobilidade sem fio.
               </p>
             </div>
 
-            <AffiliateCard id="furadeira-bosch-gsb-550-re" />
+            <AffiliateCard id="Furadeira Makita HP1640" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -951,10 +816,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Corpo leve de 1,3 kg que facilita o controle.</li>
-                  <li>Ótima sensibilidade de velocidade no gatilho.</li>
-                  <li>Empunhadura confortável com revestimento Soft Grip.</li>
-                  <li>Sistema de reversão preciso para soltar brocas.</li>
+                  <li>Motor de 760W e perfuração de até 16 mm em concreto.</li>
+                  <li>Kit completo com maleta, nove brocas, empunhadura lateral e limitador.</li>
+                  <li>Dupla isolação, botão trava, reversão e empunhadura emborrachada.</li>
+                  <li>Cabo elétrico longo de 2 metros.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -962,26 +827,24 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Potência limitada para concreto armado denso.</li>
-                  <li>Possui apenas uma marcha mecânica e cabo curto.</li>
+                  <li>Peso de 2 kg cansa mais em furos acima da cabeça.</li>
+                  <li>Depende de tomada para funcionar.</li>
                 </ul>
               </div>
             </div>
           </section>
 
-          {/* 7. Bosch GSR 7-14 E 400W */}
-          <section id="bosch-gsr-7-14-e-400w" className="scroll-mt-24 pt-8 border-t border-gray-100">
+          {/* 7. Bosch GSB 450 */}
+          <section id="bosch-gsb-450" className="scroll-mt-24 pt-8 border-t border-gray-200">
             <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Bosch GSR 7-14 E 400W
+              7. Bosch GSB 450 é melhor para quem usa pouco
             </h3>
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Bosch GSR 7-14 E 400W.webp"
-                srcSet="/images/blog/melhor-parafusadeira/Bosch GSR 7-14 E 400W-small.webp 400w, /images/blog/melhor-parafusadeira/Bosch GSR 7-14 E 400W.webp 800w"
-                sizes="(max-width: 768px) 100vw, 400px"
-                alt="Furadeira e parafusadeira elétrica com cabo de 4 metros Bosch GSR 7-14 E 400W"
-                title="Bosch GSR 7-14 E 400W"
+                src="/images/blog/melhor-furadeira-e-parafusadeira/Furadeira-de-Impacto-Profissional-｜-GSB-450.webp"
+                alt="Furadeira de Impacto Bosch GSB 450 RE 450W compacta"
+                title="Furadeira de Impacto Bosch GSB 450 RE"
                 width={800}
                 height={533}
                 className="max-h-80 object-contain mix-blend-multiply"
@@ -990,21 +853,30 @@ export const MelhorFuradeira: React.FC = () => {
             </div>
 
             <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Bosch GSR 7-14 E é uma especialista em marcenaria e montagem de móveis planejados para quem não quer ficar preso à recarga de baterias.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A Bosch GSB 450 RE é uma furadeira de impacto de 450 W feita para quem busca leveza e praticidade em casa.
               </p>
-              <p>
-                Sua embreagem de 24+1 posições interrompe o aperto no ponto certo, evitando estragar chapas de MDF ou espanar parafusos delicados.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Com apenas 1,2 kg e corpo compacto, ela facilita furos em espaços estreitos e trabalhos acima da cabeça.
               </p>
-              <p>
-                O cabo elétrico de 4 metros oferece ótima movimentação pela oficina sem precisar emendar extensões a todo momento.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Entrega até 3.100 rpm e 49.600 impactos por minuto, com controle no gatilho, reversão e botão trava para uso contínuo.
               </p>
-              <p>
-                Como não possui mecanismo de impacto, ela não deve ser usada em paredes de alvenaria, concentrando seu brilho em madeira e chapas metálicas leves.
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Seu mandril de 10 mm fura até 20 mm em madeira, 10 mm em aço e 10 mm em concreto.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O diferencial fica pelo kit Bosch V-Line de 41 peças, com brocas, bits, soquetes, escareador e suporte magnético, além de 12 meses de garantia.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem vale a pena: quem usa pouco a furadeira e quer um kit completo para instalações, marcenaria leve e reparos domésticos.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para quem não vale a pena: quem precisa de potência para obras pesadas, brocas maiores que 10 mm ou uso sem fio.
               </p>
             </div>
 
-            <AffiliateCard id="bosch-gsr-7-14-e-400w" />
+            <AffiliateCard id="Bosch ｜ Furadeira de Impacto Profissional ｜ GSB 450" />
 
             <div className="grid md:grid-cols-2 gap-6 mt-8">
               <div className="bg-green-50 p-6 rounded-xl border border-green-200">
@@ -1012,10 +884,10 @@ export const MelhorFuradeira: React.FC = () => {
                   <Check size={20} className="text-green-700" /> Prós
                 </h4>
                 <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Controle de torque fino com 24+1 posições.</li>
-                  <li>Cabo longo de 4 metros de fábrica.</li>
-                  <li>Embreagem de segurança que protege o MDF.</li>
-                  <li>Mandril de aperto rápido prático e firme.</li>
+                  <li>Muito leve (1,2 kg) e compacta para locais estreitos.</li>
+                  <li>Acompanha kit Bosch V-Line completo com 41 peças.</li>
+                  <li>Velocidade variável no gatilho, reversão e botão trava.</li>
+                  <li>Boa frequência de impacto (49.600 ipm) para uso doméstico.</li>
                 </ul>
               </div>
               <div className="bg-red-50 p-6 rounded-xl border border-red-200">
@@ -1023,135 +895,15 @@ export const MelhorFuradeira: React.FC = () => {
                   <X size={20} className="text-red-600" /> Contras
                 </h4>
                 <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Não possui função impacto para concreto ou tijolo.</li>
-                  <li>Motor de 400W focado em madeira e serralheria leve.</li>
+                  <li>Motor de 450 W não é indicado para trabalhos pesados.</li>
+                  <li>Mandril limitado a 10 mm e exige chave para aperto.</li>
                 </ul>
               </div>
             </div>
           </section>
+        </section>
 
-          {/* 8. Parafusadeira Furadeira Vonder Pfv 012i 12 V */}
-          <section id="parafusadeira-vonder-pfv-012i" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Parafusadeira Furadeira Vonder Pfv 012i 12 V
-            </h3>
-
-            <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-              <img
-                src="/images/blog/melhor-parafusadeira/Parafusadeira Furadeira Vonder Pfv 012i 12 V.webp"
-                alt="Parafusadeira e furadeira compacta Vonder PFV 012 de 12V com LED e maleta"
-                title="Parafusadeira Furadeira Vonder Pfv 012i 12 V"
-                width={800}
-                height={533}
-                className="max-h-80 object-contain mix-blend-multiply"
-                loading="lazy"
-              />
-            </div>
-
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Vonder PFV 012 atende quem precisa eliminar fios da rotina de reparos leves dentro de armários, gavetas e cantos apertados.
-              </p>
-              <p>
-                Pesando cerca de 1,09 kg, ela combina mandril de aperto rápido, 18 ajustes de torque e iluminação LED frontal para enxergar fendas no escuro.
-              </p>
-              <p>
-                O kit acompanha brocas, pontas e acessórios práticos para resolver instalações rápidas pela casa logo ao abrir a maleta.
-              </p>
-              <p>
-                Como o conjunto de 12V foi dimensionado para uso residencial ocasional, evite utilizá-la em alvenaria densa contínua.
-              </p>
-            </div>
-
-            <AffiliateCard id="parafusadeira-vonder-pfv-012i" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-200">
-                <h4 className="font-bold text-green-900 mb-4 flex items-center gap-2">
-                  <Check size={20} className="text-green-700" /> Prós
-                </h4>
-                <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Corpo leve de 1,09 kg e fácil de manobrar.</li>
-                  <li>Controle com 18 posições de torque.</li>
-                  <li>Luz de LED embutida para áreas sombreadas.</li>
-                  <li>Kit completo de acessórios incluso.</li>
-                </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-200">
-                <h4 className="font-bold text-red-900 mb-4 flex items-center gap-2">
-                  <X size={20} className="text-red-600" /> Contras
-                </h4>
-                <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Potência e autonomia limitadas ao uso ocasional.</li>
-                  <li>Tempo de recarga lento na bateria de entrada.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-
-          {/* 9. furadeira Mondial FFI-09 */}
-          <section id="furadeira-mondial-ffi-09" className="scroll-mt-24 pt-8 border-t border-gray-100">
-            <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-              Furadeira Mondial FFI-09
-            </h3>
-
-            <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
-              <img
-                src="/images/blog/melhor-parafusadeira/furadeira Mondial FFI-09.webp"
-                alt="Furadeira elétrica residencial Mondial FFI-09 de 550W com limitador de profundidade"
-                title="furadeira Mondial FFI-09"
-                width={800}
-                height={533}
-                className="max-h-80 object-contain mix-blend-multiply"
-                loading="lazy"
-              />
-            </div>
-
-            <div className="space-y-4 prose prose-lg text-gray-700 max-w-none">
-              <p>
-                A Mondial FFI-09 é a alternativa mais enxuta da lista para manter na gaveta e resolver furos ocasionais gastando o mínimo possível.
-              </p>
-              <p>
-                Com 550W de potência e velocidade variável no gatilho, ela vence madeira, chapas finas e paredes comuns de alvenaria em instalações rápidas.
-              </p>
-              <p>
-                O botão trava facilita furações contínuas sem cansar o dedo, enquanto o limitador de profundidade ajuda a controlar o furo da bucha.
-              </p>
-              <p>
-                Por ser um modelo básico com mandril de 10 mm, não deve ser submetida a pilares de concreto armado nem a jornadas diárias de obra.
-              </p>
-            </div>
-
-            <AffiliateCard id="furadeira Mondial FFI-09" />
-
-            <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-green-50 p-6 rounded-xl border border-green-200">
-                <h4 className="font-bold text-green-900 mb-4 flex items-center gap-2">
-                  <Check size={20} className="text-green-700" /> Prós
-                </h4>
-                <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Preço de entrada muito competitivo.</li>
-                  <li>Corpo compacto e fácil de guardar em casa.</li>
-                  <li>Velocidade variável com trava de gatilho.</li>
-                  <li>Acompanha empunhadura lateral e limitador.</li>
-                </ul>
-              </div>
-              <div className="bg-red-50 p-6 rounded-xl border border-red-200">
-                <h4 className="font-bold text-red-900 mb-4 flex items-center gap-2">
-                  <X size={20} className="text-red-600" /> Contras
-                </h4>
-                <ul className="space-y-2 text-red-800 text-sm list-disc list-inside">
-                  <li>Não indicada para concreto denso ou uso contínuo.</li>
-                  <li>Mandril de 10 mm limita o uso de brocas grossas.</li>
-                </ul>
-              </div>
-            </div>
-          </section>
-        </div>
-
-        {/* ===================================================================
-            7. BANNER DE CROSS-SELL (ACESSÓRIOS COMPLEMENTARES)
-            =================================================================== */}
+        {/* 7. BANNER DE CROSS-SELL */}
         <div className="my-16 p-8 bg-gray-50 border border-gray-200 rounded-2xl shadow-sm">
           <div className="flex items-center gap-3 mb-4">
             <ShoppingBag className="text-[#854d0e] w-7 h-7 shrink-0" />
@@ -1160,10 +912,10 @@ export const MelhorFuradeira: React.FC = () => {
             </h3>
           </div>
           <div className="space-y-4 text-gray-600 mb-6 text-base">
-            <p>
+            <p className="mb-4 leading-relaxed">
               Usar uma ponta cega ou errada força o motor, aumenta o aquecimento e lasca o acabamento mesmo nas máquinas mais potentes.
             </p>
-            <p>
+            <p className="mb-4 leading-relaxed">
               Para trabalhar com segurança, vale combinar sua ferramenta com um bom{' '}
               <a href="/melhor-jogo-de-brocas/" className="text-[#854d0e] font-semibold hover:underline">
                 jogo de brocas completo
@@ -1186,6 +938,8 @@ export const MelhorFuradeira: React.FC = () => {
                   <img
                     src={crossSellProducts["brocas-mistas-bosch"].image}
                     alt="Jogo de Brocas Mistas 15 Peças Bosch para madeira, metal e alvenaria"
+                    width={800}
+                    height={533}
                     className="max-h-full max-w-full object-contain mix-blend-multiply"
                     loading="lazy"
                   />
@@ -1217,6 +971,8 @@ export const MelhorFuradeira: React.FC = () => {
                   <img
                     src={crossSellProducts["kit-makita-34"].image}
                     alt="Conjunto de Brocas e Bits Makita 34 Peças com maleta"
+                    width={800}
+                    height={533}
                     className="max-h-full max-w-full object-contain mix-blend-multiply"
                     loading="lazy"
                   />
@@ -1248,6 +1004,8 @@ export const MelhorFuradeira: React.FC = () => {
                   <img
                     src={crossSellProducts["kit-tramontina-110"].image}
                     alt="Jogo de Brocas e Bits Tramontina 110 Peças com maleta"
+                    width={800}
+                    height={533}
                     className="max-h-full max-w-full object-contain mix-blend-multiply"
                     loading="lazy"
                   />
@@ -1272,371 +1030,239 @@ export const MelhorFuradeira: React.FC = () => {
           </div>
         </div>
 
-        {/* ===================================================================
-            8. MELHORES MARCAS DE FURADEIRA (AUTORIDADE TÓPICA)
-            =================================================================== */}
-        <section className="mt-16 pt-12 border-t border-gray-200">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">
-            Melhores Marcas de Furadeira
-          </h2>
+        {/* 8. COMO ESCOLHER A FURADEIRA CERTA */}
+        <section className="mt-16 pt-12 border-t border-gray-200 space-y-12">
+          <div>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 border-l-4 border-[#FFD700] pl-4">
+              Como Escolher a Furadeira Certa
+            </h2>
 
-          <div className="grid md:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-3">
-              <h3 className="text-xl font-bold text-[#854d0e]">Bosch</h3>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Combina controle eletrônico sensível no gatilho, boa ergonomia e modelos consagrados tanto para casa quanto para canteiro pesado.
-              </p>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Veja nossa seleção dedicada com as{' '}
-                <a href="/melhor-furadeira-bosch/" className="text-[#854d0e] font-semibold hover:underline">
-                  melhores furadeiras Bosch
-                </a>{' '}
-                ou leia a análise da{' '}
-                <a href="/furadeira-bosch-550w-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  Bosch GSB 550 RE
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-3">
-              <h3 className="text-xl font-bold text-[#854d0e]">Makita</h3>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Referência em resistência bruta, vedação contra poeira de cimento e longevidade das engrenagens sob uso intenso diário.
-              </p>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Confira outras opções no guia de{' '}
-                <a href="/melhor-furadeira-makita/" className="text-[#854d0e] font-semibold hover:underline">
-                  melhores furadeiras Makita
-                </a>{' '}
-                e o teste completo da{' '}
-                <a href="/furadeira-makita-hp1640-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  Makita HP1640
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-3">
-              <h3 className="text-xl font-bold text-[#854d0e]">DeWalt</h3>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Entrega carcaça resistente, ótima refrigeração do motor e excelente retenção de brocas no mandril para instaladores exigentes.
-              </p>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Compare todas as grandes fabricantes no ranking das{' '}
-                <a href="/melhores-marcas-de-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                  melhores marcas de furadeira
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm space-y-3">
-              <h3 className="text-xl font-bold text-[#854d0e]">Mondial e Vonder</h3>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Atendem bem quem precisa de máquina acessível para manutenções residenciais com kits prontos de brocas e pontas.
-              </p>
-              <p className="text-gray-700 leading-relaxed text-sm sm:text-base">
-                Confira também o teste prático da{' '}
-                <a href="/parafusadeira-vonder-pfv-012-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  Vonder PFV 012
-                </a>{' '}
-                e da{' '}
-                <a href="/parafusadeira-bosch-gsr-7-14e-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  Bosch GSR 7-14E
-                </a>
-                .
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ===================================================================
-            9. GUIA DE COMPRA (RASCUNHO REESCRITO NO PADRÃO LIMPO)
-            =================================================================== */}
-        <section className="mt-20 pt-12 border-t border-gray-200">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">
-            Como Escolher a Melhor Furadeira do Mercado
-          </h2>
-
-          <div className="space-y-8 prose prose-lg max-w-none text-gray-700">
-            <div className="space-y-4">
-              <p>
-                Olhar apenas os watts estampados na embalagem leva muita gente a levar uma máquina pesada demais ou fraca para a parede de casa.
-              </p>
-              <p>
-                Analisar frequência de uso, tipo de mandril e controle de rotação garante um equipamento confortável e durável para o seu perfil real.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Uso Profissional ou Doméstico: O Que Você Realmente Precisa?
-              </h3>
-              <p className="mb-4 leading-relaxed">
-                Máquinas profissionais como Bosch GSB 16 RE e Makita HP1640K contam com rolamentos reforçados e melhor dissipação térmica para trabalhar todo dia em concreto duro.
-              </p>
-              <p className="mb-4 leading-relaxed">
-                Já furadeiras residenciais apostam em peso baixo e operação simples para instalações pontuais em alvenaria leve e madeira.
-              </p>
-              <p className="leading-relaxed">
-                Comprar uma máquina pesada apenas para pendurar dois quadros por ano desperdiça orçamento, enquanto forçar um modelo básico em obra queima o motor rápido.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Potência e Velocidade: O Que Isso Muda na Prática?
-              </h3>
-              <div className="w-full flex justify-center my-6">
-                <img
-                  src="/images/blog/melhor-parafusadeira/Potencia-e-velocidade.webp"
-                  alt="Operador ajustando controle de velocidade e potência ao furar superfície"
-                  title="Relação entre potência em Watts e rotação RPM"
-                  width={800}
-                  height={533}
-                  className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mb-4 leading-relaxed">
-                A potência em watts indica a força bruta que o motor mantém quando a broca encontra concreto rígido ou ferro espesso sem perder rotação.
-              </p>
-              <p className="mb-4 leading-relaxed">
-                Já a velocidade em RPM controla a limpeza do corte na madeira e no metal, evitando que o atrito destempere a ponta da broca.
-              </p>
-              <p className="leading-relaxed">
-                Usar gatilho progressivo para dosar o giro conforme a dureza do material reduz vibração e garante furos muito mais precisos.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                A Importância de Uma Boa Pegada (Ergonomia)
-              </h3>
-              <p className="mb-4 leading-relaxed">
-                Empunhadura emborrachada com sistema Soft Grip absorve parte da trepidação do impacto e evita que a mão escorregue com suor ou poeira.
-              </p>
-              <p className="leading-relaxed">
-                Um corpo bem equilibrado junto da alça auxiliar permite aplicar pressão reta sem sobrecarregar punhos e antebraços.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Recursos Extras que Facilitam a Vida
-              </h3>
-              <p className="mb-4 leading-relaxed">
-                A haste limitadora de profundidade evita perfurar além do comprimento da bucha e protege tubulações escondidas na parede.
-              </p>
-              <p className="mb-4 leading-relaxed">
-                Já a função reversível ajuda a retirar brocas presas no concreto e permite soltar parafusos com facilidade quando necessário.
-              </p>
-
-              {/* Alerta de Segurança */}
-              <div className="bg-amber-50 border-l-4 border-amber-500 p-5 rounded-r-xl my-6 flex gap-4 items-start shadow-sm not-prose">
-                <ShieldAlert className="text-amber-600 shrink-0 w-6 h-6 mt-0.5" />
-                <div>
-                  <h4 className="font-bold text-amber-900 text-base mb-1">Aviso de Segurança Importante</h4>
-                  <p className="text-amber-900 text-sm leading-relaxed">
-                    Modelos sem controle de velocidade variável no gatilho não devem ser usados para apertar parafusos, pois o giro alto instantâneo espana a fenda e racha a madeira.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Tipos de Furadeiras
-              </h3>
-              <div className="w-full flex justify-center my-6">
-                <img
-                  src="/images/blog/melhor-parafusadeira/Tipos de furadeiras.webp"
-                  alt="Comparativo visual entre furadeira de impacto, furadeira a bateria e furadeira de bancada"
-                  title="Principais tipos de furadeiras para cada aplicação"
-                  width={800}
-                  height={533}
-                  className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mb-4 leading-relaxed">
-                As furadeiras de impacto combinam rotação e batida axial para vencer tijolo, reboco e concreto sem exigir força física exagerada.
-              </p>
-              <p className="mb-4 leading-relaxed">
-                Já versões combinadas a bateria priorizam mobilidade e controle de torque para marcenaria, enquanto furadeiras de bancada garantem furos em série no esquadro exato.
-              </p>
-              <p className="leading-relaxed">
-                Se você quer unir os dois mundos num único equipamento portátil, veja também nossa análise de{' '}
-                <a href="/melhor-furadeira-e-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                  melhor furadeira e parafusadeira
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                A Importância de Usar a Broca Certa
-              </h3>
-              <p className="mb-4 leading-relaxed">
-                Use sempre brocas de aço rápido (HSS) para chapas metálicas, brocas de vídea para concreto e pontas de três pontas ou chatas para madeira.
-              </p>
-              <p className="leading-relaxed">
-                Se tiver dúvida na hora de separar o acessório, consulte o guia sobre{' '}
-                <a href="/como-saber-qual-broca-usar-na-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                  como saber qual broca usar na furadeira
-                </a>
-                .
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Dicas Práticas Antes de Furar
-              </h3>
-              <div className="w-full flex justify-center my-6">
-                <img
-                  src="/images/blog/melhor-parafusadeira/As-etapas-para-fazer-um-furo-com-uma-broca.webp"
-                  alt="Etapas práticas para iniciar e concluir um furo limpo com furadeira"
-                  title="Etapas para furar com precisão sem danificar a superfície"
-                  width={800}
-                  height={533}
-                  className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mb-4 leading-relaxed">
-                Ao furar pisos e revestimentos cerâmicos, aplique fita crepe no ponto marcado e comece sem impacto até ultrapassar o esmalte, seguindo nosso passo a passo de{' '}
-                <a href="/como-furar-azulejo-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                  como furar azulejo com furadeira
-                </a>
-                .
-              </p>
-              <p className="mb-4 leading-relaxed">
-                Em paredes de alvenaria, inicie em baixa rotação para firmar a ponta no centro da marcação antes de acelerar totalmente.
-              </p>
-              <p className="leading-relaxed">
-                Durante furos fundos, recue a broca brevemente algumas vezes com ela girando para expulsar o pó e evitar superaquecimento.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Como Fazer Furos Perfeitamente Retos?
-              </h3>
-              <div className="w-full flex justify-center my-6">
-                <img
-                  src="/images/blog/melhor-parafusadeira/gabarito_furacao_mdf.webp"
-                  alt="Uso de gabarito em MDF para guiar a broca em ângulo reto de 90 graus"
-                  title="Gabarito de furação para manter o esquadro exato"
-                  width={800}
-                  height={533}
-                  className="rounded-2xl shadow-sm border border-gray-100 max-w-full h-auto"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mb-4 leading-relaxed">
-                Confiar apenas no olho em furações de marcenaria costuma entortar cavilhas e desalinhar prateleiras na montagem final.
-              </p>
-              <p className="leading-relaxed">
-                Utilizar um bloco guia de madeira furado no esquadro ou conferir o nível bolha da carcaça mantém a broca a 90 graus do início ao fim.
-              </p>
-            </div>
-
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Segurança na Obra ou em Casa
-              </h3>
-              <p className="mb-4 leading-relaxed">
-                Mapeie canos de água e eletrodutos antes de furar qualquer parede usando um detector simples para evitar curtos e vazamentos.
-              </p>
-              <p className="leading-relaxed">
-                Use sempre óculos de proteção contra lascas e prenda cabelos ou mangas soltas, seguindo todas as orientações de{' '}
-                <a href="/seguranca-com-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                  segurança com furadeira
-                </a>
-                .
-              </p>
-            </div>
-
-            {/* Quadro Prático: Quando Vale a Pena vs. Quando Evitar */}
-            <div className="grid md:grid-cols-2 gap-6 not-prose my-8">
-              <div className="bg-green-50 p-6 rounded-2xl border border-green-200">
-                <h3 className="text-lg font-bold text-green-900 mb-3">Quando Vale a Pena Linha Profissional</h3>
-                <ul className="space-y-2 text-green-800 text-sm list-disc list-inside">
-                  <li>Quando há furação diária em concreto armado ou metal espesso.</li>
-                  <li>Quando você precisa de mandril metálico de 13 mm para brocas largas.</li>
-                  <li>Quando a máquina não pode parar por aquecimento no meio da instalação.</li>
-                </ul>
-              </div>
-              <div className="bg-amber-50 p-6 rounded-2xl border border-amber-200">
-                <h3 className="text-lg font-bold text-amber-900 mb-3">Quando Evitar Modelos Pesados</h3>
-                <ul className="space-y-2 text-amber-900 text-sm list-disc list-inside">
-                  <li>Quando os furos ocorrem apenas em reparos eventuais no apartamento.</li>
-                  <li>Quando você trabalha muito tempo em cima de escadas segurando com uma mão.</li>
-                  <li>Quando a prioridade principal é montar móveis de MDF sem espanar parafusos.</li>
-                </ul>
-              </div>
-            </div>
-
-            {/* Avatar Circular do Autor (Reforço de Autoridade E-E-A-T) */}
-            <div className="w-full flex justify-center my-6 not-prose">
-              <a href="/author/andre-carvalho/" aria-label="Perfil de André Carvalho">
-                <img
-                  src="/images/autores/andre-carvalho.webp"
-                  alt="André Carvalho"
-                  width={128}
-                  height={128}
-                  className="w-32 h-32 rounded-full object-cover border-4 border-[#FFD700] hover:scale-105 transition-transform duration-200 shadow-md"
-                  loading="lazy"
-                />
-              </a>
-            </div>
-
-            {/* Box de Destaque: Dica do Especialista */}
-            <div className="my-8 p-6 bg-yellow-50 border-l-4 border-[#FFD700] rounded-r-xl shadow-sm text-gray-800 not-prose">
-              <div className="flex items-center gap-2 mb-3">
-                <Sparkles className="text-[#854d0e] shrink-0" size={20} />
-                <h3 className="text-lg font-bold text-[#713f12]">
-                  Dica Prática do Especialista: Resfriamento e Vida Útil
+            <div className="space-y-8 prose prose-lg max-w-none text-gray-700">
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
+                  Velocidade Variável e Controle
                 </h3>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  A velocidade variável no gatilho é indispensável para começar furos sem que a broca escorregue na parede ou no azulejo.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Com ela, você usa baixa rotação em metais e parafusamentos, acelerando ao máximo na alvenaria.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Isso garante mais precisão, acabamento limpo e evita queimar brocas.
+                </p>
               </div>
-              <p className="text-base leading-relaxed font-medium text-gray-800 mb-3">
-                Após terminar furos seguidos em concreto ou aço, deixe a furadeira girar no vazio por cinco segundos antes de desligá-la completamente.
-              </p>
-              <p className="text-base leading-relaxed font-medium text-gray-800">
-                Esse giro curto sem carga acelera a ventilação interna do motor e reduz a temperatura das bobinas, preservando o verniz e os rolamentos.
-              </p>
-            </div>
 
-            {/* Lista Escaneável de Erros Comuns */}
-            <div className="space-y-4">
-              <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
-                Erros Comuns que Você Deve Evitar
-              </h3>
-              <ul className="list-disc list-inside space-y-2 text-gray-700">
-                <li>Furar madeira ou azulejo com a chave seletora travada no modo impacto.</li>
-                <li>Forçar broca de aço rápido em parede de alvenaria ou vídea em chapa metálica.</li>
-                <li>Deixar o pó de cimento acumulado dentro do mandril sem limpar após o serviço.</li>
-              </ul>
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
+                  Ergonomia e Recursos Extras
+                </h3>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  O peso equilibrado e a empunhadura emborrachada reduzem a fadiga em serviços longos ou acima da cabeça.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Recursos extras como luz LED, limitador de profundidade e empunhadura lateral aumentam a precisão e o controle.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  O botão trava facilita furos contínuos.
+                </p>
+              </div>
             </div>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              Furadeira ou parafusadeira: qual é melhor para casa?
+            </h2>
+            <div className="space-y-4 prose prose-lg max-w-none text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A escolha depende do tipo de serviço que você mais faz em casa.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                A furadeira de impacto com fio é superior para furar paredes de alvenaria, concreto e instalar prateleiras ou suportes de TV.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Já a{' '}
+                <a href="/qual-a-diferenca-entre-parafusadeira-e-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  parafusadeira a bateria
+                </a>{' '}
+                vence na montagem de móveis, pois tem controle de torque que evita espanar parafusos ou danificar a madeira.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Se você quer apenas uma ferramenta versátil para resolver quase tudo, invista em uma furadeira e parafusadeira de impacto a bateria, que une praticidade e força na medida certa.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 border-l-4 border-[#FFD700] pl-4">
+              Com fio ou sem fio: qual escolher?
+            </h2>
+            <div className="space-y-8 prose prose-lg max-w-none text-gray-700">
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
+                  Escolha uma furadeira com fio se:
+                </h3>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Você precisa de potência constante para furar concreto e alvenaria pesada sem perder força.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Busca pagar menos por um motor robusto e de longa durabilidade.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Usa a ferramenta poucas vezes por ano e prefere não depender de recarga de baterias.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
+                  Escolha uma furadeira sem fio se:
+                </h3>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Você valoriza mobilidade para trabalhar longe de tomadas ou em locais altos e apertados.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Monta móveis com frequência e quer controle de torque para não espanar parafusos.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Busca praticidade, menos peso e agilidade nos reparos rápidos do dia a dia.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              Mais potência significa uma furadeira melhor?
+            </h2>
+            <div className="space-y-4 prose prose-lg max-w-none text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Não necessariamente, pois a potência em watts indica o consumo elétrico do motor, e não a eficiência real da ferramenta.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Na prática, uma furadeira de 570 W de marca confiável, com engrenagens resistentes e motor 100% rolamentado, costuma furar muito melhor e durar mais do que um modelo genérico que promete 800 W na caixa.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Além disso, mais potência geralmente traz um corpo maior, mais pesado e menos confortável para serviços domésticos ou furos acima da cabeça.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Em modelos a bateria, o que realmente manda é o torque em Nm e a eficiência do motor, especialmente nos modelos{' '}
+                <a href="/o-que-e-uma-parafusadeira-brushless/" className="text-[#854d0e] font-semibold hover:underline">
+                  brushless
+                </a>
+                .
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Por isso, em vez de olhar apenas os watts, avalie o conjunto: rotação, impactos por minuto, qualidade do mandril e o tipo de material que você vai perfurar.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              Preciso de impacto para usar a furadeira em casa?
+            </h2>
+            <div className="space-y-4 prose prose-lg max-w-none text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Sim, para a maioria das casas brasileiras, a função de impacto é praticamente obrigatória.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Como nossas paredes costumam ser de alvenaria, tijolo ou concreto, apenas a rotação simples não dá conta de romper o material, acabando por queimar a broca e forçar o motor.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O sistema de impacto adiciona pequenas batidas rápidas no sentido frontal enquanto a broca gira, triturando o reboco e o tijolo com facilidade.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                O melhor é que você pode desligar essa função na chave seletora sempre que for furar madeira, metal, plástico ou azulejos delicados, garantindo versatilidade total e mais segurança em qualquer reparo doméstico.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
+              Qual mandril escolher para uso doméstico?
+            </h2>
+            <div className="space-y-4 prose prose-lg max-w-none text-gray-700">
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Para uso doméstico, o{' '}
+                <a href="/qual-o-melhor-mandril-1-2-ou-3-8/" className="text-[#854d0e] font-semibold hover:underline">
+                  mandril de 10 mm (3/8&quot;)
+                </a>{' '}
+                já resolve a grande maioria dos reparos, como instalar quadros, prateleiras e suportes de TV com buchas comuns.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Porém, se você pretende usar brocas mais grossas em madeira ou encarar reformas exigentes em alvenaria, o mandril de 13 mm (1/2&quot;) entrega maior versatilidade e firmeza.
+              </p>
+              <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                Quanto ao sistema de fixação, o aperto rápido agiliza muito a troca de brocas no dia a dia, enquanto o mandril metálico com chave garante travamento superior em perfurações pesadas com impacto.
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-8 border-t border-gray-200">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 border-l-4 border-[#FFD700] pl-4">
+              Quando não vale comprar uma furadeira doméstica
+            </h2>
+            <div className="space-y-8 prose prose-lg max-w-none text-gray-700">
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
+                  Se você vai trabalhar principalmente em concreto
+                </h3>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Se o foco for concreto estrutural, vigas ou lajes, a furadeira doméstica costuma sofrer bastante.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Nesse cenário, um{' '}
+                  <a href="/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/" className="text-[#854d0e] font-semibold hover:underline">
+                    martelete perfurador SDS-Plus
+                  </a>{' '}
+                  entrega bem mais força, durabilidade e velocidade nos furos.
+                </p>
+              </div>
+
+              <div className="space-y-4">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-2">
+                  Se você vai principalmente montar móveis
+                </h3>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Para montar móveis de MDF ou MDP, a furadeira doméstica comum atrapalha mais do que ajuda.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Sem controle de torque e com rotação alta, ela espana parafusos e danifica a madeira facilmente.
+                </p>
+                <p className="mb-5 leading-relaxed text-base sm:text-lg">
+                  Nesse caso, prefira uma{' '}
+                  <a href="/melhor-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                    parafusadeira a bateria
+                  </a>
+                  , que oferece leveza, precisão e praticidade.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Avatar Circular do Autor (Reforço de Autoridade E-E-A-T) */}
+          <div className="w-full flex justify-center my-6 not-prose">
+            <a href="/author/andre-carvalho/" aria-label="Perfil de André Carvalho">
+              <img
+                src="/images/autores/andre-carvalho.webp"
+                alt="André Carvalho"
+                width={128}
+                height={128}
+                className="w-32 h-32 rounded-full object-cover border-4 border-[#FFD700] hover:scale-105 transition-transform duration-200 shadow-md"
+                loading="lazy"
+              />
+            </a>
           </div>
         </section>
 
-        {/* Ponto Estratégico 2 do Banner do Meio (Antes do FAQ) */}
         <BunnerDoMeio />
 
-        {/* ===================================================================
-            10. PERGUNTAS FREQUENTES (FAQ EM ACORDEÃO EXPANSÍVEL)
-            =================================================================== */}
+        {/* 10. PERGUNTAS FREQUENTES */}
         <section className="mt-16 bg-white p-6 md:p-8 rounded-2xl border border-gray-200 shadow-sm">
-          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4 text-center">
-            Perguntas Frequentes (FAQ)
+          <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 text-center">
+            Perguntas Frequentes
           </h2>
-          <p className="text-gray-600 text-center mb-8 max-w-2xl mx-auto">
-            Clique sobre as perguntas abaixo para ver respostas diretas e esclarecer suas dúvidas antes da compra.
-          </p>
 
           <div className="space-y-4">
             {faqData.map((faq, index) => (
@@ -1644,28 +1270,30 @@ export const MelhorFuradeira: React.FC = () => {
                 key={index}
                 className="bg-gray-50 rounded-xl border border-gray-200 overflow-hidden transition-all duration-300"
               >
-                <button
-                  type="button"
-                  onClick={() => toggleFaq(index)}
-                  className="w-full text-left px-5 py-4 flex items-center justify-between font-bold text-gray-900 hover:bg-gray-100/80 transition-colors focus:outline-none"
-                >
-                  <span className="flex items-center gap-3">
-                    <span className="w-6 h-6 rounded-full bg-[#FFD700] text-[#1a1a1a] flex items-center justify-center font-bold text-xs shrink-0">
-                      {index + 1}
+                <h3 className="m-0">
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(index)}
+                    className="w-full text-left px-5 py-4 flex items-center justify-between font-bold text-gray-900 hover:bg-gray-100/80 transition-colors focus:outline-none text-base sm:text-lg"
+                  >
+                    <span className="flex items-center gap-3">
+                      <span className="w-6 h-6 rounded-full bg-[#FFD700] text-[#1a1a1a] flex items-center justify-center font-bold text-xs shrink-0">
+                        {index + 1}
+                      </span>
+                      <span>{faq.question}</span>
                     </span>
-                    {faq.question}
-                  </span>
-                  {openFaq === index ? (
-                    <ChevronUp className="text-gray-600 shrink-0" />
-                  ) : (
-                    <ChevronDown className="text-gray-600 shrink-0" />
-                  )}
-                </button>
+                    {openFaq === index ? (
+                      <ChevronUp className="text-gray-600 shrink-0" />
+                    ) : (
+                      <ChevronDown className="text-gray-600 shrink-0" />
+                    )}
+                  </button>
+                </h3>
 
                 {openFaq === index && (
                   <div className="px-5 pb-5 pt-2 text-gray-700 border-t border-gray-200 space-y-3 bg-white">
                     {faq.answer.map((paragraph, pIndex) => (
-                      <p key={pIndex} className="leading-relaxed text-sm">
+                      <p key={pIndex} className="leading-relaxed text-sm mb-3">
                         {paragraph}
                       </p>
                     ))}
@@ -1676,25 +1304,29 @@ export const MelhorFuradeira: React.FC = () => {
           </div>
         </section>
 
-        {/* ===================================================================
-            11. CONCLUSÃO DE ALTO CONTRASTE (VEREDITO DIRETO)
-            =================================================================== */}
+        {/* 11. CONCLUSÃO */}
         <section className="mt-16 bg-[#1a1a1a] text-white p-8 md:p-12 rounded-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-[#FFD700] opacity-10 rounded-full blur-3xl -mr-32 -mt-32"></div>
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#FFD700] opacity-10 rounded-full blur-3xl -ml-32 -mb-32"></div>
 
           <div className="relative z-10 space-y-4">
             <h2 className="text-3xl font-black mb-6 text-[#FFD700] tracking-tight">
-              Conclusão: Qual Furadeira Escolher Afinal?
+              Conclusão
             </h2>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              Escolher a furadeira ideal significa equilibrar a dureza dos materiais que você vai perfurar com o conforto de manuseio no seu ritmo de serviço.
+            <p className="text-gray-300 text-lg leading-relaxed mb-4">
+              Escolher a melhor furadeira em 2027 depende diretamente do tipo de serviço que você faz.
+            </p>
+            <p className="text-gray-300 text-lg leading-relaxed mb-4">
+              Para equilíbrio entre potência, durabilidade e preço justo, a Bosch GSB 13 RE e a Skil 6555 são apostas certeiras.
+            </p>
+            <p className="text-gray-300 text-lg leading-relaxed mb-4">
+              Na rotina profissional pesada, a Makita HP1640 entrega robustez superior, enquanto a DeWalt DCD7781D2BR lidera em mobilidade sem fio.
+            </p>
+            <p className="text-gray-300 text-lg leading-relaxed mb-4">
+              Para reparos esporádicos em casa, a Bosch GSB 450 RE ou a GSB 120-LI resolvem tudo com leveza.
             </p>
             <p className="text-gray-300 text-lg leading-relaxed">
-              Para obras diárias em concreto armado e aço, a Bosch GSB 16 RE, a Makita HP1640K e a DeWalt DWD502 garantem força contínua sem falhar na mão do cliente.
-            </p>
-            <p className="text-gray-300 text-lg leading-relaxed">
-              Já para manutenção residencial e instalações leves, modelos acessíveis como a Mondial NFFI-07M ou a Bosch GSB 550 RE resolvem tudo com folga sem pesar no bolso.
+              Avalie sua real necessidade, escolha o modelo ideal e garanta furos precisos e seguros por muitos anos.
             </p>
           </div>
         </section>
@@ -1702,4 +1334,5 @@ export const MelhorFuradeira: React.FC = () => {
     </div>
   );
 };
+
 export default MelhorFuradeira;

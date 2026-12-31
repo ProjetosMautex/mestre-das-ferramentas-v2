@@ -7,22 +7,22 @@ export interface Article {
 
 export const articles: Article[] = [
   {
-    title: "Melhor Parafusadeira e Furadeira: Top 9 Custo-Benefício (2026)",
+    title: "Melhor Parafusadeira e Furadeira: Top 9 Custo-Benefício (2027)",
     url: "/melhor-parafusadeira/",
     image: "/images/blog/melhor-parafusadeira/melhor-parafusadeira.webp",
     excerpt: "Reunimos os 9 modelos com o melhor custo-benefício divididos por nível de exigência, desde pequenos reparos em casa até a entrada no uso profissional."
   },
   {
-    title: "9 Melhores Furadeiras de 2026: Bosch, Makita, DeWalt ou Outra?",
+    title: "Melhor Furadeira em 2027: Top 7 Modelos (Doméstica e Profissional)",
     url: "/melhor-furadeira/",
     image: "/images/blog/melhor-furadeira/melhor-furadeira.webp",
-    excerpt: "Está em dúvida sobre qual furadeira comprar? Conheça os critérios técnicos que separam o equipamento profissional da opção ideal para pequenos reparos."
+    excerpt: "Confira as 7 melhores furadeiras em 2027 para uso doméstico e profissional e compare potência, mandril, impacto e custo-benefício antes de comprar."
   },
   {
-    title: "As 8 Melhores Marcas de Furadeira em 2026: Da Obra Pesada ao Uso em Casa",
+    title: "Melhor Marca de Furadeira: As 13 Melhores em 2027",
     url: "/melhores-marcas-de-furadeira/",
     image: "/images/blog/melhores-marcas-de-furadeira/melhores-marcas-de-furadeira.webp",
-    excerpt: "Comparamos Makita, Bosch, DeWalt, Black & Decker, Vonder, Mondial, Skil e Tramontina por potência, peças e durabilidade para acertar na escolha."
+    excerpt: "Comparamos as 13 melhores marcas de furadeira em 2027 — Makita, Bosch, DeWalt, Black & Decker, Vonder, Einhell, Skil, Wesco, Stanley, Tramontina, Philco, Mondial e WAP."
   },
   {
     title: "Parafusadeira The Black Tools é Boa? Teste na Bancada vs Bosch e WAP",

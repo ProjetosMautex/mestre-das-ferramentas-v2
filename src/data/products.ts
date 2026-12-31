@@ -236,8 +236,8 @@ export const products: Record<string, Product> = {
     name: "Principais furadeiras Dewalt",
     link: "https://meli.la/22yJpCe"
   },
-  "Principais Black & Decker": {
-    name: "Principais Black & Decker",
+  "Furadeira de Impacto Tm500 Elétrica Black Decker": {
+    name: "Furadeira de Impacto Tm500 Elétrica Black Decker",
     link: "https://meli.la/2DCJADC"
   },
   "Principais Furadeiras Vonder": {
@@ -911,6 +911,46 @@ export const products: Record<string, Product> = {
     name: "Furadeira Parafusadeira Impacto 12v 2bat Hp333dwye Makita",
     link: "https://meli.la/1yFj3oq",
     image: "/images/blog/2/Furadeira Parafusadeira Impacto 12v 2bat Hp333dwye Makita.webp"
+  },
+  "Furadeira De Impacto 570W Skil 6555": {
+    name: "Furadeira De Impacto 570W Skil 6555",
+    link: "https://meli.la/2Bywxcg",
+    image: "/images/blog/melhor-parafusadeira/Furadeira De Impacto 570w 220v - Skil 6555.webp"
+  },
+  "Furadeira Elétrica de Impacto 13mm 750W Mondial FFI-05": {
+    name: "Furadeira Elétrica de Impacto 13mm 750W Mondial FFI-05",
+    link: "https://meli.la/12V7tDB",
+    image: "/images/blog/melhor-parafusadeira/Furadeira Elétrica de impacto 13mm 750w Mondial FFI-05.webp"
+  },
+  "Furadeira Einhell TC-ID 1000 E Kit": {
+    name: "Furadeira Einhell TC-ID 1000 E Kit",
+    link: "https://meli.la/2f2kzWA",
+    image: "/images/blog/melhor-parafusadeira/Furadeira De Impacto Maleta E Kit 16 Brocas 1010w Tc-id1000e.webp"
+  },
+  "Furadeira Stanley SDH600B2": {
+    name: "Furadeira Stanley SDH600B2",
+    link: "https://meli.la/2PAGTXu",
+    image: "/images/blog/melhor-parafusadeira/Furadeira Stanley Impacto 600w Sdh600b2.webp"
+  },
+  "Furadeira Tramontina 42362021": {
+    name: "Furadeira De Impacto 500W Tramontina 42362021",
+    link: "https://meli.la/2aX5hEy",
+    image: "/images/blog/melhor-parafusadeira/Furadeira De Impacto Com Sistema De Reversão De Rotação 500w Cinza Tramontina 42362021.webp"
+  },
+  "Furadeira Philco Force PFU05": {
+    name: "Furadeira de Impacto Philco Force PFU05 700W",
+    link: "https://meli.la/2PTrwaX",
+    image: "/images/blog/melhor-parafusadeira/Furadeira de Impacto Philco Force PFU05 700W com Kit de 300 Acessórios.webp"
+  },
+  "Furadeira Mondial FI-RH-01M": {
+    name: "Furadeira de Impacto Mondial 650W FI-RH-01M",
+    link: "https://meli.la/17HhhjL",
+    image: "/images/blog/melhor-parafusadeira/Furadeira de Impacto Mondial 650W FI-RH-01M com Maleta + 19 peças.webp"
+  },
+  "Parafusadeira e Furadeira WAP WF 700K10 W2": {
+    name: "Parafusadeira e Furadeira de Impacto WAP WF 700K10 W2",
+    link: "https://meli.la/1BBv1vf",
+    image: "/images/blog/melhor-parafusadeira/Parafusadeira E Furadeira De Impacto Wap Wf 700k10 W2.webp"
   }
   
 };
