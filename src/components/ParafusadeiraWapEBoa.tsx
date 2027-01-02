@@ -22,89 +22,91 @@ const wapShowcaseItems: WapShowcaseItem[] = [
     score: '9.1',
     thumbImage: '/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3-thumb.webp',
   },
+];
+
+const codeComparisonRows = [
   {
-    id: 'parafusadeira-wap-bpfi-12k4',
-    productId: 'parafusadeira-wap-bpfi-12k4',
-    shortName: 'WAP BPFI 12K4 (12V Impacto)',
-    category: 'Versátil 3 em 1',
-    score: '9.2',
-    thumbImage: '/images/blog/melhor-furadeira/Parafusadeira e Furadeira WAP BPFI 12K4.webp',
+    code: 'BPF 12K3',
+    features: '12V, 17 Nm, 740 rpm, sem impacto, mandril de 10 mm.',
   },
   {
-    id: 'furadeira-wap-wf-700k13',
-    productId: 'furadeira-wap-wf-700k13',
-    shortName: 'WAP WF 700K13 (700W Cabo)',
-    category: 'Reformas e Alvenaria',
-    score: '9.1',
-    thumbImage: '/images/blog/melhores-marcas-de-furadeira/Parafusadeira E Furadeira De Impacto Wap Wf 700k13 Kit Maleta 220V.webp',
+    code: 'BPF 12K3 Black',
+    features: '12V, 17 Nm, 740 rpm, sem impacto, mandril de 10 mm.',
   },
   {
-    id: 'furadeira-wap-efpi-1000',
-    productId: 'furadeira-wap-efpi-1000',
-    shortName: 'WAP EFPI 1000 (1000W Cabo)',
-    category: 'Uso Pesado em Concreto',
-    score: '9.3',
-    thumbImage: '/images/blog/melhor-furadeira/Furadeira de Impacto e Parafusadeira WAP EFPI 1000.webp',
+    code: 'BPFI 12K4',
+    features: '12V, 30 Nm, duas velocidades, com impacto.',
   },
 ];
 
-const comparativeRows = [
+const boschComparisonRows = [
   {
-    model: 'WAP BPF-12K3',
-    power: '12V Lítio (1,5 Ah)',
-    torque: '17 Nm',
-    chuck: '10 mm (3/8")',
-    impact: 'Não',
-    ideal: 'MDF, móveis e reparos leves',
+    model: 'Bosch GSR 1000 Smart',
+    features: '12V, 0,93 kg, bateria embutida, assistência técnica Bosch.',
   },
   {
-    model: 'WAP BPFI 12K4',
-    power: '12V Lítio (2 marchas)',
-    torque: '30 Nm',
-    chuck: '10 mm (3/8")',
-    impact: 'Sim',
-    ideal: 'Casa, madeira e parede comum',
+    model: 'WAP BPF 12K3',
+    features: '12V, bateria removível, acompanha brocas, bits e maleta.',
+  },
+];
+
+const buyerFeedbackRows = [
+  {
+    source: 'Loja do Mecânico',
+    report: '4 compradores recomendam o produto. Destaque: “Ótima para tarefas delicadas”.',
   },
   {
-    model: 'WAP WF 700K13',
-    power: '700W (Cabo 2 m)',
-    torque: '40 Nm',
-    chuck: '13 mm (1/2")',
-    impact: 'Sim',
-    ideal: 'Reformas e furos contínuos',
+    source: 'Fórum de promoções',
+    report: 'Comprador relata que usa a ferramenta para parafusar e prefere outra furadeira para furos na parede.',
   },
   {
-    model: 'WAP EFPI 1000',
-    power: '1000W (Cabo)',
-    torque: 'Alto torque',
-    chuck: '13 mm (1/2")',
-    impact: 'Sim (48.000 IPM)',
-    ideal: 'Concreto denso e metal grosso',
+    source: 'Resumo de uso',
+    report: 'Indicada principalmente para parafusamentos e tarefas domésticas leves.',
   },
 ];
 
 const faqItems = [
   {
-    question: 'Quais materiais posso perfurar com a WAP BPF 12K3?',
+    question: 'A WAP BPF 12K3 tem impacto?',
     paragraphs: [
-      'A BPF-12K3 trabalha com controle preciso em pinus, MDF, compensados, plásticos rígidos e chapas metálicas finas.',
-      'Com o seletor de embreagem entre os níveis baixos, você fixa dobradiças e puxadores sem afundar o parafuso no móvel.',
-      'Por não contar com modo impacto, ela não deve ser forçada em concreto armado nem colunas estruturais.',
+      'Não, a WAP BPF 12K3 não tem função impacto.',
+      'Ela serve para parafusar e furar madeira ou metal leve.',
+      'Para paredes, prefira a BPFI 12K4.',
     ],
   },
   {
-    question: 'Qual a diferença entre uma furadeira e uma parafusadeira?',
+    question: 'A BPF 12K3 é bivolt?',
     paragraphs: [
-      'A parafusadeira foca no controle escalonado de torque e em rotações moderadas para apertar sem espanar fendas.',
-      'Já a furadeira prioriza giro alto e, quando possui percussão, aplica golpes rápidos para romper tijolo e concreto.',
-      'Modelos híbridos unem as duas funções, mas só versões com impacto dão conta de alvenaria rígida sem aquecer.',
+      'Sim, o carregador que acompanha a WAP BPF 12K3 é bivolt, funcionando tranquilamente em tomadas 127V e 220V.',
+      'Já a parafusadeira opera sem fio usando bateria de 12V.',
     ],
   },
   {
-    question: 'A linha WAP possui garantia no Brasil?',
+    question: 'Quanto tempo a bateria da BPF 12K3 leva para carregar?',
     paragraphs: [
-      'Sim, todas as ferramentas da marca contam com garantia nacional contra defeitos de fabricação e rede própria de assistências autorizadas.',
-      'Guarde sempre a nota fiscal e confira no manual o prazo específico de carregadores e cabos de alimentação.',
+      'A bateria da WAP BPF 12K3 leva entre 3 e 5 horas para carregar completamente.',
+      'Por isso, o ideal é recarregá-la sempre após terminar o serviço.',
+    ],
+  },
+  {
+    question: 'Qual é o mandril da BPF 12K3?',
+    paragraphs: [
+      'A WAP BPF 12K3 possui mandril de aperto rápido de 10 mm (3/8").',
+      'Ele dispensa chaves para trocar acessórios.',
+    ],
+  },
+  {
+    question: 'A bateria da BPF 12K3 serve na parafusadeira WAP 21V?',
+    paragraphs: [
+      'Não, a bateria de 12V da BPF 12K3 não serve na parafusadeira WAP 21V.',
+      'Além da voltagem diferente, o encaixe é incompatível.',
+    ],
+  },
+  {
+    question: 'Qual é a garantia da WAP BPF 12K3?',
+    paragraphs: [
+      'A WAP oferece 1 ano de garantia de fábrica para a BPF 12K3, sendo 3 meses legais e 9 meses especiais.',
+      'Para a bateria, o prazo é de 6 meses mediante apresentação da nota fiscal.',
     ],
   },
 ];
@@ -188,38 +190,6 @@ const HelpCircleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5
   </svg>
 );
 
-const WrenchIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
-  <svg
-    className={className}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
-  </svg>
-);
-
-const AlertTriangleIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
-  <svg
-    className={className}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-  >
-    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-    <line x1="12" y1="9" x2="12" y2="13" />
-    <line x1="12" y1="17" x2="12.01" y2="17" />
-  </svg>
-);
-
 const LightbulbIcon: React.FC<{ className?: string }> = ({ className = 'w-5 h-5' }) => (
   <svg
     className={className}
@@ -261,10 +231,10 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
               Análise Técnica e Testes Práticos
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
-              Parafusadeira WAP é Boa? Teste da BPF-12K3, BPFI 12K4 e Modelos de Obra
+              Parafusadeira WAP é Boa? Teste da BPF-12K3: Vale a Pena em 2027?
             </h1>
             <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-              Avaliamos torque, autonomia da bateria e limites reais da WAP BPF-12K3 em madeira e parede ao lado das irmãs mais fortes da marca.
+              Testamos a WAP BPF-12K3 em madeira, parede, bateria e montagens reais para mostrar onde ela manda bem e quais são seus limites.
             </p>
             <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
               <a
@@ -289,21 +259,16 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
           {/* Introdução direta */}
           <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
             <p className="leading-relaxed">
-              Na hora de montar um guarda-roupa em MDF ou fixar suportes em casa, pagar caro por uma máquina industrial de 20V traz peso sobrando, mas errar no modelo de entrada trava no primeiro parafuso longo.
+              A WAP BPF-12K3 virou uma das parafusadeiras sem fio mais procuradas do Brasil por unir preço acessível e kit completo.
             </p>
             <p className="leading-relaxed">
-              Avaliar se a parafusadeira WAP é boa exige colocar na mesa a fama da BPF-12K3 de 12V e compará-la com opções da própria fabricante que trazem impacto e mais torque.
+              Mas quem lida com ferramentas no dia a dia sabe que nem sempre o sucesso em vendas garante um bom desempenho na prática.
             </p>
             <p className="leading-relaxed">
-              Se você também quer enxergar como a WAP se posiciona diante de Bosch, Makita e Vonder, confira nosso guia principal de{' '}
-              <a href="/melhor-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                melhor parafusadeira
-              </a>{' '}
-              e nossa seleção de{' '}
-              <a href="/melhor-parafusadeira-custo-beneficio/" className="text-[#854d0e] font-semibold hover:underline">
-                parafusadeira custo-benefício
-              </a>
-              .
+              Neste teste completo, coloquei a BPF-12K3 à prova em madeira, parede e montagens reais.
+            </p>
+            <p className="leading-relaxed">
+              Descubra agora onde ela manda bem, quais são seus limites e se realmente vale o seu investimento.
             </p>
           </div>
 
@@ -318,7 +283,7 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
               </h2>
             </div>
             <p className="text-gray-300 text-sm sm:text-base mb-6 leading-relaxed">
-              Marque o cenário que descreve o seu serviço para ir direto ao modelo certo da linha WAP.
+              Marque o cenário mais próximo da sua rotina para saber se a WAP BPF-12K3 atende o seu projeto.
             </p>
 
             <div className="grid sm:grid-cols-2 gap-4">
@@ -350,9 +315,9 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 }`}
               >
                 <span className="flex flex-col">
-                  <span className="text-base">Reformas e Parede Dura</span>
+                  <span className="text-base">Parede Rígida e Concreto</span>
                   <span className={`text-xs font-normal mt-0.5 ${selectedPurpose === 'pesada' ? 'text-[#1a1a1a]' : 'text-gray-300'}`}>
-                    Alvenaria, concreto e uso contínuo
+                    Alvenaria dura e uso contínuo
                   </span>
                 </span>
                 <ArrowRightIcon className={`w-5 h-5 shrink-0 ${selectedPurpose === 'pesada' ? 'text-[#1a1a1a]' : 'text-[#FFD700]'}`} />
@@ -367,7 +332,7 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
 
             {selectedPurpose === 'pesada' && (
               <div className="mt-5 p-4 rounded-xl bg-gray-800 border border-[#FFD700]/60 text-sm text-gray-200 leading-relaxed">
-                Prefira modelos com impacto: <a href="#parafusadeira-wap-bpfi-12k4" className="text-[#FFD700] font-bold underline">WAP BPFI 12K4</a> sem fio ou as elétricas <a href="#furadeira-wap-wf-700k13" className="text-[#FFD700] font-bold underline">WF 700K13</a> e <a href="#furadeira-wap-efpi-1000" className="text-[#FFD700] font-bold underline">EFPI 1000</a>.
+                A BPF-12K3 não possui impacto; veja abaixo no <a href="#comparativo-codigos" className="text-[#FFD700] font-bold underline">comparativo de códigos</a> por que modelos como a BPFI 12K4 atendem melhor alvenaria.
               </div>
             )}
           </section>
@@ -375,7 +340,7 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
           {/* Vitrine 3 Colunas Mobile */}
           <div className="mb-14 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
             <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
-              Modelos WAP Analisados Neste Guia
+              Resumo Rápido: Modelo Analisado Neste Guia
             </h2>
             <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
               <table className="w-full border-collapse">
@@ -449,79 +414,6 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
             </div>
           </div>
 
-          {/* Ficha Comparativa Rápida (Information Gain) */}
-          <section className="mb-14">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Comparativo Técnico dos 4 Modelos WAP</h2>
-            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
-              <p className="leading-relaxed">
-                Cada equipamento da fabricante atende um nível distinto de resistência do material na obra ou em casa.
-              </p>
-              <p className="leading-relaxed">
-                Compare abaixo torque, mandril e presença de percussão antes de escolher entre bateria e alimentação com fio.
-              </p>
-            </div>
-
-            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-              <table className="w-full text-left border-collapse text-sm">
-                <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
-                  <tr>
-                    <th className="p-3 font-bold">Modelo</th>
-                    <th className="p-3 font-bold">Alimentação</th>
-                    <th className="p-3 font-bold">Torque</th>
-                    <th className="p-3 font-bold">Mandril</th>
-                    <th className="p-3 font-bold">Impacto</th>
-                    <th className="p-3 font-bold">Uso Ideal</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-200 text-gray-700">
-                  {comparativeRows.map((row) => (
-                    <tr key={row.model} className="hover:bg-gray-50">
-                      <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.model}</td>
-                      <td className="p-3 whitespace-nowrap">{row.power}</td>
-                      <td className="p-3 font-semibold text-[#854d0e] whitespace-nowrap">{row.torque}</td>
-                      <td className="p-3 whitespace-nowrap">{row.chuck}</td>
-                      <td className="p-3 whitespace-nowrap">{row.impact}</td>
-                      <td className="p-3">{row.ideal}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* O que é a WAP e reputação */}
-          <section className="mb-14 space-y-10">
-            <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">O que é a WAP e qual sua especialidade?</h2>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                <p className="leading-relaxed">
-                  Conhecida há décadas no Brasil pelas lavadoras de alta pressão, a WAP levou sua estrutura comercial para parafusadeiras, furadeiras e ferramentas de manutenção.
-                </p>
-                <p className="leading-relaxed">
-                  A marca aposta no equilíbrio entre corpo compacto, ajuste de embreagem previsível e preço competitivo para o consumidor residencial.
-                </p>
-                <p className="leading-relaxed">
-                  Nos modelos mais vendidos, o foco não está em competir com máquinas industriais pesadas, e sim em resolver com segurança a rotina de casa e oficina leve.
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Qual a reputação da marca WAP?</h2>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                <p className="leading-relaxed">
-                  O principal diferencial da fabricante frente a marcas importadas genéricas está na rede de assistências técnicas distribuídas pelo país.
-                </p>
-                <p className="leading-relaxed">
-                  Quando um carregador ou interruptor falha após meses de uso, localizar peças originais e atendimento no Brasil evita transformar a compra em sucata.
-                </p>
-                <p className="leading-relaxed">
-                  Isso explica por que tantos compradores escolhem a empresa como primeira ferramenta sem fio para manutenções recorrentes no lar.
-                </p>
-              </div>
-            </div>
-          </section>
-
           {/* Destaque Principal: WAP BPF-12K3 */}
           <section id="wap-bpf-12k3" className="mb-14 scroll-mt-24">
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
@@ -540,29 +432,29 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
 
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
               <p className="leading-relaxed">
-                A WAP BPF-12K3 ocupa o espaço exato entre chaves motorizadas fracas de 4V e máquinas profissionais que custam o triplo.
+                A WAP BPF-12K3 conquistou o mercado brasileiro por resolver uma dor antiga de quem faz reparos em casa.
               </p>
               <p className="leading-relaxed">
-                Ela foca no essencial para montar móveis, instalar suportes leves e apertar ferragens sem exigir investimento alto nem pesar na mão.
+                Antes dela, era difícil achar uma parafusadeira com bateria de lítio, maleta e acessórios sem gastar uma fortuna.
               </p>
               <p className="leading-relaxed">
-                Como abre mão de segunda marcha e função impacto, mantém preço enxuto e operação simples até para quem nunca usou parafusadeira.
+                A marca acertou em cheio ao unir preço competitivo com um kit pronto para sair da caixa e trabalhar.
               </p>
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-4 mb-6">
-              <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
-                <h3 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h3>
-                <p className="text-gray-800 text-sm leading-relaxed">
-                  Para apartamento, montagem de móveis em MDF, fixação de prateleiras leves e reparos esporádicos em madeira.
-                </p>
-              </div>
-              <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
-                <h3 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h3>
-                <p className="text-gray-700 text-sm leading-relaxed">
-                  Se você precisa furar paredes rígidas todo mês ou apertar parafusos grossos em madeira de lei sem pré-furo.
-                </p>
-              </div>
+              <p className="leading-relaxed">
+                No dia a dia, o que mais chama atenção é o equilíbrio entre simplicidade e recursos que realmente fazem diferença.
+              </p>
+              <p className="leading-relaxed">
+                Ela entrega 18 níveis de torque, função furadeira, carregador bivolt, luz LED e indicador de carga na própria carcaça.
+              </p>
+              <p className="leading-relaxed">
+                Além disso, a WAP tem forte presença no Brasil, trazendo mais segurança para acionar a garantia ou buscar assistência técnica.
+              </p>
+              <p className="leading-relaxed">
+                Por entregar tanto por tão pouco, virou a porta de entrada favorita de quem quer aposentar a chave de fenda manual.
+              </p>
+              <p className="leading-relaxed">
+                É essa combinação de praticidade, autonomia e economia que explica seu enorme sucesso.
+              </p>
             </div>
 
             <AffiliateCard id="parafusadeira-wap-bpf-12k3" />
@@ -570,7 +462,7 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
 
           {/* Especificações Técnicas Detalhadas */}
           <section className="mb-14">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Especificações Técnicas Detalhadas da BPF-12K3</h2>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Especificações Técnicas Detalhadas</h2>
             <img
               src="/images/blog/1/especificacoes-kit-wap-bpf-12k3.webp"
               alt="Especificações técnicas e itens do kit WAP BPF-12K3"
@@ -584,13 +476,26 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Potência e Performance</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Equipada com bateria de íon de lítio de 12V e torque máximo de 17 Nm, a máquina trabalha bem no aperto de parafusos comuns e pequenas brocas.
+                    No dia a dia, a WAP BPF-12K3 entrega exatamente a força que se espera de uma ferramenta sem fio de 12V voltada para uso doméstico.
                   </p>
                   <p className="leading-relaxed">
-                    A rotação máxima de 740 RPM prioriza controle no gatilho para evitar que a ponta escorregue e risque chapas de móveis novos.
+                    Com torque máximo de 17 Nm e velocidade de rotação de até 740 rpm, ela dá conta com tranquilidade de tarefas de baixa e média dificuldade.
                   </p>
                   <p className="leading-relaxed">
-                    Seu mandril de 10 mm e o peso leve tornam a pegada firme mesmo dentro de nichos apertados de armários.
+                    Na prática, essa combinação oferece fôlego suficiente para montar móveis, apertar dobradiças, soltar parafusos travados e fazer perfurações leves em madeira ou plástico.
+                  </p>
+                  <p className="leading-relaxed">
+                    A bateria de íons de lítio de 12V garante entrega constante de energia, evitando aquelas quedas bruscas de rendimento comuns em modelos mais antigos.
+                  </p>
+                  <p className="leading-relaxed">
+                    O{' '}
+                    <a href="/qual-o-melhor-mandril-1-2-ou-3-8/" className="text-[#854d0e] font-semibold hover:underline">
+                      mandril de aperto rápido de 10 mm
+                    </a>{' '}
+                    complementa bem o conjunto, segurando brocas e ponteiras com firmeza durante o giro.
+                  </p>
+                  <p className="leading-relaxed">
+                    Claro que não é uma máquina para concreto pesado, mas dentro da sua proposta residencial, o desempenho surpreende pela consistência.
                   </p>
                 </div>
               </div>
@@ -599,64 +504,60 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Sistema de Ajuste e Controle</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Os 18 níveis de ajuste de torque somados à posição de furação evitam que o iniciante afunde a cabeça do parafuso no MDF.
+                    O grande destaque no controle da WAP BPF-12K3 é o anel seletor com 18 níveis de torque mais a posição de perfuração.
                   </p>
                   <p className="leading-relaxed">
-                    Por funcionar com velocidade única modulada no gatilho, elimina erros de seletor e mantém resposta previsível em manutenções rápidas.
+                    Na prática, esse ajuste evita que você espane a cabeça do parafuso ou afunde demais a peça em móveis de MDF e MDP.
+                  </p>
+                  <p className="leading-relaxed">
+                    A velocidade também responde bem à pressão no gatilho, permitindo começar o furo devagar e ganhar ritmo aos poucos.
+                  </p>
+                  <p className="leading-relaxed">
+                    Por fim, o seletor de reversão fica bem posicionado perto do polegar, facilitando alternar entre apertar e soltar com uma só mão.
                   </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Design, Ergonomia e Kit Incluso */}
-          <section className="mb-14 space-y-10">
-            <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Design e Ergonomia: Conforto no Dia a Dia</h2>
-              <div className="space-y-8">
-                <div>
-                  <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Construção e Materiais</h3>
-                  <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                    <p className="leading-relaxed">
-                      A carcaça em polímero resistente mantém o conjunto leve sem sacrificar firmeza contra pequenos tombos na bancada.
-                    </p>
-                    <p className="leading-relaxed">
-                      O revestimento emborrachado no cabo ajuda a segurar a máquina no aperto final mesmo com a mão suada.
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Praticidade de Uso</h3>
-                  <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                    <p className="leading-relaxed">
-                      O mandril de aperto rápido dispensa chaves metálicas na troca de bits, enquanto a luz LED melhora a visibilidade dentro de gavetas e gabinetes.
-                    </p>
-                    <p className="leading-relaxed">
-                      O indicador luminoso de carga na carcaça também avisa antes de a bateria zerar no meio da montagem.
-                    </p>
-                  </div>
+          {/* Design e Ergonomia */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Design e Ergonomia: Conforto no Dia a Dia</h2>
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Construção e Materiais</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    A WAP BPF-12K3 apresenta carcaça em plástico resistente, com bons encaixes e acabamento honesto para a sua faixa de preço.
+                  </p>
+                  <p className="leading-relaxed">
+                    A empunhadura emborrachada melhora bastante a pegada, oferecendo firmeza e conforto mesmo em montagens mais demoradas.
+                  </p>
+                  <p className="leading-relaxed">
+                    Com medidas compactas de 21,5 cm por 19 cm e peso aproximado de 1,1 kg, ela transmite leveza sem parecer frágil na mão.
+                  </p>
+                  <p className="leading-relaxed">
+                    O mandril de aperto rápido de 10 mm tem corpo em plástico reforçado, cumprindo bem o uso residencial.
+                  </p>
                 </div>
               </div>
-            </div>
 
-            <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Kit Incluso: O Que Vem na Caixa?</h2>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                <p className="leading-relaxed">
-                  Além da parafusadeira com bateria de 12V e carregador bivolt, a maleta acompanha bits variados, extensor magnético e brocas básicas para iniciar reparos no mesmo dia.
-                </p>
-                <p className="leading-relaxed">
-                  Para projetos mais exigentes, vale trocar as pontas de fábrica ao longo do tempo por{' '}
-                  <a href="/melhor-bits-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                    bits resistentes para parafusadeira
-                  </a>{' '}
-                  e um{' '}
-                  <a href="/melhor-jogo-de-brocas/" className="text-[#854d0e] font-semibold hover:underline">
-                    jogo de brocas de melhor liga
-                  </a>
-                  .
-                </p>
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Praticidade de Uso</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    Por ser sem fio e pesar cerca de 1,1 kg, a WAP BPF-12K3 garante total liberdade para trabalhar longe das tomadas sem cansar o braço.
+                  </p>
+                  <p className="leading-relaxed">
+                    Seu formato compacto facilita muito o acesso a cantos apertados, como o interior de armários, nichos e gavetas.
+                  </p>
+                  <p className="leading-relaxed">
+                    O mandril de aperto rápido dispensa chaves extras, agilizando a troca entre brocas e bits no meio do serviço.
+                  </p>
+                  <p className="leading-relaxed">
+                    A maleta inclusa ainda mantém tudo organizado e pronto para o próximo reparo.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
@@ -669,10 +570,13 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Teste em Madeira</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Em pinus, compensado e MDF, a BPF-12K3 puxa parafusos até 50 mm com facilidade e abre furos limpos com brocas até 8 mm.
+                    Na madeira, a WAP BPF-12K3 mostra seu melhor desempenho e cumpre muito bem o papel doméstico.
                   </p>
                   <p className="leading-relaxed">
-                    Em madeiras de alta densidade como cumaru e maçaranduba, o torque de 17 Nm pede pré-furação com broca fina para o motor não travar.
+                    Em chapas de MDF, MDP e pinus, ela fura sem esforço e fixa parafusos com precisão usando o controle de torque.
+                  </p>
+                  <p className="leading-relaxed">
+                    Em madeiras maciças mais densas, basta fazer um pré-furo para garantir um resultado limpo e seguro.
                   </p>
                 </div>
               </div>
@@ -681,10 +585,17 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Teste em Parede</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Sem função impacto, ela consegue abrir furos leves para buchas S6 ou S8 apenas em reboco macio e tijolo cerâmico com broca de vídea bem afiada.
+                    Como não possui função impacto, a WAP BPF-12K3 não foi feita para concreto ou alvenaria pesada.
                   </p>
                   <p className="leading-relaxed">
-                    Em concreto duro ou vigas estruturais, insistir sem percussão aquece as escovas e reduz drasticamente a vida útil da máquina.
+                    Ela até fura drywall, gesso e tijolo macio com broca adequada.
+                  </p>
+                  <p className="leading-relaxed">
+                    Porém, para paredes rígidas, uma{' '}
+                    <a href="/furadeira-com-ou-sem-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                      furadeira com impacto
+                    </a>{' '}
+                    é indispensável.
                   </p>
                 </div>
               </div>
@@ -701,231 +612,216 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 />
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Em montagens domésticas comuns com pausas, a bateria segura de duas a três horas de trabalho, caindo para cerca de uma hora em furação contínua.
+                    A bateria de íons de lítio de 12V entrega uma autonomia bem honesta para a rotina doméstica.
                   </p>
                   <p className="leading-relaxed">
-                    O ponto que exige planejamento é o tempo de recarga entre três e cinco horas para completar 100% da carga no carregador padrão.
+                    Com uma única carga, dá para montar móveis inteiros e fazer vários reparos sem precisar parar.
+                  </p>
+                  <p className="leading-relaxed">
+                    O indicador de carga ajuda muito a planejar o serviço e evitar surpresas no meio do aperto.
+                  </p>
+                  <p className="leading-relaxed">
+                    Como vem apenas uma bateria, vale sempre recarregá-la logo após terminar o trabalho.
                   </p>
                 </div>
               </div>
             </div>
           </section>
 
-          {/* Pontos Fortes e Fracos */}
+          {/* Onde a BPF 12K3 chega no limite */}
           <section className="mb-14">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 text-center">Pontos Fortes e Fracos: Análise Honesta</h2>
-            <div className="grid md:grid-cols-2 gap-6 mb-8">
-              <div className="bg-green-50/70 p-6 rounded-2xl border border-green-200">
-                <h3 className="font-bold text-green-900 text-lg mb-4 flex items-center gap-2">
-                  <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Principais Vantagens
-                </h3>
-                <ul className="space-y-2.5 text-green-900 text-sm sm:text-base">
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Excelente controle em MDF com 18 níveis de torque</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Corpo leve de 1,1 kg que cansa pouco em montagens longas</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Bateria de lítio sem efeito memória e LED frontal útil</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Ampla rede de assistências WAP espalhada pelo Brasil</span></li>
-                </ul>
-              </div>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Onde a BPF 12K3 chega no limite</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Conhecer os limites da WAP BPF 12K3 evita frustrações e impede que você force o motor além do que ele suporta.
+              </p>
+              <p className="leading-relaxed">
+                O primeiro grande limite aparece na alvenaria rígida e no concreto, já que a ferramenta não possui função impacto.
+              </p>
+              <p className="leading-relaxed">
+                Tentar furar vigas ou paredes muito duras com ela só vai desgastar a broca e superaquecer o equipamento rapidamente.
+              </p>
+              <p className="leading-relaxed">
+                Com torque máximo de 17 Nm e rotação de 740 rpm, ela também sente dificuldade em parafusos longos aplicados diretamente em madeiras muito densas sem pré-furo.
+              </p>
+              <p className="leading-relaxed">
+                Na perfuração de metais espessos, o rendimento cai bastante e o trabalho fica lento.
+              </p>
+              <p className="leading-relaxed">
+                Além disso, como acompanha apenas uma bateria e tem recarga mais lenta, não é indicada para uso profissional contínuo em marcenarias ou obras.
+              </p>
+              <p className="leading-relaxed">
+                Respeitando esses limites, ela dura muito tempo em casa.
+              </p>
+            </div>
+          </section>
 
-              <div className="bg-red-50/70 p-6 rounded-2xl border border-red-200">
-                <h3 className="font-bold text-red-900 text-lg mb-4 flex items-center gap-2">
-                  <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Pontos de Melhoria
-                </h3>
-                <ul className="space-y-2.5 text-red-900 text-sm sm:text-base">
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Tempo de recarga lento entre 3 e 5 horas</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Sem função impacto nem segunda velocidade mecânica</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Torque de 17 Nm limitado para madeiras densas sem pré-furo</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Maleta compacta com pouco espaço para extras</span></li>
-                </ul>
-              </div>
+          {/* Comparativo de códigos WAP */}
+          <section id="comparativo-codigos" className="mb-14 scroll-mt-24">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">
+              BPF 12K3, BPF 12K3 Black ou BPFI 12K4: não confunda os códigos
+            </h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+              <p className="leading-relaxed">
+                Na hora de comprar uma parafusadeira WAP de 12V, é muito fácil se confundir com siglas tão parecidas.
+              </p>
+              <p className="leading-relaxed">
+                Afinal, uma única letra muda completamente o que a ferramenta consegue fazer na prática.
+              </p>
+              <p className="leading-relaxed">
+                Entre a BPF 12K3 tradicional e a BPF 12K3 Black, não há diferença de força ou desempenho.
+              </p>
+              <p className="leading-relaxed">
+                Ambas entregam 12V, torque de 17 Nm, rotação de até 740 rpm, mandril de 10 mm e funcionam sem impacto, mudando basicamente o acabamento visual.
+              </p>
+              <p className="leading-relaxed">
+                O grande salto acontece na BPFI 12K4, onde a letra &quot;I&quot; indica a presença da função impacto.
+              </p>
+              <p className="leading-relaxed">
+                Além de encarar melhor a alvenaria, ela sobe o torque para 30 Nm e oferece duas velocidades mecânicas.
+              </p>
+              <p className="leading-relaxed">
+                Veja o resumo rápido para não errar no pedido:
+              </p>
             </div>
 
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-6">
-              <h3 className="text-2xl font-bold text-[#1a1a1a]">O que diz quem comprou</h3>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                <p className="leading-relaxed">
-                  Nas avaliações de compradores em lojas brasileiras, a BPF-12K3 recebe elogios constantes pela leveza, pela facilidade ao montar móveis comprados online e pela entrega honesta pelo valor pago.
-                </p>
-                <p className="leading-relaxed">
-                  Quem costuma relatar frustração normalmente tentou usar o modelo para abrir buracos repetidos em laje ou parede dura sem impacto, função atendida pela linha com fio ou pela BPFI 12K4.
-                </p>
-                <p className="leading-relaxed">
-                  Se precisar acionar suporte técnico, basta consultar a autorizada mais próxima pelo site da WAP com a nota fiscal em mãos.
-                </p>
-              </div>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                  <tr>
+                    <th className="p-3 font-bold">Código</th>
+                    <th className="p-3 font-bold">Características</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {codeComparisonRows.map((row) => (
+                    <tr key={row.code} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.code}</td>
+                      <td className="p-3">{row.features}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Kit Incluso */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Kit Incluso: O Que Vem na Caixa?</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+              <p className="leading-relaxed">
+                Um dos maiores atrativos da WAP BPF-12K3 é chegar pronta para trabalhar assim que sai da caixa.
+              </p>
+              <p className="leading-relaxed">
+                O pacote traz a parafusadeira, uma bateria de lítio de 12V e o carregador bivolt.
+              </p>
+              <p className="leading-relaxed">
+                Ela também acompanha uma maleta rígida, ótima para transportar e manter tudo organizado em casa.
+              </p>
+              <p className="leading-relaxed">
+                Além disso, vem com um kit de acessórios contendo{' '}
+                <a href="/melhor-jogo-de-brocas/" className="text-[#854d0e] font-semibold hover:underline">
+                  brocas
+                </a>
+                ,{' '}
+                <a href="/melhor-bits-para-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  bits
+                </a>{' '}
+                variados e suporte magnético para iniciar seus primeiros reparos sem gastar a mais.
+              </p>
             </div>
           </section>
 
           <BunnerDoMeio />
 
-          {/* Outros modelos WAP + Marcas alternativas */}
+          {/* Como Usar a Parafusadeira 12K3 */}
           <section className="mb-14">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Modelos Alternativos da WAP (Para Parede e Obra)</h2>
-            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
-              <p className="leading-relaxed">
-                Fora da WAP, marcas como Vonder, Black+Decker e{' '}
-                <a href="/furadeira-e-parafusadeira-wesco-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  Wesco
-                </a>{' '}
-                entregam boas alternativas residenciais, mas dentro do próprio catálogo da marca você resolve fácil a falta de impacto da BPF-12K3.
-              </p>
-              <p className="leading-relaxed">
-                Confira abaixo os três modelos da fabricante voltados para quem precisa furar parede ou encarar reformas pesadas.
-              </p>
-            </div>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Como Usar a Parafusadeira 12K3</h2>
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Configuração Inicial</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    Antes do primeiro uso, dê uma carga completa na bateria de 12V usando o carregador bivolt que acompanha a maleta.
+                  </p>
+                  <p className="leading-relaxed">
+                    Depois, encaixe a bateria na base da parafusadeira até ouvir o clique firme de travamento.
+                  </p>
+                  <p className="leading-relaxed">
+                    Em seguida, aperte o gatilho sem nenhuma broca instalada para confirmar se o sentido de rotação está na posição certa.
+                  </p>
+                  <p className="leading-relaxed">
+                    Use a trava central do seletor de reversão sempre que precisar manusear o mandril com segurança.
+                  </p>
+                  <p className="leading-relaxed">
+                    Por fim, ajuste o anel de torque para um nível baixo ao parafusar ou selecione o ícone de broca para furar.
+                  </p>
+                </div>
+              </div>
 
-            {/* WAP BPFI 12K4 */}
-            <div id="parafusadeira-wap-bpfi-12k4" className="mb-16 scroll-mt-24">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                1. Parafusadeira e Furadeira de Impacto WAP BPFI 12K4
-              </h3>
-              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
-                <img
-                  src="/images/blog/melhor-furadeira/Parafusadeira e Furadeira WAP BPFI 12K4.webp"
-                  alt="Parafusadeira e Furadeira de Impacto WAP BPFI 12K4 12V"
-                  width={800}
-                  height={533}
-                  className="max-h-72 object-contain mix-blend-multiply w-auto"
-                  loading="lazy"
-                />
-              </div>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
-                <p className="leading-relaxed">
-                  A BPFI 12K4 dá um salto direto sobre a 12K3 ao somar função impacto, duas velocidades mecânicas e 30 Nm de torque em corpo de 12V.
-                </p>
-                <p className="leading-relaxed">
-                  Com ela você monta armários na primeira marcha e alterna para o modo impacto quando precisar instalar prateleiras e suportes na parede.
-                </p>
-                <p className="leading-relaxed">
-                  O ponto de atenção continua sendo o tempo de carga de até cinco horas, exigindo planejamento em serviços longos.
-                </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
-                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
-                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Versatilidade 3 em 1 (parafusa, fura e impacta)</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Duas marchas e 30 Nm de força no eixo</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>18 posições de embreagem para proteger o MDF</span></li>
-                  </ul>
-                </div>
-                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
-                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
-                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Carregamento lento de 3 a 5 horas</span></li>
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Não substitui martelete em concreto armado</span></li>
-                  </ul>
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Troca de Brocas e Ponteiras</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    Antes de trocar qualquer acessório, deixe o seletor na posição central para travar o gatilho.
+                  </p>
+                  <p className="leading-relaxed">
+                    Como a WAP BPF-12K3 possui mandril de aperto rápido de 10 mm, gire a ponta no sentido anti-horário para abrir as garras.
+                  </p>
+                  <p className="leading-relaxed">
+                    Encaixe a broca ou o suporte magnético com o bit bem centralizado.
+                  </p>
+                  <p className="leading-relaxed">
+                    Gire no sentido horário com firmeza até travar o acessório.
+                  </p>
+                  <p className="leading-relaxed">
+                    Dê um toque leve no gatilho para confirmar se gira perfeitamente alinhado.
+                  </p>
                 </div>
               </div>
-              <AffiliateCard id="parafusadeira-wap-bpfi-12k4" />
-            </div>
 
-            {/* WAP WF 700K13 */}
-            <div id="furadeira-wap-wf-700k13" className="mb-16 scroll-mt-24">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                2. Furadeira de Impacto WAP WF 700K13 (700W com Fio)
-              </h3>
-              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
-                <img
-                  src="/images/blog/melhores-marcas-de-furadeira/Parafusadeira E Furadeira De Impacto Wap Wf 700k13 Kit Maleta 220V.webp"
-                  alt="Furadeira de Impacto WAP WF 700K13 700W com maleta"
-                  width={800}
-                  height={533}
-                  className="max-h-72 object-contain mix-blend-multiply w-auto"
-                  loading="lazy"
-                />
-              </div>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
-                <p className="leading-relaxed">
-                  A WF 700K13 abandona a bateria para entregar 700W na tomada, 40 Nm equivalentes e mandril robusto de 13 mm para brocas maiores.
-                </p>
-                <p className="leading-relaxed">
-                  Vem com punho auxiliar, limitador de profundidade e maleta com acessórios, sendo excelente para quem quer furar alvenaria e aço sem pausa para recarga.
-                </p>
-                <p className="leading-relaxed">
-                  Em contrapartida, pesa 1,6 kg e depende de extensão elétrica quando a parede fica longe da tomada.
-                </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
-                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
-                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Potência contínua de 700W sem esperar bateria</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Mandril de 13 mm com empunhadura auxiliar</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Acompanha maleta e limitador de profundidade</span></li>
-                  </ul>
-                </div>
-                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
-                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
-                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Cabo elétrico de 2 metros limita o alcance</span></li>
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Menos delicada que uma 12V para montar móveis</span></li>
-                  </ul>
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Dicas de Segurança</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    Mesmo sendo uma ferramenta leve e de uso doméstico, a WAP BPF-12K3 exige cuidados básicos de segurança.
+                  </p>
+                  <p className="leading-relaxed">
+                    Use sempre óculos de proteção ao furar madeira ou plástico para evitar que lascas e poeira atinjam seus olhos.
+                  </p>
+                  <p className="leading-relaxed">
+                    Nunca troque brocas ou bits sem antes travar o gatilho na posição central ou retirar a bateria.
+                  </p>
+                  <p className="leading-relaxed">
+                    Antes de perfurar qualquer parede, verifique se não passam fios elétricos ou canos de água no local escolhido.
+                  </p>
+                  <p className="leading-relaxed">
+                    Também evite usar roupas largas, pulseiras ou cabelos soltos perto do mandril em rotação.
+                  </p>
+                  <p className="leading-relaxed">
+                    Por fim, guarde a maleta longe do alcance de crianças.
+                  </p>
                 </div>
               </div>
-              <AffiliateCard id="furadeira-wap-wf-700k13" />
-            </div>
 
-            {/* WAP EFPI 1000 */}
-            <div id="furadeira-wap-efpi-1000" className="mb-14 scroll-mt-24">
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-6 border-l-4 border-[#FFD700] pl-4">
-                3. Furadeira de Impacto e Parafusadeira WAP EFPI 1000 (1000W)
-              </h3>
-              <div className="bg-white rounded-xl p-6 mb-6 flex justify-center border border-gray-200 shadow-sm">
-                <img
-                  src="/images/blog/melhor-furadeira/Furadeira de Impacto e Parafusadeira WAP EFPI 1000.webp"
-                  alt="Furadeira de Impacto WAP EFPI 1000 de 1000W"
-                  width={800}
-                  height={533}
-                  className="max-h-72 object-contain mix-blend-multiply w-auto"
-                  loading="lazy"
-                />
-              </div>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
-                <p className="leading-relaxed">
-                  A EFPI 1000 entrega 1000W e até 48.000 impactos por minuto para reformas pesadas em concreto denso, tijolo estrutural e chapas grossas.
-                </p>
-                <p className="leading-relaxed">
-                  Seu seletor alterna fácil entre perfuração comum e impacto, enquanto a velocidade variável ajuda a iniciar o furo sem derrapar.
-                </p>
-                <p className="leading-relaxed">
-                  Por pesar 2,7 kg e usar cabo elétrico, faz mais sentido em serviços estruturais do que em montagens rápidas dentro de casa.
-                </p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-6 mb-6">
-                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
-                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
-                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
-                  </h4>
-                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Potência elevada de 1000W para obra e alvenaria rígida</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Alta cadência de 48.000 IPM no modo impacto</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Bom desempenho em metal e madeira grossa</span></li>
-                  </ul>
-                </div>
-                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
-                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
-                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
-                  </h4>
-                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Peso de 2,7 kg cansa o braço em furos acima da cabeça</span></li>
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Dependência de tomada próxima ao serviço</span></li>
-                  </ul>
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Erros comuns frequentes:</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    O erro mais comum é tentar furar concreto com ela, o que força o motor à toa.
+                  </p>
+                  <p className="leading-relaxed">
+                    Também é frequente parafusar no modo furadeira, espanando o parafuso ou danificando o móvel.
+                  </p>
+                  <p className="leading-relaxed">
+                    Por fim, usar o bit errado desgasta a ponteira rapidamente.
+                  </p>
                 </div>
               </div>
-              <AffiliateCard id="furadeira-wap-efpi-1000" />
             </div>
           </section>
 
-          {/* Comparativo com Concorrentes */}
+          {/* Comparativo com Principais Concorrentes */}
           <section className="mb-14">
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Comparativo com Principais Concorrentes</h2>
             <img
@@ -941,10 +837,13 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">WAP BPF-12K3 vs Black+Decker CD121K</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    A Black+Decker entrega maior variedade no kit inicial, enquanto a WAP aposta em bateria de 1.500 mAh e preço tipicamente mais baixo.
+                    Na disputa entre as duas 12V, a WAP BPF-12K3 leva vantagem no torque de 17 Nm, na bateria maior de 1.500 mAh e no preço mais acessível.
                   </p>
                   <p className="leading-relaxed">
-                    Para quem prioriza economia e autonomia leve em móveis, a BPF-12K3 tende a fechar a conta com folga.
+                    Já a Black+Decker CD121K custa cerca de 20% a mais, mas oferece duas velocidades e mais bits.
+                  </p>
+                  <p className="leading-relaxed">
+                    No custo-benefício doméstico, a WAP costuma valer mais.
                   </p>
                 </div>
               </div>
@@ -953,10 +852,13 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">WAP BPF-12K3 vs Philco PPF01</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Frente à linha de entrada da Philco com cerca de 14 Nm, a WAP entrega 17 Nm mais estáveis e empunhadura melhor acabada para sessões longas.
+                    A Philco PPF01 custa cerca de 15% menos e traz bateria similar.
                   </p>
                   <p className="leading-relaxed">
-                    Essa diferença de construção reduz folgas precoces quando a ferramenta sai da gaveta várias vezes no mês.
+                    Porém, a WAP BPF-12K3 entrega mais torque, com 17 Nm contra 14 Nm, melhor ergonomia e construção ligeiramente superior.
+                  </p>
+                  <p className="leading-relaxed">
+                    No conjunto, a WAP compensa mais.
                   </p>
                 </div>
               </div>
@@ -965,15 +867,55 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">WAP BPF-12K3 vs Makita DF330DWE</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    A Makita ganha fácil em torque de 24 Nm, duas marchas e recarga rápida, mas cobra um valor pensado para quem trabalha com marcenaria todo dia.
+                    A Makita DF330DWE joga em um patamar superior, entregando 24 Nm de torque, duas velocidades de até 1.300 rpm e carregamento rápido com bateria de 10,8V.
                   </p>
                   <p className="leading-relaxed">
-                    Para uso eventual em apartamento, a WAP resolve as mesmas montagens gastando muito menos; se quiser comparar mais marcas com fio ou bateria, veja também nosso guia de{' '}
-                    <a href="/melhor-furadeira-e-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                      melhor furadeira e parafusadeira
-                    </a>
-                    .
+                    Já a WAP BPF-12K3 traz 12V, 17 Nm e 740 rpm, mantendo o mesmo mandril de 10 mm por um preço muito menor.
                   </p>
+                  <p className="leading-relaxed">
+                    Para uso profissional, a Makita vence com folga.
+                  </p>
+                  <p className="leading-relaxed">
+                    Para economizar em casa, a WAP compensa mais.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">BPF 12K3 ou Bosch GSR 1000 Smart?</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+                  <p className="leading-relaxed">
+                    Ambas operam em 12V e atendem muito bem o uso doméstico, mas seguem propostas diferentes.
+                  </p>
+                  <p className="leading-relaxed">
+                    A{' '}
+                    <a href="/parafusadeira-bosch-gsr-1000-smart-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                      Bosch GSR 1000 Smart
+                    </a>{' '}
+                    ganha na leveza com seus 0,93 kg e conta com a tradicional assistência técnica da marca, porém traz bateria embutida.
+                  </p>
+                  <p className="leading-relaxed">
+                    Já a WAP BPF 12K3 aposta na praticidade, oferecendo bateria removível, maleta, brocas e bits no kit.
+                  </p>
+                </div>
+
+                <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+                  <table className="w-full text-left border-collapse text-sm">
+                    <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                      <tr>
+                        <th className="p-3 font-bold">Modelo</th>
+                        <th className="p-3 font-bold">Características</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-gray-200 text-gray-700">
+                      {boschComparisonRows.map((row) => (
+                        <tr key={row.model} className="hover:bg-gray-50">
+                          <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.model}</td>
+                          <td className="p-3">{row.features}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </div>
@@ -1072,41 +1014,131 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
             </div>
           </div>
 
-          {/* Dicas + Erros Comuns + Dica do Especialista */}
-          <section className="mt-14 space-y-8">
-            <div className="bg-white border border-gray-200 rounded-2xl p-6 md:p-8 shadow-sm">
-              <h2 className="text-2xl font-bold text-[#1a1a1a] mb-4 flex items-center gap-2.5">
-                <AlertTriangleIcon className="w-6 h-6 text-[#854d0e] shrink-0" />
-                <span>Erros Comuns que Você Deve Evitar com a WAP</span>
-              </h2>
-              <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
-                <li className="flex items-start gap-2.5">
-                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
-                  <span>
-                    Forçar a BPF-12K3 em parede de concreto sem impacto aquece o induzido rápido.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
-                  <span>
-                    Apertar parafusos longos em madeira de lei sem fazer pré-furação com broca fina.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
-                  <span>
-                    Deixar a bateria de íons de lítio zerada na maleta por meses sem recarga parcial.
-                  </span>
-                </li>
-                <li className="flex items-start gap-2.5">
-                  <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
-                  <span>
-                    Culpar o motor quando o corte patina por causa de broca cega ou bit espanado.
-                  </span>
-                </li>
-              </ul>
+          {/* Pontos Fortes e Fracos */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6 text-center">Pontos Fortes e Fracos: Análise Honesta</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-green-50/70 p-6 rounded-2xl border border-green-200">
+                <h3 className="font-bold text-green-900 text-lg mb-4 flex items-center gap-2">
+                  <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Principais Vantagens
+                </h3>
+                <ul className="space-y-2.5 text-green-900 text-sm sm:text-base">
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>O maior destaque da WAP BPF-12K3 é entregar um excelente custo-benefício para quem busca praticidade em casa.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Ela já vem pronta para usar, acompanhando maleta rígida, carregador bivolt, bateria removível de lítio de 12V, brocas e bits.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Na prática, o controle com 18 níveis de torque mais a função furadeira evita espanar parafusos durante montagens de móveis.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>O mandril de aperto rápido de 10 mm agiliza bastante a troca de acessórios sem precisar de chaves extras.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Além disso, seu peso leve de cerca de 1,1 kg e a empunhadura emborrachada garantem ótimo conforto em serviços prolongados.</span></li>
+                </ul>
+              </div>
+
+              <div className="bg-red-50/70 p-6 rounded-2xl border border-red-200">
+                <h3 className="font-bold text-red-900 text-lg mb-4 flex items-center gap-2">
+                  <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Pontos de Melhoria
+                </h3>
+                <ul className="space-y-2.5 text-red-900 text-sm sm:text-base">
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Apesar do ótimo custo-benefício, a WAP BPF-12K3 tem limitações claras que merecem atenção.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>A ausência da função impacto impede perfurações em concreto e paredes rígidas.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Além disso, acompanhar apenas uma bateria com recarga mais lenta atrapalha trabalhos contínuos.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Por fim, a velocidade única e os acessórios básicos pedem reposição rápida com o uso.</span></li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* O que dizem os compradores */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">O que dizem os compradores</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+              <p className="leading-relaxed">
+                Quem já comprou a WAP BPF-12K3 confirma na prática o que vimos nos testes.
+              </p>
+              <p className="leading-relaxed">
+                Os relatos elogiam o desempenho em reparos leves, mas reforçam os limites em paredes.
+              </p>
+              <p className="leading-relaxed">
+                Veja o resumo das opiniões:
+              </p>
             </div>
 
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                  <tr>
+                    <th className="p-3 font-bold">Fonte</th>
+                    <th className="p-3 font-bold">Relato</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {buyerFeedbackRows.map((row) => (
+                    <tr key={row.source} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.source}</td>
+                      <td className="p-3">{row.report}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Para Quem Recomendamos Esta Ferramenta */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Para Quem Recomendamos Esta Ferramenta?</h2>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-2xl p-6">
+                <h3 className="text-xl font-bold text-[#713f12] mb-3">Perfil Ideal de Usuário</h3>
+                <div className="space-y-4 text-gray-800 leading-relaxed text-sm sm:text-base">
+                  <p className="leading-relaxed">
+                    A WAP BPF-12K3 é ideal para quem faz reparos domésticos, monta móveis e quer aposentar de vez a chave de fenda manual.
+                  </p>
+                  <p className="leading-relaxed">
+                    Também atende perfeitamente iniciantes em bricolagem que buscam um kit completo sem gastar muito.
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-gray-100 border border-gray-200 rounded-2xl p-6">
+                <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Quando Buscar Alternativas</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-sm sm:text-base">
+                  <p className="leading-relaxed">
+                    Busque alternativas se você precisa furar concreto e paredes rígidas com frequência, já que ela não tem impacto.
+                  </p>
+                  <p className="leading-relaxed">
+                    Também vale investir em um modelo mais potente para uso profissional intenso ou contínuo.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Custo-Benefício */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Custo-Benefício: Vale o Investimento?</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
+              <p className="leading-relaxed">
+                Quando colocamos preço e entrega na balança, a WAP BPF-12K3 oferece um dos melhores custos-benefícios do mercado doméstico.
+              </p>
+              <p className="leading-relaxed">
+                Por um valor acessível, você leva uma parafusadeira 12V com bateria de lítio removível, carregador bivolt, maleta rígida e kit de acessórios.
+              </p>
+              <p className="leading-relaxed">
+                Comprar tudo isso separado custaria bem mais caro e daria muito mais trabalho para montar.
+              </p>
+              <p className="leading-relaxed">
+                Na prática, ela entrega 17 Nm de torque, 18 níveis de ajuste e ótimo conforto para montar móveis e fazer reparos em casa.
+              </p>
+              <p className="leading-relaxed">
+                Para quem respeita seus limites e não precisa furar concreto, o investimento vale muito a pena.
+              </p>
+              <p className="leading-relaxed">
+                É difícil encontrar um conjunto tão completo nessa faixa de preço.
+              </p>
+            </div>
+
+            <AffiliateCard id="parafusadeira-wap-bpf-12k3" />
+          </section>
+
+          {/* Box Dica Prática do Especialista */}
+          <section className="mt-14">
             <div className="bg-yellow-50 border-l-4 border-[#FFD700] rounded-r-2xl p-6 md:p-8 shadow-sm">
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-5">
                 <img
@@ -1118,10 +1150,10 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
                   className="w-20 h-20 rounded-full object-cover border-2 border-[#FFD700] shrink-0"
                 />
                 <div className="space-y-3">
-                  <h2 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
+                  <h3 className="text-xl font-bold text-[#1a1a1a] flex items-center gap-2">
                     <LightbulbIcon className="w-5 h-5 text-[#854d0e] shrink-0" />
                     <span>Dica Prática na Bancada</span>
-                  </h2>
+                  </h3>
                   <p className="text-gray-800 leading-relaxed text-sm sm:text-base">
                     Em chapas de MDF e aglomerado, comece com o anel de torque entre as posições 5 e 8 para travar antes de esmagar a superfície do móvel.
                   </p>
@@ -1143,7 +1175,7 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
 
           {/* FAQ Acordeão */}
           <section className="my-16">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Perguntas Frequentes sobre Ferramentas WAP</h2>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8 text-center">Dúvidas sobre a WAP BPF 12K3</h2>
             <div className="space-y-4">
               {faqItems.map((item, idx) => {
                 const isOpen = openFaq === idx;
@@ -1186,21 +1218,39 @@ export const ParafusadeiraWapEBoa: React.FC = () => {
           </section>
 
           {/* Conclusão */}
-          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg">
+          <section className="mt-14 bg-[#1a1a1a] text-white p-8 md:p-10 rounded-2xl shadow-lg text-center">
             <h2 className="text-2xl md:text-3xl font-extrabold text-[#FFD700] mb-5">
-              Conclusão: A Parafusadeira WAP Vale a Pena?
+              Conclusão: Ferramenta Certa para o Público Certo
             </h2>
-            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
+            <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg max-w-3xl mx-auto mb-8 text-left">
               <p className="leading-relaxed">
-                Sim, para montagens residenciais e manutenção leve do dia a dia, a WAP entrega controle de torque seguro, ergonomia leve e suporte nacional acessível.
+                Depois de avaliar cada detalhe na prática, fica claro que a WAP BPF-12K3 é uma ótima parafusadeira para quem entende sua real proposta.
               </p>
               <p className="leading-relaxed">
-                A BPF-12K3 resolve muito bem móveis de MDF e reparos sem fios quando respeitada fora de concreto duro e madeira de lei.
+                Ela não tenta competir com máquinas profissionais nem promete furar concreto, e justamente por isso brilha no uso doméstico.
               </p>
               <p className="leading-relaxed">
-                Se você precisa furar alvenaria no mesmo aparelho sem fio, vá de BPFI 12K4; para reformas intensas sem pausa de recarga, escolha a WF 700K13 ou a EFPI 1000.
+                Com bateria de lítio 12V, 17 Nm de torque, 18 níveis de ajuste e kit completo na maleta, ela resolve montagens de móveis e reparos diários sem complicação.
+              </p>
+              <p className="leading-relaxed">
+                Se você precisa furar alvenaria rígida ou trabalha horas seguidas em marcenaria, vale optar pela BPFI 12K4 ou uma linha profissional.
+              </p>
+              <p className="leading-relaxed">
+                Agora, se busca praticidade, preço justo e uma ferramenta confiável para ter sempre à mão em casa, a BPF-12K3 cumpre o papel com folga.
+              </p>
+              <p className="leading-relaxed">
+                Sem dúvida, é o exemplo perfeito de ferramenta certa para o público certo.
               </p>
             </div>
+
+            <a
+              href={products['parafusadeira-wap-bpf-12k3']?.link || '#'}
+              target="_blank"
+              rel="noopener noreferrer sponsored nofollow"
+              className="inline-flex items-center justify-center gap-3 bg-[#FFD700] hover:bg-[#e6c200] text-[#1a1a1a] font-extrabold px-8 md:px-12 py-4 rounded-xl text-base md:text-lg transition-colors shadow-md no-underline"
+            >
+              VER PREÇO DA WAP BPF-12K3 <ArrowRightIcon className="w-5 h-5" />
+            </a>
           </section>
         </article>
       </div>

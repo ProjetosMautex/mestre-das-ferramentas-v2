@@ -15,12 +15,12 @@ interface BitShowcaseItem {
 
 const bitShowcaseItems: BitShowcaseItem[] = [
   {
-    id: 'eda-8zp-31',
-    productId: 'Bits Cromo Vanádio 31 Peças ｜ 8ZP',
-    shortName: 'EDA 8ZP (31 Peças Cr-V)',
-    category: 'Custo-Benefício / Uso Geral',
-    score: '9.0',
-    thumbImage: '/images/blog/melhor-furadeira/EDA-Bits-Para-Furadeira-Cromo-Vanadio-Com-31-Pecas-Eda.webp',
+    id: 'bosch-mini-xline-25',
+    productId: 'BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400',
+    shortName: 'Bosch Mini X-Line (25 Peças)',
+    category: 'Móveis e Oficina Compacta',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp',
   },
   {
     id: 'bosch-46-pecas',
@@ -31,6 +31,14 @@ const bitShowcaseItems: BitShowcaseItem[] = [
     thumbImage: '/images/blog/melhor-furadeira/Kit-de-Pontas-e-Soquetes-para-Parafusar-com-46-Pecas-｜-2-607-017-399.webp',
   },
   {
+    id: 'eda-8zp-31',
+    productId: 'Bits Cromo Vanádio 31 Peças ｜ 8ZP',
+    shortName: 'EDA 8ZP (31 Peças Cr-V)',
+    category: 'Custo-Benefício / Uso Geral',
+    score: '9.0',
+    thumbImage: '/images/blog/melhor-furadeira/EDA-Bits-Para-Furadeira-Cromo-Vanadio-Com-31-Pecas-Eda.webp',
+  },
+  {
     id: 'dewalt-dwmtcir20',
     productId: 'Jogo de 20 Pontas Para Parafusar Com Estojo DEWALT-DWMTCIR20',
     shortName: 'DeWalt DWMTCIR20 (20 Peças Impact)',
@@ -39,131 +47,110 @@ const bitShowcaseItems: BitShowcaseItem[] = [
     thumbImage: '/images/blog/melhor-furadeira/20-Pontas-Para-Parafusar-Com-Estojo-DEWALT-DWMTCIR20.webp',
   },
   {
-    id: 'nove54-bp384',
-    productId: 'NOVE54 Jogo de Bits/Ponteiras de Precisão 31 Peças ｜ BP 384',
-    shortName: 'Nove54 BP 384 (31 Peças Precisão)',
-    category: 'Eletrônicos e Mecânica Fina',
-    score: '9.1',
-    thumbImage: '/images/blog/melhor-furadeira/Jogo-de-BitsPonteiras-de-Precisao-31-Pecas-｜-BP-384.webp',
-  },
-  {
-    id: 'dewalt-dw2163',
-    productId: 'DEWALT Jogo 37 Peças para Parafusar com Estojo ｜ DW2163',
-    shortName: 'DeWalt DW2163 (37 Peças Tough Case)',
-    category: 'Marcenaria e Obra',
-    score: '9.5',
-    thumbImage: '/images/blog/melhor-furadeira/Jogo-37-Pecas-para-Parafusar-com-Estojo-｜-DW2163.webp',
-  },
-  {
-    id: 'bosch-mini-xline-25',
-    productId: 'BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400',
-    shortName: 'Bosch Mini X-Line (25 Peças)',
-    category: 'Móveis e Oficina Compacta',
-    score: '9.3',
-    thumbImage: '/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp',
-  },
-  {
     id: 'bosch-impact-control-8',
     productId: 'BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323',
-    shortName: 'Bosch Impact Control (8 Peças S2)',
+    shortName: 'Bosch Impact Control (8 Peças)',
     category: 'Chave de Impacto Pesada',
     score: '9.8',
     thumbImage: '/images/blog/melhor-furadeira/Jogo-de-Pontas-para-Parafusar-Impact-Control-25-mm-8-Pecas-｜-2-608-522-323.webp',
   },
   {
-    id: 'gamma-g19530ac',
-    productId: 'GAMMA Jogo de Ponteiras e Soquetes com 45 Peças ｜ G19530AC',
-    shortName: 'Gamma G19530AC (45 Peças + Soquetes)',
-    category: 'Automotivo e Casa',
-    score: '9.0',
-    thumbImage: '/images/blog/melhor-furadeira/Jogo-de-Ponteiras-e-Soquetes-com-45-Pecas-｜-G19530AC.webp',
+    id: 'dewalt-dw2163',
+    productId: 'DEWALT Jogo 37 Peças para Parafusar com Estojo ｜ DW2163',
+    shortName: 'DeWalt DW2163 (37 Peças Modular)',
+    category: 'Marcenaria e Manutenção',
+    score: '9.5',
+    thumbImage: '/images/blog/melhor-furadeira/Jogo-37-Pecas-para-Parafusar-com-Estojo-｜-DW2163.webp',
+  },
+  {
+    id: 'vonder-impacto-s2-9',
+    productId: 'Jogo de Bits/Ponteiras de Impacto S2 com 9 Peças ｜ 35.38.009.000 VONDER',
+    shortName: 'Vonder Impacto S2 (9 Peças)',
+    category: 'Aço S2 / Alto Torque',
+    score: '9.4',
+    thumbImage: '/images/blog/melhor-parafusadeira/Jogo 9 Peças Bits Ponteiras De Impacto Sextavado Encaixe Furadeira Parafusadeira.webp',
+  },
+  {
+    id: 'makita-b-28606-37',
+    productId: 'MAKITA Kit de Bits - Estojo com 37 Peças ｜ B-28606',
+    shortName: 'Makita B-28606 (37 Peças)',
+    category: 'Bricolagem e Marcenaria',
+    score: '9.3',
+    thumbImage: '/images/blog/melhor-parafusadeira/Jogo De Bits Com 37 Peças - B-28606.webp',
+  },
+  {
+    id: 'mtx-113879-61',
+    productId: 'Jogo de Bits de 25mm com 61 Peças MTX-113879',
+    shortName: 'MTX-113879 (61 Peças Cr-V)',
+    category: 'Variedade Máxima',
+    score: '9.1',
+    thumbImage: '/images/blog/melhor-parafusadeira/Jogo De Bits Completo De 25mm Com 61 Peças Mtx.webp',
   },
 ];
 
 const comparativeBitRows = [
   {
-    kit: 'EDA 8ZP',
-    pieces: '31',
-    steel: 'Cromo-Vanádio (Cr-V)',
+    kit: 'Bosch Mini X-Line 25',
+    pieces: '25',
+    steel: 'Aço Bosch',
     impactReady: 'Não',
-    extras: 'Estojo plástico + adaptador magnético',
+    extras: '16 bits 25 mm + 8 longos 50 mm + suporte magnético',
   },
   {
     kit: 'Bosch 2 607 017 399',
     pieces: '46',
     steel: 'Aço tratado termicamente',
     impactReady: 'Não',
-    extras: 'Chave catraca manual + soquetes',
+    extras: '32 pontas + 12 soquetes + chave manual com catraca',
+  },
+  {
+    kit: 'EDA 8ZP',
+    pieces: '31',
+    steel: 'Cromo-Vanádio (Cr-V)',
+    impactReady: 'Não',
+    extras: 'Estojo plástico compacto + engate rápido',
   },
   {
     kit: 'DeWalt DWMTCIR20',
     pieces: '20',
-    steel: 'Liga de impacto endurecida',
+    steel: 'Liga Impact Ready',
     impactReady: 'Sim',
-    extras: 'Estojo magnético + guia Pivot Holder',
-  },
-  {
-    kit: 'Nove54 BP 384',
-    pieces: '31',
-    steel: 'Cromo-Vanádio (Cr-V)',
-    impactReady: 'Não (precisão)',
-    extras: 'Cabo anatômico com apoio giratório',
-  },
-  {
-    kit: 'DeWalt DW2163',
-    pieces: '37',
-    steel: 'Aço tratado + guia magnética',
-    impactReady: 'Médio torque',
-    extras: 'Estojo modular Tough Case + soquetes',
-  },
-  {
-    kit: 'Bosch Mini X-Line 25',
-    pieces: '25',
-    steel: 'Aço de precisão Bosch',
-    impactReady: 'Não',
-    extras: 'Pontas de 25 mm e 50 mm + suporte magnético',
+    extras: 'Estojo magnético + extensão Pivot Holder + 2 brocas + 3 soquetes',
   },
   {
     kit: 'Bosch Impact Control 8',
     pieces: '8',
-    steel: 'Aço S2 modificado',
-    impactReady: 'Sim (zona de torção)',
-    extras: 'Alta resistência a picos de chave de impacto',
+    steel: 'Alta resistência',
+    impactReady: 'Sim',
+    extras: '3 unidades PH2 + alta durabilidade sob alto torque',
   },
   {
-    kit: 'Gamma G19530AC',
-    pieces: '45',
-    steel: 'Aço 50BV30 e Cr-V',
+    kit: 'DeWalt DW2163',
+    pieces: '37',
+    steel: 'Aço tratado termicamente',
     impactReady: 'Não',
-    extras: '14 soquetes sextavados + extensão',
-  },
-];
-
-const bitTypesRows = [
-  {
-    code: 'PH1 / PH2 / PH3',
-    type: 'Phillips',
-    use: 'Parafusos comuns de madeira, drywall e móveis (PH2 é o padrão mais usado)',
+    extras: 'Bits duplos + soquetes magnéticos + extensão + guia magnética',
   },
   {
-    code: 'PZ1 / PZ2 / PZ3',
-    type: 'Pozidriv',
-    use: 'Parafusos com ranhuras diagonais extras, comuns em ferragens europeias e móveis planejados',
+    kit: 'Vonder 35.38.009.000',
+    pieces: '9',
+    steel: 'Aço S2 fosfatizado',
+    impactReady: 'Sim',
+    extras: 'Phillips + Torx + soquete magnético 1/4" + suporte',
   },
   {
-    code: 'SL4 / SL6',
-    type: 'Fenda Reta',
-    use: 'Terminais elétricos, tomadas, dobradiças antigas e ferragens simples',
+    kit: 'Makita B-28606',
+    pieces: '37',
+    steel: 'Aço',
+    impactReady: 'Não',
+    extras: '36 ponteiras (11 Torx e 7 Torx c/ furo) + fixador magnético 60 mm',
   },
   {
-    code: 'T15 / T20 / T25',
-    type: 'Torx (Estrela)',
-    use: 'Marcenaria estrutural, decks, eletrodomésticos e peças automotivas sem deslizar da fenda',
-  },
-  {
-    code: 'H3 / H4 / H5 / H6',
-    type: 'Hexagonal (Allen)',
-    use: 'Móveis modulados, camas, bicicletas e máquinas industriais',
+    kit: 'MTX-113879',
+    pieces: '61',
+    steel: 'Cromo-Vanádio (Cr-V)',
+    impactReady: 'Não',
+    extras: '60 pontas 25 mm (inclui guia e Spanner) + adaptador magnético',
   },
 ];
 
@@ -171,39 +158,41 @@ const faqItems = [
   {
     question: 'Qual o bit mais resistente para parafusadeira?',
     paragraphs: [
-      'Os bits fabricados em aço S2 modificado com tratamento térmico e zona de torção são os mais resistentes para parafusadeiras e chaves de impacto.',
-      'Enquanto ligas comuns quebram ou arredondam no primeiro pico de força, a zona de torção absorve o tranco seco sem fraturar a ponta.',
-      'Para uso geral sem impacto pesado, o aço Cromo-Vanádio bem temperado já entrega ótima vida útil por um valor mais baixo.',
+      'Os bits mais resistentes são os fabricados em aço S2, especialmente os desenvolvidos para linhas de impacto.',
+      'Esse material recebe tratamento térmico para suportar alto torque sem torcer ou quebrar durante o aperto.',
+      'Na prática, duram muito mais do que pontas comuns de aço cromo-vanádio.',
     ],
   },
   {
     question: 'Qual a melhor potência para parafusadeira ao usar bits?',
     paragraphs: [
-      'Para montagens de móveis, MDF e pequenos reparos, máquinas de 12V trabalham com giro mais previsível e preservam tanto o bit quanto o parafuso.',
-      'Em madeira maciça, caibros e chapas metálicas, parafusadeiras de 18V ou 20V entregam o torque necessário sem travar o eixo.',
-      'Mais importante do que a voltagem é ajustar o anel de embreagem para parar o giro no momento exato antes de espanar a fenda.',
+      'Para uso doméstico e montagem de móveis, parafusadeiras de 12V com bom controle de torque já atendem perfeitamente.',
+      'Em trabalhos pesados ou profissionais, modelos de 18V ou 20V entregam muito mais força.',
+      'Nesse caso, use sempre bits de impacto para aguentar o tranco.',
     ],
   },
   {
     question: 'Quais tipos e tamanhos de bits são essenciais em um jogo?',
     paragraphs: [
-      'Um kit versátil precisa cobrir ao menos pontas Phillips (PH1 e PH2), fenda reta (SL4 e SL6), Torx (T20 e T25) e chaves Allen mais usadas em móveis.',
-      'Misture bits curtos de 25 mm com suporte magnético e ponteiras longas de 50 mm para alcançar parafusos recuados dentro de dobradiças.',
+      'Um bom kit precisa ter pontas Phillips (especialmente PH2), fenda, Torx e Allen nas medidas mais comuns.',
+      'Ter unidades extras da PH2 faz muita diferença na rotina.',
+      'Também vale contar com bits curtos de 25 mm, longos de 50 mm e um extensor magnético.',
     ],
   },
   {
     question: 'Como evitar que o parafuso espane em furadeiras e parafusadeiras fortes?',
     paragraphs: [
-      'Mantenha o eixo da máquina perfeitamente alinhado a 90 graus com a cabeça do parafuso antes de pressionar o gatilho.',
-      'Comece em rotação baixa na marcha 1, faça pré-furo em madeiras duras e confira se está usando PH2 ou PZ2 conforme a cabeça do parafuso.',
-      'Descarte imediatamente qualquer bit com aresta arredondada, pois uma ponta gasta destrói dezenas de parafusos em sequência.',
+      'Escolha sempre a medida exata da ponteira para que não haja folga no encaixe do parafuso.',
+      'Mantenha a ferramenta bem alinhada, pressione com firmeza e comece em velocidade baixa.',
+      'Além disso, ajuste corretamente a embreagem de torque para evitar força excessiva.',
     ],
   },
   {
     question: 'Como conservar os bits em bom estado por mais tempo?',
     paragraphs: [
-      'Após terminar o serviço, passe um pano seco nos bits para tirar umidade, pó metálico e serragem antes de devolver ao estojo.',
-      'Guarde todas as ponteiras nas cavidades originais longe de umidade para evitar ferrugem nas estrias de encaixe.',
+      'Limpe as ponteiras com um pano seco após o uso para remover poeira, serragem e umidade.',
+      'Guarde todas as peças organizadas no estojo, evitando contato com água e ferrugem.',
+      'Por fim, nunca force um bit desgastado ou de medida errada no parafuso.',
     ],
   },
 ];
@@ -311,8 +300,6 @@ interface BitReviewBlockProps {
   paragraphs: string[];
   pros: string[];
   cons: string[];
-  idealFor: string;
-  avoidIf: string;
   productId: keyof typeof products;
 }
 
@@ -324,8 +311,6 @@ const BitReviewBlock: React.FC<BitReviewBlockProps> = ({
   paragraphs,
   pros,
   cons,
-  idealFor,
-  avoidIf,
   productId,
 }) => (
   <div id={id} className="mb-16 scroll-mt-24">
@@ -378,17 +363,6 @@ const BitReviewBlock: React.FC<BitReviewBlockProps> = ({
       </div>
     </div>
 
-    <div className="grid md:grid-cols-2 gap-4 mb-6">
-      <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
-        <h4 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h4>
-        <p className="text-gray-800 text-sm leading-relaxed">{idealFor}</p>
-      </div>
-      <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
-        <h4 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h4>
-        <p className="text-gray-700 text-sm leading-relaxed">{avoidIf}</p>
-      </div>
-    </div>
-
     <AffiliateCard id={productId} />
   </div>
 );
@@ -416,10 +390,10 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
               Guia Prático de Acessórios
             </span>
             <h1 className="text-3xl md:text-5xl font-extrabold mb-6 leading-tight tracking-tight text-white">
-              Os 8 Melhores Bits para Parafusadeira de 2026: Aço S2, Cr-V e Impacto
+              Melhor Bits para Parafusadeira: Top 9 Jogos (2027)
             </h1>
             <p className="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
-              Comparamos oito kits de Bosch, DeWalt, Nove54, Gamma e EDA por resistência ao torque, imantação e compatibilidade com impacto.
+              Comparamos nove jogos de Bosch, EDA, DeWalt, Vonder, Makita e MTX por tipo de aço, encaixe e resistência ao impacto.
             </p>
             <div className="inline-flex items-center justify-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full">
               <a
@@ -444,31 +418,30 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
           {/* Introdução direta */}
           <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
             <p className="leading-relaxed">
-              Ter uma parafusadeira forte na bancada não resolve nada se a ponteira patina na primeira pressão e mastiga a cabeça do parafuso no meio da montagem.
+              Escolher os melhores bits para parafusadeira é o segredo para trabalhar rápido e sem espanar parafusos.
             </p>
             <p className="leading-relaxed">
-              A folga entre a ponta e a fenda acontece quase sempre por liga metálica mole ou por confundir padrão Phillips PH2 com Pozidriv PZ2.
-            </p>
-            <p className="leading-relaxed">
-              Selecionamos os melhores bits para parafusadeira entre conjuntos econômicos de aço cromo-vanádio e kits em aço S2 preparados para{' '}
-              <a href="/melhor-parafusadeira-de-impacto/" className="text-[#854d0e] font-semibold hover:underline">
-                parafusadeira de impacto
+              Quem usa parafusadeira no dia a dia sabe que uma ponteira ruim estraga o serviço, desperdiça material e ainda pode danificar o{' '}
+              <a href="/qual-melhor-mandril-para-furadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                mandril
               </a>
               .
             </p>
             <p className="leading-relaxed">
-              Para acertar cada medida na sua maleta, confira também nosso guia rápido sobre{' '}
-              <a href="/como-saber-qual-bit-usar-para-cada-parafuso/" className="text-[#854d0e] font-semibold hover:underline">
-                qual bit usar para cada parafuso
-              </a>
-              .
+              Na prática, não basta comprar o estojo com mais peças, mas sim avaliar o tipo de aço, o encaixe e a resistência ao impacto.
+            </p>
+            <p className="leading-relaxed">
+              Neste guia completo, reuni os melhores jogos de bits, passando por opções de entrada até kits profissionais de alta durabilidade.
+            </p>
+            <p className="leading-relaxed">
+              Assim, você garante precisão, firmeza e ótimo custo-benefício em qualquer montagem, instalação ou manutenção na sua bancada.
             </p>
           </div>
 
           {/* Vitrine 3 Colunas Mobile */}
           <div className="mb-14 max-w-[850px] mx-auto bg-white p-3 rounded-2xl sm:p-6 border border-gray-200 shadow-sm">
             <h2 className="text-2xl font-extrabold text-[#1a1a1a] mb-6 text-center">
-              Resumo Rápido: 8 Jogos de Bits Analisados
+              Resumo Rápido: 9 Jogos de Bits Analisados
             </h2>
             <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white">
               <table className="w-full border-collapse">
@@ -542,109 +515,199 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
             </div>
           </div>
 
-          {/* O que são bits + Tabela comparativa */}
-          <section className="mb-14 space-y-10">
-            <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">O Que São Bits para Parafusadeira?</h2>
-              <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
-                <p className="leading-relaxed">
-                  Os bits são pontas intercambiáveis de aço encaixadas no mandril ou no suporte hexagonal de 1/4 de polegada para transferir o torque do motor ao parafuso.
-                </p>
-                <p className="leading-relaxed">
-                  Se quiser entender melhor medidas e encaixes básicos antes de comprar, veja nossa explicação completa sobre{' '}
-                  <a href="/o-que-e-bits-de-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                    o que são bits de parafusadeira
-                  </a>
-                  .
-                </p>
-                <p className="leading-relaxed">
-                  Peças curtas de 25 mm trabalham melhor junto ao extensor magnético, enquanto ponteiras de 50 mm alcançam parafusos dentro de cavidades fundas.
-                </p>
-              </div>
+          {/* O que são bits */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">O Que São Bits para Parafusadeira?</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-8">
+              <p className="leading-relaxed">
+                Os{' '}
+                <a href="/o-que-e-bits-de-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
+                  bits para parafusadeira
+                </a>
+                , também chamados de ponteiras, são os acessórios metálicos encaixados na ponta da ferramenta para apertar ou soltar parafusos.
+              </p>
+              <p className="leading-relaxed">
+                Na prática, eles fazem o papel da ponta de uma chave manual, mas aproveitando o torque e a velocidade do motor elétrico.
+              </p>
+              <p className="leading-relaxed">
+                A grande vantagem está no encaixe sextavado padrão de 1/4&quot;, que permite alternar rapidamente entre pontas Phillips, fenda, Torx ou Allen.
+              </p>
+              <p className="leading-relaxed">
+                Eles podem ser usados direto no mandril, em extensores magnéticos ou até em cabos manuais para reparos rápidos.
+              </p>
+              <p className="leading-relaxed">
+                Fabricados em aços resistentes, evitam que a cabeça do parafuso espane durante o aperto.
+              </p>
+              <p className="leading-relaxed">
+                Por isso, investir em ponteiras de qualidade é tão importante quanto ter uma boa parafusadeira na bancada.
+              </p>
             </div>
 
-            <div>
-              <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Comparativo Técnico dos 8 Kits Avaliados</h2>
-              <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm mb-8">
-                <table className="w-full text-left border-collapse text-sm">
-                  <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
-                    <tr>
-                      <th className="p-3 font-bold">Kit</th>
-                      <th className="p-3 font-bold">Peças</th>
-                      <th className="p-3 font-bold">Liga / Material</th>
-                      <th className="p-3 font-bold">Impacto</th>
-                      <th className="p-3 font-bold">Diferenciais</th>
+            <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead className="bg-[#1a1a1a] text-white text-xs uppercase">
+                  <tr>
+                    <th className="p-3 font-bold">Kit</th>
+                    <th className="p-3 font-bold">Peças</th>
+                    <th className="p-3 font-bold">Liga / Material</th>
+                    <th className="p-3 font-bold">Impacto</th>
+                    <th className="p-3 font-bold">Diferenciais</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-200 text-gray-700">
+                  {comparativeBitRows.map((row) => (
+                    <tr key={row.kit} className="hover:bg-gray-50">
+                      <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.kit}</td>
+                      <td className="p-3 whitespace-nowrap">{row.pieces}</td>
+                      <td className="p-3">{row.steel}</td>
+                      <td className="p-3 font-semibold text-[#854d0e] whitespace-nowrap">{row.impactReady}</td>
+                      <td className="p-3">{row.extras}</td>
                     </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-200 text-gray-700">
-                    {comparativeBitRows.map((row) => (
-                      <tr key={row.kit} className="hover:bg-gray-50">
-                        <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.kit}</td>
-                        <td className="p-3 whitespace-nowrap">{row.pieces}</td>
-                        <td className="p-3">{row.steel}</td>
-                        <td className="p-3 font-semibold text-[#854d0e] whitespace-nowrap">{row.impactReady}</td>
-                        <td className="p-3">{row.extras}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* Quais os tipos de bits */}
+          <section className="mb-14">
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Quais os tipos de bits para parafusadeira?</h2>
+            <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-8">
+              <p className="leading-relaxed">
+                Conhecer os diferentes tipos de bits para parafusadeira evita que você force o encaixe errado e acabe destruindo a cabeça do parafuso.
+              </p>
+              <p className="leading-relaxed">
+                No mercado, as ponteiras variam não apenas no formato da ponta, mas também no comprimento, na magnetização e na resistência do aço.
+              </p>
+              <p className="leading-relaxed">
+                Cada modelo resolve uma necessidade específica, desde alcançar cantos apertados até suportar o torque de montagens pesadas.
+              </p>
+              <p className="leading-relaxed">
+                A seguir, detalho os principais tipos que fazem diferença real na prática.
+              </p>
+            </div>
+
+            <div className="space-y-8">
+              <div>
+                <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Bit longo para parafusadeira</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    O bit longo, geralmente encontrado em comprimentos de 50 mm, 75 mm ou até 150 mm, é indispensável para alcançar parafusos em locais profundos ou estreitos.
+                  </p>
+                  <p className="leading-relaxed">
+                    Diferente das ponteiras curtas de 25 mm, ele dispensa o uso de extensor em muitas situações, oferecendo mais firmeza e menos folga no giro.
+                  </p>
+                  <p className="leading-relaxed">
+                    Na prática, é ideal para montagem de móveis, instalações elétricas e manutenções onde o mandril não consegue entrar.
+                  </p>
+                </div>
               </div>
 
-              <h3 className="text-2xl font-bold text-[#1a1a1a] mb-4">Os Tipos de Bits para Parafusadeira: Qual a Diferença?</h3>
-              <p className="text-gray-700 leading-relaxed text-base sm:text-lg mb-5">
-                Cada cabeça de parafuso pede uma geometria própria para que as paredes do encaixe não cedam sob pressão do torque.
-              </p>
-              <div className="overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">
-                <table className="w-full text-left border-collapse text-sm">
-                  <thead className="bg-gray-100 text-gray-800 text-xs uppercase border-b border-gray-200">
-                    <tr>
-                      <th className="p-3 font-bold">Padrão</th>
-                      <th className="p-3 font-bold">Código Comum</th>
-                      <th className="p-3 font-bold">Aplicação Típica</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-200 text-gray-700">
-                    {bitTypesRows.map((row) => (
-                      <tr key={row.type} className="hover:bg-gray-50">
-                        <td className="p-3 font-bold text-[#1a1a1a] whitespace-nowrap">{row.type}</td>
-                        <td className="p-3 font-semibold text-[#854d0e] whitespace-nowrap">{row.code}</td>
-                        <td className="p-3">{row.use}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+              <div>
+                <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Bit magnético</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    O bit magnético facilita muito a rotina na bancada porque segura o parafuso na ponta da ferramenta antes mesmo de encostar na madeira ou na parede.
+                  </p>
+                  <p className="leading-relaxed">
+                    Isso permite trabalhar com apenas uma mão livre, trazendo agilidade e segurança em instalações no alto ou em cantos apertados.
+                  </p>
+                  <p className="leading-relaxed">
+                    Além de evitar que parafusos caiam e se percam durante o serviço, o magnetismo ajuda a manter o alinhamento perfeito no início do aperto.
+                  </p>
+                  <p className="leading-relaxed">
+                    Mesmo usando ponteiras comuns, você consegue esse benefício com um bom extensor imantado.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Bit Allen</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    O bit Allen, também conhecido como ponta hexagonal, é essencial para apertar parafusos com encaixe sextavado interno.
+                  </p>
+                  <p className="leading-relaxed">
+                    Na prática, ele substitui a tradicional chave L, trazendo muito mais agilidade e precisão na montagem de móveis planejados, bicicletas e estruturas metálicas.
+                  </p>
+                  <p className="leading-relaxed">
+                    Disponível em medidas métricas e em polegadas, garante encaixe firme quando escolhido no tamanho exato, evitando folgas e desgaste prematuro.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Bit Phillips, fenda e torx</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    Esses são os três perfis de pontas mais utilizados em qualquer rotina de montagem ou manutenção.
+                  </p>
+                  <p className="leading-relaxed">
+                    O{' '}
+                    <a href="/como-saber-qual-bit-usar-para-cada-parafuso/" className="text-[#854d0e] font-semibold hover:underline">
+                      bit Phillips
+                    </a>{' '}
+                    tem formato em cruz e é o mais comum no dia a dia, especialmente na medida PH2 para madeira, drywall e reparos gerais.
+                  </p>
+                  <p className="leading-relaxed">
+                    Já o bit de fenda possui ponta reta simples, sendo muito presente em tomadas, interruptores e ferragens tradicionais, exigindo atenção extra para não escapar durante o giro.
+                  </p>
+                  <p className="leading-relaxed">
+                    Por fim, o bit Torx traz um formato estrelado de seis pontas que distribui melhor o torque e evita que a ponteira espane o parafuso.
+                  </p>
+                  <p className="leading-relaxed">
+                    Na prática, o Torx é imbatível em marcenaria pesada, estruturas metálicas e manutenções automotivas.
+                  </p>
+                </div>
+              </div>
+
+              <div>
+                <h3 className="text-2xl font-bold text-[#1a1a1a] mb-3">Extensor de bits para parafusadeira</h3>
+                <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
+                  <p className="leading-relaxed">
+                    O extensor de bits é o acessório que aumenta o alcance da parafusadeira em locais estreitos, cantos fechados e furos profundos.
+                  </p>
+                  <p className="leading-relaxed">
+                    Na prática, ele funciona como um prolongador entre o mandril e as ponteiras curtas de 25 mm, agilizando muito a troca rápida de bits.
+                  </p>
+                  <p className="leading-relaxed">
+                    A maioria dos modelos conta com ponta magnética ou trava mecânica, mantendo o conjunto firme durante o giro.
+                  </p>
+                  <p className="leading-relaxed">
+                    Existem ainda versões flexíveis, perfeitas para contornar obstáculos em montagens difíceis.
+                  </p>
+                </div>
               </div>
             </div>
           </section>
 
-          {/* Análises individuais dos 8 kits */}
+          {/* Análises individuais dos 9 kits */}
           <section className="mb-14">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Análise dos 8 Jogos de Bits</h2>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-8">Análise dos 9 Jogos de Bits</h2>
 
             <BitReviewBlock
-              id="eda-8zp-31"
-              title="1. EDA Bits Cromo-Vanádio 31 Peças (8ZP)"
-              image="/images/blog/melhor-furadeira/EDA-Bits-Para-Furadeira-Cromo-Vanadio-Com-31-Pecas-Eda.webp"
-              imageAlt="Jogo de Bits Cromo Vanádio EDA 8ZP com 31 Peças"
-              productId="Bits Cromo Vanádio 31 Peças ｜ 8ZP"
+              id="bosch-mini-xline-25"
+              title="1. Bosch Kit Mini X-Line 25 Peças (2 607 017 400)"
+              image="/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp"
+              imageAlt="Bosch Kit Mini X-Line 25 Peças"
+              productId="BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400"
               paragraphs={[
-                'O conjunto EDA 8ZP de 31 peças entrega aço cromo-vanádio com preço baixo para resolver montagens domésticas variadas.',
-                'Ele reúne pontas Phillips, fenda, Pozidriv, Torx e hexagonais dentro de um estojo compacto fácil de guardar na gaveta.',
-                'Para parafusadeiras de 12V e apertos leves no lar, o aço aguenta bem sem oxidar com facilidade.',
-                'Evite apenas colocá-lo em chaves de impacto de alto torque, onde ponteiras de aço S2 com zona de torção são mais seguras.',
+                'O Bosch Kit Mini X-Line com 25 peças é uma excelente escolha para quem busca organização e precisão em reparos e montagens.',
+                'O conjunto traz 24 ponteiras em aço e um suporte universal magnético que garante encaixe firme na parafusadeira.',
+                'São 16 bits de 25 mm nos formatos Phillips, Pozidriv, fenda, hexagonal e Torx, além de 8 pontas longas de 50 mm para locais mais profundos.',
+                'Seu design reduz o desgaste dos parafusos em trabalhos com madeira, metal e alvenaria.',
+                'A caixa organizadora com gancho e visor transparente facilita muito o transporte e a visualização das peças no dia a dia.',
               ]}
               pros={[
-                'Boa variedade cobrindo cinco padrões de encaixe',
-                'Aço cromo-vanádio com proteção básica contra corrosão',
-                'Estojo pequeno e organizado com adaptador',
-                'Custo bem baixo para uso eventual em casa',
+                'Ótima variedade de perfis (Phillips, Pozidriv, fenda, hexagonal e Torx)',
+                'Inclui 8 pontas longas de 50 mm além das 16 de 25 mm',
+                'Acompanha suporte universal magnético',
+                'Estojo compacto com visor transparente e gancho',
               ]}
               cons={[
-                'Não foi projetado para chaves de impacto profissionais',
-                'Porta-bits pode criar folga após uso contínuo',
+                'Não é voltado para uso em parafusadeiras de impacto de alto torque',
+                'Não acompanha soquetes sextavados',
               ]}
-              idealFor="Reparos esporádicos em apartamento, montagem de móveis e quem quer gastar pouco sem comprar bits avulsos."
-              avoidIf="Você trabalha o dia inteiro com chave de impacto pesada ou parafusos estruturais longos."
             />
 
             <BitReviewBlock
@@ -654,181 +717,190 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
               imageAlt="Bosch Kit de Pontas e Soquetes com 46 Peças"
               productId="BOSCH Kit de Pontas e Soquetes para Parafusar com 46 Peças ｜ 2 607 017 399"
               paragraphs={[
-                'O kit Bosch de 46 peças funciona como um conjunto completo para casa e oficina porque junta bits variados, soquetes sextavados e uma chave manual com catraca.',
-                'Todas as pontas passam por tratamento térmico para manter as arestas firmes na cabeça do parafuso por mais tempo.',
-                'A chave catraca manual ainda salva o aperto final em cantos onde a parafusadeira elétrica não cabe ou exige tato delicado.',
-                'O único ponto a considerar é que a maleta ocupa um pouco mais de espaço do que estojos enxutos só de bits.',
+                'O Kit Bosch Extra Hard de 46 peças é uma solução super versátil para quem precisa de bits e soquetes no mesmo estojo.',
+                'Fabricadas em aço com tratamento térmico, as ponteiras entregam ótima resistência e durabilidade em diferentes serviços de fixação.',
+                'O conjunto conta com 32 pontas de 25 mm nos perfis Phillips, Pozidriv, fenda, hexagonal e Torx, além de 12 soquetes de 3/16" a 13 mm.',
+                'Com encaixe de 1/4" e 756 g, ainda traz suporte universal magnético e uma prática chave manual com catraca e porta-bits no cabo.',
               ]}
               pros={[
-                'Inclui soquetes sextavados além das pontas tradicionais',
-                'Chave manual com catraca útil em apertos delicados',
-                'Aço com tratamento térmico durável e suporte magnético',
-                'Acabamento preciso típico dos acessórios Bosch',
+                'Conjunto bem completo com 32 pontas e 12 soquetes sextavados',
+                'Acompanha chave manual com função catraca e porta-bits no cabo',
+                'Aço com tratamento térmico que aumenta a vida útil das ponteiras',
+                'Inclui suporte universal magnético com encaixe padrão de 1/4"',
               ]}
               cons={[
-                'Maleta mais larga que estojos minimalistas de bolso',
-                'Pode sobrar peças se você só usa PH2 em casa',
+                'Não inclui pontas longas de 50 mm para locais mais profundos',
+                'Não é indicado para parafusadeiras de impacto de alto torque',
               ]}
-              idealFor="Quem quer um conjunto versátil único para parafusadeira e também para apertos manuais com catraca e soquete."
-              avoidIf="Seu foco está apenas em bits curtos para chave de impacto ou em um estojo de bolso."
+            />
+
+            <BitReviewBlock
+              id="eda-8zp-31"
+              title="3. EDA Bits Cromo-Vanádio 31 Peças (8ZP)"
+              image="/images/blog/melhor-furadeira/EDA-Bits-Para-Furadeira-Cromo-Vanadio-Com-31-Pecas-Eda.webp"
+              imageAlt="Jogo de Bits Cromo Vanádio EDA 8ZP com 31 Peças"
+              productId="Bits Cromo Vanádio 31 Peças ｜ 8ZP"
+              paragraphs={[
+                'O Jogo de Bits EDA 8ZP com 31 peças é uma opção prática e acessível para montagem de móveis e manutenções gerais.',
+                'Fabricadas em aço cromo-vanádio, as ponteiras oferecem boa resistência para reparos domésticos e tarefas rotineiras.',
+                'O kit reúne pontas de fenda, Phillips, Pozidriv, hexagonais e Torx, além de um engate rápido que agiliza a troca na parafusadeira.',
+                'Leve, com cerca de 260 g e 21,4 cm, vem em um estojo plástico compacto que facilita a organização e o transporte.',
+              ]}
+              pros={[
+                'Boa variedade de perfis (fenda, Phillips, Pozidriv, hexagonal e Torx)',
+                'Fabricado em aço cromo-vanádio com bom custo-benefício',
+                'Acompanha engate rápido para agilizar a troca de pontas',
+                'Estojo plástico leve e prático para transporte',
+              ]}
+              cons={[
+                'Aço cromo-vanádio é menos resistente que o aço S2 em uso pesado',
+                'Não inclui pontas longas de 50 mm nem soquetes',
+              ]}
             />
 
             <BitReviewBlock
               id="dewalt-dwmtcir20"
-              title="3. DeWalt Impact Ready 20 Pontas (DWMTCIR20)"
+              title="4. DeWalt Impact Ready 20 Pontas (DWMTCIR20)"
               image="/images/blog/melhor-furadeira/20-Pontas-Para-Parafusar-Com-Estojo-DEWALT-DWMTCIR20.webp"
               imageAlt="Jogo de 20 Pontas DeWalt DWMTCIR20 Impact Ready"
               productId="Jogo de 20 Pontas Para Parafusar Com Estojo DEWALT-DWMTCIR20"
               paragraphs={[
-                'O kit DeWalt DWMTCIR20 foi desenhado para aguentar o tranco seco de parafusadeiras e chaves de impacto sem quebrar a ponta no meio do aperto.',
-                'Seu conjunto de 20 peças traz pontas Phillips, quadradas, fenda e soquetes principais acompanhados da extensão Pivot Holder.',
-                'Um detalhe prático excelente é a base magnética da própria caixa, que gruda em bancadas metálicas, escadas ou quadros de aço durante o serviço.',
-                'Embora cobre mais que conjuntos simples de supermercado, compensa na vida útil quando a máquina tem torque alto.',
+                'O Jogo de Pontas DeWalt DWMTCIR20, da linha Impact Ready, é fabricado em aço para suportar parafusadeiras e ferramentas de impacto.',
+                'Com 20 peças, reúne bits Phillips, quadrados e de fenda em tamanhos de 25,4 mm e 50,8 mm.',
+                'O kit ainda traz duas brocas (3,2 mm e 4,7 mm), três soquetes sextavados (1/4", 5/16" e 3/8") e extensão Pivot Holder.',
+                'Pesando 600 g, vem em um prático estojo magnético que fixa em superfícies de aço para facilitar o trabalho na bancada.',
               ]}
               pros={[
-                'Linha Impact Ready preparada para alto torque e golpes',
-                'Estojo magnético que fixa em superfícies de metal',
-                'Acompanha guia retrátil Pivot Holder para alinhar o parafuso',
-                'Alta resistência contra torção e quebra da ponta',
+                'Linha Impact Ready preparada para ferramentas de impacto',
+                'Acompanha extensão Pivot Holder, brocas e três soquetes sextavados',
+                'Estojo magnético que pode ser fixado em superfícies metálicas',
+                'Inclui pontas curtas (25,4 mm) e longas (50,8 mm)',
               ]}
               cons={[
-                'Sortimento enxuto sem foco em pontas especiais de eletrônica',
-                'Preço superior a kits convencionais de Cr-V',
+                'Não inclui pontas nos formatos Torx nem Allen (hexagonal)',
+                'Menor quantidade total de peças em comparação a kits universais',
               ]}
-              idealFor="Instaladores, montadores e profissionais com máquinas de impacto 18V ou 20V."
-              avoidIf="Você só precisa de chaves minúsculas para notebooks ou quer um kit grande com catraca manual."
             />
 
             <BunnerDoMeio />
 
             <BitReviewBlock
-              id="nove54-bp384"
-              title="4. Nove54 Jogo de Bits de Precisão 31 Peças (BP 384)"
-              image="/images/blog/melhor-furadeira/Jogo-de-BitsPonteiras-de-Precisao-31-Pecas-｜-BP-384.webp"
-              imageAlt="Nove54 Jogo de Bits de Precisão 31 Peças BP 384"
-              productId="NOVE54 Jogo de Bits/Ponteiras de Precisão 31 Peças ｜ BP 384"
+              id="bosch-impact-control-8"
+              title="5. Bosch Impact Control 25 mm 8 Peças (2 608 522 323)"
+              image="/images/blog/melhor-furadeira/Jogo-de-Pontas-para-Parafusar-Impact-Control-25-mm-8-Pecas-｜-2-608-522-323.webp"
+              imageAlt="Bosch Jogo de Pontas Impact Control 8 Peças"
+              productId="BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323"
               paragraphs={[
-                'O conjunto Nove54 BP 384 muda totalmente o foco para eletrônicos, notebooks, óculos, brinquedos e placas onde uma parafusadeira comum espanaria tudo.',
-                'Ele reúne 30 micro pontas em aço cromo-vanádio ao lado de um cabo anatômico com topo giratório que facilita girar apenas com os dedos.',
-                'O estojo mantém todas as hastes finas presas na vertical para identificar cada medida rapidamente sobre a bancada.',
-                'Lembre apenas que essas ponteiras de precisão não servem para parafusadeiras de obra nem para torque pesado.',
+                'O Jogo de Pontas Bosch Impact Control (2 608 522 323) foi desenvolvido para suportar ferramentas de impacto e alto torque com máxima durabilidade.',
+                'Com 8 bits de 25 mm, entrega alta resistência tanto em rotinas profissionais exigentes quanto em reparos domésticos.',
+                'O conjunto reúne os perfis mais usados na bancada, trazendo uma ponta Phillips PH1, três PH2, uma PH3, duas Pozidriv PZ2 e uma PZ3.',
+                'É a opção certeira para apertar e soltar parafusos sob esforço pesado sem desgastar ou espanar as ponteiras.',
               ]}
               pros={[
-                'Cabo ergonômico com apoio giratório na palma da mão',
-                'Grande variedade de micro pontas Torx, Phillips, fenda e triângulo',
-                'Aço cromo-vanádio com bom acabamento contra oxidação',
-                'Estojo compacto ideal para gaveta ou mochila',
+                'Projetado especialmente para ferramentas de impacto e alto torque',
+                'Traz três unidades da ponta PH2, a mais utilizada no dia a dia',
+                'Alta durabilidade para aplicações profissionais e domésticas exigentes',
+                'Padrão compacto de 25 mm fácil de guardar ou repor em estojos',
               ]}
               cons={[
-                'Incompatível com chaves de impacto e máquinas de alto torque',
-                'Hastes finas entortam se forem forçadas em parafusos travados',
+                'Não inclui pontas de fenda, Torx ou Allen (hexagonal)',
+                'Não acompanha suporte magnético nem pontas longas de 50 mm',
               ]}
-              idealFor="Manutenção de notebooks, consoles, eletrônicos, óculos e pequenos reparos manuais de bancada."
-              avoidIf="Você procura bits de 1/4 para montar móveis ou perfurar e fixar madeiras."
             />
 
             <BitReviewBlock
               id="dewalt-dw2163"
-              title="5. DeWalt Jogo 37 Peças com Estojo Modular (DW2163)"
+              title="6. DeWalt Jogo 37 Peças com Estojo Modular (DW2163)"
               image="/images/blog/melhor-furadeira/Jogo-37-Pecas-para-Parafusar-com-Estojo-｜-DW2163.webp"
-              imageAlt="DeWalt Jogo 37 Peças DW2163 com Estojo Tough Case"
+              imageAlt="DeWalt Jogo 37 Peças DW2163 com Estojo Modular"
               productId="DEWALT Jogo 37 Peças para Parafusar com Estojo ｜ DW2163"
               paragraphs={[
-                'O conjunto DeWalt DW2163 combina 37 peças bem distribuídas com o sistema de estojo modular Tough Case que encaixa em outras maletas da marca.',
-                'Além de bits curtos e médios nos padrões mais comuns, entrega guia magnética retrátil que mantém parafusos longos alinhados sem precisar segurar com os dedos.',
-                'As pontas recebem tratamento térmico firme para marcenaria, instalações elétricas e montagens pesadas.',
-                'Só vale checar o espaço na sua caixa de ferramentas porque o estojo reforçado é mais robusto que estojos finos.',
+                'O Jogo de Pontas DeWalt DW2163 de 37 peças oferece ótima versatilidade para serviços de montagem, fixação, instalação e manutenção.',
+                'Com encaixe hexagonal padrão de 1/4", funciona em furadeiras e parafusadeiras elétricas ou a bateria.',
+                'Feito em aço com tratamento térmico, reúne pontas Phillips, fenda e quadradas, além de bits duplos, soquetes magnéticos, extensão e guia magnética.',
+                'Pesando 500 g, traz estojo rígido modular com divisórias internas (19 × 11 × 4 cm) e conta com 1 ano de garantia de fábrica.',
               ]}
               pros={[
-                'Estojo Tough Case empilhável e muito resistente a quedas',
-                'Guia magnética retrátil que estabiliza parafusos longos',
-                'Boa combinação de bits curtos, médios e soquetes',
-                'Aço durável para uso frequente em obra e marcenaria',
+                'Aço com tratamento térmico que garante alta resistência e durabilidade',
+                'Kit completo com bits duplos, soquetes magnéticos, extensão e guia magnética',
+                'Estojo rígido com divisórias internas que protege e facilita o transporte',
+                'Garantia de fábrica de 1 ano e encaixe universal de 1/4"',
               ]}
               cons={[
-                'Ocupa mais volume que estojos compactos de 20 ou 25 peças',
-                'Menor resistência extrema que linhas S2 dedicadas só a impacto',
+                'Não inclui pontas nos formatos Torx nem Allen (hexagonal)',
+                'Não é voltado para parafusadeiras de impacto de alto torque',
               ]}
-              idealFor="Marceneiros, eletricistas e entusiastas organizados que querem um estojo rígido durável para tudo."
-              avoidIf="Você prefere algo minúsculo para levar no bolso em reparos rápidos."
             />
 
             <BitReviewBlock
-              id="bosch-mini-xline-25"
-              title="6. Bosch Kit Mini X-Line 25 Peças (2 607 017 400)"
-              image="/images/blog/melhor-furadeira/Kit-de-Pontas-para-Parafusar-Mini-X-Line-com-25-Pecas-｜-2-607-017-400.webp"
-              imageAlt="Bosch Kit Mini X-Line 25 Peças"
-              productId="BOSCH Kit de Pontas para Parafusar Mini X-Line com 25 Peças ｜ 2 607 017 400"
+              id="vonder-impacto-s2-9"
+              title='7. Jogo de Bits/Ponteiras de Impacto S2 com 9 Peças Encaixe Sextavado 1/4" ｜ 35.38.009.000 VONDER'
+              image="/images/blog/melhor-parafusadeira/Jogo 9 Peças Bits Ponteiras De Impacto Sextavado Encaixe Furadeira Parafusadeira.webp"
+              imageAlt="Jogo de Bits de Impacto S2 Vonder 9 Peças 35.38.009.000"
+              productId="Jogo de Bits/Ponteiras de Impacto S2 com 9 Peças ｜ 35.38.009.000 VONDER"
               paragraphs={[
-                'O Bosch Mini X-Line de 25 peças é um dos kits mais fáceis de carregar junto à parafusadeira de 12V por misturar pontas de 25 mm e 50 mm na mesma caixa estreita.',
-                'Essa mistura resolve tanto apertos próximos ao mandril com o suporte magnético quanto parafusos escondidos em dobradiças e gabinetes.',
-                'O encaixe preciso das ponteiras Bosch reduz bastante aquela sensação de folga que mastiga a fenda em parafusos de móveis novos.',
-                'Ele não traz cabo manual nem foi feito para chaves de impacto brutas, mas domina a faixa de montagem leve e marcenaria fina.',
+                'O Jogo de Bits de Impacto Vonder com 9 peças é fabricado em aço S2 com acabamento fosfatizado para entregar máxima resistência em trabalhos pesados.',
+                'Com encaixe sextavado de 1/4" (6,35 mm) e 25 mm de comprimento, é indicado para parafusadeiras e chaves de impacto de alto torque.',
+                'O kit reúne três ponteiras Phillips (PH1, PH2 e PH3), quatro Torx (T15, T20, T25 e T30), um soquete magnético de 1/4" e suporte para bits e soquete.',
               ]}
               pros={[
-                'Combina pontas de 25 mm e ponteiras longas de 50 mm',
-                'Suporte universal magnético com boa retenção',
-                'Caixa compacta e leve com visor transparente',
-                'Precisão dimensional consistente no encaixe PH e PZ',
+                'Fabricado em aço S2 com acabamento fosfatizado de alta durabilidade',
+                'Projetado para parafusadeiras e chaves de impacto de alto torque',
+                'Reúne as principais pontas Phillips e Torx, além de soquete magnético de 1/4"',
+                'Acompanha suporte prático para bits e soquete',
               ]}
               cons={[
-                'Não acompanha cabo manual nem soquetes sextavados',
-                'Não indicado para chaves de impacto de altíssimo torque',
+                'Não inclui pontas de fenda, Pozidriv ou Allen (hexagonal)',
+                'Traz apenas ponteiras curtas de 25 mm, sem opções longas de 50 mm',
               ]}
-              idealFor="Donos de parafusadeiras de 12V, montadores de móveis e usuários domésticos que querem pontas confiáveis sem volume."
-              avoidIf="Você trabalha com chave de impacto pesada ou precisa de soquetes sextavados."
             />
 
             <BitReviewBlock
-              id="bosch-impact-control-8"
-              title="7. Bosch Impact Control 25 mm 8 Peças (2 608 522 323)"
-              image="/images/blog/melhor-furadeira/Jogo-de-Pontas-para-Parafusar-Impact-Control-25-mm-8-Pecas-｜-2-608-522-323.webp"
-              imageAlt="Bosch Jogo de Pontas Impact Control 8 Peças em Aço S2"
-              productId="BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323"
+              id="makita-b-28606-37"
+              title="8. MAKITA Kit de Bits - Estojo com 37 Peças ｜ B-28606"
+              image="/images/blog/melhor-parafusadeira/Jogo De Bits Com 37 Peças - B-28606.webp"
+              imageAlt="MAKITA Kit de Bits Estojo com 37 Peças B-28606"
+              productId="MAKITA Kit de Bits - Estojo com 37 Peças ｜ B-28606"
               paragraphs={[
-                'O Bosch Impact Control de 8 peças foi construído especificamente para quem quebra pontas comuns usando parafusadeira de impacto 18V ou 20V.',
-                'Fabricado em aço S2 modificado com zona de torção alongada, ele flexiona milimetricamente durante os golpes para absorver picos de carga.',
-                'Em vez de encher a caixa com medidas raras que ninguém usa, concentra as pontas Phillips, Pozidriv e Torx mais exigidas na obra.',
-                'Por trazer apenas bits curtos de 25 mm, funciona melhor acompanhado de um porta-bits de impacto ou em kit complementar.',
+                'O Jogo de Bits Makita B-28606 conta com 37 peças em aço, sendo uma excelente opção para furadeiras e parafusadeiras.',
+                'O kit acompanha um fixador magnético de 60 mm e 36 ponteiras em diferentes medidas para aplicações variadas de parafusamento.',
+                'Ele reúne 4 bits de fenda, 5 Phillips, 5 Pozidriv, 4 sextavados, 11 Torx e 7 Torx com furo.',
+                'Com estojo plástico prático para armazenamento e transporte, atende muito bem serviços domésticos, bricolagem, marcenarias e metalúrgicas.',
               ]}
               pros={[
-                'Aço S2 modificado com zona de torção para alto impacto',
-                'Seleção enxuta focada nas medidas que realmente quebram na obra',
-                'Excelente ajuste contra espanamento sob pressão alta',
-                'Estojo pequeno muito resistente',
+                'Excelente variedade com 36 ponteiras, incluindo 11 Torx e 7 Torx com furo',
+                'Acompanha fixador magnético de 60 mm que agiliza o trabalho',
+                'Versátil para uso doméstico, bricolagem, marcenaria e metalúrgica',
+                'Estojo plástico compacto que facilita a organização e o transporte',
               ]}
               cons={[
-                'Apenas 8 bits curtos de 25 mm sem ponteiras de 50 mm',
-                'Pouca variedade se você precisa de Allen ou fenda reta',
+                'Não é projetado para parafusadeiras de impacto de alto torque',
+                'Não acompanha soquetes sextavados nem pontas longas de 50 mm',
               ]}
-              idealFor="Profissionais que usam chave de impacto ou parafusadeira forte em madeira dura, metal e decks."
-              avoidIf="Você quer um único kit completo para todos os tipos de parafusos da casa."
             />
 
             <BitReviewBlock
-              id="gamma-g19530ac"
-              title="8. Gamma Jogo de Ponteiras e Soquetes 45 Peças (G19530AC)"
-              image="/images/blog/melhor-furadeira/Jogo-de-Ponteiras-e-Soquetes-com-45-Pecas-｜-G19530AC.webp"
-              imageAlt="Gamma Jogo de Ponteiras e Soquetes 45 Peças G19530AC"
-              productId="GAMMA Jogo de Ponteiras e Soquetes com 45 Peças ｜ G19530AC"
+              id="mtx-113879-61"
+              title="9. Jogo de Bits de 25mm com 61 Peças MTX-113879"
+              image="/images/blog/melhor-parafusadeira/Jogo De Bits Completo De 25mm Com 61 Peças Mtx.webp"
+              imageAlt="Jogo de Bits de 25mm com 61 Peças MTX-113879"
+              productId="Jogo de Bits de 25mm com 61 Peças MTX-113879"
               paragraphs={[
-                'O kit Gamma G19530AC fecha a seleção como uma alternativa versátil para quem alterna entre madeira, manutenção em casa e pequenos apertos automotivos.',
-                'O grande diferencial do conjunto está nos 14 soquetes fabricados em aço 50BV30, cobrindo medidas em milímetros e polegadas junto aos bits convencionais.',
-                'Para ter uma maleta única no carro ou na oficina doméstica resolvendo parafusos comuns e porcas médias, entrega boa relação custo-benefício.',
-                'Apenas lembre que a liga não foi otimizada para chaves de impacto industriais contínuas e a garantia informada costuma ser de três meses.',
+                'O Jogo de Bits MTX-113879 com 61 peças é uma das opções mais completas para quem precisa de máxima variedade no dia a dia.',
+                'O kit reúne 60 ponteiras de 25 mm fabricadas em aço cromo-vanádio e um adaptador magnético com encaixe padrão de 1/4".',
+                'Compatível com furadeiras e parafusadeiras, oferece perfis de fenda, Phillips, Pozidriv, Allen, Allen com guia, Torx, Torx com guia e Spanner.',
+                'Indicado para montagens, desmontagens e reparos domésticos ou profissionais, acompanha estojo plástico organizador que facilita a identificação e o transporte, contando com 3 meses de garantia de fábrica.',
               ]}
               pros={[
-                'Traz 14 soquetes sextavados além de bits variados',
-                'Construção em aço 50BV30 resistente para uso geral',
-                'Atende desde móveis até manutenções leves na garagem',
-                'Estojo prático para levar no carro ou na caixa',
+                'Grande variedade com 60 pontas, incluindo perfis especiais com guia e Spanner',
+                'Acompanha adaptador magnético com encaixe universal de 1/4"',
+                'Estojo plástico organizador que facilita o armazenamento e a identificação',
+                'Versátil para montagens, manutenções e reparos diversos',
               ]}
               cons={[
-                'Não indicado para uso pesado em chave de impacto',
-                'Garantia mais curta frente às linhas Bosch e DeWalt',
+                'Aço cromo-vanádio é menos indicado para ferramentas de impacto de alto torque',
+                'Traz apenas pontas curtas de 25 mm e garantia de fábrica de 3 meses',
               ]}
-              idealFor="Quem precisa de bits e soquetes variados no mesmo estojo gastando menos para tarefas gerais."
-              avoidIf="Você exige peças em aço S2 para trabalho profissional pesado diário."
             />
           </section>
 
@@ -936,10 +1008,13 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-6">Como escolher o melhor jogo de bits?</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-8">
               <p className="leading-relaxed">
-                Comprar apenas pela quantidade de peças estampada na caixa costuma encher a oficina de bits repetidos de aço mole.
+                Escolher o jogo de bits ideal vai muito além de olhar o preço ou a quantidade de pontas no estojo.
               </p>
               <p className="leading-relaxed">
-                Avalie os critérios abaixo antes de fechar o pedido para garantir encaixe firme e longa vida útil das pontas.
+                Na prática, o tipo de aço, o comprimento e os acessórios definem se a ponteira vai durar anos ou espanar rápido.
+              </p>
+              <p className="leading-relaxed">
+                Confira a seguir os critérios essenciais para fazer um bom investimento.
               </p>
             </div>
 
@@ -948,10 +1023,13 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Quantidade de Peças e Variedade Real</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Para uso variado em casa e marcenaria, conjuntos entre 25 e 46 peças costumam trazer Phillips, Pozidriv, fenda, Torx e Allen sem sobrar lixo na maleta.
+                    Nem sempre o estojo com mais peças é o melhor investimento para a sua bancada.
                   </p>
                   <p className="leading-relaxed">
-                    Já quem opera chave de impacto na obra ganha mais comprando estojos menores de 8 a 20 peças com aço superior e várias pontas PH2 de reposição.
+                    O segredo é observar se o kit traz os perfis que você usa no dia a dia, como Phillips PH2, fenda, Torx e Allen.
+                  </p>
+                  <p className="leading-relaxed">
+                    Ter pontas repetidas das medidas mais comuns vale mais do que acumular formatos raros.
                   </p>
                 </div>
               </div>
@@ -960,10 +1038,13 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Comprimento (25 mm vs 50 mm) e Encaixe 1/4&quot;</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    O padrão hexagonal de 1/4 de polegada serve praticamente em todas as parafusadeiras sem fio e suportes magnéticos do mercado.
+                    Os bits de 25 mm são ideais para usar com extensor magnético, agilizando trocas rápidas.
                   </p>
                   <p className="leading-relaxed">
-                    Misture bits curtos de 25 mm com ponteiras longas de 50 mm para alcançar parafusos em cantos estreitos de dobradiças sem o mandril raspar na madeira.
+                    Já as ponteiras de 50 mm dispensam adaptador e alcançam locais profundos com mais firmeza.
+                  </p>
+                  <p className="leading-relaxed">
+                    Verifique sempre o encaixe sextavado padrão de 1/4&quot;, garantindo compatibilidade total com qualquer furadeira ou parafusadeira.
                   </p>
                 </div>
               </div>
@@ -972,10 +1053,17 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Aço Cromo-Vanádio vs Aço S2 de Impacto</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    O aço cromo-vanádio atende muito bem montagens domésticas e máquinas de 12V sem enferrujar facilmente.
+                    O aço cromo-vanádio atende muito bem reparos domésticos e montagens leves, oferecendo ótimo custo-benefício.
                   </p>
                   <p className="leading-relaxed">
-                    Já o aço S2 temperado com zona de torção absorve os impactos de ferramentas de 18V e 20V sem partir a ponta no meio do aperto.
+                    Já o aço S2 passa por tratamento especial e suporta alto torque sem torcer ou quebrar.
+                  </p>
+                  <p className="leading-relaxed">
+                    Para uso profissional ou{' '}
+                    <a href="/melhor-parafusadeira-de-impacto/" className="text-[#854d0e] font-semibold hover:underline">
+                      parafusadeiras de impacto
+                    </a>
+                    , prefira pontas em aço S2.
                   </p>
                 </div>
               </div>
@@ -984,10 +1072,10 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Extensor Imantado e Cabo Manual</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Um bom prolongador magnético segura o parafuso na horizontal para você guiar com uma só mão sobre a escada.
+                    O extensor imantado é indispensável para bits de 25 mm, segurando o parafuso com firmeza e agilizando trocas rápidas.
                   </p>
                   <p className="leading-relaxed">
-                    Kits que trazem cabo manual com catraca ainda permitem finalizar o aperto na mão quando a chapa de MDF for muito fina.
+                    Já o cabo manual transforma o estojo em uma chave versátil, ideal para apertos delicados ou locais onde a parafusadeira não entra.
                   </p>
                 </div>
               </div>
@@ -996,14 +1084,13 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
                 <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Preço, Marcas e Manutenção Básica</h3>
                 <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                   <p className="leading-relaxed">
-                    Bits baratos demais arredondam cedo e fazem você perder mais tempo tirando{' '}
-                    <a href="/como-tirar-parafuso-espanado-com-parafusadeira/" className="text-[#854d0e] font-semibold hover:underline">
-                      parafuso espanado
-                    </a>{' '}
-                    do que montando o móvel.
+                    Equilibrar preço e marca evita gastar duas vezes com ponteiras que espanam rápido.
                   </p>
                   <p className="leading-relaxed">
-                    Após usar, passe um pano seco nas ponteiras, guarde sempre no estojo fechado e descarte na hora qualquer ponta com estria torcida.
+                    Fabricantes como Bosch, DeWalt, Makita e Vonder entregam aço mais confiável no dia a dia.
+                  </p>
+                  <p className="leading-relaxed">
+                    Para durar mais, limpe os bits após o uso e guarde-os sempre secos.
                   </p>
                 </div>
               </div>
@@ -1021,19 +1108,19 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
                 <li className="flex items-start gap-2.5">
                   <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
                   <span>
-                    Usar bit Phillips PH2 em parafuso Pozidriv PZ2 faz a ponta saltar da fenda e arredondar os dois lados.
+                    Usar a medida errada, como encaixar um bit PH1 em um parafuso PH2, é o jeito mais rápido de espanar a cabeça e estragar a ponteira.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
                   <span>
-                    Colocar bits comuns de Cr-V ou de precisão em chave de impacto de alto torque parte o aço na hora.
+                    Outro erro frequente é operar a parafusadeira inclinada ou sem firmeza, fazendo o bit patinar durante o giro.
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
                   <span>
-                    Entortar a parafusadeira fora do ângulo de 90 graus durante o aperto mastiga as abas do parafuso em segundos.
+                    Além disso, usar ponteiras comuns em parafusadeiras de impacto reduz drasticamente a vida útil.
                   </span>
                 </li>
               </ul>
@@ -1124,17 +1211,16 @@ export const MelhorBitsParaParafusadeira: React.FC = () => {
             </h2>
             <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg">
               <p className="leading-relaxed">
-                Para quem usa parafusadeira ou chave de impacto forte todo dia, o Bosch Impact Control em aço S2 e o DeWalt DWMTCIR20 entregam a maior resistência contra torção.
+                Escolher o jogo de bits ideal depende diretamente da sua rotina e do tipo de ferramenta que você utiliza.
               </p>
               <p className="leading-relaxed">
-                Se você quer um estojo completo para casa e oficina, o Bosch de 46 peças com catraca e o DeWalt DW2163 com 37 peças resolvem praticamente tudo.
+                Para uso doméstico, montagens de móveis e reparos variados, kits completos como o Bosch Mini X-Line, Bosch 46 peças, Makita 37 peças, EDA ou MTX entregam excelente versatilidade.
               </p>
               <p className="leading-relaxed">
-                Para montagens leves em 12V, vá de Bosch Mini X-Line 25 ou EDA 8ZP; para eletrônicos delicados, escolha o Nove54 BP 384; e ainda sem máquina escolhida, confira nossa lista principal de{' '}
-                <a href="/melhor-parafusadeira/" className="text-[#FFD700] font-semibold underline">
-                  melhor parafusadeira
-                </a>
-                .
+                Já quem trabalha com parafusadeiras de impacto e alto torque deve priorizar a resistência das linhas DeWalt Impact Ready, Bosch Impact Control ou Vonder S2.
+              </p>
+              <p className="leading-relaxed">
+                Avalie suas medidas mais usadas, invista em bom aço e garanta serviços mais rápidos, precisos e sem parafusos espanados.
               </p>
             </div>
           </section>

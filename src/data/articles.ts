@@ -31,16 +31,16 @@ export const articles: Article[] = [
     excerpt: "Avaliamos a TB-21PX 21V, modelos 12V e ferramentas de apoio da The Black Tools frente à Bosch e WAP para mostrar se aguenta sua rotina."
   },
   {
-    title: "Parafusadeira WAP é Boa? Teste da BPF-12K3, BPFI 12K4 e Modelos de Obra",
+    title: "Parafusadeira WAP é Boa? Teste da BPF-12K3: Vale a Pena em 2027?",
     url: "/parafusadeira-wap-e-boa/",
     image: "/images/blog/melhor-parafusadeira/Parafusadeira WAP BPF 12K3.webp",
-    excerpt: "Testamos a WAP BPF-12K3 12V e comparamos com a BPFI 12K4, WF 700K13 e EFPI 1000 para mostrar qual aguenta melhor sua rotina."
+    excerpt: "Testamos a WAP BPF-12K3 12V em madeira, parede, bateria e montagens reais para mostrar onde ela manda bem e quais são seus limites."
   },
   {
-    title: "Os 8 Melhores Bits para Parafusadeira de 2026: Aço S2, Cr-V e Impacto",
+    title: "Melhor Bits para Parafusadeira: Top 9 Jogos (2027)",
     url: "/melhor-bits-para-parafusadeira/",
     image: "/images/blog/melhor-furadeira/melhor-bits-para-parafusadeira.webp",
-    excerpt: "Avaliamos 8 kits de bits da Bosch, DeWalt, Nove54, Gamma e EDA por liga de aço, imantação e resistência ao impacto para não espanar fendas."
+    excerpt: "Avaliamos os 9 melhores jogos de bits da Bosch, EDA, DeWalt, Vonder, Makita e MTX por tipo de aço, encaixe e resistência ao impacto."
   },
   {
     title: "As 10 Melhores Parafusadeiras 20V de 2026: Força, Torque e Bateria",

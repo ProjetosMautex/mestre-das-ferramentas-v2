@@ -356,20 +356,19 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
           {/* Introdução direta de bancada */}
           <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-12">
             <p className="leading-relaxed">
-              Quem precisa montar móveis de MDF, instalar suportes na parede e resolver manutenções em casa sempre esbarra na mesma dúvida entre pagar mais caro por uma marca industrial ou apostar em um kit econômico.
+              Se você está pesquisando ferramentas com preço acessível, certamente já esbarrou nos modelos amarelos e pretos da The Black Tools.
             </p>
             <p className="leading-relaxed">
-              Os kits da The Black Tools ganharam espaço justamente por entregar duas baterias, maleta rígida e função impacto cobrando bem menos que linhas profissionais tradicionais.
+              A dúvida que sempre chega na minha bancada é direta: essa marca realmente aguenta o tranco ou o barato sai caro?
             </p>
             <p className="leading-relaxed">
-              Para saber se a parafusadeira The Black Tools é boa na prática, separamos onde o conjunto de 21V e os modelos de 12V funcionam bem e onde ficam atrás de Bosch e WAP.
+              No dia a dia com parafusadeiras e furadeiras, sei bem que números bonitos no anúncio nem sempre refletem força real na madeira ou na alvenaria.
             </p>
             <p className="leading-relaxed">
-              Se você quiser comparar essa linha com outras marcas populares antes de decidir, veja também nosso ranking completo de{' '}
-              <a href="/melhor-parafusadeira-custo-beneficio/" className="text-[#854d0e] font-semibold hover:underline">
-                parafusadeira custo-benefício
-              </a>
-              .
+              Por isso, coloquei a linha da The Black Tools lado a lado com gigantes consolidadas como Bosch e WAP para avaliar desempenho, bateria e durabilidade.
+            </p>
+            <p className="leading-relaxed">
+              Neste guia completo, você descobre a verdade sem rodeios para decidir se vale a pena investir na marca ou partir para outra opção.
             </p>
           </div>
 
@@ -522,14 +521,10 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Ficha Comparativa: 12V, 18V e 21V</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-8">
               <p className="leading-relaxed">
-                Enquanto marcas industriais cobram por engrenagens de alta resistência e baterias intercambiáveis de longa vida, a The Black Tools foca em kits prontos para o lar.
+                Antes de entrar nos testes individuais, vale colocar as principais voltagens lado a lado para entender o que realmente muda na prática.
               </p>
               <p className="leading-relaxed">
-                Para entender melhor essa diferença de categoria por voltagem, vale consultar nosso comparativo sobre{' '}
-                <a href="/qual-a-melhor-parafusadeira-12v-ou-20v/" className="text-[#854d0e] font-semibold hover:underline">
-                  parafusadeira 12V ou 20V
-                </a>
-                .
+                Confira na comparação abaixo como os modelos de 12V, 18V e 21V se comportam em torque, autonomia e tipo de uso recomendado.
               </p>
             </div>
 
@@ -566,10 +561,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Categorias Principais: A Linha The Black Tools em Foco</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
               <p className="leading-relaxed">
-                A estratégia da marca gira em torno de maletas com acessórios completos para quem quer resolver manutenções em casa sem gastar com peças avulsas.
+                A linha da The Black Tools se divide basicamente em duas propostas bem claras para o consumidor brasileiro.
               </p>
               <p className="leading-relaxed">
-                Abaixo detalhamos primeiro as parafusadeiras de 21V e 12V e depois as ferramentas mais pesadas da mesma marca para reforma e oficina.
+                De um lado, temos opções de 21V com impacto focadas em mais força e versatilidade.
+              </p>
+              <p className="leading-relaxed">
+                Do outro, modelos compactos de 12V ideais para montagens leves e reparos rápidos em casa.
               </p>
             </div>
 
@@ -591,16 +589,16 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
 
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  A TB-21PX é o carro-chefe da marca para uso residencial porque combina 21V de força, modo impacto mecânico e duas baterias na mesma maleta.
+                  A Parafusadeira e Furadeira de Impacto The Black Tools TB-21PX é o carro-chefe da marca para quem quer versatilidade em casa.
                 </p>
                 <p className="leading-relaxed">
-                  Em madeiras densas e na furação ocasional de paredes de tijolo, o modo impacto economiza esforço físico e evita travamentos comuns de modelos simples de 12V.
+                  Equipada com bateria de íons de lítio de 21V e 2Ah, entrega torque de 35 Nm, 18 ajustes e duas velocidades variáveis de até 1.400 rpm.
                 </p>
                 <p className="leading-relaxed">
-                  O pacote também acompanha soquetes, brocas e bits básicos que ajudam a iniciar montagens imediatamente sem correr até a ferragem.
+                  Traz três modos, impacto de até 17.000 ipm, mandril rápido de 10 mm, reversão, LED, indicador de carga e empunhadura Soft Grip.
                 </p>
                 <p className="leading-relaxed">
-                  Tenha apenas cuidado com furos seguidos em paredes muito duras porque o motor usa escovas de carvão e esquenta se for exigido sem pausas.
+                  Pesando 1,5 kg, vem com maleta, duas baterias, carregador bivolt de 2 horas, brocas, bits, soquetes, adaptadores e garantia de 180 dias para madeira, metal e plástico.
                 </p>
               </div>
 
@@ -610,10 +608,10 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                     <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
                   </h4>
                   <ul className="space-y-2 text-green-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Kit completo com maleta, bits, brocas e soquetes</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Duas baterias de 21V inclusas na caixa</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Bom torque para madeira e montagens domésticas</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Função impacto funcional para tijolo comum</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Acompanha duas baterias de 21V (2Ah) e carregador bivolt.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Maleta completa com brocas, bits, soquetes e adaptadores.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Conta com função impacto, luz LED e indicador de carga.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Leve (1,5 kg) e ergonômica com empunhadura Soft Grip.</span></li>
                   </ul>
                 </div>
                 <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
@@ -621,24 +619,9 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                     <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
                   </h4>
                   <ul className="space-y-2 text-red-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Motor com escovas tem menor durabilidade que linhas brushless</span></li>
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Corpo mais pesado no punho que modelos de 12V</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Garantia de fábrica curta de apenas 180 dias.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Tempo de carregamento de 2 horas é mais lento que o de linhas profissionais.</span></li>
                   </ul>
-                </div>
-              </div>
-
-              <div className="grid md:grid-cols-2 gap-4 mb-6">
-                <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
-                  <h4 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h4>
-                  <p className="text-gray-800 text-sm leading-relaxed">
-                    Para quem precisa de uma máquina única em casa que monte móveis e também fure parede comum de tijolo nos fins de semana.
-                  </p>
-                </div>
-                <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
-                  <h4 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h4>
-                  <p className="text-gray-700 text-sm leading-relaxed">
-                    Se você trabalha diariamente em obra pesada furando vigas de concreto armado.
-                  </p>
                 </div>
               </div>
 
@@ -695,31 +678,39 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
 
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  Quando o foco está na montagem de móveis ou reparos rápidos em apartamento, as versões de 12V (TB-12E e TB12A) ganham vantagem pela leveza próxima de 1 kg.
+                  Na linha 12V de 1,3Ah, a The Black Tools traz duas opções sem impacto com mandril rápido de 10 mm, LED e reversão.
                 </p>
                 <p className="leading-relaxed">
-                  Com torque na casa dos 19 Nm e ajuste de embreagem sensível, elas apertam dobradiças e corrediças sem esmagar chapas de MDF.
+                  A TB-12E entrega 28 Nm de torque, duas velocidades de até 1.350 rpm, 18+1 ajustes, Soft Grip e recarga em 1 hora.
                 </p>
                 <p className="leading-relaxed">
-                  A luz LED frontal ainda facilita enxergar parafusos no fundo escuro de gaveteiros e gabinetes de cozinha.
+                  Pesando 1 kg, vem com maleta, brocas e bits, furando até 25 mm em madeira e 10 mm em aço.
                 </p>
                 <p className="leading-relaxed">
-                  Apenas lembre que essa linha atende apenas madeira, plástico e chapa fina, deixando furos em parede para a versão de 21V.
+                  Já a TB12A pesa 1,09 kg e traz 19 Nm, até 350 rpm, um bit PH2, recarga em 2 horas e 180 dias de garantia.
                 </p>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-4">
-                <div className="bg-yellow-50/70 border border-[#FFD700]/60 rounded-xl p-4">
-                  <h4 className="font-bold text-[#713f12] text-sm uppercase tracking-wide mb-1.5">Quando Vale a Pena</h4>
-                  <p className="text-gray-800 text-sm leading-relaxed">
-                    Para montar guarda-roupas, estantes em MDF e fazer ajustes leves sem cansar o punho.
-                  </p>
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="bg-green-50/70 p-6 rounded-xl border border-green-200">
+                  <h4 className="font-bold text-green-900 mb-3 flex items-center gap-2 text-base">
+                    <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
+                  </h4>
+                  <ul className="space-y-2 text-green-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Leves (cerca de 1 kg) e muito práticas para montar móveis e pequenos reparos.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>A TB-12E oferece duas velocidades, maleta com acessórios e recarga rápida de 1 hora.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Ambas contam com mandril de aperto rápido de 10 mm e iluminação LED.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Ótimo custo-benefício para tarefas domésticas leves.</span></li>
+                  </ul>
                 </div>
-                <div className="bg-gray-100 border border-gray-200 rounded-xl p-4">
-                  <h4 className="font-bold text-[#1a1a1a] text-sm uppercase tracking-wide mb-1.5">Quando Evitar</h4>
-                  <p className="text-gray-700 text-sm leading-relaxed">
-                    Se você precisa furar paredes de alvenaria com frequência ou puxar parafusos grossos em madeira maciça.
-                  </p>
+                <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
+                  <h4 className="font-bold text-red-900 mb-3 flex items-center gap-2 text-base">
+                    <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
+                  </h4>
+                  <ul className="space-y-2 text-red-900 text-sm sm:text-base">
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Não possuem função impacto para perfurações em alvenaria.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Acompanham apenas uma bateria de 1,3Ah no kit.</span></li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -729,13 +720,16 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
 
           {/* Força Pesada - Outros equipamentos Black Tools (sem Lixadeira) */}
           <section className="mb-14">
-            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Se o projeto pedir força pesada...</h2>
+            <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Se o projeto pedir força pesada…</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
               <p className="leading-relaxed">
-                O catálogo da fabricante vai além das parafusadeiras domésticas e inclui máquinas específicas para corte de metal, demolição leve, torque automotivo e nivelamento de madeira.
+                Quando a parafusadeira chega ao limite, forçar o serviço só vai queimar o motor.
               </p>
               <p className="leading-relaxed">
-                Separamos abaixo os quatro equipamentos de apoio da marca que complementam uma oficina caseira sem cobrar o preço de linhas industriais.
+                Para cortes, demolição em concreto, aperto pesado ou madeira, a The Black Tools também tem máquinas específicas.
+              </p>
+              <p className="leading-relaxed">
+                Veja a seguir se esses modelos mais robustos dão conta do recado na prática.
               </p>
             </div>
 
@@ -756,13 +750,16 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               </div>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  Para cortar vergalhões, desbastar cordões de solda e aparar perfis metálicos na garagem, a esmerilhadeira da marca entrega rotação estável para serviços de bancada.
+                  A Esmerilhadeira Angular a Bateria The Black Tools TCA21B surpreende por trazer motor Brushless e boa mobilidade sem fio.
                 </p>
                 <p className="leading-relaxed">
-                  As versões a bateria dão mobilidade em telhados e portões longe da tomada, enquanto os modelos com fio sustentam sessões contínuas sem queda de energia.
+                  Com bateria de 21V (4.000 mAh anunciados), oferece regulagem até 9.000 rpm e aceita discos de 115 mm e 125 mm.
                 </p>
                 <p className="leading-relaxed">
-                  A guarda de proteção ajustável e o gatilho de fácil alcance ajudam o operador hobbista a manter segurança e firmeza no corte.
+                  Indicada para cortes, desbastes e acabamento em metais — nunca em madeira —, traz proteção contra sobrecarga, indicador de carga, protetor e cabo lateral.
+                </p>
+                <p className="leading-relaxed">
+                  Acompanha bateria, carregador bivolt e 180 dias de garantia.
                 </p>
               </div>
               <AffiliateCard id="Esmerilhadeira-The-Black-Tools" />
@@ -785,13 +782,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               </div>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  Quando a reforma exige remover azulejo antigo, abrir canaleta elétrica ou perfurar vigas rígidas, uma parafusadeira comum não dá conta do recado.
+                  O Martelete Perfurador Rompedor The Black Tools TRM1000 entrega motor de 1.000 W, encaixe SDS Plus e 5 joules de força para concreto e demolições em reformas.
                 </p>
                 <p className="leading-relaxed">
-                  O martelete TRM1000 entra exatamente nessa faixa de rompimento e concreto duro, oferecendo sistema de percussão bem superior ao impacto mecânico leve.
+                  Com fio em 110 V, atinge até 1.000 rpm e 4.250 impactos por minuto, trazendo embreagem de segurança e três modos: furar, percutir e cinzelar.
                 </p>
                 <p className="leading-relaxed">
-                  Seu punho com controle de vibração reduz o desgaste nos braços em reformas residenciais próprias sem exigir investimento em linha industrial pesada.
+                  O kit acompanha maleta, três brocas, ponteira, talhadeira, graxa lubrificante, manual e 180 dias de garantia.
                 </p>
               </div>
               <AffiliateCard id="Martelete-The-Black-Tools-TRM1000" />
@@ -814,13 +811,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               </div>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  Voltada a manutenção automotiva e estruturas metálicas, a TB-21I aplica golpes rotativos que soltam porcas travadas e parafusos de roda rapidamente.
+                  A Chave de Impacto The Black Tools TB-21I traz motor brushless, bateria 21V de 4,0Ah e encaixe de 1/2&quot; para porcas, parafusos e troca de rodas.
                 </p>
                 <p className="leading-relaxed">
-                  Ao contrário das parafusadeiras com mandril de 10 mm, a chave de impacto usa encaixe quadrado robusto para soquetes de alta resistência.
+                  Com torque declarado de 430 Nm, oferece duas velocidades até 2.400 rpm, 3.000 ipm, reversão, LED e empunhadura emborrachada.
                 </p>
                 <p className="leading-relaxed">
-                  Para quem mexe no próprio carro na garagem ou monta estantes de aço com parafusos grandes, ela poupa muito esforço manual.
+                  Pesando 2,8 kg, acompanha maleta, bateria, carregador bivolt, adaptador, quatro soquetes (17 a 22 mm) e 180 dias de garantia.
                 </p>
               </div>
               <AffiliateCard id="Chave-de-Impacto-The-Black-Tools-TB-21I" />
@@ -843,13 +840,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               </div>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  A plaina BFP780 ajuda a ajustar portas raspando no batente, nivelar caibros e preparar tábuas brutas antes de lixar.
+                  A Plaina Elétrica The Black Tools BFP780 entrega motor de 780W e 16.500 rpm para desbastar, aplainar e fazer rebaixos em madeira.
                 </p>
                 <p className="leading-relaxed">
-                  Com condução estável sobre a peça e ajuste de profundidade de corte, ela acelera trabalhos de marcenaria artesanal que levariam horas na plaina manual.
+                  Com estrutura 100% rolamentada e empunhadura ergonômica, traz corte de 82 mm, profundidade ajustável de 0 a 2 mm e rebaixo até 20 mm.
                 </p>
                 <p className="leading-relaxed">
-                  Basta manter passadas uniformes e lâminas bem afiadas para obter superfícies niveladas gastando pouco na oficina doméstica.
+                  Com fio em 127V ou 220V, acompanha guia lateral, chave fixa e escovas de carvão.
                 </p>
               </div>
               <AffiliateCard id="Plaina-Eletrica-The-Black-Tools-BFP780" />
@@ -922,10 +919,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">A The Black Tools é confiável? Olhe os números</h2>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                 <p className="leading-relaxed">
-                  Um receio comum ao comprar ferramenta econômica pela internet é ficar sem resposta caso a bateria ou o carregador apresentem defeito logo nos primeiros meses.
+                  Antes de investir em uma marca econômica, sempre olho além da ficha técnica e das promessas de anúncio.
                 </p>
                 <p className="leading-relaxed">
-                  Os números de vendas e a avaliação dos compradores mostram que a marca entrega desempenho honesto dentro da categoria doméstica quando não é submetida a abuso de obra pesada.
+                  No Brasil, a The Black Tools cresceu rápido com alto volume de vendas e boas notas nos marketplaces.
+                </p>
+                <p className="leading-relaxed">
+                  Mas, para saber se ela responde quando a máquina falha, precisamos olhar os números reais de pós-venda.
                 </p>
               </div>
             </div>
@@ -934,10 +934,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               <h3 className="text-xl font-bold text-[#1a1a1a] mb-3">Histórico no Reclame Aqui e Pós-Venda</h3>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                 <p className="leading-relaxed">
-                  Nas plataformas de atendimento ao consumidor, a empresa mantém histórico positivo de resposta e alto índice de resolução em trocas de garantia.
+                  No Reclame Aqui, a The Black Tools mantém um histórico positivo, com alto índice de respostas e resolução de problemas.
                 </p>
                 <p className="leading-relaxed">
-                  O contato centralizado por canais digitais e pelo próprio marketplace agiliza a reposição de carregadores ou peças quando há falha de fábrica.
+                  Mesmo sendo uma marca econômica, o pós-venda costuma atender bem acionamentos de garantia, trocas e suporte.
+                </p>
+                <p className="leading-relaxed">
+                  Isso traz mais segurança na hora da compra.
                 </p>
               </div>
             </div>
@@ -949,13 +952,24 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Desempenho na Prática: Alvenaria e Concreto</h2>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg">
                 <p className="leading-relaxed">
-                  Em paredes comuns de tijolo baiano, bloco cerâmico e reboco interno, a TB-21PX no modo impacto avança sem dificuldade usando brocas de vídea de 6 mm ou 8 mm.
+                  Na prática, a The Black Tools 21V com impacto fura tijolo baiano, reboco e paredes comuns sem grandes sustos.
                 </p>
                 <p className="leading-relaxed">
-                  Já em pilares e vigas de concreto armado denso, o mecanismo mecânico da parafusadeira sente resistência e esquenta rápido se for forçado por vários minutos.
+                  Para instalar suportes, cortinas e prateleiras com buchas de 6 mm ou 8 mm, ela resolve bem usando uma boa{' '}
+                  <a href="/o-que-e-broca-de-videa/" className="text-[#854d0e] font-semibold hover:underline">
+                    broca de vídea
+                  </a>
+                  .
                 </p>
                 <p className="leading-relaxed">
-                  Nesses pontos estruturais pesados, poupe o motor da parafusadeira e passe a tarefa para o martelete elétrico dedicado.
+                  Porém, quando encontra concreto estrutural, vigas ou colunas muito duras, a limitação aparece rápido e o motor perde fôlego.
+                </p>
+                <p className="leading-relaxed">
+                  Para esses serviços mais pesados, o caminho certo é usar um{' '}
+                  <a href="/qual-a-diferenca-entre-furadeira-de-impacto-e-martelete/" className="text-[#854d0e] font-semibold hover:underline">
+                    martelete
+                  </a>
+                  .
                 </p>
               </div>
             </div>
@@ -964,10 +978,13 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">A Bateria e as Especificações Traduzidas</h2>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  A vantagem prática dos kits de 21V não está apenas na voltagem nominal, mas no envio de duas baterias de íons de lítio na caixa.
+                  Muitos compradores se confundem com números como 21V, 2Ah e 35 Nm ao escolher uma parafusadeira.
                 </p>
                 <p className="leading-relaxed">
-                  Enquanto uma célula trabalha na máquina, a outra permanece carregando para manter a montagem contínua sem pausas no meio do serviço.
+                  Na prática, esses dados mostram a autonomia da bateria e a força real que a máquina entrega no aperto.
+                </p>
+                <p className="leading-relaxed">
+                  Veja abaixo o que cada número realmente significa na sua bancada.
                 </p>
               </div>
 
@@ -976,7 +993,12 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                 <ul className="space-y-3 text-gray-700 text-sm sm:text-base">
                   <li className="flex items-start gap-2.5">
                     <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
-                    <span>Mandril de 10 mm (3/8&quot;): aceita as brocas domésticas mais usadas em casa e pontas hexagonais padrão.</span>
+                    <span>
+                      <a href="/qual-o-melhor-mandril-1-2-ou-3-8/" className="text-[#854d0e] font-semibold hover:underline">
+                        Mandril de 10 mm (3/8&quot;)
+                      </a>
+                      : aceita as brocas domésticas mais usadas em casa e pontas hexagonais padrão.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <WrenchIcon className="w-5 h-5 text-[#854d0e] shrink-0 mt-0.5" />
@@ -1000,10 +1022,11 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                   <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> O que Convence (Prós)
                 </h3>
                 <ul className="space-y-2.5 text-green-900 text-sm sm:text-base">
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Maletas completas com duas baterias e carregador bivolt</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Preço acessível para quem está equipando a casa do zero</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Boa ergonomia e peso equilibrado em reparos domésticos</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Pós-venda ágil nas plataformas de atendimento online</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Excelente custo-benefício para uso doméstico, montagem de móveis e pequenos reparos.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Kits completos com maleta, acessórios básicos e, na linha 21V, duas baterias inclusas.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Boa ergonomia, peso equilibrado, iluminação LED e empunhadura emborrachada Soft Grip.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Desempenho honesto em madeira, MDF, metais finos e paredes de tijolo comum ou reboco.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Pós-venda e índice de resolução bem avaliados no Reclame Aqui dentro da categoria econômica.</span></li>
                 </ul>
               </div>
 
@@ -1012,9 +1035,10 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                   <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Limitações Críticas (Contras)
                 </h3>
                 <ul className="space-y-2.5 text-red-900 text-sm sm:text-base">
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Não suporta ritmo contínuo de obra profissional diária</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Brocas e bits que acompanham o kit são básicos e desgastam cedo</span></li>
-                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Pode surgir pequena folga no mandril após anos de uso pesado</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Garantia de fábrica curta (180 dias), abaixo do padrão de 12 meses ou mais das grandes marcas.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Não foi feita para rotina profissional pesada nem para furar concreto estrutural ou vigas.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Os bits e brocas que acompanham a maleta são simples e desgastam rápido sob esforço.</span></li>
+                  <li className="flex items-start gap-2"><span className="font-bold" aria-hidden="true">•</span><span>Tempo de carregamento mais lento em vários modelos (até 2 horas) e rede física de assistência menor que a de gigantes como Bosch e Makita.</span></li>
                 </ul>
               </div>
             </div>
@@ -1025,22 +1049,21 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
             <h2 className="text-3xl font-bold text-[#1a1a1a] mb-4">Procurando outras saídas? Alternativas Importantes</h2>
             <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-10">
               <p className="leading-relaxed">
-                Se você prefere investir em uma linha industrial para durar anos na obra ou quer uma opção compacta de entrada de marca nacional, vale comparar os dois modelos abaixo.
+                Se as limitações da The Black Tools acenderam um alerta para o seu tipo de projeto, vale olhar para alternativas mais consolidadas no mercado.
               </p>
               <p className="leading-relaxed">
-                Para ver outras opções da marca alemã e comparar concorrentes de entrada e nacionais, confira nossas análises de{' '}
+                Dependendo do seu orçamento e da frequência de uso, marcas tradicionais entregam mais garantia, precisão e ampla rede de assistência técnica.
+              </p>
+              <p className="leading-relaxed">
+                A seguir, destaco duas opções certeiras da{' '}
                 <a href="/melhor-parafusadeira-bosch/" className="text-[#854d0e] font-semibold hover:underline">
-                  melhor parafusadeira Bosch
-                </a>
-                ,{' '}
-                <a href="/parafusadeira-wap-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  parafusadeira WAP é boa
+                  Bosch
                 </a>{' '}
-                e{' '}
-                <a href="/parafusadeira-nakasaki-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
-                  parafusadeira Nakasaki é boa
-                </a>
-                .
+                e da{' '}
+                <a href="/parafusadeira-wap-e-boa/" className="text-[#854d0e] font-semibold hover:underline">
+                  WAP
+                </a>{' '}
+                para perfis diferentes.
               </p>
             </div>
 
@@ -1061,13 +1084,16 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               </div>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  A Bosch GSB 183-LI entrega 60 Nm de torque em plataforma de 18V, encarando concreto leve, vigas de madeira e chapas metálicas sem perder fôlego.
+                  A Bosch GSB 183-LI é a escolha certa para quem precisa de força profissional e alta durabilidade.
                 </p>
                 <p className="leading-relaxed">
-                  Seu mandril metálico de 13 mm segura brocas largas com firmeza superior, eliminando a folga comum em máquinas puramente residenciais.
+                  Com bateria 18V de 2,0Ah, entrega 60 Nm de torque, duas velocidades até 1.650 rpm, LED e função impacto.
                 </p>
                 <p className="leading-relaxed">
-                  Em contrapartida, o conjunto pesa mais no braço e cobra preço de equipamento profissional frente aos kits de entrada.
+                  Seu mandril metálico rápido de 13 mm perfura madeira (35 mm), aço (10 mm) e alvenaria.
+                </p>
+                <p className="leading-relaxed">
+                  Acompanha maleta, carregador bivolt GAL 18V-20, uma bateria e 1 ano de garantia.
                 </p>
               </div>
               <div className="grid md:grid-cols-2 gap-6 mb-6">
@@ -1076,9 +1102,10 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                     <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
                   </h4>
                   <ul className="space-y-2 text-green-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Torque forte de 60 Nm para obra e marcenaria pesada</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Mandril metálico de 13 mm muito resistente</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Excelente desempenho em alvenaria com função impacto</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Alto torque de 60 Nm e rotação de até 1.650 rpm para serviços exigentes.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Mandril metálico de aperto rápido de 13 mm, muito mais resistente que os de plástico.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Garantia de 1 ano e ampla rede de assistência técnica Bosch no Brasil.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Acompanha maleta de transporte e carregador bivolt GAL 18V-20.</span></li>
                   </ul>
                 </div>
                 <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
@@ -1086,8 +1113,8 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                     <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
                   </h4>
                   <ul className="space-y-2 text-red-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Mais pesada para montagens longas em móveis planos</span></li>
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Investimento bem acima da faixa da The Black Tools</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Acompanha apenas uma bateria de 2,0Ah no kit.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Investimento bem mais alto que o de modelos econômicos.</span></li>
                   </ul>
                 </div>
               </div>
@@ -1111,13 +1138,16 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
               </div>
               <div className="space-y-4 text-gray-700 leading-relaxed text-base sm:text-lg mb-6">
                 <p className="leading-relaxed">
-                  Com apenas 1,1 kg e 17 Nm de torque, a WAP BPF 12K3 foca em quem precisa montar móveis, apertar dobradiças e resolver ajustes leves em apartamento.
+                  A WAP BPF 12K3 é uma alternativa compacta e confiável para reparos domésticos de baixa ou média dificuldade.
                 </p>
                 <p className="leading-relaxed">
-                  A maleta já inclui bits, brocas e prolongador básicos com boa assistência em território nacional.
+                  Com bateria de lítio 12V, entrega 17 Nm de torque, até 740 rpm e mandril de aperto rápido de 10 mm para parafusar e furar.
                 </p>
                 <p className="leading-relaxed">
-                  Apenas lembre que ela não possui modo impacto e leva de 3 a 5 horas para carregar, não competindo com a TB-21PX em paredes de alvenaria.
+                  Pesando cerca de 1,1 kg, acompanha maleta, bateria, carregador, bits e brocas.
+                </p>
+                <p className="leading-relaxed">
+                  Porém, o anúncio não informa amperagem, tempo de recarga nem a quantidade exata de acessórios.
                 </p>
               </div>
               <div className="grid md:grid-cols-2 gap-6 mb-6">
@@ -1126,9 +1156,10 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                     <CheckIcon className="w-5 h-5 text-green-700 shrink-0" /> Prós
                   </h4>
                   <ul className="space-y-2 text-green-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Leve e fácil de guardar no armário de casa</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>18 níveis de torque seguros para MDF</span></li>
-                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Maleta completa com bom custo inicial</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Estrutura bem compacta e leve (cerca de 1,1 kg), fácil de manusear.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Acompanha maleta, bateria, carregador, bits e brocas prontos para uso.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Mandril de aperto rápido de 10 mm facilita a troca de acessórios.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-green-700 font-bold" aria-hidden="true">•</span><span>Ótima opção de marca tradicional para montagens e pequenos reparos em casa.</span></li>
                   </ul>
                 </div>
                 <div className="bg-red-50/70 p-6 rounded-xl border border-red-200">
@@ -1136,8 +1167,8 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
                     <XIcon className="w-5 h-5 text-red-700 shrink-0" /> Contras
                   </h4>
                   <ul className="space-y-2 text-red-900 text-sm sm:text-base">
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Sem função impacto para parede rígida</span></li>
-                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Carregamento lento de 3 a 5 horas</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>Torque de 17 Nm e rotação de 740 rpm limitam o uso a tarefas leves.</span></li>
+                    <li className="flex items-start gap-2"><span className="text-red-700 font-bold" aria-hidden="true">•</span><span>O anúncio não informa a capacidade da bateria (Ah) nem o tempo de recarga.</span></li>
                   </ul>
                 </div>
               </div>
@@ -1367,17 +1398,16 @@ export const ParafusadeiraBlackToolsEBoa: React.FC = () => {
             </h2>
             <div className="space-y-4 text-gray-200 leading-relaxed text-base sm:text-lg max-w-3xl mx-auto mb-8 text-left">
               <p className="leading-relaxed">
-                Para quem quer montar móveis, instalar suportes em tijolo comum e manter uma oficina caseira sem pagar caro em linhas industriais, a resposta é sim.
+                A resposta curta é sim: a The Black Tools vale a pena se você respeitar seus limites.
               </p>
               <p className="leading-relaxed">
-                A The Black Tools TB-21PX entrega duas baterias, boa força e função impacto pagando menos que as concorrentes profissionais, desde que não seja exigida em rotina diária de canteiro.
+                Para montar móveis, fazer reparos domésticos e furar paredes comuns gastando pouco, a TB-21PX e a linha 12V entregam excelente custo-benefício.
               </p>
               <p className="leading-relaxed">
-                Para comparar todo o mercado antes de decidir, veja também o nosso guia principal de{' '}
-                <a href="/melhor-parafusadeira/" className="text-[#FFD700] font-semibold underline">
-                  melhor parafusadeira
-                </a>
-                .
+                Porém, se você precisa de uso profissional pesado, concreto duro ou garantia maior, vá direto de Bosch.
+              </p>
+              <p className="leading-relaxed">
+                Já para reparos leves com uma marca consolidada no Brasil, a WAP é a escolha mais segura.
               </p>
             </div>
 

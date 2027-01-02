@@ -152,7 +152,7 @@ const brandShowcaseItems: BrandShowcaseItem[] = [
     modelName: "FI-RH-01M (650W + Maleta)",
     category: "Reparos em Casa / 19 Acessórios",
     score: "8.9 / 10",
-    thumbImage: "/images/blog/melhor-parafusadeira/Furadeira de Impacto Mondial 650W FI-RH-01M com Maleta + 19 peças.webp"
+    thumbImage: "/images/blog/melhor-parafusadeira/furadeira-impacto-mondial-650w-fi-rh-01m.webp"
   },
   {
     anchorId: "wap",
@@ -967,7 +967,7 @@ export const MelhoresMarcasFuradeira: React.FC = () => {
 
             <div className="w-full flex justify-center mb-8 bg-white p-6 rounded-2xl border border-gray-100 shadow-sm">
               <img
-                src="/images/blog/melhor-parafusadeira/Furadeira de Impacto Mondial 650W FI-RH-01M com Maleta + 19 peças.webp"
+                src="/images/blog/melhor-parafusadeira/furadeira-impacto-mondial-650w-fi-rh-01m.webp"
                 alt="Furadeira de Impacto Mondial FI-RH-01M 650W com empunhadura auxiliar e limitador"
                 title="Furadeira de Impacto Mondial 650W FI-RH-01M"
                 width={800}

@@ -299,11 +299,26 @@ export const products: Record<string, Product> = {
   },
   "BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323": {
     name: "BOSCH Jogo de Pontas para Parafusar Impact Control 25 mm 8 Peças ｜ 2 608 522 323",
-    link: "https://meli.la/2CCgAHq"
+    link: "https://meli.la/2RSp8e3"
   },
   "GAMMA Jogo de Ponteiras e Soquetes com 45 Peças ｜ G19530AC": {
     name: "GAMMA Jogo de Ponteiras e Soquetes com 45 Peças ｜ G19530AC",
     link: "https://meli.la/1YZhhuH"
+  },
+  "Jogo de Bits/Ponteiras de Impacto S2 com 9 Peças ｜ 35.38.009.000 VONDER": {
+    name: "Jogo de Bits/Ponteiras de Impacto S2 com 9 Peças Encaixe Sextavado 1/4\" ｜ 35.38.009.000 VONDER",
+    link: "https://meli.la/11o4C4C",
+    image: "/images/blog/melhor-parafusadeira/Jogo 9 Peças Bits Ponteiras De Impacto Sextavado Encaixe Furadeira Parafusadeira.webp"
+  },
+  "MAKITA Kit de Bits - Estojo com 37 Peças ｜ B-28606": {
+    name: "MAKITA Kit de Bits - Estojo com 37 Peças ｜ B-28606",
+    link: "https://meli.la/2Ag7H7t",
+    image: "/images/blog/melhor-parafusadeira/Jogo De Bits Com 37 Peças - B-28606.webp"
+  },
+  "Jogo de Bits de 25mm com 61 Peças MTX-113879": {
+    name: "Jogo de Bits de 25mm com 61 Peças MTX-113879",
+    link: "https://meli.la/1u4bBoP",
+    image: "/images/blog/melhor-parafusadeira/Jogo De Bits Completo De 25mm Com 61 Peças Mtx.webp"
   },
   // --- Novas Parafusadeiras 20V ---
   "STANLEY Parafusadeira Furadeira de Impacto 1/2″ 13 mm 20 V ｜ SCD711C2K": {
@@ -945,7 +960,7 @@ export const products: Record<string, Product> = {
   "Furadeira Mondial FI-RH-01M": {
     name: "Furadeira de Impacto Mondial 650W FI-RH-01M",
     link: "https://meli.la/17HhhjL",
-    image: "/images/blog/melhor-parafusadeira/Furadeira de Impacto Mondial 650W FI-RH-01M com Maleta + 19 peças.webp"
+    image: "/images/blog/melhor-parafusadeira/furadeira-impacto-mondial-650w-fi-rh-01m.webp"
   },
   "Parafusadeira e Furadeira WAP WF 700K10 W2": {
     name: "Parafusadeira e Furadeira de Impacto WAP WF 700K10 W2",
